@@ -1,18 +1,15 @@
-# Biblická dobrodružství v0.22
+# Biblická dobrodružství v0.23
 
-Nová verze navazující na v0.20. Nové tematicky přesné ilustrace úvodu a her a čtyři klasické komiksové stránky s českými bublinami. Komiks lze zvětšit klepnutím; na telefonu je ve zvětšeném zobrazení možné posouvat stránku. Zachovává se původní textové předčítání, kvíz, body a data lokálního pokroku.
+Oprava proti verzi v0.22. **Všechny ilustrace her jsou ve veselém kresleném stylu s postavičkami**, nikoli schematické symboly. Nové motivy: Moje cesta, Pravda nebo omyl, Najdi v Bibli, Bludiště, Časová osa a Velký biblický kvíz. Ostatní oblíbené obrázky zůstaly zachované.
 
-# Biblická dobrodružství – testovací verze 0.20
+## Elíša – skutečný svislý komiks
 
-Novinky: čtyřdílný komiks **Elíša a neviditelné vojsko** (16 nových ilustrovaných panelů, samostatná navigace a české předčítání každého panelu), tři delší příběhy (čtyři muži u Samaří, plovoucí sekera, Eutychos), navazující kvízy a další detektivní případy.
+Přímo ze čtyř původních komiksových stránek verze v0.21 bylo vyříznuto **16 panelů včetně původních českých bublin**. Nejde o nově vygenerovaný komiks. Po kliknutí na komiks se otevře **jeden dlouhý svislý obrazový pás** bez přepínání částí. Na telefonu se jen posouvá dolů. Za všemi panely je volitelně dostupné předčítání scén a kvíz.
 
-## Instalace na GitHub Pages
+## Instalace
 
-Nahrajte **obsah této složky** do kořene veřejného repozitáře `biblicka-dobrodruzstvi` včetně složky `assets`, pak potvrďte Commit changes. Po publikování ověřte v patičce označení **v0.22**. Pokud se stále ukazuje stará verze, zavřete aplikaci, otevřete ji online a znovu spusťte.
+Rozbalte ZIP a nahrajte celý jeho obsah včetně složky `assets` do kořene repozitáře GitHub Pages (přepište stejnojmenné soubory). Potvrďte změny, otevřete aplikaci přes internet, a ověřte v patičce **v0.23**. Díky nové cache může být potřeba aplikaci zavřít a otevřít znovu.
 
 ## Důležité
 
-- Dětské účty, cloudová synchronizace a online soutěže ještě nefungují. Pokrok se ukládá jen do daného prohlížeče.
-- Komiksové dialogy jsou tvůrčí převyprávění podle 2Kr 6,8–23, nikoli doslovné biblické citace. Ilustrace jsou umělecké rekonstrukce.
-- Nové tři příběhy zatím mají symbolické tematické titulní obrázky. Pro další vydání doporučujeme připravit jejich vlastní unikátní ilustrace.
-- Pro užití doslovných citací z chráněných českých překladů a knih Ellen Whiteové je nutné ověřit licenci.
+Ukládání postupu, herní logika i účty zůstaly beze změn. Pokrok se zatím ukládá pouze lokálně v prohlížeči. Nová verze byla prověřena syntakticky a kontrolou souborů, nikoli skutečným testem na Androidu.

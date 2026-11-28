@@ -181,3 +181,16 @@
 .comic-strip-caption .readable-content p::before{content:'';position:absolute;left:18px;top:-10px;border:10px solid transparent;border-bottom-color:#eddcb3}
 .comic-strip-caption .readable-content p::after{content:'';position:absolute;left:20px;top:-7px;border:8px solid transparent;border-bottom-color:#fff}
 @media(max-width:600px){.comic-strip-panel{border-radius:18px}.comic-strip-caption{padding:12px}}
+
+/* v0.23: 16 original comics with bubbles, single continuous scroll */
+.comic-long-header{text-align:center;margin:12px auto 20px;max-width:920px}
+.comic-long-header h1{font:800 clamp(25px,5vw,42px)/1.15 Georgia,serif;color:#183e38;margin:10px 0}
+.comic-long-header p{color:#5c736b}
+.comic-long-read{display:flex;flex-direction:column;gap:7px;width:100%;max-width:960px;margin:0 auto;padding:0;}
+.comic-long-image{display:block;width:100%;height:auto;border:2px solid #2e2921;border-radius:7px;box-shadow:0 3px 9px #17170b22;background:#f4e7cc;}
+.comic-long-footer{max-width:960px;margin:28px auto 40px;text-align:center;}
+.comic-long-footer .comic-narration{text-align:left;background:#fff9ed;border:1px solid #ddca9c;border-radius:16px;padding:12px 18px;margin-bottom:20px}
+.comic-narration summary{font-weight:800;cursor:pointer;padding:8px;color:#284e40}
+.comic-narrated{background:#fff;border:1px solid #eee2ca;border-radius:12px;padding:12px;margin:9px 0}
+.comic-narrated p{margin:4px 0}
+@media(max-width:620px){.comic-long-read{gap:4px;width:calc(100vw - 24px);max-width:none;margin-left:calc(50% - 50vw + 12px)}.comic-long-image{border-radius:3px;border-width:1px}.comic-long-header h1{font-size:clamp(24px,6vw,33px)}}
