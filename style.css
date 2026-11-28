@@ -19,7 +19,6 @@
 
 .global-back{border:1px solid #c9d7d2;background:#fff;border-radius:9px;padding:9px 10px;color:#173b3d;font-weight:750;cursor:pointer;white-space:nowrap}.global-back[hidden]{display:none!important}@media(max-width:520px){.global-back{padding:8px;font-size:13px}.brand{font-size:14px}}
 
-/* v0.9 – potvrzení odchodu při systémovém Zpět na hlavní stránce */
 .exit-dialog{border:1px solid #e2d4af;border-radius:22px;width:min(92vw,410px);max-width:92vw;box-sizing:border-box;padding:26px 22px;text-align:center;color:#173b3d;background:#fffdf7;box-shadow:0 22px 70px #101d1bc0}
 .exit-dialog::backdrop{background:#102a2bd2;backdrop-filter:blur(3px)}
 .exit-dialog .exit-art{font-size:55px;margin-bottom:10px}

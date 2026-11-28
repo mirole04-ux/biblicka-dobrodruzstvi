@@ -1,8 +1,7 @@
-# Biblická dobrodružství v0.10 – oprava potvrzení odchodu
+# Biblická dobrodružství v0.11
 
-Oprava v0.9: ochranná stránka měla stejnou URL `#/home` jako samotná hlavní obrazovka. Nyní se používá odlišná `#/exit-guard`, aby ji Android/Chrome v historii nerozpoznal jako duplicitní navigační krok.
+Vrací funkční navigaci ze v0.8. Na hlavní stránce je nové tlačítko **⏻ Opustit aplikaci**, které spolehlivě otevře vlastní potvrzovací dialog. V dialogu volba **Zůstat** ponechá aplikaci otevřenou; volba **Odejít** se pokusí vrátit do předchozí stránky. Android/Chrome ovšem nemusí webové aplikaci dovolit zavřít se programově.
 
-Při stisku systémového Zpět na hlavní obrazovce má vyskočit potvrzovací okno. **Zůstat** zavře dialog a **Odejít** se pokusí opustit aktuální stránku skrze historii prohlížeče. Úplné ukončení PWA závisí na Androidu.
+**Důležitý limit:** Systémové tlačítko Androidu Zpět při úvodní obrazovce nemusí být v PWA zachytitelné: Chrome může přeskočit uměle vytvořené položky historie. Proto není slíbeno potvrzovací okno pro systémové Zpět. Vnitřní navigace mezi příběhy zůstává podle fungující v0.8.
 
-## Instalace
-Rozbal ZIP a obsah (nikoliv nadřazenou složku) nahraj do stejného repozitáře přes GitHub → Add file → Upload files → Commit changes. Poté ověř u patičky aplikace verzi `v0.10` a otestuj tlačítko Zpět na hlavní obrazovce. Účty jsou stále pouze místní.
+Rozbal ZIP, nahraj soubory do GitHub repozitáře (index.html do kořene) a po publikování ověř patičku v0.11. Dětské účty zatím nejsou online synchronizovány.

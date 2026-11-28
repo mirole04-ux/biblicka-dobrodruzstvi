@@ -49,19 +49,11 @@ function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const app=document.getElementById('app');
 function stopSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null}
-// Navigace v0.10: skutečné kroky historie, vlastní tlačítko Zpět,
+// Navigace v0.8: skutečné kroky historie, vlastní tlačítko Zpět,
 // bezpečný výchozí bod při spuštění přímo z ikony PWA či z odkazu.
-const APP_ROUTE='biblicka-dobrodruzstvi-v10';
+const APP_ROUTE='biblicka-dobrodruzstvi-v11';
 let routeDepth=0;
 let isRestoring=false;
-let exitConfirmed=false;
-const exitDialog=document.getElementById('exit-dialog');
-function showExitDialog(){
-  if(exitDialog.open)return;
-  stopSpeech();
-  exitDialog.showModal();
-}
-function hideExitDialog(){if(exitDialog.open)exitDialog.close();}
 function screenSnapshot(){return {app:APP_ROUTE,page:current.page,id:current.id??null,chapter:elishaChapter,question:currentQuestion,correct:quizCorrect,depth:routeDepth};}
 function routeUrl(s){
   const params=new URLSearchParams();
@@ -118,8 +110,20 @@ function fallbackPage(){
 function goBack(){
   if(routeDepth>0){history.back();return;}
   if(current.page!=='home'){const f=fallbackPage();navigate(f.page,f.id);return;}
+  // Otevření modalu z VLASTNÍHO tlačítka funguje spolehlivě.
   showExitDialog();
 }
+const exitDialog=document.getElementById('exit-dialog');
+function showExitDialog(){if(!exitDialog.open){stopSpeech();exitDialog.showModal();}}
+function hideExitDialog(){if(exitDialog.open)exitDialog.close();}
+document.getElementById('stay-app').addEventListener('click',hideExitDialog);
+document.getElementById('leave-app').addEventListener('click',()=>{
+  hideExitDialog();
+  // Webové aplikace nemohou na všech Androidech zavřít své okno.
+  // Zkusíme návrat na předchozí web; pokud to nepůjde, je možné zavřít PWA gestem systému.
+  if(history.length>1)history.back(); else window.close();
+});
+exitDialog.addEventListener('click',e=>{if(e.target===exitDialog)hideExitDialog();});
 function updateBackButton(){
   const back=document.getElementById('global-back');
   if(back){back.hidden=current.page==='home';back.setAttribute('aria-label','Zpět na předchozí obrazovku');}
@@ -128,43 +132,14 @@ function updateBackButton(){
 // Vytvoříme nejprve HOME jako počáteční položku a až pak původní stránku.
 const initialRoute=routeFromHash();
 const homeRoute={app:APP_ROUTE,page:'home',id:null,chapter:0,question:0,correct:0,depth:0};
-// Ochranný krok je před hlavní stránkou. Androidí Zpět na HOME vyvolá
-// popstate, zobrazíme dotaz a vrátíme historii na HOME.
-const exitGuard={...homeRoute,exitGuard:true,depth:-1};
-history.replaceState(exitGuard,'','#/exit-guard');
-history.pushState(homeRoute,'',routeUrl(homeRoute));
+history.replaceState(homeRoute,'',routeUrl(homeRoute));
 if(initialRoute&&initialRoute.page!=='home'){
   history.pushState({...initialRoute,depth:1},'',routeUrl(initialRoute));
   restoreScreen({...initialRoute,depth:1});
 }else restoreScreen(homeRoute);
 window.addEventListener('popstate',event=>{
   const route=event.state?.app===APP_ROUTE?event.state:routeFromHash();
-  if(!route)return;
-  // Odlišená URL #/exit-guard je zásadní: Android nesmí přeskočit
-  // ochranný krok jen proto, že má stejnou adresu jako hlavní stránka.
-  if(route.exitGuard || (!exitConfirmed && current.page==='home')){
-    if(exitConfirmed){
-      // Po potvrzení odchodu zkusíme skutečně vystoupit z historie aplikace.
-      history.back();
-      return;
-    }
-    history.pushState(homeRoute,'',routeUrl(homeRoute));
-    restoreScreen(homeRoute);
-    showExitDialog();
-    return;
-  }
-  hideExitDialog();
-  restoreScreen({...route,depth:event.state?.app===APP_ROUTE?event.state.depth:0});
-});
-document.getElementById('stay-app').addEventListener('click',hideExitDialog);
-document.getElementById('leave-app').addEventListener('click',()=>{
-  exitConfirmed=true;
-  hideExitDialog();
-  // Prohlížeč může vrátit na předchozí web. Samostatně instalovaná PWA
-  // může zavření okna blokovat; chování určuje Android/prohlížeč.
-  // Browser skriptem nemusí dovolit okno zavřít; odejdeme historií.
-  // Z HOME je pod námi ochranný krok s odlišnou URL.
-  history.go(-2);
+  if(route)restoreScreen({...route,depth:event.state?.app===APP_ROUTE?event.state.depth:0});
 });
 // Hashchange je záloha pro prohlížeče, které vyvolají změnu fragmentu
 // bez spolehlivého state objektu.
@@ -175,7 +150,7 @@ function completedCount(){return Object.keys(state.completed||{}).length}
 function render(){document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
   if(current.page==='elisha')renderElisha();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
 }
-function renderHome(){app.innerHTML=`<section class="hero"><span class="eyebrow">🌟 Vítej na výpravě</span><h1>Otevři Bibli.<br>Začni dobrodružství.</h1><p>Objevuj příběhy, poslouchej vyprávění a řeš hravé otázky. Každá cesta začíná jedním příběhem.</p><div class="hero-actions"><button class="btn" data-page="topic" data-id="hrdinove">Vyrazit za dobrodružstvím →</button><button class="btn alt" data-page="profile">Můj pokrok (${completedCount()})</button></div></section><div class="featured"><div><span class="eyebrow">NOVÉ VELKÉ DOBRODRUŽSTVÍ</span><h2>Elíša a neviditelné vojsko</h2><p>Čtyři kapitoly, historické souvislosti, mapa, zamyšlení, kvíz a verš do Pokladnice.</p><div class="hero-actions"><button class="btn" data-page="elisha">Začít číst →</button><button class="btn alt" data-page="verses">📜 Moje verše</button></div></div><span class="featured-symbol">🔥</span></div><h2 class="section-title">Vyber si svůj svět</h2><div class="grid">${topics.map(t=>{const n=stories.filter(s=>s.topic===t.id).length;return `<button class="topic ${!n?'empty':''}" data-page="topic" data-id="${t.id}"><span class="emoji">${t.emoji}</span><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.desc)}</small><span class="count">${n?n+' příběhů k objevování':'Připravujeme'}</span></button>`}).join('')}</div><p class="notice" style="margin-top:25px"><strong>Zkušební verze:</strong> Tady se pokrok ukládá pouze do tohoto zařízení. Skutečné účty a přenos výsledků mezi zařízeními přidáme v další fázi.</p>`}
+function renderHome(){app.innerHTML=`<section class="hero"><span class="eyebrow">🌟 Vítej na výpravě</span><h1>Otevři Bibli.<br>Začni dobrodružství.</h1><p>Objevuj příběhy, poslouchej vyprávění a řeš hravé otázky. Každá cesta začíná jedním příběhem.</p><div class="hero-actions"><button class="btn" data-page="topic" data-id="hrdinove">Vyrazit za dobrodružstvím →</button><button class="btn alt" data-page="profile">Můj pokrok (${completedCount()})</button></div></section><div class="featured"><div><span class="eyebrow">NOVÉ VELKÉ DOBRODRUŽSTVÍ</span><h2>Elíša a neviditelné vojsko</h2><p>Čtyři kapitoly, historické souvislosti, mapa, zamyšlení, kvíz a verš do Pokladnice.</p><div class="hero-actions"><button class="btn" data-page="elisha">Začít číst →</button><button class="btn alt" data-page="verses">📜 Moje verše</button></div></div><span class="featured-symbol">🔥</span></div><h2 class="section-title">Vyber si svůj svět</h2><div class="grid">${topics.map(t=>{const n=stories.filter(s=>s.topic===t.id).length;return `<button class="topic ${!n?'empty':''}" data-page="topic" data-id="${t.id}"><span class="emoji">${t.emoji}</span><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.desc)}</small><span class="count">${n?n+' příběhů k objevování':'Připravujeme'}</span></button>`}).join('')}</div><div class="tools"><button class="btn alt" id="exit-home" type="button">⏻ Opustit aplikaci</button></div><p class="notice" style="margin-top:25px"><strong>Zkušební verze:</strong> Tady se pokrok ukládá pouze do tohoto zařízení. Skutečné účty a přenos výsledků mezi zařízeními přidáme v další fázi.</p>`}
 function renderTopic(id){const topic=topics.find(t=>t.id===id);if(!topic)return navigate('home');const items=stories.filter(s=>s.topic===id);app.innerHTML=`<div class="page-head"><button class="back" data-page="home">← Všechna témata</button><h1>${topic.emoji} ${escapeHtml(topic.name)}</h1><p class="muted">${escapeHtml(topic.desc)}</p></div>${items.length?items.map(s=>`<article class="story-card"><span class="emoji">${s.emoji}</span><div class="body"><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.ref)} · ${state.completed?.[s.id]?'✅ Dokončeno':'Nový příběh'}</p></div><button class="btn" data-page="${s.id==='elisa'?'elisha':'story'}" data-id="${s.id}">Otevřít</button></article>`).join(''):'<div class="empty-card">Tady brzy přibudou nová dobrodružství. Prozatím zkus jiné téma.</div>'}`}
 function renderStory(id){const s=stories.find(x=>x.id===id);if(!s)return navigate('home');app.innerHTML=`<button class="back" data-page="topic" data-id="${s.topic}">← Zpět k příběhům</button><article class="paper"><div class="story-illustration" aria-hidden="true">${s.emoji}</div><h1 style="text-align:center">${escapeHtml(s.name)}</h1><p class="muted" style="text-align:center">Podle ${escapeHtml(s.ref)} · Zjednodušené vyprávění</p><div class="tools"><button class="btn ghost" id="read-story">🔊 Přečti mi</button><button class="btn ghost" id="stop-reading">⏹ Zastavit čtení</button></div><div class="story-text">${s.text.map(p=>`<p>${escapeHtml(p)}</p>`).join('')}</div><div class="tools"><button class="btn" data-page="quiz" data-id="${s.id}">Vyzkoušet 3 otázky →</button></div></article>`;document.getElementById('read-story').onclick=()=>{if(!('speechSynthesis' in window)){alert('Toto zařízení nepodporuje předčítání.');return}stopSpeech();speech=new SpeechSynthesisUtterance(s.text.join(' '));speech.lang='cs-CZ';speech.rate=.9;const voices=window.speechSynthesis.getVoices();const cz=voices.find(v=>v.lang.toLowerCase().startsWith('cs'));if(cz)speech.voice=cz;window.speechSynthesis.speak(speech)};document.getElementById('stop-reading').onclick=stopSpeech}
 function renderQuiz(id){const s=stories.find(x=>x.id===id);if(!s)return navigate('home');const q=s.questions[currentQuestion];app.innerHTML=`<button class="back" data-page="${id==='elisa'?'elisha':'story'}" data-id="${id}">← Zpět k příběhu</button><section class="paper"><span class="pill">Otázka ${currentQuestion+1} z ${s.questions.length}</span><div class="progress"><span style="width:${100*currentQuestion/s.questions.length}%"></span></div><h1 style="font-size:27px">${escapeHtml(s.name)}</h1><p class="question">${escapeHtml(q.q)}</p><div id="answers">${q.a.map((a,i)=>`<button class="answer" data-answer="${i}">${escapeHtml(a)}</button>`).join('')}</div><div id="response"></div></section>`}
@@ -183,6 +158,7 @@ function selectAnswer(i){if(selected!==null)return;selected=i;const s=stories.fi
 function renderFinish(id){const s=stories.find(x=>x.id===id);app.innerHTML=`<section class="paper" style="text-align:center"><div class="story-illustration">🎉</div><h1>Dobrodružství dokončeno!</h1><p class="muted">${escapeHtml(s.name)}</p><h2>Správných odpovědí: ${state.completed[id]} / ${s.questions.length}</h2><p>Úkol si můžeš kdykoliv zopakovat. ${s.verse?'📜 Verš z příběhu je nyní v tvé Pokladnici!':''}</p><div class="tools"><button class="btn" data-page="topic" data-id="${s.topic}">Další dobrodružství</button><button class="btn alt" data-page="verses">Pokladnice veršů</button></div></section>`}
 function renderProfile(){const name=escapeHtml(state.name||'Dobrodruh');app.innerHTML=`<button class="back" data-page="home">← Na hlavní stránku</button><section class="paper"><h1>👤 Můj profil</h1><p class="muted">V této první verzi jde jen o přezdívku na tomto zařízení – nikoli o online účet.</p><label class="field">Moje přezdívka<input id="name-input" value="${name}" maxlength="30" autocomplete="nickname" placeholder="Např. Ester"></label><button class="btn" id="save-name">Uložit přezdívku</button><div class="profile-stats"><div class="stat">Splněné příběhy<strong>${completedCount()}</strong></div><div class="stat">Správné odpovědi (nejlepší výsledky)<strong>${Object.values(state.completed||{}).reduce((a,b)=>a+b,0)}</strong></div></div><button class="btn alt" data-page="verses">📜 Moje pokladnice veršů</button><h2>Moje dokončená dobrodružství</h2>${stories.filter(s=>state.completed?.[s.id]!==undefined).map(s=>`<p>✅ ${s.emoji} ${escapeHtml(s.name)} (${state.completed[s.id]}/${s.questions.length})</p>`).join('')||'<p class="muted">Zatím žádné. Vydej se na první dobrodružství!</p>'}<p class="notice"><strong>Pozor:</strong> Údaje zůstávají jen v tomto prohlížeči. Vymazáním jeho dat o ně můžeš přijít. Synchronizaci účtů teprve připravujeme.</p></section>`;document.getElementById('save-name').onclick=()=>{state.name=document.getElementById('name-input').value.trim().slice(0,30);save();render()}}
 app.addEventListener('click',e=>{
+  if(e.target.closest('#exit-home')){showExitDialog();return;}
   const answer=e.target.closest('[data-answer]');
   if(answer){selectAnswer(Number(answer.dataset.answer));return}
   const nav=e.target.closest('[data-page]');
