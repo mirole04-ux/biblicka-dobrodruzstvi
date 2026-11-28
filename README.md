@@ -1,4 +1,4 @@
-# Biblická dobrodružství v0.23
+# Biblická dobrodružství v0.24
 
 Oprava proti verzi v0.22. **Všechny ilustrace her jsou ve veselém kresleném stylu s postavičkami**, nikoli schematické symboly. Nové motivy: Moje cesta, Pravda nebo omyl, Najdi v Bibli, Bludiště, Časová osa a Velký biblický kvíz. Ostatní oblíbené obrázky zůstaly zachované.
 
@@ -8,7 +8,7 @@ Přímo ze čtyř původních komiksových stránek verze v0.21 bylo vyříznuto
 
 ## Instalace
 
-Rozbalte ZIP a nahrajte celý jeho obsah včetně složky `assets` do kořene repozitáře GitHub Pages (přepište stejnojmenné soubory). Potvrďte změny, otevřete aplikaci přes internet, a ověřte v patičce **v0.23**. Díky nové cache může být potřeba aplikaci zavřít a otevřít znovu.
+Rozbalte ZIP a nahrajte celý jeho obsah včetně složky `assets` do kořene repozitáře GitHub Pages (přepište stejnojmenné soubory). Potvrďte změny, otevřete aplikaci přes internet, a ověřte v patičce **v0.24**. Díky nové cache může být potřeba aplikaci zavřít a otevřít znovu.
 
 ## Důležité
 
