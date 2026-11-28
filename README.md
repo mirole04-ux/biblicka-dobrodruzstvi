@@ -1,7 +1,9 @@
-# Biblická dobrodružství v0.11
+# Biblická dobrodružství v0.12
 
-Vrací funkční navigaci ze v0.8. Na hlavní stránce je nové tlačítko **⏻ Opustit aplikaci**, které spolehlivě otevře vlastní potvrzovací dialog. V dialogu volba **Zůstat** ponechá aplikaci otevřenou; volba **Odejít** se pokusí vrátit do předchozí stránky. Android/Chrome ovšem nemusí webové aplikaci dovolit zavřít se programově.
+Nová hlavní stránka se čtyřmi sekcemi, knihovna se skutečně dostupnými příběhy a označenými připravovanými tituly, hra na pořadí všech 66 knih Bible (39 SZ + 27 NZ), dvě varianty hry a ukládání dokončených sad v místním prohlížeči.
 
-**Důležitý limit:** Systémové tlačítko Androidu Zpět při úvodní obrazovce nemusí být v PWA zachytitelné: Chrome může přeskočit uměle vytvořené položky historie. Proto není slíbeno potvrzovací okno pro systémové Zpět. Vnitřní navigace mezi příběhy zůstává podle fungující v0.8.
+Zachovány byly Elíšovy čtyři kapitoly, ilustrace, klikací prvky, mapa, kvízy, pokladnice veršů a dosavadní navigace z v0.11.
 
-Rozbal ZIP, nahraj soubory do GitHub repozitáře (index.html do kořene) a po publikování ověř patičku v0.11. Dětské účty zatím nejsou online synchronizovány.
+**Nahrání:** Rozbalte ZIP a nahrajte všechny soubory přímo do kořene veřejného repozitáře GitHub Pages, včetně `books.js` a celé složky `assets`. Nahradí se soubory stejného jména. V Chromu ověřte v patičce verzi v0.12. PWA má aktualizovanou mezipaměť `v12`.
+
+**Omezení:** Bez online účtů, výsledky pouze v zařízení. Sekce „Připravujeme“ obsahuje plánované, nikoli napsané příběhy. Pořadí knih vychází z protestantského kánonu; názvy se v českých překladech místy liší. Potvrzení při opouštění PWA závisí na prohlížeči.
