@@ -49,10 +49,11 @@ function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const app=document.getElementById('app');
 function stopSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null}
-// Každá obrazovka má vlastní adresu (#/…), aby systémové Zpět na Androidu
-// opravdu procházelo historií aplikace, místo aby ji hned opustilo.
-const APP_ROUTE='biblicka-dobrodruzstvi-v7';
+// Navigace v0.8: skutečné kroky historie, vlastní tlačítko Zpět,
+// bezpečný výchozí bod při spuštění přímo z ikony PWA či z odkazu.
+const APP_ROUTE='biblicka-dobrodruzstvi-v8';
 let routeDepth=0;
+let isRestoring=false;
 function screenSnapshot(){return {app:APP_ROUTE,page:current.page,id:current.id??null,chapter:elishaChapter,question:currentQuestion,correct:quizCorrect,depth:routeDepth};}
 function routeUrl(s){
   const params=new URLSearchParams();
@@ -63,7 +64,8 @@ function routeUrl(s){
 }
 function routeFromHash(){
   try {
-    const raw=location.hash.slice(2); const [pagePart,query='']=raw.split('?');
+    const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
+    const [pagePart,query='']=raw.split('?');
     const page=decodeURIComponent(pagePart||'home');
     if(!['home','topic','story','elisha','quiz','finish','profile','verses'].includes(page))return null;
     const params=new URLSearchParams(query);
@@ -71,20 +73,25 @@ function routeFromHash(){
   } catch {return null}
 }
 function restoreScreen(route){
-  stopSpeech();selected=null;routeDepth=Number(route.depth)||0;
+  isRestoring=true;
+  stopSpeech();selected=null;
+  routeDepth=Math.max(0,Number(route.depth)||0);
   current={page:route.page||'home',id:route.id??undefined};
   elishaChapter=Number(route.chapter)||0;
   currentQuestion=Number(route.question)||0;
   quizCorrect=Number(route.correct)||0;
   render();window.scrollTo(0,0);
+  isRestoring=false;
 }
 function rememberScreen(replace=false){
   if(!replace)routeDepth++;
   const snapshot=screenSnapshot();
   history[replace?'replaceState':'pushState'](snapshot,'',routeUrl(snapshot));
+  updateBackButton();
 }
 function navigate(page,id,record=true){
-  stopSpeech();selected=null;current={page,id};
+  stopSpeech();selected=null;
+  current={page,id};
   if(record)rememberScreen();
   render();window.scrollTo(0,0);
 }
@@ -92,15 +99,43 @@ function switchChapter(next){
   if(next===elishaChapter)return;
   stopSpeech();elishaChapter=next;rememberScreen();renderElisha();window.scrollTo(0,0);
 }
-const startup=history.state?.app===APP_ROUTE?history.state:routeFromHash();
-if(startup)restoreScreen(startup);
-else {history.replaceState({app:APP_ROUTE,page:'home',chapter:0,question:0,correct:0,depth:0},'',routeUrl({page:'home'}));}
+function fallbackPage(){
+  switch(current.page){
+    case 'quiz':return {page:current.id==='elisa'?'elisha':'story',id:current.id};
+    case 'story':return {page:'topic',id:stories.find(s=>s.id===current.id)?.topic||'hrdinove'};
+    case 'elisha':return {page:'topic',id:'hrdinove'};
+    default:return {page:'home'};
+  }
+}
+function goBack(){
+  if(routeDepth>0){history.back();return;}
+  if(current.page!=='home'){const f=fallbackPage();navigate(f.page,f.id);return;}
+  // Na úvodní stránce nevytváříme nekonečnou smyčku; Android ji může zavřít.
+}
+function updateBackButton(){
+  const back=document.getElementById('global-back');
+  if(back){back.hidden=current.page==='home';back.setAttribute('aria-label','Zpět na předchozí obrazovku');}
+}
+// Při spuštění z ikony PWA může být URL hlubší než domovská stránka.
+// Vytvoříme nejprve HOME jako počáteční položku a až pak původní stránku.
+const initialRoute=routeFromHash();
+const homeRoute={app:APP_ROUTE,page:'home',id:null,chapter:0,question:0,correct:0,depth:0};
+history.replaceState(homeRoute,'',routeUrl(homeRoute));
+if(initialRoute&&initialRoute.page!=='home'){
+  history.pushState({...initialRoute,depth:1},'',routeUrl(initialRoute));
+  restoreScreen({...initialRoute,depth:1});
+}else restoreScreen(homeRoute);
 window.addEventListener('popstate',event=>{
   const route=event.state?.app===APP_ROUTE?event.state:routeFromHash();
-  if(route)restoreScreen(route);
+  if(route)restoreScreen({...route,depth:event.state?.app===APP_ROUTE?event.state.depth:0});
+});
+// Hashchange je záloha pro prohlížeče, které vyvolají změnu fragmentu
+// bez spolehlivého state objektu.
+window.addEventListener('hashchange',()=>{
+  if(history.state?.app!==APP_ROUTE){const route=routeFromHash();if(route)restoreScreen(route);}
 });
 function completedCount(){return Object.keys(state.completed||{}).length}
-function render(){document.getElementById('profile-name').textContent=state.name||'Host';
+function render(){document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
   if(current.page==='elisha')renderElisha();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
 }
 function renderHome(){app.innerHTML=`<section class="hero"><span class="eyebrow">🌟 Vítej na výpravě</span><h1>Otevři Bibli.<br>Začni dobrodružství.</h1><p>Objevuj příběhy, poslouchej vyprávění a řeš hravé otázky. Každá cesta začíná jedním příběhem.</p><div class="hero-actions"><button class="btn" data-page="topic" data-id="hrdinove">Vyrazit za dobrodružstvím →</button><button class="btn alt" data-page="profile">Můj pokrok (${completedCount()})</button></div></section><div class="featured"><div><span class="eyebrow">NOVÉ VELKÉ DOBRODRUŽSTVÍ</span><h2>Elíša a neviditelné vojsko</h2><p>Čtyři kapitoly, historické souvislosti, mapa, zamyšlení, kvíz a verš do Pokladnice.</p><div class="hero-actions"><button class="btn" data-page="elisha">Začít číst →</button><button class="btn alt" data-page="verses">📜 Moje verše</button></div></div><span class="featured-symbol">🔥</span></div><h2 class="section-title">Vyber si svůj svět</h2><div class="grid">${topics.map(t=>{const n=stories.filter(s=>s.topic===t.id).length;return `<button class="topic ${!n?'empty':''}" data-page="topic" data-id="${t.id}"><span class="emoji">${t.emoji}</span><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.desc)}</small><span class="count">${n?n+' příběhů k objevování':'Připravujeme'}</span></button>`}).join('')}</div><p class="notice" style="margin-top:25px"><strong>Zkušební verze:</strong> Tady se pokrok ukládá pouze do tohoto zařízení. Skutečné účty a přenos výsledků mezi zařízeními přidáme v další fázi.</p>`}
@@ -116,13 +151,14 @@ app.addEventListener('click',e=>{
   const nav=e.target.closest('[data-page]');
   if(!nav)return;
   // Šipky „Zpět“ se chovají stejně jako systémové tlačítko Androidu.
-  if(nav.classList.contains('back') && routeDepth>0){history.back();return}
+  if(nav.classList.contains('back')){goBack();return}
   const p=nav.dataset.page;
   if(p==='elisha')elishaChapter=0;
   currentQuestion=0;quizCorrect=0;
   navigate(p,nav.dataset.id);
 });
 document.getElementById('home-btn').onclick=()=>{if(current.page!=='home')navigate('home')};
+document.getElementById('global-back').onclick=goBack;
 document.getElementById('profile-btn').onclick=()=>{if(current.page!=='profile')navigate('profile')};
 render();
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
