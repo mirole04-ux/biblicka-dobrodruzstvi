@@ -87,7 +87,7 @@
 @media(max-width:520px){.memory-stage .memory-card{border-width:1px;border-radius:6px}.memory-stage .memory-grid{gap:3px}.memory-stage .memory-card small{font-size:7px}.memory-options{gap:8px}.memory-options label{gap:3px}.memory-options button{padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.puzzle-celebrate,.puzzle-sparkle{animation:none}}
 
-/* v0.18: mobilní herní plochy, jména a body */
+/* v0.19: mobilní herní plochy, jména a body */
 .memory-stage .memory-grid{max-width:min(100%,1150px);gap:clamp(3px,.6vw,8px)}
 .memory-stage .memory-card{aspect-ratio:1.03}
 .memory-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
@@ -110,3 +110,24 @@
 .new-cover .illustrated-book .cover-counter{position:absolute;bottom:12px;left:16px;right:16px;z-index:2;text-align:center;font-size:12px;letter-spacing:.04em}
 .new-cover .illustrated-book .cover-tag{position:absolute;top:80px;left:16px;z-index:2;font-size:12px}
 @media(max-width:530px){.new-cover .illustrated-book .cover-title{font-size:clamp(23px,6vw,35px)}.new-cover .illustrated-book .cover-tag{top:78px}}
+
+
+/* v0.19: ilustrované karty a jemné animace */
+.home-tiles.illustrated,.play-mode-grid.illustrated,.extra-game-grid.illustrated{display:grid;gap:14px}
+.home-tiles.illustrated{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.play-mode-grid.illustrated{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:14px 0}
+.extra-game-grid.illustrated{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:10px}
+.home-tile.art-tile,.play-mode-card.illustrated,.art-button{position:relative;overflow:hidden;min-height:180px;border-radius:22px;padding:0;border:1px solid rgba(120,96,42,.18);background:#f8f2dd;box-shadow:0 8px 26px rgba(74,57,19,.12);text-align:left;transition:transform .18s ease, box-shadow .18s ease}
+.home-tile.art-tile::before,.play-mode-card.illustrated::before,.art-button::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,.55)),var(--tile-img);background-size:cover;background-position:center;transform:scale(1.02)}
+.home-tile.art-tile::after,.play-mode-card.illustrated::after,.art-button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0))}
+.home-tile.art-tile > *, .play-mode-card.illustrated > *, .art-button > *{position:relative;z-index:1;color:#fff}
+.home-tile.art-tile:hover,.play-mode-card.illustrated:hover,.art-button:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(74,57,19,.18)}
+.tile-badge,.mode-emoji,.art-button > span{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);font-size:1.15rem;border:1px solid rgba(255,255,255,.3)}
+.home-tile.art-tile strong,.play-mode-card.illustrated strong,.art-button strong{display:block;font-size:1.2rem;margin:104px 14px 4px}
+.home-tile.art-tile small,.play-mode-card.illustrated small,.art-button small{display:block;margin:0 14px 14px;color:rgba(255,255,255,.92);font-size:.94rem;line-height:1.35}
+.memory-mixed{animation:mixPop .45s ease;background:#fff7d8;border:1px solid #e4c764;border-radius:14px;padding:10px 12px;color:#6e4d00;font-weight:700}
+@keyframes mixPop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (max-width: 700px){
+ .home-tile.art-tile,.play-mode-card.illustrated,.art-button{min-height:160px}
+ .home-tile.art-tile strong,.play-mode-card.illustrated strong,.art-button strong{margin-top:96px}
+}

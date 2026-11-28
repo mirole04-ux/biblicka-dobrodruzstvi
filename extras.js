@@ -6,7 +6,9 @@ const detectiveCases=[
  {id:'daniel',title:'Kdo zůstal věrný navzdory zákazu?',hints:['Žil jsem daleko od své původní vlasti a sloužil králi.','Nevzdal jsem se svého zvyku modlit se.','Bůh mě zachránil mezi lvy.'],options:['Ezdráš','Daniel','Nehemjáš','Jób'],correct:1,ref:'Da 6',story:'daniel',explanation:'Daniel pokračoval v modlitbě i v těžkých okolnostech.'},
  {id:'pavel',title:'Kdo prožil bouři při cestě do Říma?',hints:['Hodně jsem cestoval a povzbuzoval křesťanské sbory.','Jel jsem lodí pod dohledem římských vojáků.','Při ztroskotání se všichni cestující zachránili.'],options:['Filip','Petr','Pavel','Lukáš'],correct:2,ref:'Sk 27',story:'pavel',explanation:'Pavel povzbuzoval ostatní i během bouře.'},
  {id:'rut',title:'Kdo neopustil svou tchyni?',hints:['Pocházela jsem z jiné země než Izrael.','Zůstala jsem s Noemi a odešla s ní do Betléma.','Sbírala jsem obilné klasy na Bóazově poli.'],options:['Ester','Rút','Debora','Mirjam'],correct:1,ref:'Rút 1–4',story:null,explanation:'Rút projevila Noemi věrnost a stala se součástí Davidova rodokmenu.'},
- {id:'eutychos',title:'Kdo usnul při dlouhém nočním kázání?',hints:['Naslouchal jsem apoštolovi v horní místnosti.','Seděl jsem u okna pozdě večer.','Usnul jsem při Pavlově řeči a spadl.'],options:['Eutychos','Timoteus','Barnabáš','Silas'],correct:0,ref:'Sk 20,7–12',story:null,explanation:'Eutychos se objeví v pozoruhodné události při Pavlově návštěvě v Troadě.'}
+ {id:'eutychos',title:'Kdo usnul při dlouhém nočním kázání?',hints:['Naslouchal jsem apoštolovi v horní místnosti.','Seděl jsem u okna pozdě večer.','Usnul jsem při Pavlově řeči a spadl.'],options:['Eutychos','Timoteus','Barnabáš','Silas'],correct:0,ref:'Sk 20,7–12',story:null,explanation:'Eutychos se objeví v pozoruhodné události při Pavlově návštěvě v Troadě.'},
+ {id:'samaria',title:'Kdo jako první objevil opuštěný tábor nepřátel?',hints:['Kvůli své nemoci jsme žili mimo město.','Večer jsme se vydali k nepřátelskému táboru.','Našli jsme jídlo, stany i poklady, protože vojsko uprchlo.'],options:['Čtyři malomocní','Gedeónovi vojáci','Davidovi poslové','Filistínští zvědové'],correct:0,ref:'2Kr 7',story:null,explanation:'Čtyři malomocní zjistili, že Bůh zahnal aramejské vojsko a v Samaří pak přišla záchrana.'},
+ {id:'ehud',title:'Kdo byl neobvyklým zachráncem se silnou levou rukou?',hints:['Patřil jsem mezi soudce Izraele.','Přinesl jsem skrytý meč jako tajnou zbraň.','Bible si všímá, že jsem byl levák.'],options:['Ehúd','Samson','Jefta','Otniel'],correct:0,ref:'Sd 3,12–30',story:null,explanation:'Ehúd překvapil moábského krále Eglóna a pomohl Izraeli získat svobodu.'}
 ];
 let detectiveIndex=0,detectiveHints=1,detectiveGuess=null;
 function detectiveAvailable(){return playScope==='all'?detectiveCases:detectiveCases.filter(c=>c.story&&state.completed?.[c.story]!==undefined);}
@@ -33,13 +35,13 @@ const memoryPictures=[
 ];
 const memorySizes=[[4,4],[4,5],[4,6],[5,5],[6,5],[6,6]];
 let memoryPlayers=1,memorySize='4x4',memoryNames=['Hráč 1','Hráč 2','Hráč 3','Hráč 4'],memoryConfigured=false;
-let memoryDeck=[],memoryFlipped=[],memoryFound=[],memoryTurn=0,memoryScores=[],memoryBusy=false,memoryRound=0,memoryMix=0,memoryShuffleMessage=false;
+let memoryDeck=[],memoryFlipped=[],memoryFound=[],memoryTurn=0,memoryScores=[],memoryBusy=false,memoryRound=0,memoryMix=0,memoryShuffleMessage='',memoryShuffleCountdown=0;
 function memoryDimensions(){const [a,b]=memorySize.split('x').map(Number);return window.innerWidth<700?[Math.max(a,b),Math.min(a,b)]:[a,b];}
 function memoryPairsNeeded(){const [r,c]=memoryDimensions();return Math.floor(r*c/2);}
 function memoryName(i){return escapeHtml(memoryNames[i]||`Hráč ${i+1}`);}
 function setupMemory(players=memoryPlayers,size=memorySize){
  memoryPlayers=Math.max(1,Math.min(4,Number(players)||1));memorySize=memorySizes.some(([a,b])=>`${a}x${b}`===size)?size:'4x4';
- memoryTurn=0;memoryFlipped=[];memoryFound=[];memoryScores=Array(memoryPlayers).fill(0);memoryBusy=false;memoryRound++;memoryMix=0;memoryShuffleMessage=false;
+ memoryTurn=0;memoryFlipped=[];memoryFound=[];memoryScores=Array(memoryPlayers).fill(0);memoryBusy=false;memoryRound++;memoryMix=0;memoryShuffleMessage='';memoryShuffleCountdown=0;
  const need=memoryPairsNeeded();const picks=seededShuffle([...memoryPictures.keys()],memoryRound*53).slice(0,need);
  const cards=picks.flatMap((pic,pair)=>[{pair,pic},{pair,pic}]);memoryDeck=seededShuffle(cards,memoryRound*17+memoryPlayers);
  const [rows,cols]=memoryDimensions();if(rows*cols%2)memoryDeck.splice(Math.floor(rows*cols/2),0,{blank:true});
@@ -53,18 +55,27 @@ function renderMemory(){
  const won=memoryFound.length===memoryPairsNeeded();const [rows,cols]=memoryDimensions();
  const options=`<div class="memory-options"><label>Počet hráčů ${[1,2,3,4].map(n=>`<button class="${memoryPlayers===n?'active':''}" data-memory-player="${n}">${n}</button>`).join('')}</label><label>Velikost ${memorySizes.map(([r,c])=>`<button class="${memorySize===`${r}x${c}`?'active':''}" data-memory-size="${r}x${c}">${r}×${c}</button>`).join('')}</label></div>`;
  if(!memoryConfigured){app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><h1>🃏 Biblické pexeso</h1><p>Vyber velikost hrací plochy a pojmenuj hráče.</p>${options}<div class="memory-names">${Array.from({length:memoryPlayers},(_,i)=>`<label>Jméno hráče ${i+1}<input maxlength="24" data-memory-name="${i}" value="${memoryName(i)}" autocomplete="off"></label>`).join('')}</div><button class="btn memory-start" data-memory-start>▶ Začít hrát</button></section>`;return;}
- app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><h1>🃏 Biblické pexeso</h1><div class="memory-current" role="status">${won?'🏆 Konec hry':`🎯 Hraje: ${memoryName(memoryTurn)}`}${!won&&memoryFlipped.length===1?' · vyber druhou kartu':''}</div><div class="memory-scoreboard">${memoryScores.map((n,i)=>`<span class="${memoryTurn===i&&!won?'active':''}">${memoryName(i)}: <strong>${n} b</strong></span>`).join('')}</div>${memoryShuffleMessage?'<p class="memory-mixed" role="status">🔀 Posledních šest karet se promíchalo!</p>':''}<div class="memory-grid" style="--memory-cols:${cols}">${memoryDeck.map((c,i)=>memoryTile(c,i,won)).join('')}</div>${won?`<div class="game-success"><strong>🎉 Všechny dvojice nalezeny!</strong><p>${memoryPlayers>1?`Vítězí ${memoryScores.map((n,i)=>n===Math.max(...memoryScores)?memoryName(i):null).filter(Boolean).join(' a ')}.`:'Výborně, celé pexeso je hotové!'}</p></div>`:`<p class="muted">Každý uhodnutý pár = 1 bod. Za správnou dvojici hraješ znovu. Při chybě a posledních šesti kartách se zbývající obrázky promíchají. ${rows*cols%2?'Prostřední políčko je nehrací.':''}</p>`}<button class="btn alt" data-memory-restart>Nová hra ↻</button><button class="btn alt" data-memory-config>Jména a velikost ⚙</button></section>`;
+ app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><h1>🃏 Biblické pexeso</h1><div class="memory-current" role="status">${won?'🏆 Konec hry':`🎯 Hraje: ${memoryName(memoryTurn)}`}${!won&&memoryFlipped.length===1?' · vyber druhou kartu':''}</div><div class="memory-scoreboard">${memoryScores.map((n,i)=>`<span class="${memoryTurn===i&&!won?'active':''}">${memoryName(i)}: <strong>${n} b</strong></span>`).join('')}</div>${memoryShuffleMessage?`<p class="memory-mixed" role="status">🔀 ${memoryShuffleMessage}</p>`:''}<div class="memory-grid" style="--memory-cols:${cols}">${memoryDeck.map((c,i)=>memoryTile(c,i,won)).join('')}</div>${won?`<div class="game-success"><strong>🎉 Všechny dvojice nalezeny!</strong><p>${memoryPlayers>1?`Vítězí ${memoryScores.map((n,i)=>n===Math.max(...memoryScores)?memoryName(i):null).filter(Boolean).join(' a ')}.`:'Výborně, celé pexeso je hotové!'}</p></div>`:`<p class="muted">Každý uhodnutý pár = 1 bod. Za správnou dvojici hraješ znovu. Při chybě a posledních 6 nebo 4 kartách se zbývající obrázky promíchají. ${rows*cols%2?'Prostřední políčko je nehrací.':''}</p>`}<button class="btn alt" data-memory-restart>Nová hra ↻</button><button class="btn alt" data-memory-config>Jména a velikost ⚙</button></section>`;
 }
+
 function reshuffleLastMemoryCards(){
  const indices=memoryDeck.map((c,i)=>!c.blank&&!memoryFound.includes(c.pair)?i:-1).filter(i=>i>=0);
- if(indices.length!==6)return;
- // Bezpečně přehodíme všech šest pozic cyklicky: ani jedna karta nezůstane na stejném místě.
- const cards=indices.map(i=>memoryDeck[i]);const shift=1+(++memoryMix%5);
- indices.forEach((pos,j)=>memoryDeck[pos]=cards[(j+shift)%6]);memoryShuffleMessage=true;
+ if(indices.length!==6 && indices.length!==4)return false;
+ const cards=indices.map(i=>memoryDeck[i]);
+ const count=indices.length;
+ let shift=1+((++memoryMix)%(count-1));
+ // Zajisti skutečnou změnu pozic všech zbývajících karet.
+ const rotated=indices.map((_,j)=>cards[(j+shift)%count]);
+ if(rotated.every((card,j)=>card===cards[j])) shift=1;
+ indices.forEach((pos,j)=>memoryDeck[pos]=cards[(j+shift)%count]);
+ memoryShuffleMessage=`Zamícháno! Poslední ${count} karty jsou na nových místech.`;
+ memoryShuffleCountdown=2;
+ return true;
 }
+
 function flipMemory(i){
  if(!memoryConfigured||memoryBusy||!memoryDeck[i]||memoryDeck[i].blank||memoryFlipped.includes(i)||memoryFound.includes(memoryDeck[i].pair)||memoryFlipped.length>=2)return;
- memoryShuffleMessage=false;memoryFlipped.push(i);renderMemory();
+ if(memoryShuffleCountdown>0){memoryShuffleCountdown--; if(memoryShuffleCountdown<=0)memoryShuffleMessage='';} memoryFlipped.push(i);renderMemory();
  if(memoryFlipped.length===2){const [x,y]=memoryFlipped;
   if(memoryDeck[x].pair===memoryDeck[y].pair){memoryFound.push(memoryDeck[x].pair);memoryScores[memoryTurn]++;memoryFlipped=[];if(memoryFound.length===memoryPairsNeeded())grantStars('memory:'+memorySize,5);renderMemory();}
   else {memoryBusy=true;const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;memoryFlipped=[];memoryBusy=false;reshuffleLastMemoryCards();memoryTurn=(memoryTurn+1)%memoryPlayers;renderMemory();},1100);}
