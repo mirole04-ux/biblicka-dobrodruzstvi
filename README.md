@@ -1,9 +1,9 @@
-# Biblická dobrodružství v0.12
+# Biblická dobrodružství v0.13
 
-Nová hlavní stránka se čtyřmi sekcemi, knihovna se skutečně dostupnými příběhy a označenými připravovanými tituly, hra na pořadí všech 66 knih Bible (39 SZ + 27 NZ), dvě varianty hry a ukládání dokončených sad v místním prohlížeči.
+Nové hlavní menu Starý / Nový zákon s tematickými okruhy; encyklopedie všech 66 biblických knih (stručný obsah a zajímavost); čtyři herní režimy: Seřaď knihy, Kdo je další?, Kdo je před?, Starý nebo Nový zákon?. Zachované příběhy včetně Elíši, obrázky, mapa, verše, předčítání a stávající navigace.
 
-Zachovány byly Elíšovy čtyři kapitoly, ilustrace, klikací prvky, mapa, kvízy, pokladnice veršů a dosavadní navigace z v0.11.
+## Instalace
+Nahrajte rozbalený **obsah** ZIP do kořene stávajícího GitHub repozitáře `biblicka-dobrodruzstvi` a potvrďte Commit changes. Zachovejte podsložku `assets`. V patičce aplikace musí být `v0.13`. PWA může držet starou verzi v mezipaměti: aplikaci úplně zavřete a znovu otevřete při internetu.
 
-**Nahrání:** Rozbalte ZIP a nahrajte všechny soubory přímo do kořene veřejného repozitáře GitHub Pages, včetně `books.js` a celé složky `assets`. Nahradí se soubory stejného jména. V Chromu ověřte v patičce verzi v0.12. PWA má aktualizovanou mezipaměť `v12`.
-
-**Omezení:** Bez online účtů, výsledky pouze v zařízení. Sekce „Připravujeme“ obsahuje plánované, nikoli napsané příběhy. Pořadí knih vychází z protestantského kánonu; názvy se v českých překladech místy liší. Potvrzení při opouštění PWA závisí na prohlížeči.
+## Omezení
+Prozatím 4 hotové příběhy; ostatní tematické okruhy jsou označeny jako připravované. Encyklopedie knih obsahuje krátké textové anotace a tematické dekorativní obrázkové motivy, nikoliv 66 samostatných historických ilustrací. Účty a synchronizace ještě nejsou hotové; postup se ukládá pouze na zařízení. Společné body ani databáze nejsou součástí této verze.
