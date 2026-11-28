@@ -1,8 +1,8 @@
-# Biblická dobrodružství v0.9 – potvrzení před opuštěním aplikace
+# Biblická dobrodružství v0.10 – oprava potvrzení odchodu
 
-Na domovské stránce systémové tlačítko **Zpět** zobrazí potvrzovací dialog „Opustit dobrodružství?“. Tlačítko **Zůstat v aplikaci** dialog zavře a aplikace zůstane otevřená. **Odejít** se pokusí opustit stránku, ovšem konkrétní chování zavření instalované PWA řídí Android/prohlížeč. Na ostatních obrazovkách zůstává funkční navigace z verze 0.8.
+Oprava v0.9: ochranná stránka měla stejnou URL `#/home` jako samotná hlavní obrazovka. Nyní se používá odlišná `#/exit-guard`, aby ji Android/Chrome v historii nerozpoznal jako duplicitní navigační krok.
 
-## Nahrání
-Rozbalit ZIP a nahrát všechny soubory (včetně složky assets) do stejného GitHub repozitáře `biblicka-dobrodruzstvi` v kořeni větve `main`. Potvrdit Commit changes. Na telefonu dole ověřit **v0.9**; pokud je vidět v0.8, aplikaci zavřít a otevřít online znovu.
+Při stisku systémového Zpět na hlavní obrazovce má vyskočit potvrzovací okno. **Zůstat** zavře dialog a **Odejít** se pokusí opustit aktuální stránku skrze historii prohlížeče. Úplné ukončení PWA závisí na Androidu.
 
-Poznámka: výsledky jsou stále pouze místní; v aplikaci dosud nejsou cloudové účty ani synchronizace.
+## Instalace
+Rozbal ZIP a obsah (nikoliv nadřazenou složku) nahraj do stejného repozitáře přes GitHub → Add file → Upload files → Commit changes. Poté ověř u patičky aplikace verzi `v0.10` a otestuj tlačítko Zpět na hlavní obrazovce. Účty jsou stále pouze místní.

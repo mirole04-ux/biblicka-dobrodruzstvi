@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v9';
+const CACHE='biblicka-dobrodruzstvi-v10';
 const FILES=['./','./index.html','./style.css','./app.js','./adventure.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./assets/elisha-council.webp','./assets/elisha-siege.webp','./assets/elisha-chariots.webp','./assets/elisha-feast.webp'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

@@ -49,9 +49,9 @@ function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const app=document.getElementById('app');
 function stopSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null}
-// Navigace v0.9: skutečné kroky historie, vlastní tlačítko Zpět,
+// Navigace v0.10: skutečné kroky historie, vlastní tlačítko Zpět,
 // bezpečný výchozí bod při spuštění přímo z ikony PWA či z odkazu.
-const APP_ROUTE='biblicka-dobrodruzstvi-v9';
+const APP_ROUTE='biblicka-dobrodruzstvi-v10';
 let routeDepth=0;
 let isRestoring=false;
 let exitConfirmed=false;
@@ -131,7 +131,7 @@ const homeRoute={app:APP_ROUTE,page:'home',id:null,chapter:0,question:0,correct:
 // Ochranný krok je před hlavní stránkou. Androidí Zpět na HOME vyvolá
 // popstate, zobrazíme dotaz a vrátíme historii na HOME.
 const exitGuard={...homeRoute,exitGuard:true,depth:-1};
-history.replaceState(exitGuard,'',routeUrl(homeRoute));
+history.replaceState(exitGuard,'','#/exit-guard');
 history.pushState(homeRoute,'',routeUrl(homeRoute));
 if(initialRoute&&initialRoute.page!=='home'){
   history.pushState({...initialRoute,depth:1},'',routeUrl(initialRoute));
@@ -140,16 +140,14 @@ if(initialRoute&&initialRoute.page!=='home'){
 window.addEventListener('popstate',event=>{
   const route=event.state?.app===APP_ROUTE?event.state:routeFromHash();
   if(!route)return;
-  // I když se na HOME přišlo tlačítkem s logem, Zpět se má ptát na odchod,
-  // nikoli vracet na dříve otevřenou kapitolu.
-  if(!exitConfirmed && current.page==='home'){
-    history.pushState(homeRoute,'',routeUrl(homeRoute));
-    restoreScreen(homeRoute);
-    showExitDialog();
-    return;
-  }
-  if(route.exitGuard){
-    if(exitConfirmed)return;
+  // Odlišená URL #/exit-guard je zásadní: Android nesmí přeskočit
+  // ochranný krok jen proto, že má stejnou adresu jako hlavní stránka.
+  if(route.exitGuard || (!exitConfirmed && current.page==='home')){
+    if(exitConfirmed){
+      // Po potvrzení odchodu zkusíme skutečně vystoupit z historie aplikace.
+      history.back();
+      return;
+    }
     history.pushState(homeRoute,'',routeUrl(homeRoute));
     restoreScreen(homeRoute);
     showExitDialog();
@@ -164,7 +162,8 @@ document.getElementById('leave-app').addEventListener('click',()=>{
   hideExitDialog();
   // Prohlížeč může vrátit na předchozí web. Samostatně instalovaná PWA
   // může zavření okna blokovat; chování určuje Android/prohlížeč.
-  window.close();
+  // Browser skriptem nemusí dovolit okno zavřít; odejdeme historií.
+  // Z HOME je pod námi ochranný krok s odlišnou URL.
   history.go(-2);
 });
 // Hashchange je záloha pro prohlížeče, které vyvolají změnu fragmentu
