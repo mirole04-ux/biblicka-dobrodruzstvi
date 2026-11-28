@@ -137,7 +137,7 @@
 @media(max-width:660px){.comic-grid{grid-template-columns:1fr}.comic-panel{border-width:2px}.comic-intro{padding:18px}.comic-art{aspect-ratio:1.55}.comic-next{flex-wrap:wrap}.comic-caption .read-chip{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.comic-art img{transition:none}}
 
-/* v0.21 Komiksové stránky a tematické ilustrace */
+/* v0.22 Komiksové stránky a tematické ilustrace */
 .comic-page-open{appearance:none;position:relative;display:block;margin:auto;padding:0;background:#f8edd4;border:5px solid #362820;border-radius:14px;overflow:hidden;width:min(100%,920px);cursor:zoom-in;box-shadow:0 12px 36px #26201626}
 .comic-full-page{display:block;width:100%;height:auto}
 .zoom-pill{position:absolute;right:12px;bottom:12px;border-radius:25px;background:#fffdf2;color:#223a33;padding:9px 14px;font-weight:800;box-shadow:0 3px 14px #2224}
@@ -162,3 +162,22 @@
 .testament-card.old *, .testament-card.new *{color:white!important;text-shadow:0 2px 8px #132e32b5}
 .play-mode-card.illustrated:disabled{filter:saturate(.60);cursor:not-allowed}
 .play-mode-card.illustrated b{position:relative;z-index:2;color:#fff8ce;margin:5px 14px 15px;text-shadow:0 1px 4px #2226}
+
+
+/* v0.22 Tematické obrázky a svislý komiks */
+.comic-links a{border:1px solid #d5e7da77;background:#ffffff15;color:white;border-radius:12px;padding:10px 16px;font-weight:800;text-decoration:none}
+.comic-links a:hover{background:#ffe4a0;color:#234841;border-color:#ffebbf}
+.comic-reader.vertical{max-width:900px}
+.comic-part{margin:18px 0 28px}
+.comic-part-head{display:flex;flex-direction:column;gap:6px;margin:6px 0 14px}
+.comic-strip-panel{background:#fff8eb;border:1px solid #e6d2a8;border-radius:22px;overflow:hidden;box-shadow:0 8px 18px rgba(74,57,19,.08);margin-bottom:18px}
+.comic-panel-open{appearance:none;display:block;position:relative;padding:0;border:0;background:#eee;cursor:zoom-in}
+.comic-panel-open img{display:block;width:100%;height:auto;aspect-ratio:378/250;object-fit:cover}
+.comic-strip-caption{padding:14px 16px 16px}
+.comic-strip-caption .readable-head{align-items:flex-start}
+.comic-strip-caption p{margin:6px 0 0;line-height:1.5}
+.comic-next.single{justify-content:center}
+.comic-strip-caption .readable-content p{background:#fff;border:1px solid #eddcb3;border-radius:18px;padding:12px 14px;position:relative}
+.comic-strip-caption .readable-content p::before{content:'';position:absolute;left:18px;top:-10px;border:10px solid transparent;border-bottom-color:#eddcb3}
+.comic-strip-caption .readable-content p::after{content:'';position:absolute;left:20px;top:-7px;border:8px solid transparent;border-bottom-color:#fff}
+@media(max-width:600px){.comic-strip-panel{border-radius:18px}.comic-strip-caption{padding:12px}}
