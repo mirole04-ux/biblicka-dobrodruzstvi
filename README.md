@@ -1,10 +1,14 @@
+# Biblická dobrodružství v0.21
+
+Nová verze navazující na v0.20. Nové tematicky přesné ilustrace úvodu a her a čtyři klasické komiksové stránky s českými bublinami. Komiks lze zvětšit klepnutím; na telefonu je ve zvětšeném zobrazení možné posouvat stránku. Zachovává se původní textové předčítání, kvíz, body a data lokálního pokroku.
+
 # Biblická dobrodružství – testovací verze 0.20
 
 Novinky: čtyřdílný komiks **Elíša a neviditelné vojsko** (16 nových ilustrovaných panelů, samostatná navigace a české předčítání každého panelu), tři delší příběhy (čtyři muži u Samaří, plovoucí sekera, Eutychos), navazující kvízy a další detektivní případy.
 
 ## Instalace na GitHub Pages
 
-Nahrajte **obsah této složky** do kořene veřejného repozitáře `biblicka-dobrodruzstvi` včetně složky `assets`, pak potvrďte Commit changes. Po publikování ověřte v patičce označení **v0.20**. Pokud se stále ukazuje stará verze, zavřete aplikaci, otevřete ji online a znovu spusťte.
+Nahrajte **obsah této složky** do kořene veřejného repozitáře `biblicka-dobrodruzstvi` včetně složky `assets`, pak potvrďte Commit changes. Po publikování ověřte v patičce označení **v0.21**. Pokud se stále ukazuje stará verze, zavřete aplikaci, otevřete ji online a znovu spusťte.
 
 ## Důležité
 

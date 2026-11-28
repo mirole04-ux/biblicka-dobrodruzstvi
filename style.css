@@ -136,3 +136,29 @@
 .comic-intro{background:linear-gradient(125deg,#193f49,#316c69);color:white;border-radius:22px;padding:24px;margin:16px 0 20px;box-shadow:0 12px 22px #15373126}.comic-intro .eyebrow{color:#e8d7a4}.comic-intro h1{color:white;margin:8px 0;font-size:clamp(1.65rem,4.2vw,2.9rem)}.comic-intro p{color:#dcebe9}.comic-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.comic-tabs button{border:1px solid #d5e7da77;background:#ffffff15;color:white;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer}.comic-tabs button.active{background:#ffe4a0;color:#234841;border-color:#ffebbf}.comic-reader{max-width:1060px;margin:0 auto}.comic-reader>h2{font-size:clamp(1.35rem,3vw,2rem);margin:16px 0}.comic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.comic-panel{overflow:hidden;border:3px solid #2a3534;border-radius:16px;background:#fffaf0;box-shadow:0 8px 15px #2222}.comic-art{position:relative;overflow:hidden;aspect-ratio:1.5}.comic-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.comic-panel:hover .comic-art img{transform:scale(1.025)}.comic-index{position:absolute;top:9px;left:9px;background:#ffe5a2;color:#273b30;font-weight:900;border-radius:9px;padding:5px 9px}.comic-caption{border:0;margin:0;border-radius:0;padding:12px 15px;background:#fffaf0}.comic-caption .readable-head{align-items:flex-start}.comic-caption h3{font-size:clamp(1rem,2vw,1.18rem);margin:0}.comic-caption p{font-size:.98rem;margin:5px 0;line-height:1.45}.comic-next{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.comic-entry-button{background:#ffde95!important;color:#28453c!important;border:1px solid #cba75a}.comic-entry{margin:16px 0}
 @media(max-width:660px){.comic-grid{grid-template-columns:1fr}.comic-panel{border-width:2px}.comic-intro{padding:18px}.comic-art{aspect-ratio:1.55}.comic-next{flex-wrap:wrap}.comic-caption .read-chip{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.comic-art img{transition:none}}
+
+/* v0.21 Komiksové stránky a tematické ilustrace */
+.comic-page-open{appearance:none;position:relative;display:block;margin:auto;padding:0;background:#f8edd4;border:5px solid #362820;border-radius:14px;overflow:hidden;width:min(100%,920px);cursor:zoom-in;box-shadow:0 12px 36px #26201626}
+.comic-full-page{display:block;width:100%;height:auto}
+.zoom-pill{position:absolute;right:12px;bottom:12px;border-radius:25px;background:#fffdf2;color:#223a33;padding:9px 14px;font-weight:800;box-shadow:0 3px 14px #2224}
+.comic-transcript{margin:20px 0;background:#fffaf0;border:1px solid #ead5a4;border-radius:15px;padding:12px 18px}
+.comic-transcript summary{cursor:pointer;font-weight:800;color:#225b52;padding:5px}
+.comic-transcript .comic-grid{margin-top:14px}
+.comic-zoom-dialog{width:min(97vw,1200px);max-width:1200px;max-height:96dvh;padding:0;border:0;border-radius:14px;box-shadow:0 0 0 100vmax #0c1b1ba0;background:#f6eedc}
+.comic-zoom-dialog::backdrop{background:#102020bf}
+.comic-zoom-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#163e40;color:white;padding:12px 18px;font-weight:800;position:sticky;top:0;z-index:2}
+.comic-zoom-tools button{border:1px solid #ffefc2;background:#ffefc2;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}
+.comic-zoom-scroll{overflow:auto;max-height:calc(96dvh - 60px);text-align:center}
+.comic-zoom-scroll img{display:block;width:100%;height:auto;max-width:none}
+.home-tile.art-tile::before,.play-mode-card.illustrated::before,.art-button::before{background-position:center 39%;filter:saturate(1.08)}
+.home-tile.art-tile,.play-mode-card.illustrated,.art-button{min-height:212px}
+.home-tile.art-tile strong,.play-mode-card.illustrated strong,.art-button strong{margin-top:128px}
+@media(max-width:600px){.comic-zoom-scroll img{width:max(760px,100%)}.comic-zoom-dialog{width:97vw}.comic-page-open{border-width:2px}.home-tile.art-tile,.play-mode-card.illustrated,.art-button{min-height:190px}.home-tile.art-tile strong,.play-mode-card.illustrated strong,.art-button strong{margin-top:110px}}
+@media(prefers-reduced-motion:reduce){.home-tile.art-tile,.play-mode-card.illustrated,.art-button{transition:none}}
+
+/* Thematic Old/New Testament covers */
+.testament-card.old{background:linear-gradient(0deg,rgba(21,50,40,.88),rgba(26,68,55,.22) 70%),url(assets/book-creation.webp) center/cover;color:white}
+.testament-card.new{background:linear-gradient(0deg,rgba(28,54,67,.91),rgba(35,79,90,.20) 70%),url(assets/book-jesus.webp) center/cover;color:white}
+.testament-card.old *, .testament-card.new *{color:white!important;text-shadow:0 2px 8px #132e32b5}
+.play-mode-card.illustrated:disabled{filter:saturate(.60);cursor:not-allowed}
+.play-mode-card.illustrated b{position:relative;z-index:2;color:#fff8ce;margin:5px 14px 15px;text-shadow:0 1px 4px #2226}
