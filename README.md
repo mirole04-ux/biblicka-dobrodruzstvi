@@ -18,7 +18,7 @@ Tato aktualizace navazuje na v0.16. Zachovává místní pokrok i hvězdičky (l
 
 1. ZIP rozbalte a zkopírujte **všechny soubory v jeho kořeni i celou složku `assets`** do repozitáře `mirole04-ux/biblicka-dobrodruzstvi`, přepsat stejné názvy.
 2. Nové soubory, které je nutné přidat: `extras.js`, `stories-extra.js`, `book-descriptions.js`, šest `assets/book-*.webp`, dvě `assets/story-*.svg` a 18 souborů `assets/memory-*.webp`.
-3. Potvrďte **Commit changes** a po publikaci ověřte patičku **v0.17**.
+3. Potvrďte **Commit changes** a po publikaci ověřte patičku **v0.18**.
 4. Pokud se stále načítá stará verze, zavřete aplikaci, otevřete online adresu v Chromu, zkontrolujte číslo verze a aktualizujte. Service worker používá nové označení mezipaměti `v17`.
 
 ## Důležitá omezení
@@ -30,10 +30,18 @@ Tato aktualizace navazuje na v0.16. Zachovává místní pokrok i hvězdičky (l
 - Aplikaci je vhodné testovat online přes HTTPS z GitHub Pages, nejen otevřením `index.html` z disku.
 
 
-## Souhrn změn ve v0.17
+## Souhrn změn ve v0.18
 
 - Pexeso 4×4, 4×5, 4×6, 5×5, 6×5, 6×6 (u 5×5 je prostřední pole nehrací). Dvě stejné ilustrace jsou jedna dvojice.
 - Pexeso se rozšiřuje přes dostupnou šířku obrazovky. Aktivní hráč je výrazně označen; správný pár nechá hráče pokračovat; při chybném tahu a posledních šesti zbývajících kartách se právě těchto šest promíchá.
 - Puzzle dostalo závěrečnou animaci; bludiště je nyní 13×13 s časomírou od prvního platného kroku.
 - 18 obrazových motivů pro pexeso a 15 konkrétnějších obrázků biblických knih. Ostatní knihy stále používají tematický společný obrázek, dokud nezískají vlastní ilustraci.
 - Zůstává ukládání postupu lokálně do zařízení.
+
+
+## Změny ve v0.18
+- Pexeso: jména 1–4 hráčů, bod za dvojici, jméno aktivního hráče, šest velikostí; v mobilním režimu jsou menší rozměry vodorovně. Po chybném tahu a zbývajících šesti kartách se všech šest karet skutečně přesune na jiné pozice.
+- Puzzle: 3×3, 4×4, 5×5, čas od prvního dotyku dílku, bliknutí celé složené plochy po vítězství.
+- Bludiště: 19×19, čas od prvního pohybu.
+- Detail biblické knihy: ikona v levém horním rohu, titul nahoře, údaj o pořadí u dolního okraje.
+- Pokrok a hvězdičky z dřívějších verzí zachovány. Nové online účty zatím nejsou implementovány.

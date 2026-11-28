@@ -86,3 +86,27 @@
 @keyframes puzzleStars{0%{transform:translateY(15px) scale(.5);opacity:0}60%{transform:translateY(-10px) scale(1.1);opacity:1}100%{transform:translateY(0) scale(1)}}
 @media(max-width:520px){.memory-stage .memory-card{border-width:1px;border-radius:6px}.memory-stage .memory-grid{gap:3px}.memory-stage .memory-card small{font-size:7px}.memory-options{gap:8px}.memory-options label{gap:3px}.memory-options button{padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.puzzle-celebrate,.puzzle-sparkle{animation:none}}
+
+/* v0.18: mobilní herní plochy, jména a body */
+.memory-stage .memory-grid{max-width:min(100%,1150px);gap:clamp(3px,.6vw,8px)}
+.memory-stage .memory-card{aspect-ratio:1.03}
+.memory-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.memory-names label{display:flex;flex-direction:column;gap:5px;font-weight:700}
+.memory-names input{font:inherit;padding:12px;border-radius:10px;border:1px solid #91ada2;width:100%;box-sizing:border-box}
+.memory-start{width:100%;margin-top:12px}
+.memory-mixed{padding:9px 12px;border-radius:12px;background:#fff0c7;font-weight:700;text-align:center}
+@media(max-width:700px){.memory-stage .memory-grid{width:100%;gap:3px}.memory-stage .memory-card{aspect-ratio:1.0}.memory-stage .memory-card small{font-size:clamp(7px,1.8vw,10px);padding:2px 0}.memory-stage .memory-current{font-size:1.2rem}}
+.puzzle-stage .puzzle-grid{grid-template-columns:repeat(var(--puzzle-size),minmax(0,1fr));width:min(100%,650px)}
+.puzzle-stage .puzzle-tile{background-size:calc(var(--puzzle-size) * 100%) calc(var(--puzzle-size) * 100%)}
+.puzzle-size-choices{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.puzzle-size-choices button{border:1px solid #aac4b5;border-radius:10px;padding:10px 14px;background:white;font:inherit;cursor:pointer}
+.puzzle-size-choices button.active{background:#206d60;color:white}
+.puzzle-stage .puzzle-flash{animation:puzzleBoardWin 1.6s ease-out both}
+@keyframes puzzleBoardWin{0%,100%{filter:brightness(1);transform:scale(1)}20%,60%{filter:brightness(1.75);transform:scale(1.025)}40%,80%{filter:brightness(.9);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.puzzle-stage .puzzle-flash{animation:none}}
+.new-cover .illustrated-book{display:block!important;position:relative;min-height:310px;text-align:left!important}
+.new-cover .illustrated-book .cover-emblem{position:absolute;top:14px;left:14px;width:54px;height:54px;font-size:31px;margin:0;z-index:3;border-radius:14px}
+.new-cover .illustrated-book .cover-title{position:absolute;top:10px;left:80px;right:12px;margin:0;font-size:clamp(28px,5vw,43px);line-height:1.15;z-index:2}
+.new-cover .illustrated-book .cover-counter{position:absolute;bottom:12px;left:16px;right:16px;z-index:2;text-align:center;font-size:12px;letter-spacing:.04em}
+.new-cover .illustrated-book .cover-tag{position:absolute;top:80px;left:16px;z-index:2;font-size:12px}
+@media(max-width:530px){.new-cover .illustrated-book .cover-title{font-size:clamp(23px,6vw,35px)}.new-cover .illustrated-book .cover-tag{top:78px}}
