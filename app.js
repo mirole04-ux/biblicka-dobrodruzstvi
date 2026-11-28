@@ -49,11 +49,19 @@ function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const app=document.getElementById('app');
 function stopSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null}
-// Navigace v0.8: skutečné kroky historie, vlastní tlačítko Zpět,
+// Navigace v0.9: skutečné kroky historie, vlastní tlačítko Zpět,
 // bezpečný výchozí bod při spuštění přímo z ikony PWA či z odkazu.
-const APP_ROUTE='biblicka-dobrodruzstvi-v8';
+const APP_ROUTE='biblicka-dobrodruzstvi-v9';
 let routeDepth=0;
 let isRestoring=false;
+let exitConfirmed=false;
+const exitDialog=document.getElementById('exit-dialog');
+function showExitDialog(){
+  if(exitDialog.open)return;
+  stopSpeech();
+  exitDialog.showModal();
+}
+function hideExitDialog(){if(exitDialog.open)exitDialog.close();}
 function screenSnapshot(){return {app:APP_ROUTE,page:current.page,id:current.id??null,chapter:elishaChapter,question:currentQuestion,correct:quizCorrect,depth:routeDepth};}
 function routeUrl(s){
   const params=new URLSearchParams();
@@ -110,7 +118,7 @@ function fallbackPage(){
 function goBack(){
   if(routeDepth>0){history.back();return;}
   if(current.page!=='home'){const f=fallbackPage();navigate(f.page,f.id);return;}
-  // Na úvodní stránce nevytváříme nekonečnou smyčku; Android ji může zavřít.
+  showExitDialog();
 }
 function updateBackButton(){
   const back=document.getElementById('global-back');
@@ -120,14 +128,44 @@ function updateBackButton(){
 // Vytvoříme nejprve HOME jako počáteční položku a až pak původní stránku.
 const initialRoute=routeFromHash();
 const homeRoute={app:APP_ROUTE,page:'home',id:null,chapter:0,question:0,correct:0,depth:0};
-history.replaceState(homeRoute,'',routeUrl(homeRoute));
+// Ochranný krok je před hlavní stránkou. Androidí Zpět na HOME vyvolá
+// popstate, zobrazíme dotaz a vrátíme historii na HOME.
+const exitGuard={...homeRoute,exitGuard:true,depth:-1};
+history.replaceState(exitGuard,'',routeUrl(homeRoute));
+history.pushState(homeRoute,'',routeUrl(homeRoute));
 if(initialRoute&&initialRoute.page!=='home'){
   history.pushState({...initialRoute,depth:1},'',routeUrl(initialRoute));
   restoreScreen({...initialRoute,depth:1});
 }else restoreScreen(homeRoute);
 window.addEventListener('popstate',event=>{
   const route=event.state?.app===APP_ROUTE?event.state:routeFromHash();
-  if(route)restoreScreen({...route,depth:event.state?.app===APP_ROUTE?event.state.depth:0});
+  if(!route)return;
+  // I když se na HOME přišlo tlačítkem s logem, Zpět se má ptát na odchod,
+  // nikoli vracet na dříve otevřenou kapitolu.
+  if(!exitConfirmed && current.page==='home'){
+    history.pushState(homeRoute,'',routeUrl(homeRoute));
+    restoreScreen(homeRoute);
+    showExitDialog();
+    return;
+  }
+  if(route.exitGuard){
+    if(exitConfirmed)return;
+    history.pushState(homeRoute,'',routeUrl(homeRoute));
+    restoreScreen(homeRoute);
+    showExitDialog();
+    return;
+  }
+  hideExitDialog();
+  restoreScreen({...route,depth:event.state?.app===APP_ROUTE?event.state.depth:0});
+});
+document.getElementById('stay-app').addEventListener('click',hideExitDialog);
+document.getElementById('leave-app').addEventListener('click',()=>{
+  exitConfirmed=true;
+  hideExitDialog();
+  // Prohlížeč může vrátit na předchozí web. Samostatně instalovaná PWA
+  // může zavření okna blokovat; chování určuje Android/prohlížeč.
+  window.close();
+  history.go(-2);
 });
 // Hashchange je záloha pro prohlížeče, které vyvolají změnu fragmentu
 // bez spolehlivého state objektu.
