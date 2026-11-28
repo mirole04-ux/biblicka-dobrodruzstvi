@@ -206,3 +206,8 @@
 .comic-flow .comic-panel-open{display:block;position:relative;padding:0;border:0;background:transparent;cursor:zoom-in}
 .comic-flow .comic-long-image{display:block;width:100%;height:auto}
 @media(max-width:640px){.comic-flow-panel{border-radius:18px}.comic-flow-lead{padding:12px 12px 8px}.comic-flow-lead h3{font-size:1.02rem}.comic-flow-lead p{font-size:.96rem}}
+
+/* Verze 0.25 — per-panel české předčítání. */
+.comic-version {display:inline-block;font-weight:700;color:#547469;margin-top:3px}
+.comic-flow-lead .readable-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.comic-flow-lead .readable-head h3 {flex:1}
