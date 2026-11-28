@@ -211,3 +211,20 @@
 .comic-version {display:inline-block;font-weight:700;color:#547469;margin-top:3px}
 .comic-flow-lead .readable-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
 .comic-flow-lead .readable-head h3 {flex:1}
+
+
+/* v0.26 komiks kompaktnější pro mobil */
+.comic-flow{gap:10px}
+.comic-long-read.comic-flow{margin-left:-6px;margin-right:-6px}
+.comic-flow-panel{border-radius:18px}
+.comic-flow-lead{padding:10px 12px 6px}
+.comic-flow-lead h3{margin:0 0 4px;font-size:1.06rem;line-height:1.22}
+.comic-flow-lead p{font-size:.98rem;line-height:1.38}
+.comic-flow .comic-panel-open{cursor:default}
+.comic-flow .comic-long-image{width:100%;display:block}
+.comic-flow-number,.zoom-pill{display:none !important}
+@media(max-width:640px){
+  .comic-long-read.comic-flow{margin-left:-8px;margin-right:-8px}
+  .comic-flow-panel{border-radius:16px}
+  .comic-flow-lead{padding:9px 10px 5px}
+}
