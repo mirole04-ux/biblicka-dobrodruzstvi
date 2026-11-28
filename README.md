@@ -1,9 +1,9 @@
-# Biblická dobrodružství v0.13
+# Biblická dobrodružství v0.14
 
-Nové hlavní menu Starý / Nový zákon s tematickými okruhy; encyklopedie všech 66 biblických knih (stručný obsah a zajímavost); čtyři herní režimy: Seřaď knihy, Kdo je další?, Kdo je před?, Starý nebo Nový zákon?. Zachované příběhy včetně Elíši, obrázky, mapa, verše, předčítání a stávající navigace.
+Vychází z v0.13. Nové ilustrované karty 66 biblických knih, nové úvodní okno **Hry a výzvy** a čtyři samostatné minihry: Biblické detektivky, Velký kvíz, Pravda nebo omyl a Najdi v Bibli. Otázky obsahují vysvětlení a biblické odkazy. Osobní rekordy se ukládají v localStorage.
 
-## Instalace
-Nahrajte rozbalený **obsah** ZIP do kořene stávajícího GitHub repozitáře `biblicka-dobrodruzstvi` a potvrďte Commit changes. Zachovejte podsložku `assets`. V patičce aplikace musí být `v0.13`. PWA může držet starou verzi v mezipaměti: aplikaci úplně zavřete a znovu otevřete při internetu.
+Všechny předchozí příběhy, Elíšovy ilustrace, mapa a navigace zůstávají. Přihlašování dětí ani společný soutěžní žebříček zatím nejsou hotové. Symbolická grafika ke knihám nepředstavuje historickou rekonstrukci.
 
-## Omezení
-Prozatím 4 hotové příběhy; ostatní tematické okruhy jsou označeny jako připravované. Encyklopedie knih obsahuje krátké textové anotace a tematické dekorativní obrázkové motivy, nikoliv 66 samostatných historických ilustrací. Účty a synchronizace ještě nejsou hotové; postup se ukládá pouze na zařízení. Společné body ani databáze nejsou součástí této verze.
+## Nasazení
+
+Rozbalit ZIP a **všechny soubory včetně podsložky assets** nahrát do kořene repozitáře GitHub Pages. Zkontrolovat patičku v0.14. Kvůli PWA může být nutné zavřít aplikaci, znovu otevřít s připojením, případně obnovit stránku.
