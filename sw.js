@@ -1,5 +1,5 @@
-const CACHE='biblicka-dobrodruzstvi-v15';
-const FILES=['./','./index.html','./style.css','./app.js','./adventure.js','./books.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./assets/elisha-council.webp','./assets/elisha-siege.webp','./assets/elisha-chariots.webp','./assets/elisha-feast.webp'];
+const CACHE='biblicka-dobrodruzstvi-v16';
+const FILES=['./','./index.html','./style.css','./app.js','./adventure.js','./books.js','./extras.js','./stories-extra.js','./book-descriptions.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./assets/elisha-council.webp','./assets/elisha-siege.webp','./assets/elisha-chariots.webp','./assets/elisha-feast.webp','./assets/book-creation.webp','./assets/book-exodus.webp','./assets/book-ruth.webp','./assets/book-wisdom.webp','./assets/book-jesus.webp','./assets/book-apostles.webp','./assets/story-josias.svg','./assets/story-mefiboset.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
