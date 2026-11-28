@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#173b3d" />
+  <meta name="description" content="Biblická dobrodružství – příběhy a hry pro děti." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Biblická dobrodružství</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="home-btn" class="brand" aria-label="Přejít na hlavní stránku"><span class="brand-icon">✦</span> Biblická dobrodružství</button>
+      <button id="profile-btn" class="profile-pill" aria-label="Otevřít profil">👤 <span id="profile-name">Host</span></button>
+    </header>
+    <main id="app" tabindex="-1" aria-live="polite"></main>
+    <footer>Pro radost z objevování Bible · Online testovací verze v0.5</footer>
+  </div>
+  <script src="adventure.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
