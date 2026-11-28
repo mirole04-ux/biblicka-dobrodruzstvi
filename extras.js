@@ -23,27 +23,49 @@ function renderDetective(){
  if(!c){app.innerHTML=`<button class="back" data-page="play-hub">← Hry</button><section class="paper"><h1>🔐 Biblický detektiv</h1><p>Nejdřív dokonči některý příběh a kvíz, aby se odemkla jeho detektivka, nebo přepni na otevřenou Výzvu z celé Bible.</p><button class="btn" data-page="library">Vybrat příběh</button></section>`;return;}
  app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper detective-paper"><span class="eyebrow dark">BIBLICKÝ DETEKTIV · PŘÍPAD ${(detectiveIndex%available.length)+1} / ${available.length}</span><h1>🔎 ${escapeHtml(c.title)}</h1><p class="muted">Odhaluj indicie. Méně nápověd znamená větší výzvu, ale úspěch je důležitější než rychlost.</p><div class="clues">${c.hints.slice(0,detectiveHints).map((h,i)=>`<div class="clue readable-block"><div class="readable-head"><h3>Indicie ${i+1}</h3>${readerButton()}</div><div class="readable-content">${escapeHtml(h)}</div></div>`).join('')}</div>${detectiveHints<3&&!Number.isInteger(detectiveGuess)?'<button class="btn alt" data-det-hint>✨ Odhal další indicii</button>':''}<div class="detective-options">${c.options.map((t,i)=>`<button data-det-guess="${i}" ${Number.isInteger(detectiveGuess)?'disabled':''} class="${detectiveGuess===i?(i===c.correct?'correct':'incorrect'):''}">${escapeHtml(t)}</button>`).join('')}</div>${Number.isInteger(detectiveGuess)?`<div class="detail-box readable-block"><div class="readable-head"><h3>${detectiveGuess===c.correct?'✅ Správně!':'💡 Zkus to příště znovu'} </h3>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(c.explanation)} (${escapeHtml(c.ref)})</p><p>${detectiveGuess===c.correct?'Za první vyřešení případu získáš až 8 ⭐.':'Nápovědy si můžeš příště projít znovu.'}</p></div></div><button class="btn" data-det-next>Další případ →</button>`:''}</section>`;
 }
-// Memory game 1–4 local players. A shared tablet, never online multiplayer.
-const memorySets={
- symbols:[['🌈','Duha'],['🛶','Archa'],['🦁','Lev'],['👑','Koruna'],['🐑','Ovečka'],['⛵','Loď']],
- miracles:[['🔥','Ohnivé vozy'],['💧','Jordán'],['🍞','Chléb'],['🐟','Ryby'],['🌊','Moře'],['🌱','Rostlina']],
- people:[['🦁','Daniel'],['🛶','Noe'],['⛵','Pavel'],['🔥','Elíša'],['👑','Ester'],['🌾','Rút']]
-};
-let memoryPlayers=1,memoryTheme='symbols',memoryDeck=[],memoryFlipped=[],memoryFound=[],memoryTurn=0,memoryScores=[],memoryBusy=false,memoryRound=0;
-function setupMemory(players=1,theme='symbols'){
- memoryPlayers=Math.max(1,Math.min(4,Number(players)||1));memoryTheme=memorySets[theme]?theme:'symbols';memoryTurn=0;memoryFlipped=[];memoryFound=[];memoryScores=Array(memoryPlayers).fill(0);memoryBusy=false;memoryRound++;
- const pairs=memorySets[memoryTheme].slice(0,6);
- // Cards of a pair use icon and label: matching meaning, not identical pictures.
- memoryDeck=seededShuffle(pairs.flatMap((pair,id)=>[{pair:id,face:pair[0]},{pair:id,face:pair[1]}]),memoryRound*17+memoryPlayers);
+// Biblické pexeso: dvě identické ilustrace každé události.
+// 5×5 má uprostřed jedno nehrací pole, protože počet karet musí být sudý.
+const memoryPictures=[
+ ['Noemova archa','Gn 6–9'],['Daniel mezi lvy','Da 6'],['Ohnivý vůz','2Kr 2'],['Rút na poli','Rút 2'],
+ ['Josefův plášť','Gn 37'],['Mojžíš a Desatero','Ex 20'],['Jonáš a velká ryba','Jon 1–2'],['Davidova harfa','1S 16'],
+ ['Královna Ester','Est 4'],['Gedeónova pochodeň','Sd 7'],['Mojžíš v košíku','Ex 2'],['Ježíš utišuje bouři','Mk 4'],
+ ['Zacheus na stromě','Lk 19'],['Pavlova plavba','Sk 27'],['Dobrý pastýř','J 10'],['Hradby Jericha','Joz 6'],['Stvoření světa','Gn 1'],['Ježíš učí u jezera','Mt 5']
+];
+const memorySizes=[[4,4],[4,5],[4,6],[5,5],[6,5],[6,6]];
+let memoryPlayers=1,memorySize='4x4',memoryDeck=[],memoryFlipped=[],memoryFound=[],memoryTurn=0,memoryScores=[],memoryBusy=false,memoryRound=0,memoryMix=0;
+function memoryDimensions(){return memorySize.split('x').map(Number)}
+function memoryPairsNeeded(){const [r,c]=memoryDimensions();return Math.floor(r*c/2)}
+function setupMemory(players=memoryPlayers,size=memorySize){
+ memoryPlayers=Math.max(1,Math.min(4,Number(players)||1));memorySize=memorySizes.some(([a,b])=>`${a}x${b}`===size)?size:'4x4';
+ memoryTurn=0;memoryFlipped=[];memoryFound=[];memoryScores=Array(memoryPlayers).fill(0);memoryBusy=false;memoryRound++;memoryMix=0;
+ const need=memoryPairsNeeded();const picks=seededShuffle([...memoryPictures.keys()],memoryRound*53).slice(0,need);
+ const cards=picks.flatMap((pic,pair)=>[{pair,pic},{pair,pic}]);
+ memoryDeck=seededShuffle(cards,memoryRound*17+memoryPlayers);
+ const [rows,cols]=memoryDimensions();if(rows*cols%2){memoryDeck.splice(Math.floor(rows*cols/2),0,{blank:true});}
 }
-function renderMemory(){const won=memoryFound.length===6;
- app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper"><span class="eyebrow dark">SPOLEČNÁ HRA NA JEDNOM ZAŘÍZENÍ</span><h1>🃏 Biblické pexeso</h1><div class="memory-options"><label>Hráči ${[1,2,3,4].map(n=>`<button class="${memoryPlayers===n?'active':''}" data-memory-player="${n}">${n}</button>`).join('')}</label><label>Sada ${Object.entries({symbols:'Symboly',miracles:'Události',people:'Postavy'}).map(([id,t])=>`<button class="${memoryTheme===id?'active':''}" data-memory-theme="${id}">${t}</button>`).join('')}</label></div><div class="memory-scoreboard">${memoryScores.map((n,i)=>`<span class="${memoryTurn===i?'active':''}">Hráč ${i+1}: <strong>${n}</strong> párů</span>`).join('')}</div><div class="memory-grid">${memoryDeck.map((c,i)=>`<button class="memory-card ${memoryFlipped.includes(i)||memoryFound.includes(c.pair)?'open':''}" ${memoryBusy||won?'disabled':''} data-memory-card="${i}" aria-label="${memoryFlipped.includes(i)||memoryFound.includes(c.pair)?escapeHtml(c.face):'Otočit kartu'}">${memoryFlipped.includes(i)||memoryFound.includes(c.pair)?escapeHtml(c.face):'✦'}</button>`).join('')}</div>${won?`<div class="game-success"><strong>🎉 Všechny dvojice nalezené!</strong><p>${memoryPlayers>1?'Nejvíce párů: '+Math.max(...memoryScores)+'.':'Výborně, našel/našla jsi všech 6 dvojic.'}</p></div>`:'<p class="muted">Najdi dvojici symbolu a odpovídajícího názvu. Za správnou dvojici hraješ znovu.</p>'}<button class="btn alt" data-memory-restart>Nová hra ↻</button></section>`;
+function memoryTile(card,i,won){
+ if(card.blank)return '<div class="memory-card memory-blank" aria-label="Volné políčko">✦</div>';
+ const show=memoryFlipped.includes(i)||memoryFound.includes(card.pair);
+ return `<button class="memory-card ${show?'open':''} ${memoryFound.includes(card.pair)?'matched':''}" ${memoryBusy||won||memoryFound.includes(card.pair)?'disabled':''} data-memory-card="${i}" aria-label="${show?escapeHtml(memoryPictures[card.pic][0]):'Otočit kartu'}">${show?`<img src="assets/memory-${String(card.pic+1).padStart(2,'0')}.webp" alt=""><small>${escapeHtml(memoryPictures[card.pic][0])}</small>`:'<span class="memory-back">✦</span>'}</button>`;
+}
+function renderMemory(){
+ const won=memoryFound.length===memoryPairsNeeded();const [rows,cols]=memoryDimensions();
+ app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><span class="eyebrow dark">HRÁČI SE STŘÍDAJÍ NA JEDNOM ZAŘÍZENÍ</span><h1>🃏 Biblické pexeso</h1><div class="memory-options"><label>Počet hráčů ${[1,2,3,4].map(n=>`<button class="${memoryPlayers===n?'active':''}" data-memory-player="${n}">${n}</button>`).join('')}</label><label>Velikost ${memorySizes.map(([r,c])=>`<button class="${memorySize===`${r}x${c}`?'active':''}" data-memory-size="${r}x${c}">${r}×${c}</button>`).join('')}</label></div><div class="memory-current" role="status">${won?'🏆 Konec hry':`🎯 Hraje hráč ${memoryTurn+1}`} ${!won&&memoryFlipped.length===1?'· vyber druhou kartu':''}</div><div class="memory-scoreboard">${memoryScores.map((n,i)=>`<span class="${memoryTurn===i&&!won?'active':''}">Hráč ${i+1}: <strong>${n}</strong> ${n===1?'dvojice':'dvojic'}</span>`).join('')}</div><div class="memory-grid" style="--memory-cols:${cols}">${memoryDeck.map((c,i)=>memoryTile(c,i,won)).join('')}</div>${won?`<div class="game-success"><strong>🎉 Všechny dvojice nalezeny!</strong><p>${memoryPlayers>1?`Vyhrává ${memoryScores.map((n,i)=>n===Math.max(...memoryScores)?`hráč ${i+1}`:null).filter(Boolean).join(' a ')}.`:'Skvělé, celé pexeso je hotové!'}</p></div>`:`<p class="muted">Najdi dva stejné obrázky biblické události. Po správné dvojici pokračuje stejný hráč. ${rows*cols%2?'Prostřední políčko je nehrací.':''}</p>`}<button class="btn alt" data-memory-restart>Nová hra ↻</button></section>`;
+}
+function reshuffleLastMemoryCards(){
+ const indices=memoryDeck.map((c,i)=>!c.blank&&!memoryFound.includes(c.pair)?i:-1).filter(i=>i>=0);
+ if(indices.length!==6)return;
+ // Zamíchají se POUZE dosud neuhodnuté karty; odkryté dvojice zůstanou na místě.
+ const cards=indices.map(i=>memoryDeck[i]);const shuffled=seededShuffle(cards,++memoryMix*971+memoryRound*11);
+ indices.forEach((pos,j)=>memoryDeck[pos]=shuffled[j]);
 }
 function flipMemory(i){
- if(memoryBusy||memoryFlipped.includes(i)||memoryFound.includes(memoryDeck[i]?.pair)||memoryFlipped.length>=2)return;
+ if(memoryBusy||!memoryDeck[i]||memoryDeck[i].blank||memoryFlipped.includes(i)||memoryFound.includes(memoryDeck[i].pair)||memoryFlipped.length>=2)return;
  memoryFlipped.push(i);renderMemory();
- if(memoryFlipped.length===2){const [x,y]=memoryFlipped;if(memoryDeck[x].pair===memoryDeck[y].pair){memoryFound.push(memoryDeck[x].pair);memoryScores[memoryTurn]++;memoryFlipped=[];if(memoryFound.length===6)grantStars('memory:'+memoryTheme,5);renderMemory();}
- else {memoryBusy=true;const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;memoryFlipped=[];memoryBusy=false;memoryTurn=(memoryTurn+1)%memoryPlayers;renderMemory();},950);}}
+ if(memoryFlipped.length===2){const [x,y]=memoryFlipped;
+  if(memoryDeck[x].pair===memoryDeck[y].pair){memoryFound.push(memoryDeck[x].pair);memoryScores[memoryTurn]++;memoryFlipped=[];if(memoryFound.length===memoryPairsNeeded())grantStars('memory:'+memorySize,5);renderMemory();}
+  else {memoryBusy=true;const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;memoryFlipped=[];memoryBusy=false;reshuffleLastMemoryCards();memoryTurn=(memoryTurn+1)%memoryPlayers;renderMemory();},1100);}
+ }
 }
 // Sliding visual jigsaw: select two tiles to swap. 3x3 board, correct tile positions are 0–8.
 let puzzleOrder=[],puzzleSelected=null,puzzleMoves=0,puzzleSeed=0;
@@ -51,16 +73,28 @@ const puzzlePictures=[['book-ruth.webp','Rút a Noemi'],['book-creation.webp','Z
 let puzzlePicture=0;
 function setupPuzzle(){puzzlePicture=puzzleSeed++%puzzlePictures.length;puzzleOrder=seededShuffle([...Array(9).keys()],puzzleSeed+27);puzzleSelected=null;puzzleMoves=0;}
 function renderPuzzle(){const done=puzzleOrder.every((n,i)=>n===i);const [img,title]=puzzlePictures[puzzlePicture];
- app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper"><span class="eyebrow dark">SLOŽ OBRÁZEK</span><h1>🧩 Biblické puzzle</h1><p>${escapeHtml(title)} · 9 dílků · ${puzzleMoves} tahů</p><div class="puzzle-grid">${puzzleOrder.map((piece,i)=>`<button class="puzzle-tile ${puzzleSelected===i?'selected':''}" data-puzzle-piece="${i}" aria-label="Dílek ${piece+1}, pozice ${i+1}" style="background-image:url(assets/${img});background-position:${(piece%3)*50}% ${Math.floor(piece/3)*50}%"></button>`).join('')}</div>${done?'<div class="game-success">🎉 Obrázek je správně! Za první složení motivu získáš 5 hvězdiček.</div>':'<p class="muted">Klepni na první dílek a pak na druhý. Vymění si místa. Takhle obrázek postupně složíš.</p>'}<button class="btn alt" data-puzzle-reset>Další obrázek ↻</button></section>`;
+ app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper"><span class="eyebrow dark">SLOŽ OBRÁZEK</span><h1>🧩 Biblické puzzle</h1><p>${escapeHtml(title)} · 9 dílků · ${puzzleMoves} tahů</p><div class="puzzle-grid">${puzzleOrder.map((piece,i)=>`<button class="puzzle-tile ${puzzleSelected===i?'selected':''}" data-puzzle-piece="${i}" aria-label="Dílek ${piece+1}, pozice ${i+1}" style="background-image:url(assets/${img});background-position:${(piece%3)*50}% ${Math.floor(piece/3)*50}%"></button>`).join('')}</div>${done?'<div class="game-success puzzle-celebrate"><span class="puzzle-sparkle" aria-hidden="true">✨ 🎊 ⭐ 🎉 ✨</span><br>🎉 Obrázek je správně! Za první složení motivu získáš 5 hvězdiček.</div>':'<p class="muted">Klepni na první dílek a pak na druhý. Vymění si místa. Takhle obrázek postupně složíš.</p>'}<button class="btn alt" data-puzzle-reset>Další obrázek ↻</button></section>`;
 }
 function selectPuzzlePiece(i){const done=puzzleOrder.every((n,j)=>n===j);if(done)return;if(puzzleSelected===null){puzzleSelected=i;renderPuzzle();return;}if(puzzleSelected===i){puzzleSelected=null;renderPuzzle();return;}[puzzleOrder[puzzleSelected],puzzleOrder[i]]=[puzzleOrder[i],puzzleOrder[puzzleSelected]];puzzleSelected=null;puzzleMoves++;if(puzzleOrder.every((n,j)=>n===j))grantStars('puzzle:'+puzzlePictures[puzzlePicture][0],5);renderPuzzle();}
-// DFS perfect maze with deterministic shape; player can move through its open passages.
-let mazeCells=[],mazePosition=0,mazeSize=7,mazeGame=0,mazeSteps=0;
-function resetMaze(){mazeGame++;const n=mazeSize;mazeCells=Array.from({length:n*n},()=>({walls:[true,true,true,true],visited:false}));let stack=[0];mazeCells[0].visited=true;let seed=mazeGame*89+33;while(stack.length){const i=stack[stack.length-1],x=i%n,y=Math.floor(i/n),options=[];for(const [d,dx,dy] of [[0,0,-1],[1,1,0],[2,0,1],[3,-1,0]]){const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<n&&ny<n&&!mazeCells[ny*n+nx].visited)options.push([d,ny*n+nx]);}if(!options.length){stack.pop();continue;}seed=(seed*48271)%2147483647;const [d,j]=options[seed%options.length];mazeCells[i].walls[d]=false;mazeCells[j].walls[(d+2)%4]=false;mazeCells[j].visited=true;stack.push(j);}mazePosition=0;mazeSteps=0;}
-function renderMaze(){const win=mazePosition===mazeSize*mazeSize-1;
- app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper"><span class="eyebrow dark">NAJDI ZTRACENOU OVEČKU</span><h1>🐑 Biblické bludiště</h1><p>Projdi od začátku až k ovečce. Kroků: ${mazeSteps}</p><div class="maze-board" style="--maze-size:${mazeSize}">${mazeCells.map((cell,i)=>`<div class="maze-cell ${i===mazePosition?'player':''} ${i===mazeSize*mazeSize-1?'goal':''}" style="border-top:${cell.walls[0]?'3px solid #6a6150':'3px solid transparent'};border-right:${cell.walls[1]?'3px solid #6a6150':'3px solid transparent'};border-bottom:${cell.walls[2]?'3px solid #6a6150':'3px solid transparent'};border-left:${cell.walls[3]?'3px solid #6a6150':'3px solid transparent'}">${i===mazePosition?'🚶':i===mazeSize*mazeSize-1?'🐑':''}</div>`).join('')}</div><div class="maze-controls"><button data-maze-direction="up" aria-label="Nahoru">↑</button><div><button data-maze-direction="left" aria-label="Doleva">←</button><button data-maze-direction="down" aria-label="Dolů">↓</button><button data-maze-direction="right" aria-label="Doprava">→</button></div></div>${win?'<div class="game-success">🎉 Našel/našla jsi ovečku! První dokončení této výpravy přidá 5 hvězdiček.</div>':'<p class="muted">Použij šipky nebo klávesnici. Překážkami nejde procházet.</p>'}<button class="btn alt" data-maze-new>Nové bludiště</button></section>`;
+// Náročnější generované bludiště a čas od prvního skutečného kroku.
+let mazeCells=[],mazePosition=0,mazeSize=13,mazeGame=0,mazeSteps=0,mazeStartedAt=null,mazeElapsed=0,mazeTimer=null;
+function mazeClearTimer(){if(mazeTimer){clearInterval(mazeTimer);mazeTimer=null;}}
+function mazeClock(){return mazeStartedAt!==null?Math.floor((Date.now()-mazeStartedAt)/1000):mazeElapsed;}
+function mazeTimeText(t){return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;}
+function mazeUpdateClock(){const el=document.getElementById('maze-clock');if(el)el.textContent=mazeTimeText(mazeClock());else mazeClearTimer();}
+function resetMaze(){
+ mazeClearTimer();mazeGame++;const n=mazeSize;mazeCells=Array.from({length:n*n},()=>({walls:[true,true,true,true],visited:false}));let stack=[0];mazeCells[0].visited=true;let seed=mazeGame*89+33;
+ while(stack.length){const i=stack[stack.length-1],x=i%n,y=Math.floor(i/n),options=[];for(const [d,dx,dy] of [[0,0,-1],[1,1,0],[2,0,1],[3,-1,0]]){const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<n&&ny<n&&!mazeCells[ny*n+nx].visited)options.push([d,ny*n+nx]);}if(!options.length){stack.pop();continue;}seed=(seed*48271)%2147483647;const [d,j]=options[seed%options.length];mazeCells[i].walls[d]=false;mazeCells[j].walls[(d+2)%4]=false;mazeCells[j].visited=true;stack.push(j);}
+ mazePosition=0;mazeSteps=0;mazeStartedAt=null;mazeElapsed=0;
 }
-function moveMaze(direction){if(mazePosition===mazeSize*mazeSize-1)return;const dirs={up:[0,-mazeSize],right:[1,1],down:[2,mazeSize],left:[3,-1]};const [wall,delta]=dirs[direction]||[];if(wall===undefined||mazeCells[mazePosition].walls[wall])return;mazePosition+=delta;mazeSteps++;if(mazePosition===mazeSize*mazeSize-1)grantStars('maze:first-success',5);renderMaze();}
+function renderMaze(){const win=mazePosition===mazeSize*mazeSize-1;
+ app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper maze-stage"><span class="eyebrow dark">NAJDI ZTRACENOU OVEČKU</span><h1>🐑 Biblické bludiště</h1><p><strong>⏱️ Čas: <span id="maze-clock">${mazeTimeText(mazeClock())}</span></strong> · ${mazeSize} × ${mazeSize} polí · Kroků: ${mazeSteps}</p><p class="muted">Čas se spustí až po prvním úspěšném pohybu.</p><div class="maze-board" style="--maze-size:${mazeSize}">${mazeCells.map((cell,i)=>`<div class="maze-cell ${i===mazePosition?'player':''} ${i===mazeSize*mazeSize-1?'goal':''}" style="border-top:${cell.walls[0]?'2px solid #6a6150':'2px solid transparent'};border-right:${cell.walls[1]?'2px solid #6a6150':'2px solid transparent'};border-bottom:${cell.walls[2]?'2px solid #6a6150':'2px solid transparent'};border-left:${cell.walls[3]?'2px solid #6a6150':'2px solid transparent'}">${i===mazePosition?'🚶':i===mazeSize*mazeSize-1?'🐑':''}</div>`).join('')}</div><div class="maze-controls"><button data-maze-direction="up" aria-label="Nahoru">↑</button><div><button data-maze-direction="left" aria-label="Doleva">←</button><button data-maze-direction="down" aria-label="Dolů">↓</button><button data-maze-direction="right" aria-label="Doprava">→</button></div></div>${win?`<div class="game-success puzzle-celebrate">🎉 Ovečku jsi našel/našla za ${mazeTimeText(mazeElapsed)}! Za první dokončení získáš 5 hvězdiček.</div>`:'<p class="muted">Pohybuj se šipkami nebo klávesnicí. Stěnami nelze procházet.</p>'}<button class="btn alt" data-maze-new>Nové bludiště ↻</button></section>`;
+ if(mazeStartedAt!==null&&!win&&!mazeTimer){mazeTimer=setInterval(mazeUpdateClock,250);}
+}
+function moveMaze(direction){if(mazePosition===mazeSize*mazeSize-1)return;const dirs={up:[0,-mazeSize],right:[1,1],down:[2,mazeSize],left:[3,-1]};const [wall,delta]=dirs[direction]||[];if(wall===undefined||mazeCells[mazePosition].walls[wall])return;
+ if(mazeStartedAt===null)mazeStartedAt=Date.now();mazePosition+=delta;mazeSteps++;
+ if(mazePosition===mazeSize*mazeSize-1){mazeElapsed=mazeClock();mazeStartedAt=null;mazeClearTimer();grantStars('maze:first-success',5);}renderMaze();
+}
 window.addEventListener('keydown',e=>{if(current.page!=='maze'||!e.key.startsWith('Arrow'))return;const d={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(d){e.preventDefault();moveMaze(d);}});
 // Short chronological activities: one set from Genesis, one from Acts.
 const timelineSets=[

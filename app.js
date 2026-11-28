@@ -227,6 +227,8 @@ function renderBookList(id){
  app.innerHTML=`<div class="page-head"><button class="back" data-page="books">← Poznej knihy Bible</button><span class="eyebrow dark">BIBLICKÁ ENCYKLOPEDIE</span><h1>${bookTestament==='SZ'?'🌿':'🕊️'} ${title}</h1><p>Klikni na libovolnou knihu a zjisti, o čem je a co je na ní zajímavé.</p></div><div class="book-groups">${groups.map(g=>`<section class="book-group"><h2>${escapeHtml(g)}</h2><div class="book-grid">${books.filter(b=>b.group===g).map(b=>`<button class="book-entry" data-page="book-detail" data-id="${bibleBooks.indexOf(b)}"><span class="book-entry-num">${bibleBooks.indexOf(b)+1}.</span><span class="book-entry-art"><img src="assets/${bookArtFile(b)}" alt="" loading="lazy"></span><strong>${escapeHtml(b.name)}</strong><span>→</span></button>`).join('')}</div></section>`).join('')}</div><button class="btn" data-book-testament="${bookTestament}">Vyzkoušet hry →</button>`;
 }
 const bookArtFile=(b)=>{
+ const specialArt={'Genesis':'memory-17.webp','Exodus':'memory-06.webp','Jozue':'memory-16.webp','Soudců':'memory-10.webp','Rút':'memory-04.webp','1. Samuelova':'memory-08.webp','2. Královská':'memory-03.webp','Ester':'memory-09.webp','Daniel':'memory-02.webp','Jonáš':'memory-07.webp','Matouš':'memory-18.webp','Marek':'memory-12.webp','Lukáš':'memory-13.webp','Jan':'memory-15.webp','Skutky apoštolů':'memory-14.webp'};
+ if(specialArt[b.name])return specialArt[b.name];
  if(['Evangelia'].includes(b.group))return 'book-jesus.webp';
  if(['Dějiny církve','Dopisy'].includes(b.group))return 'book-apostles.webp';
  if(b.name==='Rút'||b.name==='Ester')return 'book-ruth.webp';
@@ -379,9 +381,10 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-det-next]')){detectiveIndex=(detectiveIndex+1)%detectiveCases.length;detectiveHints=1;detectiveGuess=null;renderDetective();return;}
   const dg=e.target.closest('[data-det-guess]');if(dg){detectiveGuess=Number(dg.dataset.detGuess);const c=detectiveCases[detectiveIndex];if(detectiveGuess===c.correct)grantStars('detective:'+c.id,8);renderDetective();return;}
   const mc=e.target.closest('[data-memory-card]');if(mc){flipMemory(Number(mc.dataset.memoryCard));return;}
-  if(e.target.closest('[data-memory-restart]')){setupMemory(memoryPlayers,memoryTheme);renderMemory();return;}
-  const mp=e.target.closest('[data-memory-player]');if(mp){setupMemory(Number(mp.dataset.memoryPlayer),memoryTheme);renderMemory();return;}
-  const mt=e.target.closest('[data-memory-theme]');if(mt){setupMemory(memoryPlayers,mt.dataset.memoryTheme);renderMemory();return;}
+  if(e.target.closest('[data-memory-restart]')){setupMemory(memoryPlayers,memorySize);renderMemory();return;}
+  const ms=e.target.closest('[data-memory-size]');if(ms){setupMemory(memoryPlayers,ms.dataset.memorySize);renderMemory();return;}
+  const mp=e.target.closest('[data-memory-player]');if(mp){setupMemory(Number(mp.dataset.memoryPlayer),memorySize);renderMemory();return;}
+  const mt=e.target.closest('[data-memory-theme]');if(mt){setupMemory(memoryPlayers,memorySize);renderMemory();return;}
   const pu=e.target.closest('[data-puzzle-piece]');if(pu){selectPuzzlePiece(Number(pu.dataset.puzzlePiece));return;}
   if(e.target.closest('[data-puzzle-reset]')){setupPuzzle();renderPuzzle();return;}
   const mz=e.target.closest('[data-maze-direction]');if(mz){moveMaze(mz.dataset.mazeDirection);return;}
