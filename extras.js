@@ -36,13 +36,13 @@ const memoryPictures=[
 ];
 const memorySizes=[[4,4],[4,5],[4,6],[5,5],[6,5],[6,6]];
 let memoryPlayers=1,memorySize='4x4',memoryNames=['Hráč 1','Hráč 2','Hráč 3','Hráč 4'],memoryConfigured=false;
-let memoryDeck=[],memoryFlipped=[],memoryFound=[],memoryTurn=0,memoryScores=[],memoryBusy=false,memoryRound=0,memoryMix=0,memoryShuffleMessage='',memoryShuffleCountdown=0;
+let memoryDeck=[],memoryFlipped=[],memoryFound=[],memoryTurn=0,memoryScores=[],memoryBusy=false,memoryRound=0,memoryMix=0,memoryShuffleMessage='',memoryShuffleCountdown=0,memoryMatchedFlash=[];
 function memoryDimensions(){const [a,b]=memorySize.split('x').map(Number);return window.innerWidth<700?[Math.max(a,b),Math.min(a,b)]:[a,b];}
 function memoryPairsNeeded(){const [r,c]=memoryDimensions();return Math.floor(r*c/2);}
 function memoryName(i){return escapeHtml(memoryNames[i]||`Hráč ${i+1}`);}
 function setupMemory(players=memoryPlayers,size=memorySize){
  memoryPlayers=Math.max(1,Math.min(4,Number(players)||1));memorySize=memorySizes.some(([a,b])=>`${a}x${b}`===size)?size:'4x4';
- memoryTurn=0;memoryFlipped=[];memoryFound=[];memoryScores=Array(memoryPlayers).fill(0);memoryBusy=false;memoryRound++;memoryMix=0;memoryShuffleMessage='';memoryShuffleCountdown=0;
+ memoryTurn=0;memoryFlipped=[];memoryFound=[];memoryScores=Array(memoryPlayers).fill(0);memoryBusy=false;memoryRound++;memoryMix=0;memoryShuffleMessage='';memoryShuffleCountdown=0;memoryMatchedFlash=[];
  const need=memoryPairsNeeded();const picks=seededShuffle([...memoryPictures.keys()],memoryRound*53).slice(0,need);
  const cards=picks.flatMap((pic,pair)=>[{pair,pic},{pair,pic}]);memoryDeck=seededShuffle(cards,memoryRound*17+memoryPlayers);
  const [rows,cols]=memoryDimensions();if(rows*cols%2)memoryDeck.splice(Math.floor(rows*cols/2),0,{blank:true});
@@ -92,7 +92,16 @@ function flipMemory(i){
  if(!memoryConfigured||memoryBusy||!memoryDeck[i]||memoryDeck[i].blank||memoryFlipped.includes(i)||memoryFound.includes(memoryDeck[i].pair)||memoryFlipped.length>=2)return;
  if(memoryShuffleCountdown>0){memoryShuffleCountdown--; if(memoryShuffleCountdown<=0)memoryShuffleMessage='';} memoryFlipped.push(i);renderMemory();
  if(memoryFlipped.length===2){const [x,y]=memoryFlipped;
-  if(memoryDeck[x].pair===memoryDeck[y].pair){memoryFound.push(memoryDeck[x].pair);memoryScores[memoryTurn]++;memoryFlipped=[];if(memoryFound.length===memoryPairsNeeded())grantStars('memory:'+memorySize,5);renderMemory();}
+  if(memoryDeck[x].pair===memoryDeck[y].pair){
+   memoryBusy=true;memoryMatchedFlash=[x,y];playMemoryChime();renderMemory();
+   const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;
+    const pair=memoryDeck[x]?.pair; if(pair!==undefined&&!memoryFound.includes(pair))memoryFound.push(pair);
+    memoryScores[memoryTurn]++;
+    memoryFlipped=[];memoryMatchedFlash=[];memoryBusy=false;
+    if(memoryFound.length===memoryPairsNeeded())grantStars('memory:'+memorySize,5);
+    renderMemory();
+   },900);
+  }
   else {memoryBusy=true;const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;memoryFlipped=[];memoryBusy=false;reshuffleLastMemoryCards();memoryTurn=(memoryTurn+1)%memoryPlayers;renderMemory();},2500);}
  }
 }
