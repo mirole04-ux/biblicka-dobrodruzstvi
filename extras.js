@@ -49,14 +49,28 @@ function setupMemory(players=memoryPlayers,size=memorySize){
 }
 function memoryTile(card,i,won){
  if(card.blank)return '<div class="memory-card memory-blank" aria-label="Volné políčko">✦</div>';
- const show=memoryFlipped.includes(i)||memoryFound.includes(card.pair);
- return `<button class="memory-card ${show?'open':''} ${memoryFound.includes(card.pair)?'matched':''}" ${memoryBusy||won||memoryFound.includes(card.pair)?'disabled':''} data-memory-card="${i}" aria-label="${show?escapeHtml(memoryPictures[card.pic][0]):'Otočit kartu'}">${show?`<img src="assets/memory-${String(card.pic+1).padStart(2,'0')}.webp" alt=""><small>${escapeHtml(memoryPictures[card.pic][0])}</small>`:'<span class="memory-back">✦</span>'}</button>`;
+ // Uhodnuté dvojice zmizí; dokud zbývá více než 6 karet, volné místo zůstane,
+ // aby se ostatní karty nečekaně neposouvaly.
+ if(memoryFound.includes(card.pair))return '<div class="memory-card memory-removed" aria-hidden="true"></div>';
+ const show=memoryFlipped.includes(i);
+ return `<button class="memory-card ${show?'open':''}" ${memoryBusy||won?'disabled':''} data-memory-card="${i}" aria-label="${show?escapeHtml(memoryPictures[card.pic][0]):'Otočit kartu'}">${show?`<img src="assets/memory-${String(card.pic+1).padStart(2,'0')}.webp" alt=""><small>${escapeHtml(memoryPictures[card.pic][0])}</small>`:'<span class="memory-back">✦</span>'}</button>`;
+}
+function memoryBoard(){
+ const [rows,cols]=memoryDimensions();
+ const active=memoryDeck.map((c,i)=>({c,i})).filter(({c})=>!c.blank&&!memoryFound.includes(c.pair));
+ // Při 6, 4 nebo 2 kartách se hrací pole zmenší a karty drží u sebe.
+ if(!active.length)return '<div class="memory-finished-board" aria-label="Všechny páry nalezeny">🎉 ⭐ 🎉</div>';
+ const compact=active.length<=6;
+ const visible=compact?active:memoryDeck.map((c,i)=>({c,i}));
+ const gridCols=compact?(active.length===6?3:2):cols;
+ return `<div class="memory-grid ${compact?'memory-grid-compact':''}" style="--memory-cols:${gridCols};--remaining:${active.length}" aria-label="Pexeso: zbývá ${active.length} karet">${visible.map(({c,i})=>memoryTile(c,i,false)).join('')}</div>`;
 }
 function renderMemory(){
- const won=memoryFound.length===memoryPairsNeeded();const [rows,cols]=memoryDimensions();
+ const won=memoryFound.length===memoryPairsNeeded();
+ const [rows,cols]=memoryDimensions();
  const options=`<div class="memory-options"><label>Počet hráčů ${[1,2,3,4].map(n=>`<button class="${memoryPlayers===n?'active':''}" data-memory-player="${n}">${n}</button>`).join('')}</label><label>Velikost ${memorySizes.map(([r,c])=>`<button class="${memorySize===`${r}x${c}`?'active':''}" data-memory-size="${r}x${c}">${r}×${c}</button>`).join('')}</label></div>`;
  if(!memoryConfigured){app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><h1>🃏 Biblické pexeso</h1><p>Vyber velikost hrací plochy a pojmenuj hráče.</p>${options}<div class="memory-names">${Array.from({length:memoryPlayers},(_,i)=>`<label>Jméno hráče ${i+1}<input maxlength="24" data-memory-name="${i}" value="${memoryName(i)}" autocomplete="off"></label>`).join('')}</div><button class="btn memory-start" data-memory-start>▶ Začít hrát</button></section>`;return;}
- app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><h1>🃏 Biblické pexeso</h1><div class="memory-current" role="status">${won?'🏆 Konec hry':`🎯 Hraje: ${memoryName(memoryTurn)}`}${!won&&memoryFlipped.length===1?' · vyber druhou kartu':''}</div><div class="memory-scoreboard">${memoryScores.map((n,i)=>`<span class="${memoryTurn===i&&!won?'active':''}">${memoryName(i)}: <strong>${n} b</strong></span>`).join('')}</div>${memoryShuffleMessage?`<p class="memory-mixed" role="status">🔀 ${memoryShuffleMessage}</p>`:''}<div class="memory-grid" style="--memory-cols:${cols}">${memoryDeck.map((c,i)=>memoryTile(c,i,won)).join('')}</div>${won?`<div class="game-success"><strong>🎉 Všechny dvojice nalezeny!</strong><p>${memoryPlayers>1?`Vítězí ${memoryScores.map((n,i)=>n===Math.max(...memoryScores)?memoryName(i):null).filter(Boolean).join(' a ')}.`:'Výborně, celé pexeso je hotové!'}</p></div>`:`<p class="muted">Každý uhodnutý pár = 1 bod. Za správnou dvojici hraješ znovu. Při chybě a posledních 6 nebo 4 kartách se zbývající obrázky promíchají. ${rows*cols%2?'Prostřední políčko je nehrací.':''}</p>`}<button class="btn alt" data-memory-restart>Nová hra ↻</button><button class="btn alt" data-memory-config>Jména a velikost ⚙</button></section>`;
+ app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><h1>🃏 Biblické pexeso</h1><div class="memory-current" role="status">${won?'🏆 Konec hry':`🎯 Hraje: ${memoryName(memoryTurn)}`}${!won&&memoryFlipped.length===1?' · vyber druhou kartu':''}${memoryBusy?' · zapamatuj si obrázky!':''}</div><div class="memory-scoreboard">${memoryScores.map((n,i)=>`<span class="${memoryTurn===i&&!won?'active':''}">${memoryName(i)}: <strong>${n} b</strong></span>`).join('')}</div>${memoryShuffleMessage?`<p class="memory-mixed" role="status">🔀 ${memoryShuffleMessage}</p>`:''}${memoryBoard()}${won?`<div class="game-success"><strong>🎉 Všechny dvojice nalezeny!</strong><p>${memoryPlayers>1?`Vítězí ${memoryScores.map((n,i)=>n===Math.max(...memoryScores)?memoryName(i):null).filter(Boolean).join(' a ')}.`:'Výborně, celé pexeso je hotové!'}</p></div>`:`<p class="muted">Každý nalezený pár = 1 bod. Správná dvojice zmizí, hráč pokračuje. Po chybě se obrázky ukazují 2,5 sekundy. Posledních 6 a 4 karet se seskupí a po chybném tahu promíchá. ${rows*cols%2?'Při rozměru 5×5 je jedno políčko nehrací.':''}</p>`}<button class="btn alt" data-memory-restart>Nová hra ↻</button><button class="btn alt" data-memory-config>Jména a velikost ⚙</button></section>`;
 }
 
 function reshuffleLastMemoryCards(){
@@ -79,7 +93,7 @@ function flipMemory(i){
  if(memoryShuffleCountdown>0){memoryShuffleCountdown--; if(memoryShuffleCountdown<=0)memoryShuffleMessage='';} memoryFlipped.push(i);renderMemory();
  if(memoryFlipped.length===2){const [x,y]=memoryFlipped;
   if(memoryDeck[x].pair===memoryDeck[y].pair){memoryFound.push(memoryDeck[x].pair);memoryScores[memoryTurn]++;memoryFlipped=[];if(memoryFound.length===memoryPairsNeeded())grantStars('memory:'+memorySize,5);renderMemory();}
-  else {memoryBusy=true;const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;memoryFlipped=[];memoryBusy=false;reshuffleLastMemoryCards();memoryTurn=(memoryTurn+1)%memoryPlayers;renderMemory();},1100);}
+  else {memoryBusy=true;const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;memoryFlipped=[];memoryBusy=false;reshuffleLastMemoryCards();memoryTurn=(memoryTurn+1)%memoryPlayers;renderMemory();},2500);}
  }
 }
 // Sliding visual jigsaw: select two tiles to swap. 3x3 board, correct tile positions are 0–8.
