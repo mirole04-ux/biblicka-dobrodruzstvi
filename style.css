@@ -318,3 +318,12 @@
 
 @keyframes memoryMatchPulse{0%{transform:scale(1)}35%{transform:scale(1.04)}70%{transform:scale(1.01)}100%{transform:scale(1)}}
 @keyframes memoryBurst{0%{transform:scale(.55);opacity:0}18%{transform:scale(1.05);opacity:1}70%{transform:scale(1.18);opacity:1}100%{transform:scale(.9) translateY(-4px);opacity:0}}
+
+/* v0.36 – plnohodnotné Eutychovo dobrodružství */
+.eutych-banner{background:linear-gradient(94deg,rgba(15,45,58,.95),rgba(15,45,58,.28)),url('assets/eutych-cover.webp') center/cover;min-height:230px}
+.eutych-scene .scene-img{aspect-ratio:3/2;object-fit:cover}
+.eutych-map{position:relative;width:100%;aspect-ratio:700/320;overflow:hidden;border-radius:16px;margin:12px 0;border:1px solid #bdd2bb}
+.eutych-map svg{display:block;width:100%;height:100%}
+.eutych-pin{position:absolute;transform:translate(-50%,-50%);border-radius:999px;background:#fff9e9f0;border:1px solid #c6a669;color:#284b41;font-weight:800;font-size:clamp(10px,1.5vw,14px);padding:5px 9px;cursor:pointer}
+.eutych-comic .malo-comic-panel img{width:100%;display:block;height:auto}
+@media(max-width:700px){.eutych-map{aspect-ratio:700/380}}
