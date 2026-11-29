@@ -414,7 +414,7 @@ app.addEventListener('click',e=>{
   const comicZoom=e.target.closest('[data-comic-zoom]');if(comicZoom){openComicZoom(comicZoom.dataset.comicZoom);return;}
   const comicButton=e.target.closest('[data-comic-chapter]');if(comicButton){const to=Number(comicButton.dataset.comicChapter);if(to>=0&&to<4&&to!==elishaChapter){stopSpeech();elishaChapter=to;rememberScreen();renderComic();window.scrollTo(0,0);}return;}
   const sg=e.target.closest('[data-story-game]');if(sg){openStoryGame(sg.dataset.storyId,sg.dataset.storyGame);return;}
-  const jclick=e.target.closest('[data-jericho-players],[data-jericho-mode],[data-jericho-mute],[data-jericho-start],[data-jericho-level],[data-jericho-answer],[data-jericho-read],[data-jericho-next],[data-jericho-reset]');if(jclick){jerichoHandleClick(jclick);return;}
+  const jclick=e.target.closest('[data-j-players],[data-j-mode],[data-j-mute],[data-j-name],[data-j-person],[data-j-choose-person],[data-j-close-picker],[data-j-start],[data-j-resume],[data-j-history],[data-j-reset],[data-j-level],[data-j-answer],[data-j-read],[data-j-next]');if(jclick){jHandleClick(jclick);return;}
   const game=e.target.closest('[data-extra-game]');if(game){beginExtraGame(game.dataset.extraGame);return;}
   if(e.target.closest('[data-det-hint]')){detectiveHints=Math.min(3,detectiveHints+1);renderDetective();return;}
   if(e.target.closest('[data-det-next]')){detectiveIndex=(detectiveIndex+1)%detectiveCases.length;detectiveHints=1;detectiveGuess=null;renderDetective();return;}

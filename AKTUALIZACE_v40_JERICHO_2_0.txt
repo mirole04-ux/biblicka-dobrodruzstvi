@@ -1,0 +1,13 @@
+BIBLICKÁ DOBRODRUŽSTVÍ – JERICHO 2.0 – aktualizace v0.40
+
+Nahrát celý ROZBALENÝ obsah balíčku do kořene existujícího GitHub repozitáře.
+Důležité: čtyři soubory ze složky assets musí být ve složce assets, nikoli v kořeni.
+Předpokládá nahranou v0.39 včetně souboru jericho-questions.js (1 203 otázek).
+
+NOVÉ: 4 ilustrované krajiny, 12 výběrových postav, 48 kroků, tahy s volbou obtížnosti,
+bonus za 5 kroků, dobré/špatné odpovědi, body, procentuální úspěšnost, 1–6 hráčů,
+ukládání rozehrané partie, výsledky, zvukové efekty a animace pádu hradeb.
+
+PŘED NÁHRÁNÍM: nic nemaž; balíček obsahuje pouze nové a změněné soubory.
+OTÁZKY: historický obsah z původní hry vyžaduje postupné jazykové a biblické ověření.
+TESTOVÁNÍ: logické testy JavaScriptu prošly, běh přímo na Androidu zatím neověřen.
