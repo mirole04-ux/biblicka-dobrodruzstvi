@@ -228,3 +228,24 @@
   .comic-flow-panel{border-radius:16px}
   .comic-flow-lead{padding:9px 10px 5px}
 }
+
+
+/* v0.28 – komiks ještě kompaktnější a širší */
+.comic-long-read.comic-flow{gap:4px !important;max-width:none !important}
+.comic-flow-panel.readable-block{margin:2px 0 !important;padding:4px !important;border-radius:14px !important}
+.comic-flow-panel{box-shadow:0 4px 10px rgba(90,69,24,.05) !important}
+.comic-flow-lead{padding:8px 9px 4px !important}
+.comic-flow-lead .readable-head{gap:8px !important;margin-bottom:4px !important}
+.comic-flow-lead h3{font-size:1rem !important;line-height:1.18 !important;margin:0 !important}
+.comic-flow-lead p{font-size:.95rem !important;line-height:1.3 !important}
+.comic-flow-lead .readable-content p{line-height:1.3 !important}
+.comic-flow .read-chip{padding:8px 12px !important;min-height:36px !important}
+.comic-flow .comic-panel-open{margin-top:4px !important}
+.comic-flow .comic-long-image{width:100% !important;border-radius:4px !important;border-width:1px !important}
+@media(max-width:760px){
+  .comic-long-read.comic-flow{width:calc(100vw - 6px) !important;margin-left:calc(50% - 50vw + 3px) !important;margin-right:0 !important}
+  .comic-long-header{margin-bottom:6px !important}
+  .comic-flow-panel.readable-block{margin:1px 0 !important;padding:3px !important;border-radius:12px !important}
+  .comic-flow-lead{padding:7px 8px 3px !important}
+  .comic-flow .comic-long-image{border-radius:3px !important}
+}
