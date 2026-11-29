@@ -268,3 +268,17 @@
  .comic-long-read.comic-flow{width:100vw !important;max-width:100vw !important;margin:0 !important;gap:3px !important;}
  .comic-flow .comic-flow-lead.readable-block{padding:7px 10px 5px !important;}
 }
+
+
+/* v0.30: malé a stejné boční okraje komiksu na telefonu. */
+@media (max-width:760px){
+  .app-shell:has(.comic-flow) .comic-long-read.comic-flow{
+    width:calc(100vw - 16px) !important;
+    max-width:calc(100vw - 16px) !important;
+    margin:0 8px !important;
+    padding:0 !important;
+    gap:3px !important;
+  }
+  .comic-flow .comic-flow-panel{width:100% !important;max-width:100% !important;}
+  .comic-flow .comic-long-image{width:100% !important;height:auto !important;}
+}
