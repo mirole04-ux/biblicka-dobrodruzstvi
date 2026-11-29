@@ -3,7 +3,7 @@
 additionalStories.push(...[
   {
     "id": "malomocni",
-    "image": "assets/story-malomocni.webp",
+    "image": "assets/malo-cover.webp",
     "topic": "hrdinove",
     "name": "Čtyři muži a prázdný tábor",
     "emoji": "🏕️",
@@ -278,3 +278,14 @@ additionalStories.push(...[
     }
   }
 ]);
+
+// Doplnění původního kvízu, ID příběhu zůstává malomocni a stávající výsledky se zachovají.
+const malomocniStory=additionalStories.find(s=>s.id==='malomocni');
+if(malomocniStory){
+ malomocniStory.questions.push(
+  {q:'Co Elíša předpověděl na další den?',a:['Že ve městě bude opět dostupné jídlo','Že začne velké zemětřesení','Že se postaví nový palác'],correct:0,why:'Elíša předpověděl výrazný pokles cen mouky a ječmene (2Kr 7,1).'},
+  {q:'Jak se zachoval král po zprávě o opuštěném táboře?',a:['Hned všemu uvěřil','Měl podezření na léčku a nechal zprávu prověřit','Zakázal otevřít bránu'],correct:1,why:'Král nejprve uvažoval o nepřátelské léčce (2Kr 7,12).'},
+  {q:'Co muži nejprve udělali s nalezenými zásobami?',a:['Hned všechno spálili','Najedli se a část věcí ukryli','Poslali zprávu do Egypta'],correct:1,why:'Nejprve jedli, pili a schovávali věci. Pak jim došlo, že by měli povědět dobrou zprávu (2Kr 7,8–9).'}
+ );
+ malomocniStory.verse={ref:'2. Královská 7,9',text:'Dnes je den dobré zprávy. Neměli bychom mlčet.',note:'Volné, zkrácené české vyjádření myšlenky verše, ne doslovný biblický překlad.'};
+}

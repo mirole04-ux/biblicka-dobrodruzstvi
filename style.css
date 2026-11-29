@@ -282,3 +282,18 @@
   .comic-flow .comic-flow-panel{width:100% !important;max-width:100% !important;}
   .comic-flow .comic-long-image{width:100% !important;height:auto !important;}
 }
+
+/* v0.31 – druhý plnohodnotný příběh: Čtyři muži a prázdný tábor */
+.malo-banner{background:linear-gradient(90deg,#152e32e0,#244c45a3),url('assets/malo-cover.webp') center/cover;min-height:220px}
+.malo-scene .scene-img{aspect-ratio:3/2;object-fit:cover}
+.malo-map{width:100%;aspect-ratio:700/330;position:relative;border-radius:16px;overflow:hidden;margin:14px 0;border:1px solid #cfba91}
+.malo-map svg{display:block;width:100%;height:100%}
+.malo-pin{position:absolute;transform:translate(-50%,-50%);border-radius:999px;background:#fff7e9ef;color:#284b41;border:1px solid #c4a76c;font-weight:750;font-size:clamp(10px,1.6vw,14px);padding:5px 9px;cursor:pointer}
+.malo-comic-feed{width:min(100%,920px);margin:0 auto;display:flex;flex-direction:column;gap:7px}
+.malo-comic-panel.readable-block{margin:0;padding:0;border:1px solid #d9c493;border-radius:14px;overflow:hidden;background:#fff6e4;box-shadow:0 4px 12px #382a1616}
+.malo-comic-lead{padding:10px 14px 5px}
+.malo-comic-lead .readable-head{margin-bottom:4px}
+.malo-comic-lead h3{font-size:1.04rem;line-height:1.2}
+.malo-comic-lead p{margin:0 0 4px;line-height:1.38;color:#53432c}
+.malo-comic-panel img{display:block;width:100%;height:auto;border:1px solid #382d1f}
+@media(max-width:700px){.malo-comic-feed{width:calc(100vw - 14px);max-width:none;margin-left:calc(50% - 50vw + 7px)}.malo-comic-panel.readable-block{border-radius:10px}.malo-comic-lead{padding:8px 10px 4px}.malo-comic-lead p{font-size:.96rem}.malo-map{aspect-ratio:700/380}}
