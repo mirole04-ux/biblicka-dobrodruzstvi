@@ -88,19 +88,50 @@ function reshuffleLastMemoryCards(){
  return true;
 }
 
+// Tichý originální dvoutónový signál bez externího audio souboru.
+// Nedostupný nebo zablokovaný zvuk nikdy nesmí zastavit hru.
+function playMemoryChime(){
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  const ctx=window.__biblicalMemoryAudio||(window.__biblicalMemoryAudio=new Ctx());
+  if(ctx.state==='suspended'){
+   const resumed=ctx.resume();
+   if(resumed&&typeof resumed.catch==='function')resumed.catch(()=>{});
+  }
+  const start=ctx.currentTime;
+  const out=ctx.createGain();
+  out.gain.setValueAtTime(0.0001,start);
+  out.gain.linearRampToValueAtTime(0.18,start+0.018);
+  out.gain.exponentialRampToValueAtTime(0.0001,start+0.47);
+  out.connect(ctx.destination);
+  [784,988].forEach((pitch,i)=>{
+   const oscillator=ctx.createOscillator(),gain=ctx.createGain(),t=start+i*0.085;
+   oscillator.type='sine';oscillator.frequency.setValueAtTime(pitch,t);
+   gain.gain.setValueAtTime(0.0001,t);
+   gain.gain.linearRampToValueAtTime(0.16,t+0.014);
+   gain.gain.exponentialRampToValueAtTime(0.0001,t+0.24);
+   oscillator.connect(gain);gain.connect(out);
+   oscillator.start(t);oscillator.stop(t+0.25);
+  });
+ }catch(err){/* Zvuk je pouze doplněk, pexeso pokračuje bez něj. */}
+}
 function flipMemory(i){
  if(!memoryConfigured||memoryBusy||!memoryDeck[i]||memoryDeck[i].blank||memoryFlipped.includes(i)||memoryFound.includes(memoryDeck[i].pair)||memoryFlipped.length>=2)return;
  if(memoryShuffleCountdown>0){memoryShuffleCountdown--; if(memoryShuffleCountdown<=0)memoryShuffleMessage='';} memoryFlipped.push(i);renderMemory();
  if(memoryFlipped.length===2){const [x,y]=memoryFlipped;
   if(memoryDeck[x].pair===memoryDeck[y].pair){
-   memoryBusy=true;memoryMatchedFlash=[x,y];playMemoryChime();renderMemory();
+   // Nejdřív naplánovat dokončení tahu, až pak pustit zvuk.
+   // Ani případné selhání zvuku nesmí nechat memoryBusy zapnuté.
+   memoryBusy=true;memoryMatchedFlash=[x,y];renderMemory();
    const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;
     const pair=memoryDeck[x]?.pair; if(pair!==undefined&&!memoryFound.includes(pair))memoryFound.push(pair);
     memoryScores[memoryTurn]++;
     memoryFlipped=[];memoryMatchedFlash=[];memoryBusy=false;
     if(memoryFound.length===memoryPairsNeeded())grantStars('memory:'+memorySize,5);
     renderMemory();
-   },900);
+   },1100);
+   playMemoryChime();
   }
   else {memoryBusy=true;const round=memoryRound;setTimeout(()=>{if(round!==memoryRound||current.page!=='memory')return;memoryFlipped=[];memoryBusy=false;reshuffleLastMemoryCards();memoryTurn=(memoryTurn+1)%memoryPlayers;renderMemory();},2500);}
  }
