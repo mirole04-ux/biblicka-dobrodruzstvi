@@ -1,0 +1,16 @@
+Biblická dobrodružství – aktualizace v0.41
+Jericho 2.1: oprava rozmístění postaviček na cestě, nové rozložení mobilu na výšku,
+volba režimu DĚTI (7–14 let) / DOSPĚLÍ před začátkem hry.
+Děti: nová sada 73 kratších otázek z celé Bible (25 lehkých / 26 středních / 22 těžkých).
+Dospělí: původních 1203 historických otázek a filtr O Jerichu a Jozuovi.
+Rozhraní a otázky na výšku se nyní přirozeně posouvají celou stránkou.
+Uložené rozehrané partie z v0.40 jsou zachovány a při obnovení používají původní databázi.
+
+Do GitHubu nahraj tyto soubory do kořene repozitáře, nepřepisuj ani nemaž složku assets:
+  index.html
+  style.css
+  jericho.js
+  jericho-kids.js (nový)
+  sw.js
+
+Jde o testovací verzi; fyzické zobrazení na mobilním prohlížeči ověř uživatelsky.

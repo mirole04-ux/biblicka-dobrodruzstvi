@@ -492,3 +492,40 @@
 @keyframes j-collapse{from{transform:translate(0,0) rotate(0);opacity:1}75%{opacity:1}to{transform:translate(var(--sx),140px) rotate(240deg);opacity:.1}}
 .j-history{border:1px solid #c4a677;background:#fff8e5;border-radius:12px;padding:8px 13px;margin-top:8px;max-height:135px;overflow-y:auto}
 .j-history h3{margin:0 0 6px}.j-history p{border-bottom:1px solid #e9d8b7;padding:3px 0;margin:0}
+
+/* v0.41 – Jericho 2.1: mobil primárně na výšku, postavy na skutečné trase */
+.j-audience{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;background:#ecddbd;padding:10px;border-radius:12px;border:1px solid #c6aa79}
+.j-audience strong{flex-basis:100%;color:#3e3726}
+.j-audience button{border:2px solid #a48960;border-radius:12px;padding:10px 14px;font-weight:800;background:#fffbef;color:#40341f;cursor:pointer}
+.j-audience button.selected{background:#205c52;color:#fff;border-color:#164338}
+.j-road-stone{width:clamp(9px,1.8vw,18px);height:clamp(5px,1vw,10px);opacity:.78}
+/* Základ: velké zobrazení krajiny a panel pod ní, otázky se neuseknou. */
+@media (orientation:portrait) and (max-width:700px){
+ .j-app{width:100%;max-width:100%;overflow:visible}
+ .j-game{position:static!important;overflow:visible}
+ .j-game-world,.j-landscape{height:auto!important;min-height:0!important;aspect-ratio:4/3!important}
+ .j-panel{position:static!important;max-height:none!important;min-height:0!important;overflow:visible!important;backdrop-filter:none!important;margin:7px!important;padding:10px!important;border:3px solid #916431!important}
+ .j-landscape{background-position:50% center}
+ .j-walker{height:clamp(56px,12vw,86px);width:clamp(39px,9vw,60px)}
+ .j-walker-name{font-size:10px}
+ .j-score{padding:2px 3px;min-height:34px}
+ .j-sidebar{width:35%;left:6px;top:6px;gap:3px}
+ .j-answer-grid{grid-template-columns:1fr!important;gap:7px}
+ .j-answer-grid button{min-height:54px!important;font-size:clamp(15px,4vw,19px)!important;white-space:normal}
+ .j-question-head h2{font-size:clamp(19px,5vw,25px)!important}
+ .j-feedback{font-size:14px!important;line-height:1.5}
+ .j-control-top{flex-wrap:wrap}
+ .j-top{padding:7px 9px}
+ .j-start{padding:7px;min-height:0}
+ .j-start-brand{padding:10px}
+ .j-orientation{display:none!important}
+}
+/* Na šířku nechat otázkový panel také rozbalit, místo 40% s vnitřním scrollováním. */
+@media (orientation:landscape) and (max-height:600px){
+ .j-game{position:static!important;overflow:visible!important;min-height:0!important;height:auto!important}
+ .j-game-world,.j-landscape{aspect-ratio:16/7!important;height:auto!important;min-height:200px!important}
+ .j-panel{position:static!important;max-height:none!important;min-height:0!important;overflow:visible!important;margin:5px!important;padding:8px!important}
+ .j-walker{height:clamp(45px,10vw,85px);width:clamp(30px,6vw,55px)}
+ .j-question-head h2{font-size:18px}
+ .j-answer-grid button{min-height:45px!important;font-size:15px}
+}

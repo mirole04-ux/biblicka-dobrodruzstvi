@@ -19,7 +19,7 @@ const jerichoPeople=[
  {name:'Mladá Izraelka',sex:'f',skin:'#e4b18b',hair:'#6e4327',robe:'#599682',cloak:'#e0ad80',hat:0,beard:0},
  {name:'Písařka',sex:'f',skin:'#bb845e',hair:'#35231d',robe:'#a96e9c',cloak:'#e1c8ac',hat:1,beard:0}
 ];
-let jerichoGame=null,jerichoMute=false,jerichoAudio=null,jerichoSetupPlayers=2,jerichoSetupMode='all',jerichoSetupIndex=0;
+let jerichoGame=null,jerichoMute=false,jerichoAudio=null,jerichoSetupPlayers=2,jerichoSetupMode='all',jerichoSetupAudience='kids',jerichoSetupIndex=0;
 let jerichoSetupNames=Array.from({length:6},(_,i)=>['Miro','Rebeka','Daniel','Ester','Hráč 5','Hráč 6'][i]);
 let jerichoSetupPeople=[0,6,2,8,4,10];
 let jerichoMoving=false,jerichoTimer=null,jerichoWallFall=false,jerichoShowHistory=false;
@@ -71,22 +71,33 @@ function jFigure(index,large=false){
  <path d="M32 80Q48 89 64 81" stroke="#784f36" stroke-width="5" fill="none"/><path d="M45 62L54 130" stroke="#f1d4a0" stroke-width="3" opacity=".85"/>
  </svg>`;
 }
-const jPath=[{x:9,y:60},{x:17,y:58},{x:25,y:57},{x:33,y:54},{x:41,y:56},{x:49,y:60},{x:57,y:59},{x:65,y:56},{x:73,y:54},{x:81,y:53},{x:88,y:51},{x:94,y:48}];
+// Cesty se ladí podle skutečných obrazových podkladů: figurka má chodidla
+// přímo na kamenné stezce. Každá ze čtyř krajin má vlastní souřadnice.
+const jPaths=[
+ [{x:10,y:82},{x:17,y:79},{x:25,y:79},{x:33,y:78},{x:41,y:77},{x:49,y:78},{x:57,y:77},{x:65,y:75},{x:73,y:74},{x:81,y:72},{x:88,y:70},{x:94,y:69}],
+ [{x:11,y:81},{x:19,y:79},{x:27,y:77},{x:35,y:74},{x:43,y:74},{x:51,y:73},{x:59,y:72},{x:67,y:70},{x:75,y:67},{x:83,y:65},{x:90,y:63},{x:95,y:61}],
+ [{x:9,y:80},{x:17,y:79},{x:25,y:77},{x:33,y:76},{x:41,y:75},{x:49,y:74},{x:57,y:73},{x:65,y:71},{x:73,y:69},{x:81,y:66},{x:89,y:64},{x:95,y:61}],
+ [{x:10,y:81},{x:18,y:79},{x:26,y:77},{x:34,y:74},{x:42,y:72},{x:50,y:70},{x:58,y:67},{x:66,y:64},{x:74,y:60},{x:82,y:56},{x:88,y:52},{x:94,y:49}]
+];
 function jRegionFor(position){return Math.min(3,Math.max(0,Math.floor(Math.max(0,position-1)/12)));}
 function jLocalFor(position){return Math.max(0,Math.min(12,position-jRegionFor(position)*12));}
-function jPosition(pos,slot){const local=jLocalFor(pos);const index=Math.min(11,Math.max(0,local-1));const base=jPath[index];
- return {x:local===0?5:base.x,y:(local===0?60:base.y)-(slot%3)*5};}
+function jPosition(pos,slot){const region=jRegionFor(pos),local=jLocalFor(pos),index=Math.min(11,Math.max(0,local-1)),base=jPaths[region][index];
+ // Souběh postav řeší drobné horizontální rozestoupení, nikoliv levitování.
+ return {x:Math.max(5,Math.min(96,(local===0?7:base.x)+(slot%3-1)*1.6)),y:local===0?82:base.y};}
 function jPlayerCard(p,i,active){return `<div class="j-score ${active?'active':''}" style="--pcolor:${p.color}"><span class="j-score-fig">${jFigure(p.person)}</span><div><strong>${jEsc(p.name)}</strong><small>👣 ${p.position}/48 · ⭐ ${p.points}</small><small>✓ ${p.correct} · ✕ ${p.wrong} · ${jStats(p)} %</small></div></div>`;}
 function jScene(){const g=jerichoGame,region=g?jRegionFor(g.players[g.turn].position):0;const active=g?.turn||0;
  const fig=g?g.players.map((p,i)=>({p,i})).filter(({p})=>jRegionFor(p.position)===region).map(({p,i})=>{const xy=jPosition(p.position,i);return `<div class="j-walker ${i===active?'j-active':''} ${jerichoMoving&&i===active?'walking':''}" style="left:${xy.x}%;top:${xy.y}%;--pcolor:${p.color};z-index:${15+i}"><span class="j-walker-name">${jEsc(p.name)}</span>${jFigure(p.person)}<span class="j-walker-foot">${p.position}</span></div>`;}).join(''):'';
- const route=Array.from({length:12},(_,i)=>{const pt=jPath[i];return `<i class="j-road-stone" style="left:${pt.x}%;top:${pt.y+7}%"></i>`}).join('');
+ const route=Array.from({length:12},(_,i)=>{const pt=jPaths[region][i];return `<i class="j-road-stone" style="left:${pt.x}%;top:${pt.y}%"></i>`}).join('');
  return `<div class="j-landscape" style="background-image:url('assets/jericho-land-${region+1}.webp')"><div class="j-vignette"></div><div class="j-stage-tag"><strong>${region+1} / 4</strong> ${jerichoRegions[region]}</div><div class="j-stone-route">${route}</div>${fig}${jerichoWallFall?`<div class="j-wall-dust"><span class="j-dust-cloud"></span>${Array.from({length:22},(_,n)=>`<i class="j-falling-stone" style="--s:${n};--sx:${(n*13)%60-30}px;--delay:${(n%8)*.08}s"></i>`).join('')}</div>`:''}</div>`;}
 function jSaveSetupInputs(){document.querySelectorAll('[data-j-name]').forEach(el=>{jerichoSetupNames[Number(el.dataset.jName)]=el.value.slice(0,22)});}
 function jRecords(){return jLoad(JERICHO_RECORDS)||[];}
-function jStart(){jSaveSetupInputs();jerichoGame={players:Array.from({length:jerichoSetupPlayers},(_,i)=>({name:jerichoSetupNames[i]?.trim()||`Hráč ${i+1}`,person:jerichoSetupPeople[i],color:jerichoColors[i],position:0,points:0,correct:0,wrong:0,bonusWins:0})),turn:0,round:1,phase:'choose',level:1,question:null,selected:null,bonus:false,move:0,used:new Set(),lastBonusPlayer:-1,mode:jerichoSetupMode,createdAt:Date.now()};jerichoWallFall=false;jSave();jSound('tap');renderJericho();}
-function jQPool(level){const g=jerichoGame;let qs=jerichoOriginalQuestions.filter(q=>q.level===level);
- if(g?.mode==='jericho'){const relevant=qs.filter(q=>/jerich|jozue|rachab|jord[aá]n|zvěd|hradb|obch[aá]ze|gilg[aá]l/i.test(q.question+' '+q.reference));if(relevant.length>=4)qs=relevant;}
+function jStart(){jSaveSetupInputs();jerichoGame={players:Array.from({length:jerichoSetupPlayers},(_,i)=>({name:jerichoSetupNames[i]?.trim()||`Hráč ${i+1}`,person:jerichoSetupPeople[i],color:jerichoColors[i],position:0,points:0,correct:0,wrong:0,bonusWins:0})),turn:0,round:1,phase:'choose',level:1,question:null,selected:null,bonus:false,move:0,used:new Set(),lastBonusPlayer:-1,mode:jerichoSetupMode,audience:jerichoSetupAudience,createdAt:Date.now()};jerichoWallFall=false;jSave();jSound('tap');renderJericho();}
+function jQPool(level){const g=jerichoGame;const source=g?.audience==='kids'?jerichoKidsQuestions:jerichoOriginalQuestions;
+ let qs=source.filter(q=>q.level===level);
+ if(g?.mode==='jericho')qs=qs.filter(q=>/jerich|jozue|rachab|jord[aá]n|zvěd|hradb|obch[aá]ze|gilg[aá]l/i.test(q.question+' '+q.reference));
+ // Pokud historický filtr nemá otázky dané obtížnosti, je nutné to říci už v nastavení.
  return qs;}
+
 function jNextQ(level){const pool=jQPool(level);const used=jerichoGame.used;let free=pool.filter(q=>!used.has(q.uid));if(!free.length){free=pool;pool.forEach(q=>used.delete(q.uid));}if(!free.length)return null;
  const q=free[Math.floor(Math.random()*free.length)];used.add(q.uid);return q;}
 function jPickDifficulty(level){const g=jerichoGame;if(!g||g.phase!=='choose')return;g.level=level;g.bonus=Math.random()<.12&&g.players.length>1?g.turn!==g.lastBonusPlayer:Math.random()<.12;
@@ -117,12 +128,13 @@ function jPanel(){const g=jerichoGame;if(!g)return '';const p=g.players[g.turn];
  return top+qs;}
 function jStartScreen(){let rec=jRecords();const saved=jLoad(JERICHO_SAVE);
  const setup=Array.from({length:jerichoSetupPlayers},(_,i)=>`<div class="j-setup-person"><label>Hráč ${i+1}<input data-j-name="${i}" maxlength="22" value="${jEsc(jerichoSetupNames[i])}"></label><button data-j-person="${i}" title="Vybrat postavu">${jFigure(jerichoSetupPeople[i])}<small>${jEsc(jerichoPeople[jerichoSetupPeople[i]].name)} · změnit postavu</small></button></div>`).join('');
- return `<div class="j-start" style="background-image:linear-gradient(90deg,#162c28c7,#172b2438),url('assets/jericho-land-4.webp')"><div class="j-start-brand"><span class="j-overline">Biblická dobrodružství</span><h1>🏰 CESTA DO JERICHA</h1><p>Vyber postavy, odpovídej na otázky a dojdi jako první k hradbám!</p><div class="j-switch"><strong>Počet hráčů:</strong>${[1,2,3,4,5,6].map(n=>`<button data-j-players="${n}" class="${n===jerichoSetupPlayers?'selected':''}">${n}</button>`).join('')}</div><div class="j-players-setup">${setup}</div><div class="j-mode"><strong>Otázky:</strong><button data-j-mode="all" class="${jerichoSetupMode==='all'?'selected':''}">Celá Bible</button><button data-j-mode="jericho" class="${jerichoSetupMode==='jericho'?'selected':''}">O Jerichu a Jozuovi</button></div><div class="j-start-actions"><button class="j-btn" data-j-start>🎺 Začít výpravu</button>${saved?.players?.length?'<button class="j-btn secondary" data-j-resume>▶ Pokračovat v partii</button>':''}<button class="j-btn secondary" data-j-history>🏆 Minulé výsledky</button></div>${jerichoShowHistory?`<div class="j-history"><h3>Poslední partie</h3>${rec.length?rec.slice(0,8).map((r,i)=>`<p><strong>${i+1}. ${jEsc(r.winner)}</strong> · ${jEsc(r.date)} · ${r.players.length} hráčů</p>`).join(''):'<p>Zatím žádná dokončená hra.</p>'}</div>`:''}<p>Na šířku · 1–6 hráčů · 48 kroků · lehká +1, střední +2, těžká +3 · bonus +5. Původní otázky ještě procházejí redakční kontrolou.</p></div></div>`;}
-function renderJericho(){const g=jerichoGame;app.innerHTML=`<section class="j-app"><div class="j-top"><button data-page="play-hub" class="j-exit">← Hry a výzvy</button><strong>🎺 Cesta do Jericha 2.0</strong><div class="j-tools"><button data-j-mute>${jerichoMute?'🔇':'🔊'}</button>${g?'<button data-j-reset>↻</button>':''}</div></div>${g?`<div class="j-game"><div class="j-game-world">${jScene()}<div class="j-sidebar">${g.players.map((p,i)=>jPlayerCard(p,i,g.turn===i)).join('')}</div></div><div class="j-panel">${jPanel()}</div></div>`:jStartScreen()}</section>${g&&g.phase!=='victory'?'<div class="j-orientation">↻ Pro nejlepší zážitek otoč mobil na šířku</div>':''}`;}
+ return `<div class="j-start" style="background-image:linear-gradient(90deg,#162c28c7,#172b2438),url('assets/jericho-land-4.webp')"><div class="j-start-brand"><span class="j-overline">Biblická dobrodružství</span><h1>🏰 CESTA DO JERICHA</h1><p>Vyber postavy, odpovídej na otázky a dojdi jako první k hradbám!</p><div class="j-audience"><strong>Pro koho hrajeme?</strong><button data-j-audience="kids" class="${jerichoSetupAudience==='kids'?'selected':''}">🧒 Děti (7–14 let)</button><button data-j-audience="adults" class="${jerichoSetupAudience==='adults'?'selected':''}">📖 Dospělí – původní otázky</button></div><div class="j-switch"><strong>Počet hráčů:</strong>${[1,2,3,4,5,6].map(n=>`<button data-j-players="${n}" class="${n===jerichoSetupPlayers?'selected':''}">${n}</button>`).join('')}</div><div class="j-players-setup">${setup}</div><div class="j-mode"><strong>Otázky:</strong><button data-j-mode="all" class="${jerichoSetupMode==='all'?'selected':''}">Celá Bible – ${jerichoSetupAudience==='kids'?'dětské příběhy':'původní otázky'}</button>${jerichoSetupAudience==='adults'?`<button data-j-mode="jericho" class="${jerichoSetupMode==='jericho'?'selected':''}">O Jerichu a Jozuovi</button>`:''}</div><div class="j-start-actions"><button class="j-btn" data-j-start>🎺 Začít výpravu</button>${saved?.players?.length?'<button class="j-btn secondary" data-j-resume>▶ Pokračovat v partii</button>':''}<button class="j-btn secondary" data-j-history>🏆 Minulé výsledky</button></div>${jerichoShowHistory?`<div class="j-history"><h3>Poslední partie</h3>${rec.length?rec.slice(0,8).map((r,i)=>`<p><strong>${i+1}. ${jEsc(r.winner)}</strong> · ${jEsc(r.date)} · ${r.players.length} hráčů</p>`).join(''):'<p>Zatím žádná dokončená hra.</p>'}</div>`:''}<p>Na mobilu doporučujeme hrát na výšku · 1–6 hráčů · 48 kroků · lehká +1, střední +2, těžká +3 · bonus +5. Dětská sada je nová, dospělá vychází z historické hry.</p></div></div>`;}
+function renderJericho(){const g=jerichoGame;app.innerHTML=`<section class="j-app"><div class="j-top"><button data-page="play-hub" class="j-exit">← Hry a výzvy</button><strong>🎺 Cesta do Jericha 2.1</strong><div class="j-tools"><button data-j-mute>${jerichoMute?'🔇':'🔊'}</button>${g?'<button data-j-reset>↻</button>':''}</div></div>${g?`<div class="j-game"><div class="j-game-world">${jScene()}<div class="j-sidebar">${g.players.map((p,i)=>jPlayerCard(p,i,g.turn===i)).join('')}</div></div><div class="j-panel">${jPanel()}</div></div>`:jStartScreen()}</section>${g&&g.phase!=='victory'?'':''}`;}
 function jHandleClick(button){const a=button.dataset;
  if('jMute' in a){jerichoMute=!jerichoMute;renderJericho();return}
  if('jPlayers' in a){jSaveSetupInputs();jerichoSetupPlayers=Number(a.jPlayers);renderJericho();return}
  if('jMode' in a){jSaveSetupInputs();jerichoSetupMode=a.jMode;renderJericho();return}
+ if('jAudience' in a){jSaveSetupInputs();jerichoSetupAudience=a.jAudience;jerichoSetupMode='all';renderJericho();return}
  if('jPerson' in a){jSaveSetupInputs();jerichoSetupIndex=Number(a.jPerson);jShowCharacterPicker();return}
  if('jChoosePerson' in a){jerichoSetupPeople[jerichoSetupIndex]=Number(a.jChoosePerson);renderJericho();return}
  if('jClosePicker' in a){renderJericho();return}
