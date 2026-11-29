@@ -297,3 +297,10 @@
 .malo-comic-lead p{margin:0 0 4px;line-height:1.38;color:#53432c}
 .malo-comic-panel img{display:block;width:100%;height:auto;border:1px solid #382d1f}
 @media(max-width:700px){.malo-comic-feed{width:calc(100vw - 14px);max-width:none;margin-left:calc(50% - 50vw + 7px)}.malo-comic-panel.readable-block{border-radius:10px}.malo-comic-lead{padding:8px 10px 4px}.malo-comic-lead p{font-size:.96rem}.malo-map{aspect-ratio:700/380}}
+
+/* v0.32: new Elisha axe adventure & contextual mini games */
+.sekera-banner{background:linear-gradient(92deg,rgba(12,50,42,.92),rgba(12,50,42,.25)),url('assets/sekera-chapter-1.webp') center 48% / cover;}
+.story-game-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.story-game-links button{border-radius:14px;padding:16px 12px;font:700 1rem system-ui;color:#255a4a;border:2px solid #d1b985;background:linear-gradient(135deg,#fef0c5,#e5f7df);cursor:pointer}
+.story-game-links button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(1)}
+.sekera-comic .malo-comic-panel img{display:block;width:100%;height:auto}

@@ -17,7 +17,7 @@ function beginExtraGame(mode){
  stopSpeech();
  if(mode==='detective'){detectiveIndex=0;detectiveHints=1;detectiveGuess=null;navigate('detective');}
  else if(mode==='memory'){setupMemory();navigate('memory');}
- else if(mode==='puzzle'){setupPuzzle();navigate('puzzle');}
+ else if(mode==='puzzle'){puzzleStoryMode=null;setupPuzzle();navigate('puzzle');}
  else if(mode==='maze'){resetMaze();navigate('maze');}
  else if(mode==='timeline'){setupTimeline();navigate('timeline');}
 }
@@ -84,11 +84,11 @@ function flipMemory(i){
 }
 // Sliding visual jigsaw: select two tiles to swap. 3x3 board, correct tile positions are 0–8.
 let puzzleOrder=[],puzzleSelected=null,puzzleMoves=0,puzzleSeed=0,puzzleSize=3,puzzleStartedAt=null,puzzleElapsed=0,puzzleTimer=null,puzzleJustWon=false;
-const puzzlePictures=[['book-ruth.webp','Rút a Noemi'],['book-creation.webp','Zahrada stvoření'],['book-jesus.webp','Ježíš učí u jezera'],['book-apostles.webp','Pavlova plavba']];
-let puzzlePicture=0;
+const puzzlePictures=[['book-ruth.webp','Rút a Noemi'],['book-creation.webp','Zahrada stvoření'],['book-jesus.webp','Ježíš učí u jezera'],['book-apostles.webp','Pavlova plavba'],['malo-cover.webp','Čtyři muži a prázdný tábor'],['sekera-chapter-2.webp','Plovoucí sekera']];
+let puzzlePicture=0,puzzleStoryMode=null;
 function puzzleClock(){return puzzleStartedAt===null?puzzleElapsed:Math.floor((Date.now()-puzzleStartedAt)/1000);}
 function clearPuzzleClock(){if(puzzleTimer){clearInterval(puzzleTimer);puzzleTimer=null;}}
-function setupPuzzle(size=puzzleSize){clearPuzzleClock();puzzleSize=[3,4,5].includes(Number(size))?Number(size):3;puzzlePicture=puzzleSeed++%puzzlePictures.length;const n=puzzleSize*puzzleSize;puzzleOrder=seededShuffle([...Array(n).keys()],puzzleSeed+27);if(puzzleOrder.every((x,i)=>x===i)){[puzzleOrder[0],puzzleOrder[1]]=[puzzleOrder[1],puzzleOrder[0]];}puzzleSelected=null;puzzleMoves=0;puzzleStartedAt=null;puzzleElapsed=0;puzzleJustWon=false;}
+function setupPuzzle(size=puzzleSize){clearPuzzleClock();puzzleSize=[3,4,5].includes(Number(size))?Number(size):3;puzzlePicture=puzzleStoryMode==='malomocni'?4:puzzleStoryMode==='sekera'?5:puzzleSeed++%4;const n=puzzleSize*puzzleSize;puzzleOrder=seededShuffle([...Array(n).keys()],puzzleSeed+27);if(puzzleOrder.every((x,i)=>x===i)){[puzzleOrder[0],puzzleOrder[1]]=[puzzleOrder[1],puzzleOrder[0]];}puzzleSelected=null;puzzleMoves=0;puzzleStartedAt=null;puzzleElapsed=0;puzzleJustWon=false;}
 function updatePuzzleClock(){const e=document.getElementById('puzzle-clock');if(e)e.textContent=mazeTimeText(puzzleClock());else clearPuzzleClock();}
 function renderPuzzle(){const done=puzzleOrder.every((n,i)=>n===i);const [img,title]=puzzlePictures[puzzlePicture];
  app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper puzzle-stage"><span class="eyebrow dark">SLOŽ BIBLICKÝ OBRÁZEK</span><h1>🧩 Biblické puzzle</h1><div class="puzzle-size-choices">Obtížnost: ${[3,4,5].map(n=>`<button data-puzzle-size="${n}" class="${puzzleSize===n?'active':''}">${n} × ${n}</button>`).join('')}</div><p>${escapeHtml(title)} · ${puzzleSize*puzzleSize} dílků · ${puzzleMoves} tahů · ⏱ <strong id="puzzle-clock">${mazeTimeText(puzzleClock())}</strong></p><div class="puzzle-grid ${done&&puzzleJustWon?'puzzle-flash':''}" style="--puzzle-size:${puzzleSize}">${puzzleOrder.map((piece,i)=>`<button class="puzzle-tile ${puzzleSelected===i?'selected':''}" ${done?'disabled':''} data-puzzle-piece="${i}" aria-label="Dílek ${piece+1}, pozice ${i+1}" style="background-image:url(assets/${img});background-position:${(piece%puzzleSize)*100/(puzzleSize-1)}% ${Math.floor(piece/puzzleSize)*100/(puzzleSize-1)}%"></button>`).join('')}</div>${done?`<div class="game-success puzzle-celebrate"><span class="puzzle-sparkle">✨ 🎊 ⭐ 🎉 ✨</span><br>🎉 Hotovo! Čas: ${mazeTimeText(puzzleElapsed)} · ${puzzleMoves} tahů. Za první složení tohoto motivu získáš 5 hvězdiček.</div>`:'<p class="muted">Klepni na dva dílky, aby si vyměnily místa. Čas se spustí prvním výběrem dílku.</p>'}<button class="btn alt" data-puzzle-reset>Další obrázek ↻</button></section>`;
