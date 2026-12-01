@@ -529,3 +529,68 @@
  .j-question-head h2{font-size:18px}
  .j-answer-grid button{min-height:45px!important;font-size:15px}
 }
+
+/* Jericho v42: obraz musi byt zobrazen cely (nikoli cover), trasy sedi k ilustraci. */
+.j-landscape{aspect-ratio:836/470!important;height:auto!important;min-height:0!important;background-size:100% 100%!important;background-position:center center!important}
+.j-game-world{height:auto!important;min-height:0!important}
+.j-walker{filter:drop-shadow(0 3px 1px #21170d) drop-shadow(0 0 3px #fff3ae) drop-shadow(0 0 7px #fff8df)!important}
+.j-walker .j-figure{filter:brightness(1.16) saturate(1.35) contrast(1.12);transform-origin:50% 90%;transform:scaleX(var(--j-facing,1)) rotate(var(--j-lean,0deg))}
+.j-walker.j-active{filter:drop-shadow(0 0 5px #fffef0) drop-shadow(0 0 11px #ffcf39) drop-shadow(0 4px 2px #24160c)!important}
+.j-walker.walking .j-figure{animation:j-walk-v42 .24s ease-in-out infinite alternate}
+@keyframes j-walk-v42{from{transform:scaleX(var(--j-facing,1)) translateY(1px) rotate(calc(var(--j-lean,0deg) - 3deg))}to{transform:scaleX(var(--j-facing,1)) translateY(-2px) rotate(calc(var(--j-lean,0deg) + 3deg))}}
+.j-walker-name{z-index:3;box-shadow:0 2px 6px #000b;border-color:#fffdf1}
+.j-road-stone{opacity:.42}
+.j-bonus-burst{margin:8px 0;padding:13px;border:3px solid #ffd45e;border-radius:16px;background:linear-gradient(110deg,#5b310d,#ae6b15,#5b310d);text-align:center;color:#fff4af;font-size:clamp(23px,5vw,36px);font-weight:1000;letter-spacing:1px;text-shadow:0 2px 4px #211106;box-shadow:0 5px 16px #ab740b75;animation:j-bonus-pop .65s cubic-bezier(.15,1.3,.3,1) both}
+@keyframes j-bonus-pop{0%{opacity:0;transform:scale(.75)}75%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+/* V42.1: bez plošného překrytí krajiny trojúhelníky.
+   Původní ilustrace obsahuje hradby napevno, takže plný kolaps
+   vyžaduje samostatný obrázek zříceniny. Zatím jen drobná suť a prach. */
+.j-walls-fallen::before,.j-walls-fallen::after{display:none!important;content:none!important}
+.j-walls-fallen .j-wall-dust{right:11%!important;top:8%!important;width:30%!important;height:50%!important}
+.j-walls-fallen .j-falling-stone{background:repeating-linear-gradient(45deg,#9a6b40 0 7px,#e6bd83 7px 13px,#bb8952 13px 19px);border:1px solid #806041}
+@media (orientation:portrait) and (max-width:700px){.j-landscape{aspect-ratio:836/470!important;min-height:0!important}.j-walker{width:clamp(27px,7vw,46px);height:clamp(44px,11vw,74px)}.j-sidebar{width:32%}}
+@media (orientation:landscape) and (max-height:600px){.j-landscape{aspect-ratio:836/470!important;height:auto!important;min-height:0!important}}
+@media (prefers-reduced-motion:reduce){.j-bonus-burst,.j-walls-fallen::before,.j-walls-fallen::after,.j-walker.walking .j-figure{animation:none!important}}
+
+/* Jericho 2.2: odpověď musí být vidět a pak uvolnit obraz pro chůzi. */
+.j-game{display:flex!important;flex-direction:column!important;gap:8px;position:static!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.j-game-world{position:relative!important;height:auto!important;min-height:0!important;aspect-ratio:836/470!important;order:1}
+.j-landscape{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:836/470!important;background-size:100% 100%!important}
+.j-panel{position:static!important;z-index:auto!important;order:2;width:auto!important;left:auto!important;right:auto!important;bottom:auto!important;max-height:none!important;overflow:visible!important;margin:5px!important;padding:12px!important;background:linear-gradient(#fff7e8,#f0d3a4)!important}
+.j-game.j-is-moving .j-panel{display:none!important}
+.j-walker .j-figure{transform:none!important;filter:brightness(1.13) saturate(1.28) contrast(1.12)!important}
+.j-walker.walking .j-figure{animation:j-walk-v43 .28s ease-in-out infinite alternate!important}
+@keyframes j-walk-v43{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}
+.j-walker.j-active{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #f7dd59) drop-shadow(0 3px 2px #332015)!important}
+.j-walk-message{font-size:16px;text-align:center;padding:12px}
+@media (orientation:portrait) and (max-width:700px){
+ .j-game-world,.j-landscape{aspect-ratio:836/470!important;min-height:0!important}
+ .j-panel{margin:5px 0!important;padding:10px!important}
+ .j-walker{width:clamp(29px,7vw,47px)!important;height:clamp(45px,11vw,75px)!important}
+}
+@media (prefers-reduced-motion:reduce){.j-walker.walking .j-figure{animation:none!important}}
+
+/* Jericho 2.3 – multi-stage cinema with real final-scene switch */
+.j-final-stage{isolation:isolate;overflow:hidden!important}
+.j-final-stage .j-stage-tag{z-index:25}
+.j-final-stage .j-crack-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:22;pointer-events:none;filter:drop-shadow(0 0 2px #dfb56c);animation:j-cracks .8s ease-out both}
+@keyframes j-cracks{0%{opacity:0;transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
+.j-stage-cracking,.j-stage-falling{animation:j-stage-shake .16s ease-in-out 12 alternate}
+@keyframes j-stage-shake{from{background-position:49.4% 50%}to{background-position:50.6% 49.5%}}
+.j-big-block{position:absolute;left:var(--bx);top:var(--by);width:clamp(16px,5vw,47px);height:clamp(16px,4vw,36px);background:linear-gradient(140deg,#ffe2a1 0%,#d1a26d 43%,#8a5d37 100%);border:2px solid #6f4a2d;border-radius:4px 7px 3px 4px;box-shadow:inset 4px 3px 3px #fff3cd78,4px 7px 6px #30201677;z-index:27;animation:j-bigfall 2.3s cubic-bezier(.15,.55,.42,1) var(--delay) both}
+.j-big-block::before{content:'';position:absolute;top:3px;left:6px;right:5px;height:4px;background:#ffe8b18a;border-radius:2px}
+@keyframes j-bigfall{0%{transform:translate(0,-10px) rotate(0);opacity:1}30%{transform:translate(var(--dx),28px) rotate(12deg);opacity:1}75%{transform:translate(calc(var(--dx)*1.6),130px) rotate(var(--rotation));opacity:1}100%{transform:translate(calc(var(--dx)*2.1),310px) rotate(calc(var(--rotation)*1.8));opacity:.15}}
+.j-full-dust{position:absolute;inset:-15%;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 42% 52%,#dbc297 0%,#d7b688 43%,#bc9c78 70%,#967855 100%);filter:blur(14px);animation:j-all-dust 2.4s ease-in-out both}
+.j-full-dust::before,.j-full-dust::after{content:'';position:absolute;inset:3%;background:radial-gradient(ellipse at 40% 40%,#f2dfb6ce,transparent 58%),radial-gradient(ellipse at 70% 65%,#ad886acc,transparent 60%);animation:j-dust-waves 1.8s ease-in-out infinite alternate}
+.j-full-dust::after{animation-delay:.45s;transform:scale(1.1)}
+@keyframes j-all-dust{0%{opacity:0;transform:scale(.6)}35%{opacity:.93;transform:scale(1.2)}100%{opacity:1;transform:scale(1.4)}}
+@keyframes j-dust-waves{from{opacity:.68;transform:translateX(-20px)}to{opacity:1;transform:translateX(20px)}}
+.j-final-caption{position:absolute;z-index:45;left:50%;bottom:3.5%;transform:translateX(-50%);white-space:nowrap;max-width:95%;padding:7px 14px;border:2px solid #eed39f;border-radius:13px;background:#432c1bc9;color:#fff4d1;font-size:clamp(12px,2.4vw,24px);font-weight:900;text-align:center;text-shadow:0 2px 3px #24170d;box-shadow:0 4px 15px #1e1309a0}
+.j-stage-dust .j-final-caption{bottom:42%}
+.j-final-ruins{background-size:100% 100%!important}
+.j-final-ruins .j-walker{z-index:28!important;filter:drop-shadow(0 0 4px #fff7cd) drop-shadow(0 4px 4px #1a1409)!important}
+.j-final-ruins .j-walker .j-figure{filter:brightness(1.14) contrast(1.15)!important;animation:none!important}
+.j-final-ruins .j-road-stone,.j-final-ruins .j-crack-overlay{display:none!important}
+.j-final-wait{font-size:clamp(15px,2vw,22px);font-weight:900;text-align:center;padding:12px;color:#604020}
+.j-stage-ruins .j-final-caption{background:#215c43e0}
+@media (prefers-reduced-motion:reduce){.j-full-dust,.j-big-block,.j-crack-overlay,.j-stage-cracking,.j-stage-falling{animation:none!important}}

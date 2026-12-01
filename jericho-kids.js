@@ -26,7 +26,7 @@ const jerichoKidsRaw=[
 [1,'Kdo se stal královnou a zachránil svůj lid?','Ester','Mirjam','Rachab','Marta','Ester 4–8'],
 [1,'Kdo byl velmi silný izraelský soudce?','Samson','Jonáš','Daniel','Áron','Soudců 13–16'],
 [1,'Kdo se stal moudrým králem Izraele po Davidovi?','Šalomoun','Saul','Samuel','Eliáš','1. Královská 2–3'],
-[1,'Který muž lezl na strom kvůli Ježíšovi?','Zacheus','Herodes','Lazar','Barnabáš','Lukáš 19,4'],
+[1,'Jak se jmenoval muž, který měl dvě sestry Martu a Marii?','Lazar','Zacheus','Samuel','Daniel','Jan 11,1'],
 [2,'Kterému člověku Bůh slíbil mnoho potomků jako hvězd?','Abrahamovi','Noemu','Jozuovi','Gedeónovi','Genesis 15,5'],
 [2,'Který syn Jákoba dostal pestrý oděv?','Josef','Juda','Benjamin','Lévi','Genesis 37,3'],
 [2,'Kdo vyložil faraonovi sen o sedmi letech hojnosti a hladu?','Josef','Mojžíš','Daniel','Samuel','Genesis 41,25–30'],
@@ -76,6 +76,50 @@ const jerichoKidsRaw=[
 [3,'Kolik knih má Bible v protestantském kánonu?','Šedesát šest','Sedmdesát','Padesát','Sedmdesát tři','Bible – obsah'],
 [3,'Jak se jmenuje poslední kniha Nového zákona?','Zjevení Janovo','Skutky apoštolů','Žalmy','Římanům','Bible – obsah']
 ];
+// V42: 39 nových dětských otázek z celé Bible, přidaných ke stávající sadě.
+jerichoKidsRaw.push(
+[1,"Kdo měl bratry, kteří ho prodali do Egypta?","Josef","Mojžíš","Samuel","Eliáš","Genesis 37"],
+[1,"Co držel Mojžíš, když se rozdělilo moře?","Hůl","Meč","Harfu","Knihu","Exodus 14,16"],
+[1,"Jaké zvíře přineslo Noemovi olivový lístek?","Holubice","Orel","Havran","Vrabec","Genesis 8,11"],
+[1,"Kdo byl Ježíšův pozemský pěstoun?","Josef","Petr","Mojžíš","Zacheus","Matouš 1,20–25"],
+[1,"Ve kterém městě vyrostl Ježíš?","Nazaret","Jericho","Betlém","Řím","Lukáš 2,39–40"],
+[1,"Jak se jmenoval první izraelský král?","Saul","David","Šalomoun","Jozue","1. Samuelova 10"],
+[1,"Kdo přežil potopu v arše se svou rodinou?","Noe","Lot","Abraham","Jákob","Genesis 7"],
+[1,"Jak se jmenovala sestra Marty, která poslouchala Ježíše?","Marie","Ester","Rút","Mirjam","Lukáš 10,39"],
+[1,"Kdo jako chlapec pásl ovce a hrál na harfu?","David","Daniel","Petr","Jozue","1. Samuelova 16"],
+[1,"Kdo se narodil ve stáří Abrahamovi a Sáře?","Izák","Josef","Mojžíš","Áron","Genesis 21"],
+[1,"Kolik dní pršelo při potopě?","Čtyřicet","Sedm","Deset","Tři","Genesis 7,12"],
+[1,"Kdo přinesl Ježíšovi pět chlebů a dvě ryby?","Chlapec","Král","Římský voják","Farizeus","Jan 6,9"],
+[1,"Jak se jmenoval Ježíšův učedník, který byl rybář?","Petr","Pilát","Herodes","Šalomoun","Matouš 4,18"],
+[1,"Co Bůh umístil na oblohu po potopě?","Duhu","Nový měsíc","Ohnivý vůz","Žebřík","Genesis 9,13"],
+[1,"Kdo byl v Bibli velmi vysoký bojovník?","Goliáš","David","Samuel","Daniel","1. Samuelova 17,4"],
+[2,"Kdo přivedl Rút na Bóazovo pole?","Nikdo, šla tam sbírat klasy","Mojžíš","Ježíš","Jozue","Rút 2,2–3"],
+[2,"Kdo ukryl malého Mojžíše v košíku na řece?","Jeho matka","Faraon","Rút","Ester","Exodus 2,3"],
+[2,"Kdo našel malého Mojžíše v košíku?","Faraonova dcera","Královna Ester","Mirjam","Rachab","Exodus 2,5"],
+[2,"Kdo vyslal z archy havrana?","Noe","Jozue","Abraham","Eliáš","Genesis 8,7"],
+[2,"Kdo vystoupil na horu Sinaj pro Boží zákon?","Mojžíš","David","Samuel","Gedeón","Exodus 19"],
+[2,"Kdo zápasil v noci u potoka Jabok?","Jákob","Josef","Jozue","Petr","Genesis 32,25"],
+[2,"Kdo postavil první chrám v Jeruzalémě?","Šalomoun","David","Saul","Nehemjáš","1. Královská 6"],
+[2,"Jak se jmenoval Samuelův učitel v chrámu?","Élí","Elíša","Jozue","Áron","1. Samuelova 3"],
+[2,"Kdo požádal o Ježíšovo tělo a uložil je do hrobu?","Josef z Arimatie","Petr","Zacheus","Nikodém","Matouš 27,57–60"],
+[2,"Kdo byl vyhozen z lodi, aby se utišila bouře?","Jonáš","Pavel","Petr","Mojžíš","Jonáš 1,15"],
+[2,"Kdo uviděl hořící keř, který neshořel?","Mojžíš","Samuel","Daniel","Jonáš","Exodus 3,2"],
+[2,"Jak se jmenoval muž, kterého Ježíš uzdravil u rybníka Bethesda?","Ochrnutý muž","Celník Zacheus","Král Saul","Prorok Eliáš","Jan 5,5–9"],
+[2,"Který učedník vytáhl meč v Getsemane?","Petr","Jan","Tomáš","Filip","Jan 18,10"],
+[2,"Kdo vysvětlil etiopskému dvořanovi proroka Izajáše?","Filip","Petr","Štěpán","Barnabáš","Skutky 8,30–35"],
+[2,"Kdo opravil oltář na hoře Karmel?","Eliáš","Elíša","Samuel","Šalomoun","1. Královská 18,30"],
+[3,"Který soudce chtěl znamení s mokrým rounem?","Gedeón","Samson","Jefta","Ehúd","Soudců 6,36–40"],
+[3,"Jak se jmenoval Elíšův služebník, který spatřil nebeské vojsko?","Jméno není uvedeno","Géchazí","Timoteus","Barnabáš","2. Královská 6,15–17"],
+[3,"Jakou práci dělal apoštol Pavel při výrobě stanů?","Výrobce stanů","Rybář","Tesař","Celník","Skutky 18,3"],
+[3,"Kdo se vydával za bratra Ezaua, aby dostal požehnání?","Jákob","Josef","Juda","Benjamin","Genesis 27"],
+[3,"Jak se jmenovala žena, kterou Petr vzkřísil v Joppe?","Tabita","Lydie","Rút","Ester","Skutky 9,36–40"],
+[3,"Ve kterém městě byli učedníci poprvé nazváni křesťany?","Antiochie","Betlém","Jericho","Nazaret","Skutky 11,26"],
+[3,"Kdo byl římským setníkem, který pozval Petra do svého domu?","Kornélius","Pilát","Felix","Agrippa","Skutky 10"],
+[3,"Jak se jmenoval král, který dal Daniela hodit lvům?","Dareios","Nebúkadnesar","Saul","Achab","Daniel 6,17"],
+[3,"Který apoštol napsal dva listy adresované Timoteovi?","Pavel","Petr","Jakub","Jan","1. Timoteovi 1,1"],
+[3,"Jak se jmenoval učedník, kterému Ježíš řekl Pojď za mnou u celnice?","Matouš","Petr","Tomáš","Jan","Matouš 9,9"]
+);
+
 const jerichoKidsQuestions=jerichoKidsRaw.map(([level,question,answer,...rest],i)=>{
  const reference=rest.pop(),options=[answer,...rest];
  const rotate=i%4;
