@@ -100,7 +100,7 @@ function routeFromHash(){
     const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
     const [pagePart,query='']=raw.split('?');
     const page=decodeURIComponent(pagePart||'home');
-    if(!['home','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','quiz','finish','profile','verses','library','books','book-games','book-game','testament','book-list','book-detail','topic-section','play-hub','play-quiz','detective','memory','puzzle','maze','timeline','jericho'].includes(page))return null;
+    if(!['home','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','testament','book-list','book-detail','topic-section','play-hub','play-quiz','detective','memory','puzzle','maze','timeline','jericho'].includes(page))return null;
     const params=new URLSearchParams(query);
     return {app:APP_ROUTE,page,id:params.get('id'),chapter:Math.max(0,Math.min(3,Number(params.get('chapter'))||0)),question:Math.max(0,Number(params.get('question'))||0),correct:0};
   } catch {return null}
@@ -146,6 +146,7 @@ function fallbackPage(){
     case 'ehud-comic':return {page:'story',id:'ehud'};
     case 'creation-comic':return {page:'story',id:'creation'};
     case 'book-game':return {page:'book-games',id:bookTestament};
+    case 'book-shelf':return {page:'book-games',id:bookTestament};
     case 'book-games':return {page:'books'};
     case 'play-quiz':case 'jericho':return {page:'play-hub'};
     case 'play-hub':return {page:'home'};
@@ -183,8 +184,8 @@ function updateBackButton(){
 // Vytvoříme nejprve HOME jako počáteční položku a až pak původní stránku.
 function completedCount(){return Object.keys(state.completed||{}).length}
 function render(){document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
-  if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-games')renderBookGames(current.id);if(current.page==='book-game')renderBookGame();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
-  if(['play-hub','play-quiz','books','book-games','book-list','book-detail','book-game','testament','topic-section','profile','verses','quiz','finish'].includes(current.page))app.insertAdjacentHTML('afterbegin',speakButtons());
+  if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-games')renderBookGames(current.id);if(current.page==='book-game')renderBookGame();if(current.page==='book-shelf')renderBookShelf();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
+  if(['play-hub','play-quiz','books','book-games','book-shelf','book-list','book-detail','book-game','testament','topic-section','profile','verses','quiz','finish'].includes(current.page))app.insertAdjacentHTML('afterbegin',speakButtons());
 }
 const themeSections={
  SZ:[['🌱','Počátky: stvoření až Noe','pocatky',['creation','noe']],['🏕️','Patriarchové a putování','patriarchove',[]],['🌊','Egypt, Mojžíš a exodus','exodus',[]],['⚔️','Jozue a soudci','soudci',['ehud']],['👑','Králové a královny','kralove',['josias','mefiboset']],['🔥','Proroci a jejich příběhy','proroci',['daniel','elisa','josias','mefiboset','malomocni','sekera']],['🏛️','Zajetí a návrat','zajeti',[]],['🎵','Moudrost, žalmy a poezie','moudrost',[]]],
@@ -320,6 +321,7 @@ function renderBookGames(id){
  const modes=bookTestament==='ALL'?
   [{id:'classify',icon:'🌿',title:'Starý, nebo Nový zákon?',desc:'Poznej, kam patří náhodně vybrané knihy.'},{id:'next',icon:'➡️',title:'Kdo je další?',desc:'Následující kniha ze všech 66 knih.'},{id:'previous',icon:'⬅️',title:'Kdo je před?',desc:'Předcházející kniha ze všech 66 knih.'}]:
   [{id:'order',icon:'📚',title:'Seřaď knihy',desc:'Pět knih postupně nebo náhodně.'},{id:'next',icon:'➡️',title:'Kdo je další?',desc:'Najdi následující knihu.'},{id:'previous',icon:'⬅️',title:'Kdo je před?',desc:'Najdi předcházející knihu.'}];
+ modes.push({id:'shelf',icon:'📚',title:'Ztracené knihy Bible',desc:'Vrať chybějící knihy na správná místa.'});
  const art={SZ:'card-old-testament.svg',NZ:'card-new-testament.svg',ALL:'card-whole-bible.svg'}[bookTestament];
  app.innerHTML=`<div class="page-head book-games-head compact-book-heading" style="--book-head-image:url('assets/${art}')"><h1>${scope.emoji} ${scope.title} <small>Hry s knihami</small></h1></div><div class="book-games-selection">${modes.map(m=>`<button class="book-mode-choice" data-book-start="${bookTestament}" data-book-mode="${m.id}"><span class="book-mode-choice-icon">${m.icon}</span><span class="book-mode-choice-copy"><strong>${m.title}</strong><small>${m.desc}</small></span><span class="book-mode-choice-arrow">→</span></button>`).join('')}</div>`;
 }
@@ -548,7 +550,11 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-play-next]')){playStep++;playSelected=null;renderPlayQuiz();return;}
   if(e.target.closest('[data-play-restart]')){startPlay(playMode);return;}
   const filter=e.target.closest('[data-filter]');if(filter){libraryFilter=filter.dataset.filter;renderLibrary();return;}
-  const bstart=e.target.closest('[data-book-start]');if(bstart){setupBookGame(bstart.dataset.bookStart,bstart.dataset.bookMode);return;}
+  const bstart=e.target.closest('[data-book-start]');if(bstart){if(bstart.dataset.bookMode==='shelf')beginBookShelf(bstart.dataset.bookStart);else setupBookGame(bstart.dataset.bookStart,bstart.dataset.bookMode);return;}
+  const shelfSlot=e.target.closest('[data-shelf-slot]');if(shelfSlot){selectBookShelfSlot(Number(shelfSlot.dataset.shelfSlot));return;}
+  const shelfChoice=e.target.closest('[data-shelf-choice]');if(shelfChoice){pickBookShelfChoice(Number(shelfChoice.dataset.shelfChoice));return;}
+  if(e.target.closest('[data-shelf-next]')){setupBookShelf();renderBookShelf();return;}
+  if(e.target.closest('[data-shelf-new]')){setupBookShelf();renderBookShelf();return;}
   const btest=e.target.closest('[data-book-testament]');if(btest){setupBookGame(btest.dataset.bookTestament);return;}
   if(e.target.closest('[data-read-book-question]')){const instr=app.querySelector('.game-instruction')?.textContent||'';const answers=[...app.querySelectorAll('.book-options button')].map(x=>x.textContent).join(', ');speakCzech(instr+'. Možnosti: '+answers,e.target.closest('[data-read-book-question]'));return;}
   const bp=e.target.closest('[data-book-pick]');if(bp){pickBook(bp.dataset.bookPick);return;}
