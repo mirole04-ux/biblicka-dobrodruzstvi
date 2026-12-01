@@ -664,3 +664,37 @@
  .chosen-books{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chosen-book{padding:9px 5px}
 }
+
+/* v0.50 – přehledná knihovna Bible s ilustrovanými kartami a odděleným výběrem her */
+.book-library-head{margin-bottom:10px}
+.book-library-head h1{margin-bottom:0}
+.book-stat-strip.book-stat-compact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:transparent;padding:0;margin:13px 0 20px}
+.book-stat-item{display:flex;align-items:center;gap:12px;min-width:0;padding:13px 16px;border:1px solid #e6e2d3;border-radius:16px;background:#fffdf6;box-shadow:0 3px 12px rgba(22,57,45,.035)}
+.book-stat-item strong{font:700 clamp(25px,3vw,34px)/1 Georgia,serif;color:#277163;flex:0 0 auto}
+.book-stat-item span{font-size:.89rem;line-height:1.28;color:#516c61}
+.book-world-grid.book-world-grid-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0 18px}
+.book-world-art{display:flex;flex-direction:column;min-height:0;padding:0!important;overflow:hidden;border:1px solid #dcd9c9;border-radius:20px;box-shadow:0 6px 20px #173a2c12;cursor:default;background:#fffdf9!important}
+.book-world-art:nth-child(2){background:#fffdf9!important}
+.book-world-art.book-world-all{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,39%) 1fr}
+.book-world-picture{height:172px;min-height:172px;background-position:center;background-size:cover;background-repeat:no-repeat;position:relative}
+.book-world-picture:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#1d34271c,transparent 58%)}
+.book-world-all .book-world-picture{height:100%;min-height:195px}
+.book-world-body{padding:18px 20px 20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1}
+.book-world-body h2{margin:0 0 7px;font:700 clamp(23px,2.4vw,28px)/1.18 Georgia,serif;color:#1b493c}
+.book-world-body p{margin:0 0 16px;line-height:1.35;color:#62776b}
+.book-world-body .book-world-actions{display:flex;flex-wrap:wrap;gap:9px}
+.book-world-actions .btn{font-size:.91rem;white-space:normal;min-height:43px}
+.book-world-all .book-world-body{padding:18px 25px}
+.book-games-head{margin-bottom:20px}
+.book-games-selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 22px}
+.book-mode-choice{border:1px solid #dcd8c5;border-radius:19px;background:linear-gradient(140deg,#fff9e9,#eef7ee);display:flex;flex-direction:column;text-align:left;gap:10px;padding:20px 18px;min-height:185px;color:#234d3e;cursor:pointer;box-shadow:0 5px 16px #163c2812;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.book-mode-choice:nth-child(2){background:linear-gradient(140deg,#eaf5f1,#fffdf0)}
+.book-mode-choice:nth-child(3){background:linear-gradient(140deg,#f9f2e7,#f3f5ea)}
+.book-mode-choice:hover,.book-mode-choice:focus-visible{transform:translateY(-3px);border-color:#b9a16e;box-shadow:0 8px 20px #163c2820}
+.book-mode-choice-icon{font-size:35px}
+.book-mode-choice-copy{display:flex;flex-direction:column;gap:8px;flex:1}
+.book-mode-choice-copy strong{font:700 1.22rem Georgia,serif}
+.book-mode-choice-copy small{color:#5d7168;font-size:.88rem;line-height:1.4}
+.book-mode-choice-arrow{align-self:flex-end;font-size:23px;font-weight:800}
+@media(max-width:760px){.book-stat-strip.book-stat-compact{gap:7px}.book-stat-item{padding:11px 9px;flex-direction:column;gap:5px;text-align:center}.book-stat-item span{font-size:.74rem}.book-world-grid.book-world-grid-art{gap:11px}.book-world-body{padding:14px 14px 17px}.book-world-picture{height:125px;min-height:125px}.book-world-all .book-world-picture{min-height:155px}.book-games-selection{grid-template-columns:1fr;gap:11px}.book-mode-choice{min-height:0;flex-direction:row;align-items:center;gap:14px;padding:15px}.book-mode-choice-copy{gap:4px}.book-mode-choice-icon{font-size:28px}.book-mode-choice-arrow{margin-left:auto}}
+@media(max-width:590px){.book-world-grid.book-world-grid-art{grid-template-columns:1fr}.book-world-art.book-world-all{grid-column:auto;display:flex}.book-world-all .book-world-picture{height:145px;min-height:145px}.book-world-all .book-world-body{padding:14px 14px 17px}.book-world-picture{height:148px;min-height:148px}.book-world-actions .btn{flex:1 1 auto}.book-stat-item strong{font-size:25px}}
