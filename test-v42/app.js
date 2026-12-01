@@ -1,0 +1,487 @@
+'use strict';
+// Pilotní verze: obsah je v aplikaci, pokrok pouze v tomto prohlížeči.
+// Synchronizované účty přijdou až s bezpečně nakonfigurovaným backendem.
+const topics = [
+  {id:'pocatky',name:'Od stvoření po potopu',emoji:'🌈',desc:'Stvoření, Noe a první příběhy'},
+  {id:'izrael',name:'Velká dobrodružství Izraele',emoji:'🌊',desc:'Mojžíš, Josef a Jozue'},
+  {id:'soudci',name:'Jozue a soudci',emoji:'🛡️',desc:'Odvaha, vysvobození a život v době soudců'},
+  {id:'hrdinove',name:'Králové a hrdinové',emoji:'🦁',desc:'Daniel, David a Ester'},
+  {id:'jezis',name:'Ježíšův život',emoji:'🐟',desc:'Zázraky, podobenství a učedníci'},
+  {id:'apostolove',name:'Apoštolové na cestách',emoji:'⛵',desc:'Pavel, Petr a první křesťané'},
+  {id:'zahady',name:'Biblické záhady',emoji:'🔎',desc:'Tajné zprávy, hledání a hádanky'}
+];
+const stories = [
+  {id:'noe',topic:'pocatky',name:'Noe a veliká archa',emoji:'🛶',ref:'Genesis 6–9',text:[
+    'Lidé na zemi se často chovali zle. Noe ale chtěl poslouchat Boha. Jednoho dne dostal překvapivý úkol: postavit obrovskou archu! Představ si tu práci. Kladiva bouchala a sousedé nejspíš nechápali, proč staví tak velikou loď daleko od moře.',
+    'Noe s rodinou připravili archu a zvířata do ní přicházela podle Božího příkazu. Pak začalo pršet. Pršelo čtyřicet dní a čtyřicet nocí. Archa plula na vodě a všichni uvnitř byli v bezpečí.',
+    'Když voda postupně opadla, Noe vypustil ptáky, aby zjistil, zda je už země suchá. Nakonec mohl s rodinou i zvířaty vyjít ven. Bůh dal duhu jako znamení svého zaslíbení.',
+    'Co si z toho odnést? Důvěřovat Bohu má smysl, i když ostatní našemu rozhodnutí nerozumějí.'
+  ],questions:[
+    {q:'Co měl Noe postavit?',a:['Vysokou věž','Velkou archu','Kamenný most'],correct:1,why:'Bůh Noemovi řekl, aby postavil archu.'},
+    {q:'Jak dlouho při potopě pršelo?',a:['7 dní','12 dní','40 dní a nocí'],correct:2,why:'Podle biblického příběhu pršelo čtyřicet dní a nocí.'},
+    {q:'Co se stalo znamením Božího zaslíbení?',a:['Duha','Hvězda','Zlatá koruna'],correct:0,why:'Bůh dal na oblohu duhu.'}
+  ]},
+  {id:'daniel',topic:'hrdinove',name:'Daniel ve lví jámě',emoji:'🦁',ref:'Daniel 6',text:[
+    'Daniel pracoval u krále a lidé mu důvěřovali. Některým úředníkům to ale vadilo. Vymysleli chytrý, a přitom velmi zlý plán: přesvědčili krále, aby zakázal modlitby ke komukoli jinému než ke králi.',
+    'Daniel věděl, že toto nařízení platí. Přesto se dál modlil k Bohu jako dřív. Úředníci ho přistihli a král musel nechat Daniela vhodit do jámy se lvy. Král měl velké starosti a celou noc nemohl spát.',
+    'Ráno spěchal k jámě: „Danieli, zachránil tě tvůj Bůh?“ Daniel odpověděl, že Bůh poslal anděla, který lvům zavřel tlamy. Daniel vyšel ven živý a zdravý.',
+    'Co si z toho odnést? Je dobré držet se správného jednání, i když to někdy vyžaduje odvahu.'
+  ],questions:[
+    {q:'Proč Daniela potrestali?',a:['Protože se dál modlil k Bohu','Protože ukradl královu korunu','Protože nešel do školy'],correct:0,why:'Daniel nepřestal s modlitbou ani přes králův zákaz.'},
+    {q:'Kdo podle Daniela zavřel lvům tlamy?',a:['Královi vojáci','Boží anděl','Jiní lvi'],correct:1,why:'Daniel řekl, že Bůh poslal svého anděla.'},
+    {q:'Co udělal král ráno?',a:['Zapomněl na Daniela','Uspořádal závod','Spěchal k jámě'],correct:2,why:'Král šel za úsvitu rychle zjistit, zda je Daniel v pořádku.'}
+  ]},
+  {id:'pavel',topic:'apostolove',name:'Pavel a bouře na moři',emoji:'⛵',ref:'Skutky 27',text:[
+    'Apoštol Pavel cestoval na lodi do Říma. Na palubě byli vojáci, námořníci a další cestující. Jenže se přihnala obrovská bouře. Vítr hnal loď po moři a námořníci museli odlehčit náklad.',
+    'Bouře trvala mnoho dní. Lidé už ztráceli naději. Pavel je však povzbudil: Boží anděl mu oznámil, že se lidé zachrání, přestože loď bude zničena.',
+    'Nakonec loď najela na mělčinu a rozpadala se. Někteří lidé doplavali ke břehu, jiní se zachránili na prknech. Všichni se dostali na pevninu živí.',
+    'Co si z toho odnést? I ve velkých potížích můžeme druhé povzbudit a neztrácet naději.'
+  ],questions:[
+    {q:'Kam Pavel na lodi cestoval?',a:['Do Říma','Do Betléma','Do Ninive'],correct:0,why:'Pavel byl na cestě do Říma.'},
+    {q:'Co se při plavbě stalo?',a:['Nalezli poklad','Přišla veliká bouře','Loď se proměnila v rybu'],correct:1,why:'Loď zastihla silná a dlouhá bouře.'},
+    {q:'Kolik cestujících podle příběhu přežilo?',a:['Jen Pavel','Jen kapitán','Všichni'],correct:2,why:'Přes ztroskotání se všichni dostali na břeh.'}
+  ]}
+];
+stories.push(elishaAdventure,...additionalStories);
+const storageKey='biblicka-dobrodruzstvi-demo-v1';
+function load(){try{return JSON.parse(localStorage.getItem(storageKey))||{name:'',completed:{}}}catch{return{name:'',completed:{}}}}
+let state=load();if(!state.bookGames)state.bookGames={};if(!state.starAwards)state.starAwards={};if(!state.questionHistory)state.questionHistory={};let current={page:'home'};let selected=null;let currentQuestion=0;let quizCorrect=0;let speech=null;
+function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const app=document.getElementById('app');
+let activeVoiceButton=null;
+function resetVoiceButton(){if(activeVoiceButton&&activeVoiceButton.isConnected){activeVoiceButton.textContent='🔊 Přečíst';activeVoiceButton.setAttribute('aria-pressed','false');}activeVoiceButton=null;}
+function stopSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null;resetVoiceButton();}
+function speakCzech(text,button=null){
+ if(!('speechSynthesis' in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
+ if(button&&activeVoiceButton===button){stopSpeech();return;}
+ stopSpeech();const msg=new SpeechSynthesisUtterance(String(text).trim());msg.lang='cs-CZ';msg.rate=.88;
+ const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('cs'));if(voice)msg.voice=voice;
+ if(button){activeVoiceButton=button;button.textContent='⏹ Zastavit';button.setAttribute('aria-pressed','true');}
+ msg.onend=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
+ msg.onerror=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
+ speech=msg;window.speechSynthesis.speak(msg);
+}
+function readerButton(text=''){return `<button type="button" class="read-chip" data-read-block aria-label="Přečíst tento blok" aria-pressed="false">🔊 Přečíst</button>`;}
+function readableBlock(title,text,extra=''){return `<section class="readable-block"><div class="readable-head"><h3>${escapeHtml(title)}</h3>${readerButton()}</div><div class="readable-content">${extra||`<p>${escapeHtml(text)}</p>`}</div></section>`;}
+function speakButtons(){return '';}
+// Starší dokončené příběhy a výukové sady zachováme při prvním otevření nové verze.
+function migrateRewards(){
+ if(state.rewardsMigratedV15)return;
+ for(const [id,score] of Object.entries(state.completed||{})){
+   if(stories.some(st=>st.id===id))state.starAwards['story:'+id]=Math.max(state.starAwards['story:'+id]||0,20+2*Number(score||0));
+ }
+ for(const [key,done] of Object.entries(state.bookGames||{})){
+   if(done&&key.split('-').length===3)state.starAwards['books:'+key]=Math.max(state.starAwards['books:'+key]||0,5);
+ }
+ state.rewardsMigratedV15=true;save();
+}
+migrateRewards();
+function starsTotal(){return Object.values(state.starAwards||{}).reduce((sum,n)=>sum+Number(n||0),0)}
+function grantStars(key,amount){
+ const previous=state.starAwards[key]||0; if(amount>previous){state.starAwards[key]=amount;save();return amount-previous;}return 0;
+}
+
+// Navigace v0.8: skutečné kroky historie, vlastní tlačítko Zpět,
+// bezpečný výchozí bod při spuštění přímo z ikony PWA či z odkazu.
+const APP_ROUTE='biblicka-dobrodruzstvi-v16';
+let routeDepth=0;
+let isRestoring=false;
+function screenSnapshot(){return {app:APP_ROUTE,page:current.page,id:current.id??null,chapter:elishaChapter,question:currentQuestion,correct:quizCorrect,bookTestament,bookMode,bookLevel,bookPicked:bookPicked.slice(),bookFeedback,depth:routeDepth};}
+function routeUrl(s){
+  const params=new URLSearchParams();
+  if(s.id)params.set('id',s.id);
+  if(s.page==='elisha'||s.page==='comic')params.set('chapter',String(s.chapter||0));
+  if(s.page==='quiz')params.set('question',String(s.question||0));
+  return '#/'+encodeURIComponent(s.page)+(params.size?'?'+params.toString():'');
+}
+function routeFromHash(){
+  try {
+    const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
+    const [pagePart,query='']=raw.split('?');
+    const page=decodeURIComponent(pagePart||'home');
+    if(!['home','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','quiz','finish','profile','verses','library','books','book-game','testament','book-list','book-detail','topic-section','play-hub','play-quiz','detective','memory','puzzle','maze','timeline','jericho'].includes(page))return null;
+    const params=new URLSearchParams(query);
+    return {app:APP_ROUTE,page,id:params.get('id'),chapter:Math.max(0,Math.min(3,Number(params.get('chapter'))||0)),question:Math.max(0,Number(params.get('question'))||0),correct:0};
+  } catch {return null}
+}
+function restoreScreen(route){
+  isRestoring=true;
+  stopSpeech();selected=null;
+  routeDepth=Math.max(0,Number(route.depth)||0);
+  current={page:route.page||'home',id:route.id??undefined};
+  if(current.page==='play-quiz'&&playModes.some(m=>m[0]===current.id)){playMode=current.id;if(!activePlayQuestions.length)activePlayQuestions=taggedPlaySet();}
+  elishaChapter=Number(route.chapter)||0;
+  currentQuestion=Number(route.question)||0;
+  quizCorrect=Number(route.correct)||0;
+  if(route.bookTestament)bookTestament=route.bookTestament;if(route.bookMode)bookMode=route.bookMode;if(Number.isInteger(route.bookLevel))bookLevel=route.bookLevel;if(Array.isArray(route.bookPicked))bookPicked=route.bookPicked.slice();bookFeedback=route.bookFeedback||'';
+  render();window.scrollTo(0,0);
+  isRestoring=false;
+}
+function rememberScreen(replace=false){
+  if(!replace)routeDepth++;
+  const snapshot=screenSnapshot();
+  history[replace?'replaceState':'pushState'](snapshot,'',routeUrl(snapshot));
+  updateBackButton();
+}
+function navigate(page,id,record=true){
+  stopSpeech();selected=null;
+  current={page,id};
+  if(record)rememberScreen();
+  render();window.scrollTo(0,0);
+}
+function switchChapter(next){
+  if(next===elishaChapter)return;
+  stopSpeech();elishaChapter=next;rememberScreen();renderElisha();window.scrollTo(0,0);
+}
+function fallbackPage(){
+  switch(current.page){
+    case 'quiz':return {page:current.id==='elisa'?'elisha':'story',id:current.id};
+    case 'story':return {page:'topic',id:stories.find(s=>s.id===current.id)?.topic||'hrdinove'};
+    case 'elisha':return {page:'library'};
+    case 'comic':return {page:'elisha'};
+    case 'malo-comic':return {page:'story',id:'malomocni'};
+    case 'sekera-comic':return {page:'story',id:'sekera'};
+    case 'eutych-comic':return {page:'story',id:'eutychos'};
+    case 'ehud-comic':return {page:'story',id:'ehud'};
+    case 'creation-comic':return {page:'story',id:'creation'};
+    case 'book-game':return {page:'books'};
+    case 'play-quiz':case 'jericho':return {page:'play-hub'};
+    case 'play-hub':return {page:'home'};
+    case 'detective':case 'memory':case 'puzzle':case 'maze':case 'timeline':return {page:'play-hub'};
+    case 'topic-section':return {page:'testament',id:Object.values(themeSections).flat().find(r=>r[2]===current.id)&&themeSections.SZ.some(r=>r[2]===current.id)?'SZ':'NZ'};
+    case 'book-detail':return {page:'book-list',id:bookTestament};
+    case 'book-list':return {page:'books'};
+    case 'testament':return {page:'home'};
+    case 'books':case 'library':return {page:'home'};
+    default:return {page:'home'};
+  }
+}
+function goBack(){
+  if(routeDepth>0){history.back();return;}
+  if(current.page!=='home'){const f=fallbackPage();navigate(f.page,f.id);return;}
+  // Otevření modalu z VLASTNÍHO tlačítka funguje spolehlivě.
+  showExitDialog();
+}
+const exitDialog=document.getElementById('exit-dialog');
+function showExitDialog(){if(!exitDialog.open){stopSpeech();exitDialog.showModal();}}
+function hideExitDialog(){if(exitDialog.open)exitDialog.close();}
+document.getElementById('stay-app').addEventListener('click',hideExitDialog);
+document.getElementById('leave-app').addEventListener('click',()=>{
+  hideExitDialog();
+  // Webové aplikace nemohou na všech Androidech zavřít své okno.
+  // Zkusíme návrat na předchozí web; pokud to nepůjde, je možné zavřít PWA gestem systému.
+  if(history.length>1)history.back(); else window.close();
+});
+exitDialog.addEventListener('click',e=>{if(e.target===exitDialog)hideExitDialog();});
+function updateBackButton(){
+  const back=document.getElementById('global-back');
+  if(back){back.hidden=current.page==='home';back.setAttribute('aria-label','Zpět na předchozí obrazovku');}
+}
+// Při spuštění z ikony PWA může být URL hlubší než domovská stránka.
+// Vytvoříme nejprve HOME jako počáteční položku a až pak původní stránku.
+function completedCount(){return Object.keys(state.completed||{}).length}
+function render(){document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
+  if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-game')renderBookGame();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
+  if(['play-hub','play-quiz','books','book-list','book-detail','book-game','testament','topic-section','profile','verses','quiz','finish'].includes(current.page))app.insertAdjacentHTML('afterbegin',speakButtons());
+}
+const themeSections={
+ SZ:[['🌱','Počátky: stvoření až Noe','pocatky',['creation','noe']],['🏕️','Patriarchové a putování','patriarchove',[]],['🌊','Egypt, Mojžíš a exodus','exodus',[]],['⚔️','Jozue a soudci','soudci',['ehud']],['👑','Králové a královny','kralove',['josias','mefiboset']],['🔥','Proroci a jejich příběhy','proroci',['daniel','elisa','josias','mefiboset','malomocni','sekera']],['🏛️','Zajetí a návrat','zajeti',[]],['🎵','Moudrost, žalmy a poezie','moudrost',[]]],
+ NZ:[['🌟','Ježíšovo narození a dětství','narozeni',[]],['💧','Ježíšův život a zázraky','zazraky',[]],['🌾','Podobenství a učení','podobenstvi',[]],['❤️','Poslední týden a vzkříšení','vzkriseni',[]],['🕊️','První křesťané','prvnicirkev',[]],['⛵','Apoštolové a Pavlovy cesty','apostolove',['pavel','eutychos']],['✉️','Dopisy první církve','dopisy',[]],['🌅','Zaslíbení a naděje','nadeje',[]]]
+};
+function renderHome(){
+ app.innerHTML=`<section class="hero new-hero"><span class="eyebrow">✦ OTEVŘI • OBJEVUJ • PŘEMÝŠLEJ</span><div class="star-home">⭐ ${starsTotal()} hvězdiček · ${completedCount()} dobrodružství</div><h1>Biblická dobrodružství</h1><p>Prozkoumej příběhy od stvoření až po první křesťany. Každý příběh má své místo a každá otázka otevírá další objev.</p><div class="hero-actions"><button class="btn" data-page="testament" data-id="SZ">🌿 Starý zákon</button><button class="btn alt" data-page="testament" data-id="NZ">🕊️ Nový zákon</button></div></section>
+ <div class="testament-cards"><button class="testament-card old" data-page="testament" data-id="SZ"><span class="testament-icon">🌿</span><small>39 knih</small><h2>Starý zákon</h2><p>Stvoření, patriarchové, exodus, soudci, králové a proroci</p><b>Prozkoumat témata →</b></button><button class="testament-card new" data-page="testament" data-id="NZ"><span class="testament-icon">🕊️</span><small>27 knih</small><h2>Nový zákon</h2><p>Ježíšův život, podobenství, apoštolové a zaslíbení</p><b>Prozkoumat témata →</b></button></div>
+ <h2 class="section-title">Uč se a objevuj</h2><div class="home-tiles illustrated"><button class="home-tile art-tile fun-tile" style="--tile-img:url(assets/tile-games.webp)" data-page="play-hub"><span class="tile-badge">🎲</span><strong>Hry a výzvy</strong><small>Detektivky, pexeso, puzzle, bludiště a kvízy</small></button><button class="home-tile art-tile" style="--tile-img:url(assets/tile-books.webp)" data-page="books"><span class="tile-badge">📚</span><strong>Knihy Bible</strong><small>66 knih, obrázky, zajímavosti a související hry</small></button><button class="home-tile art-tile" style="--tile-img:url(assets/tile-stories.webp)" data-page="library"><span class="tile-badge">🔎</span><strong>Všechny příběhy</strong><small>Vyhledávání podle názvu a biblického odkazu</small></button><button class="home-tile art-tile" style="--tile-img:url(assets/tile-challenge.webp)" data-page="verses"><span class="tile-badge">📜</span><strong>Pokladnice veršů</strong><small>Verše z dokončených dobrodružství</small></button><button class="home-tile art-tile" style="--tile-img:url(assets/tile-journey.webp)" data-page="profile"><span class="tile-badge">🧭</span><strong>Moje cesta ⭐ ${starsTotal()}</strong><small>${completedCount()} dokončených příběhů</small></button></div>
+ <div class="featured"><div><span class="eyebrow">ILUSTROVANÉ DOBRODRUŽSTVÍ</span><h2>Elíša a neviditelné vojsko</h2><p>Čtyři kapitoly, klikací ilustrace, mapa, souvislosti a otázky.</p><button class="btn" data-page="elisha">Otevřít příběh →</button></div><span class="featured-symbol">🔥</span></div><div class="tools"><button class="btn alt" id="exit-home" type="button">⏻ Opustit aplikaci</button></div><p class="notice">Prozatím jsou připravené ${stories.length} příběhy. Další okruhy ukazují plánované rozšíření. Pokrok se ukládá pouze do tohoto zařízení.</p>`;
+}
+function renderTestament(id){
+ const title=id==='SZ'?'Starý zákon':'Nový zákon', rows=themeSections[id]||[];
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="home">← Na úvod</button><span class="eyebrow dark">BIBLICKÁ KNIHOVNA</span><h1>${id==='SZ'?'🌿':'🕊️'} ${title}</h1><p>Vyber si okruh a objev příběhy. Části označené jako připravované se budou postupně plnit.</p></div><div class="section-world-grid">${rows.map(([emoji,name,key,storyIds])=>`<button class="section-world" data-page="topic-section" data-id="${key}"><span class="section-emoji">${emoji}</span><span class="section-name">${name}</span><small>${storyIds.length?storyIds.length+' dostupné dobrodružství'+(storyIds.length===1?'':'í'):'Připravujeme'}</small><span class="section-arrow">→</span></button>`).join('')}</div><div class="booklist-teaser"><div><h2>📚 Knihy ${title.toLowerCase()}</h2><p>Prohlédni si názvy knih, zjisti, o čem jsou, a objev zajímavosti.</p></div><button class="btn" data-page="book-list" data-id="${id}">Seznam knih →</button></div>`;
+}
+function renderTopicSection(id){
+ const found=Object.values(themeSections).flat().find(r=>r[2]===id);if(!found)return navigate('home');
+ const [emoji,name,key,ids]=found;
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="${themeSections.SZ.includes(found)?'testament':'testament'}" data-id="${themeSections.SZ.includes(found)?'SZ':'NZ'}">← Zpět k tématům</button><span class="eyebrow dark">TEMATICKÁ VÝPRAVA</span><h1>${emoji} ${name}</h1><p>Postupně tu budou přibývat poutavé biblické příběhy a souvislosti.</p></div>${ids.map(id=>{const st=stories.find(s=>s.id===id);return st?`<article class="story-card"><span class="emoji">${st.emoji}</span><div class="body"><h3>${escapeHtml(st.name)}</h3><p>${escapeHtml(st.ref)}</p></div><button class="btn" data-page="${id==='elisa'?'elisha':'story'}" data-id="${id}">Otevřít</button></article>`:''}).join('')||'<div class="empty-card">Tato výprava se připravuje. Příběhy zatím najdeš v ostatních okruzích.</div>'}<button class="btn alt" data-page="library">Prohledat všechny příběhy</button>`;
+}
+// Katalog příběhů: jedna položka se může objevit ve více tématech, ale obsah je uložen jen jednou.
+const storyTags={creation:['Starý zákon','Počátky','Stvoření'],noe:['Starý zákon','Počátky','Víra a důvěra'],daniel:['Starý zákon','Proroci','Odvaha'],pavel:['Nový zákon','Apoštolové','Dobrodružství'],elisa:['Starý zákon','Proroci','Zázraky'],josias:['Starý zákon','Králové','Věrnost'],mefiboset:['Starý zákon','Králové','Laskavost'],malomocni:['Starý zákon','Proroci','Zázraky'],sekera:['Starý zákon','Proroci','Zázraky'],eutychos:['Nový zákon','Apoštolové','Dobrodružství'],ehud:['Starý zákon','Soudci','Odvaha']};
+const plannedStories=[
+ ['Jošijáš a nalezená kniha','2Kr 22–23','Králové'],['Mefíbóšet u králova stolu','2S 9','Králové'],['Ehúd a nečekaná záchrana','Sd 3','Soudci'],['Debora a Barak','Sd 4–5','Soudci'],['Filip a etiopský dvořan','Sk 8,26–40','Apoštolové']
+];
+let libraryFilter='Vše', librarySearch='';
+function renderLibrary(){
+ const filters=['Vše','Starý zákon','Nový zákon','Proroci','Králové','Apoštolové','Zázraky'];
+ const norm=x=>x.toLocaleLowerCase('cs');
+ const found=stories.filter(s=>(libraryFilter==='Vše'||(storyTags[s.id]||[]).includes(libraryFilter))&&norm(s.name+' '+s.ref+' '+(storyTags[s.id]||[]).join(' ')).includes(norm(librarySearch)));
+ const future=plannedStories.filter(([name,ref,group])=>(libraryFilter==='Vše'||libraryFilter===group||libraryFilter==='Starý zákon'&&group!=='Apoštolové'||libraryFilter==='Nový zákon'&&group==='Apoštolové')&&norm(name+' '+ref+' '+group).includes(norm(librarySearch)));
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="home">← Na úvod</button><span class="eyebrow dark">KNIHOVNA BIBLICKÝCH PŘÍBĚHŮ</span><h1>Každý příběh je nové dobrodružství</h1><p>Procházej témata, objevuj méně známé události a vracej se ke svým oblíbeným.</p></div><div class="library-toolbar"><label for="story-search">Najít příběh nebo biblický odkaz</label><input id="story-search" type="search" placeholder="Např. Elíša, Daniel, Skutky…" value="${escapeHtml(librarySearch)}" autocomplete="off"/><div class="filter-row" role="group" aria-label="Filtr příběhů">${filters.map(f=>`<button class="filter-chip ${f===libraryFilter?'active':''}" data-filter="${escapeHtml(f)}" aria-pressed="${f===libraryFilter}">${f}</button>`).join('')}</div></div><div id="catalog-results"><h2 class="section-title">📖 K přečtení právě teď <span class="catalog-count">${found.length}</span></h2>${found.length?found.map(s=>`<article class="story-card"><span class="emoji">${s.emoji}</span><div class="body"><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.ref)}</p><p class="tagline">${(storyTags[s.id]||[]).map(t=>`<span class="mini-tag">${t}</span>`).join('')}</p></div><button class="btn" data-page="${s.id==='elisa'?'elisha':'story'}" data-id="${s.id}">${state.completed?.[s.id]!==undefined?'Znovu číst':'Otevřít'}</button></article>`).join(''):'<p class="empty-card">V této kategorii zatím žádný hotový příběh není.</p>'}<h2 class="section-title">🌱 Připravujeme <span class="catalog-count">${future.length}</span></h2><div class="planned-grid">${future.map(([title,ref,group])=>`<article class="planned-story"><span class="pill">Připravujeme</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(ref)} · ${escapeHtml(group)}</p></article>`).join('')||'<p>Zatím žádné další položky.</p>'}</div></div>`;
+ const search=document.getElementById('story-search');
+ search.addEventListener('input',()=>{const pos=search.selectionStart;librarySearch=search.value;renderLibrary();const newSearch=document.getElementById('story-search');newSearch.focus();newSearch.setSelectionRange(pos,pos)});
+}
+const bookTestaments=[{id:'SZ',title:'Starý zákon',desc:'39 knih – od Genesis po Malachiáše',emoji:'🌿'},{id:'NZ',title:'Nový zákon',desc:'27 knih – od Matouše po Zjevení',emoji:'🕊️'}];
+let bookMode='order',bookTestament='SZ',bookLevel=0,bookPicked=[],bookFeedback='',gameAnswered=false,gameMistakes=0;
+function bookGroups(testament){const a=bibleBooks.filter(b=>b.testament===testament),res=[];for(let i=0;i<a.length;i+=5)res.push(a.slice(i,i+5));return res;}
+function gameProgress(){return Object.keys(state.bookGames||{}).filter(k=>state.bookGames[k]).length}
+function seededShuffle(items,seed){let x=(seed+1)*7919;const r=items.slice();for(let i=r.length-1;i>0;i--){x=x*48271%2147483647;const j=x%(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;}
+function resetGame(){bookPicked=[];bookFeedback='';gameAnswered=false;gameMistakes=0;}
+function renderBooks(){
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="home">← Na úvod</button><span class="eyebrow dark">HRAVÉ UČENÍ</span><h1>📚 Poznej knihy Bible</h1><p>Nejdřív se můžeš podívat, co která kniha vypráví. Pak si vyber jednu ze čtyř různých her.</p></div><div class="book-stat-strip"><strong>39</strong><span>knih Starého zákona</span><strong>27</strong><span>knih Nového zákona</span><strong>${gameProgress()}</strong><span>dokončených herních sad</span></div><div class="book-world-grid">${bookTestaments.map(t=>`<div class="book-world"><span class="book-world-icon">${t.emoji}</span><h2>${t.title}</h2><p>${t.desc}</p><div class="book-world-actions"><button class="btn" data-page="book-list" data-id="${t.id}">Prozkoumat knihy</button><button class="btn alt" data-book-testament="${t.id}">Hrát hry →</button></div></div>`).join('')}</div><div class="detail-box"><h2>🎲 Čtyři způsoby procvičování</h2><p><strong>Seřaď knihy:</strong> pět knih v pořadí. <strong>Kdo je další?:</strong> jednotlivé otázky se čtyřmi možnostmi. <strong>Starý, nebo Nový?:</strong> poznávej, kam kniha patří. <strong>Kdo je před?:</strong> najdi předcházející knihu.</p></div>`;
+}
+function renderBookList(id){
+ bookTestament=id==='NZ'?'NZ':'SZ';const books=bibleBooks.filter(b=>b.testament===bookTestament), title=bookTestament==='SZ'?'Starý zákon':'Nový zákon';
+ const groups=[...new Set(books.map(b=>b.group))];
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="books">← Poznej knihy Bible</button><span class="eyebrow dark">BIBLICKÁ ENCYKLOPEDIE</span><h1>${bookTestament==='SZ'?'🌿':'🕊️'} ${title}</h1><p>Klikni na libovolnou knihu a zjisti, o čem je a co je na ní zajímavé.</p></div><div class="book-groups">${groups.map(g=>`<section class="book-group"><h2>${escapeHtml(g)}</h2><div class="book-grid">${books.filter(b=>b.group===g).map(b=>`<button class="book-entry" data-page="book-detail" data-id="${bibleBooks.indexOf(b)}"><span class="book-entry-num">${bibleBooks.indexOf(b)+1}.</span><span class="book-entry-art"><img src="assets/${bookArtFile(b)}" alt="" loading="lazy"></span><strong>${escapeHtml(b.name)}</strong><span>→</span></button>`).join('')}</div></section>`).join('')}</div><button class="btn" data-book-testament="${bookTestament}">Vyzkoušet hry →</button>`;
+}
+const bookArtFile=(b)=>{
+ const specialArt={'Genesis':'memory-17.webp','Exodus':'memory-06.webp','Leviticus':'book-exodus.webp','Numeri':'book-exodus.webp','Deuteronomium':'book-exodus.webp','Jozue':'memory-16.webp','Soudců':'memory-10.webp','Rút':'memory-04.webp','1. Samuelova':'memory-08.webp','2. Samuelova':'memory-08.webp','1. Královská':'memory-03.webp','2. Královská':'memory-03.webp','1. Paralipomenon':'memory-08.webp','2. Paralipomenon':'memory-08.webp','Ester':'memory-09.webp','Ezdráš':'book-exodus.webp','Nehemjáš':'book-exodus.webp','Jób':'book-wisdom.webp','Žalmy':'book-wisdom.webp','Přísloví':'book-wisdom.webp','Kazatel':'book-wisdom.webp','Píseň písní':'book-wisdom.webp','Izajáš':'book-wisdom.webp','Jeremjáš':'book-wisdom.webp','Daniel':'memory-02.webp','Jonáš':'memory-07.webp','Matouš':'memory-18.webp','Marek':'memory-12.webp','Lukáš':'memory-13.webp','Jan':'memory-15.webp','Skutky apoštolů':'memory-14.webp','Římanům':'book-apostles.webp','1. Korintským':'book-apostles.webp','2. Korintským':'book-apostles.webp','Galatským':'book-apostles.webp','Efezským':'book-apostles.webp','Filipským':'book-apostles.webp','Koloským':'book-apostles.webp','1. Tesalonickým':'book-apostles.webp','2. Tesalonickým':'book-apostles.webp','Zjevení Janovo':'book-jesus.webp'};
+ if(specialArt[b.name])return specialArt[b.name];
+ if(['Evangelia'].includes(b.group))return 'book-jesus.webp';
+ if(['Dějiny církve','Dopisy'].includes(b.group))return 'book-apostles.webp';
+ if(b.name==='Rút'||b.name==='Ester')return 'book-ruth.webp';
+ if(['Poezie a moudrost','Proroctví'].includes(b.group))return 'book-wisdom.webp';
+ if(b.group==='Pentateuch')return ['Genesis'].includes(b.name)?'book-creation.webp':'book-exodus.webp';
+ return b.testament==='SZ'?'book-ruth.webp':'book-apostles.webp';
+};
+const moreAboutBook=(b)=>{
+ const details={
+ 'Genesis':'Kniha začíná stvořením, vypráví o prvních lidech, potopě a Božím povolání Abrahama. Sleduj rodinné příběhy Izáka, Jákoba a Josefa. Postupně uvidíš, jak se z jedné rodiny rodí dějiny celého národa.',
+ 'Exodus':'Izraelité žijí v Egyptě v otroctví. Bůh povolává Mojžíše, vyvádí je ze země a vede pouští. Na Sinaji přijímají smlouvu i Desatero. Kniha také popisuje stavbu svatyně, kde se měli učit poznávat Boží blízkost.',
+ 'Rút':'Rút ztratí manžela a přesto zůstává po boku své tchyně Noemi. Obě přicházejí do Betléma, kde Rút sbírá klasy na Bóazově poli. Příběh ukazuje věrnost, laskavost a péči o ty, kteří se ocitli v nouzi. Rút se stane prababičkou krále Davida.',
+ '2. Královská':'Dozvíš se o službě proroka Elíši, o uzdravení Naamána i o neviditelném vojsku u Dótanu. Zároveň sleduješ složitý osud Izraele a Judy, rozhodování jejich králů a nakonec ztrátu samostatnosti. Kniha připomíná, jak důležité je naslouchat Božímu slovu.',
+ 'Daniel':'První část sleduje Daniela a jeho přátele v cizí říši, jejich odvahu i důvěru v Boha. Další kapitoly obsahují sny a prorocká vidění o dějinách a naději. Je užitečné rozlišovat mezi příběhy a symbolickým jazykem proroctví.',
+ 'Žalmy':'Žalmy jsou modlitby a písně lidí, kteří zažívali radost, strach, vděčnost, smutek i naději. Některé chválí Boha, jiné otevřeně volají o pomoc. Děti mohou objevovat, že Bohu lze svěřit i obtížné pocity.',
+ 'Matouš':'Matouš představuje Ježíše jako zaslíbeného Mesiáše a často upozorňuje na souvislosti se Starým zákonem. Najdeš zde Kázání na hoře, Ježíšova podobenství a příběh o jeho smrti i vzkříšení. Kniha končí pověřením učedníků.',
+ 'Lukáš':'Lukáš pečlivě vypráví o Ježíšově narození, jeho cestách a setkáních s lidmi. Všímá si těch, které ostatní přehlíželi. Obsahuje slavná podobenství o milosrdném Samařanovi a ztraceném synovi. Na Lukášovo evangelium navazují Skutky.',
+ 'Skutky apoštolů':'Po Ježíšově nanebevstoupení začíná růst první církev. Apoštolové zvěstují evangelium navzdory překážkám a pronásledování. Sleduj Petrovy zkušenosti, obrácení Pavla a jeho cesty až do Říma.',
+ 'Zjevení Janovo':'Jan zapisuje vidění plná symbolů, obrazů zápasu dobra se zlem a zaslíbení. Základem četby je Ježíš Kristus a naděje, nikoli strach ze záhadných postav. Poslední kapitoly směřují k Boží obnově světa a životu bez utrpení.',
+ '1. Samuelova':'Kniha přechází od období soudců ke vzniku království. Poznáš Samuela, Saula i mladého Davida. Sleduj, jak důležité je poslušné srdce a jak Bůh vidí víc než jen vnější dojem.',
+ '2. Samuelova':'David se stává králem, dobývá Jeruzalém a prožívá velká vítězství i těžké pády. Kniha ukazuje slávu království, ale také následky špatných rozhodnutí.',
+ 'Jozue':'Po Mojžíšovi vede lid do zaslíbené země Jozue. Uvidíš přechod Jordánu, pád Jericha i rozdělení země. Kniha připomíná odvahu a věrnost Božím slibům.',
+ '1. Královská':'Sleduje vládu Šalomouna, stavbu chrámu i pozdější rozdělení království. Objevuje se zde také prorok Elijáš a zápas o věrnost Bohu.',
+ '2. Kronik':'Zaměřuje se na krále Judy, chrám a duchovní život národa. Mnohé příběhy ukazují, že návrat k Bohu může přinést novou naději.',
+
+ };
+ if(details[b.name])return details[b.name];if(bookLongText[b.name])return bookLongText[b.name];
+ const intro={'Pentateuch':'Tato část Bible tvoří základ příběhu izraelského národa, jeho zákonů a vztahu s Bohem.','Historické':'Tato kniha zasazuje lidská rozhodnutí do dějin Izraele a jeho sousedů.','Poezie a moudrost':'Tady nejde jen o události: text učí přemýšlet o životě, moudrosti a vztahu k Bohu.','Proroci':'Proroci upozorňovali na nespravedlnost, volali k nápravě a přinášeli také naději.','Evangelia':'Evangelia ukazují Ježíšův život, jeho setkávání s lidmi a poselství Božího království.','Dějiny církve':'Poznáš počátky křesťanských sborů a odvahu lidí, kteří sdíleli Ježíšovo poselství.','Dopisy':'Tento dopis reaguje na skutečné otázky prvních křesťanů a nabízí rady pro život víry.','Proroctví':'Symbolické obrazy této knihy vybízejí k přemýšlení nad věrností, nadějí a Božím zaslíbením.'};
+ return `${b.summary} ${intro[b.group]||'Každá biblická kniha má své místo v celém příběhu Bible.'} Zkus si při čtení všimnout, co text říká o Bohu, jaké otázky řeší jeho postavy či adresáti a co by si z něj mohl člověk odnést dnes. ${b.fact}`;
+};
+const bookBookArt={Pentateuch:'🌄',Historické:'🏺','Poezie a moudrost':'🎼',Proroci:'🔥',Evangelia:'🌿','Dějiny církve':'🕊️',Dopisy:'✉️',Proroctví:'🌅'};
+function renderBookDetail(id){
+ const idx=Number(id),b=bibleBooks[idx];if(!b)return navigate('books');bookTestament=b.testament;
+ const prev=idx>0&&bibleBooks[idx-1].testament===b.testament?idx-1:null,next=idx+1<bibleBooks.length&&bibleBooks[idx+1].testament===b.testament?idx+1:null;
+ const art=bookBookArt[b.group]||'📖';const artType={'Pentateuch':'desert','Historické':'city','Proroci':'stars','Evangelia':'hills','Poezie a moudrost':'stars','Dopisy':'scroll','Dějiny církve':'sea','Proroctví':'stars'}[b.group]||'hills';
+ const pos=idx+1,allOfSame=bibleBooks.filter(x=>x.testament===b.testament),position=allOfSame.indexOf(b)+1;
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="book-list" data-id="${b.testament}">← Seznam knih</button><span class="eyebrow dark">OBJEVUJ BIBLICKOU KNIHOVNU</span></div><article class="book-detail-card new-cover">
+  <div class="illustrated-book illustrated-${artType} art-${b.testament.toLowerCase()}" style="background-image:linear-gradient(0deg,rgba(16,35,30,.86),rgba(16,35,30,.05) 72%),url(assets/${bookArtFile(b)})"><div class="cover-rays"></div><div class="cover-land cover-land-back"></div><div class="cover-land cover-land-front"></div><span class="cover-emblem" aria-hidden="true">${art}</span><strong class="cover-title">${escapeHtml(b.name)}</strong><span class="cover-counter">${position}. z ${allOfSame.length} knih ${b.testament==='SZ'?'Starého':'Nového'} zákona</span><span class="cover-tag">${escapeHtml(b.group)}</span></div>
+  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1><div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div><div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
+}
+
+function setupBookGame(testament,mode='order',level=0){bookTestament=testament;bookMode=mode;bookLevel=Math.max(0,Math.min(bookGroups(testament).length-1,level));resetGame();navigate('book-game');}
+function activeGameGroup(){if(bookMode!=='classify')return bookGroups(bookTestament)[bookLevel];const a=bibleBooks.filter(b=>b.testament===bookTestament),other=bibleBooks.filter(b=>b.testament!==bookTestament);return Array.from({length:5},(_,i)=>i%2===0?a[(bookLevel*5+i)%a.length]:other[(bookLevel*5+i)%other.length]);}
+function modeTarget(){
+ const books=bibleBooks.filter(b=>b.testament===bookTestament),grp=activeGameGroup(),i=bookPicked.length;
+ if(bookMode==='order')return grp[i]?.name;
+ if(bookMode==='next')return grp[i]?.name;
+ if(bookMode==='previous')return grp[grp.length-1-i]?.name;
+ return grp[i]?.testament;
+}
+function optionsForCurrent(){
+ const group=activeGameGroup(),target=modeTarget(),i=bookPicked.length;
+ if(bookMode==='classify')return ['SZ','NZ'];
+ if(bookMode==='order')return seededShuffle(group.map(b=>b.name),bookLevel+(bookTestament==='SZ'?4:13));
+ const all=bibleBooks.filter(b=>b.testament===bookTestament).map(b=>b.name);
+ const outside=seededShuffle(all.filter(n=>n!==target),bookLevel*19+i*29+(bookMode==='previous'?17:5));
+ return seededShuffle([target,...outside.slice(0,3)],bookLevel*37+i*11);
+}
+function markGameComplete(){const key=bookTestament+'-'+bookLevel+'-'+bookMode;state.bookGames[key]=true;if(bookMode==='order')state.bookGames[bookTestament+'-'+bookLevel]=true;grantStars('books:'+key,5);save();}
+function renderBookGame(){
+ const groups=bookGroups(bookTestament),group=activeGameGroup(),names=group.map(b=>b.name),i=bookPicked.length,win=i>=names.length,all=bibleBooks.filter(b=>b.testament===bookTestament);
+ let instruction='';
+ if(bookMode==='order')instruction='Klikej na knihy ve správném pořadí – od první až po poslední.';
+ if(bookMode==='next'){const prev=bookLevel*5+i-1;instruction=prev>=0?'Která kniha následuje po „'+escapeHtml(all[prev].name)+'“?':'Kterou knihou začíná '+(bookTestament==='SZ'?'Starý':'Nový')+' zákon?';}
+ if(bookMode==='previous'){const after=bookLevel*5+group.length-i;instruction=after<all.length?'Která kniha je před „'+escapeHtml(all[after].name)+'“?':'Kterou knihou končí '+(bookTestament==='SZ'?'Starý':'Nový')+' zákon?';}
+ if(bookMode==='classify')instruction='Kam patří kniha „'+escapeHtml(group[i]?.name||'')+'“?';
+ const choices=win?'':optionsForCurrent().filter(n=>bookMode!=='order'||!bookPicked.includes(n)).map(n=>`<button data-book-pick="${escapeHtml(n)}">${n==='SZ'?'Starý zákon':n==='NZ'?'Nový zákon':escapeHtml(n)}</button>`).join('');
+ const modeLabel={order:'Seřaď knihy',next:'Kdo je další?',previous:'Kdo je před?',classify:'Starý, nebo Nový zákon?'};
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="books">← Poznej knihy Bible</button><span class="eyebrow dark">${bookTestament==='SZ'?'STARÝ':'NOVÝ'} ZÁKON · SADA ${bookLevel+1} Z ${groups.length}</span><h1>🎲 Hry s knihami Bible</h1></div><div class="game-mode-grid">${Object.entries(modeLabel).map(([key,label])=>`<button class="mode-card ${bookMode===key?'active':''}" data-game-mode="${key}">${label}</button>`).join('')}</div><section class="paper game-paper"><div class="game-top"><span class="pill">${modeLabel[bookMode]}</span><span class="muted">${i} / ${names.length}</span></div><div class="progress"><span style="width:${Math.round(100*i/names.length)}%"></span></div>${win?'<h2>🎉 Výborně! Sada dokončena.</h2>':`<div class="game-instruction-row"><p class="game-instruction">${instruction}</p><button class="read-chip" data-read-book-question>🔊 Přečíst</button></div>`}<div class="chosen-books">${bookPicked.map((n,j)=>`<span class="chosen-book filled">${escapeHtml(bookMode==='classify'?group[j].name:n)}</span>`).join('')}</div><div class="book-options">${choices}</div><div class="game-feedback" role="status" aria-live="polite">${escapeHtml(bookFeedback||'Vyber správnou odpověď. Můžeš to zkoušet opakovaně.')}</div><div class="game-buttons"><button class="btn alt" data-game-undo ${!i?'disabled':''}>↶ Vrátit krok</button><button class="btn alt" data-game-reset>Začít znovu</button><button class="btn" data-game-next ${!win?'disabled':''}>${bookLevel===groups.length-1?'První sada ↺':'Další sada →'}</button></div></section><div class="detail-box"><h3>Vyber sadu</h3><div class="level-row">${groups.map((g,j)=>`<button data-book-level="${j}" class="level-chip ${bookLevel===j?'active':''}">${Object.keys(state.bookGames||{}).some(key=>key.startsWith(bookTestament+'-'+j+'-')&&state.bookGames[key])?'✓ ':''}${j+1}</button>`).join('')}</div><p class="muted">Každá hra procvičuje knihy jinak. I při chybě můžeš zkoušet dál.</p></div>`;
+}
+function pickBook(name){
+ const target=modeTarget();if(bookPicked.length>=activeGameGroup().length)return;
+ if(name===target){bookPicked.push(name);bookFeedback='✅ Správně! '+(bookPicked.length===activeGameGroup().length?'Celá sada je hotová.':'Pokračuj na další otázku.');if(bookPicked.length===activeGameGroup().length)markGameComplete();}
+ else {bookFeedback='💡 To není správná odpověď. Zkus jinou možnost.';gameMistakes++;}
+ renderBookGame();
+}
+
+// Hry a výzvy: samostatná sada výukových aktivit. Bez online žebříčku.
+const playQuestions=[
+ {kind:'riddle',q:'Byl jsem malý chlapec, ale stal jsem se králem už v osmi letech. Kdo jsem?',a:['Jošijáš','David','Samuel','Šalomoun'],correct:0,why:'Jošijáš se stal králem v osmi letech (2Kr 22,1).'},
+ {kind:'riddle',q:'Při dlouhém Pavlově kázání jsem usnul v okně. Kdo jsem?',a:['Eutychos','Timoteus','Onesimos','Silas'],correct:0,why:'Eutychos usnul, spadl z okna a Pavel ho objal (Sk 20,7–12).'},
+ {kind:'riddle',q:'Ztratil jsem železnou sekeru do vody a prorok Elíša mi pomohl. Kde o tom čteš?',a:['2. Královská','Genesis','Skutky','Matouš'],correct:0,why:'Událost s vypůjčenou sekerou najdeš v 2Kr 6,1–7.'},
+ {kind:'riddle',q:'Se třemi stovkami mužů jsem porazil větší nepřátelské vojsko. Kdo jsem?',a:['Gedeón','Saul','Jozue','Goliáš'],correct:0,why:'Gedeón a tři sta mužů vystupují v knize Soudců 7.'},
+ {kind:'quiz',q:'Kdo v Bibli uviděl nebeské ohnivé koně a vozy okolo Elíši?',a:['Elíšův služebník','Aramejský král','Josef','Pavel'],correct:0,why:'Elíša prosil, aby Hospodin otevřel služebníkovi oči (2Kr 6,17).'},
+ {kind:'quiz',q:'Kdo nalezl knihu Zákona při opravě jeruzalémského chrámu?',a:['Velekněz Chilkijáš','Daniel','Noe','Petr'],correct:0,why:'Chilkijáš našel knihu Zákona a odevzdal ji písaři Šáfanovi (2Kr 22,8).'},
+ {kind:'quiz',q:'Který apoštol ztroskotal na cestě do Říma?',a:['Pavel','Matouš','Jan','Jakub'],correct:0,why:'O Pavlově ztroskotání vyprávějí Skutky 27–28.'},
+ {kind:'quiz',q:'Která biblická kniha obsahuje příběh o čtyřech malomocných u Samaří?',a:['2. Královská','Rút','Zjevení','Marek'],correct:0,why:'Příběh je ve 2Kr 7.'},
+ {kind:'truefalse',q:'Prorok Elíša nechal zajaté Aramejce v Samaří pohostit a propustit.',a:['Pravda','Nepravda'],correct:0,why:'Podle 2Kr 6,22–23 dostali jídlo a pití a poté odešli.'},
+ {kind:'truefalse',q:'Eutychos usnul při Pavlově kázání v synagoze za bílého dne.',a:['Pravda','Nepravda'],correct:1,why:'Sk 20,7–9 popisují noční shromáždění ve vrchní místnosti.'},
+ {kind:'truefalse',q:'Danielova kniha patří do Nového zákona.',a:['Pravda','Nepravda'],correct:1,why:'Daniel je kniha Starého zákona.'},
+ {kind:'truefalse',q:'Rút byla Mojžíšovou sestrou.',a:['Pravda','Nepravda'],correct:1,why:'Mojžíšovou sestrou byla Mirjam (Ex 15,20).'},
+ {kind:'where',q:'Ve které knize najdeš příběh o Eutychovi?',a:['Skutky','Jan','Genesis','Přísloví'],correct:0,why:'Přečti si Skutky 20,7–12.'},
+ {kind:'where',q:'Ve které knize najdeš příběh o Noemově arše?',a:['Genesis','Exodus','Soudců','Lukáš'],correct:0,why:'Příběh Noema je v Genesis 6–9.'},
+ {kind:'where',q:'Ve které knize hledat Gedeóna?',a:['Soudců','Jób','Žalmy','Římanům'],correct:0,why:'Gedeónův příběh je v Soudců 6–8.'},
+ {kind:'where',q:'Ve které knize hledat věznění a vysvobození Petra?',a:['Skutky','Rút','Leviticus','Malachiáš'],correct:0,why:'Příběh najdeš ve Skutcích 12.'}
+];
+const playModes=[['riddle','🔍','Biblické detektivky','Hádej, kdo jsem nebo o jakou událost jde.'],['quiz','🏆','Velký biblický kvíz','Postavy, události a překvapivé souvislosti.'],['truefalse','⚖️','Pravda, nebo omyl?','Rozhodni, zda biblické tvrzení platí.'],['where','🗺️','Najdi v Bibli','Najdi knihu, ve které se příběh odehrává.']];
+let playMode='riddle',playStep=0,playScore=0,playSelected=null;
+// Herní otázky mají trvalé ID a původní příběh. Jinak zůstávají dostupné jen v otevřené Výzvě z celé Bible.
+const linkedPlayQuestions=[
+ ...stories.flatMap(st=>st.questions.map((q,i)=>({...q,kind:'quiz',storyId:st.id,id:st.id+':quiz:'+i}))),
+ {kind:'riddle',storyId:'noe',id:'noe:riddle:1',q:'Stavěl jsem obrovskou archu, i když kolem ještě nepršelo. Kdo jsem?',a:['Noe','Jonáš','Jozue'],correct:0,why:'Noe důvěřoval Božímu pokynu (Gn 6–9).'},
+ {kind:'truefalse',storyId:'noe',id:'noe:tf:1',q:'Duha byla znamením Božího zaslíbení po potopě.',a:['Pravda','Omyl'],correct:0,why:'O duze čteme v Genesis 9,12–17.'},
+ {kind:'where',storyId:'noe',id:'noe:where:1',q:'Ve které knize najdeš příběh o Noemovi?',a:['Genesis','Daniel','Skutky'],correct:0,why:'Noe je v Genesis 6–9.'},
+ {kind:'riddle',storyId:'daniel',id:'daniel:riddle:1',q:'Modlil jsem se navzdory zákazu a přežil noc mezi lvy. Kdo jsem?',a:['Daniel','Josef','Ezdráš'],correct:0,why:'Daniel 6 popisuje Danielovu víru a záchranu.'},
+ {kind:'truefalse',storyId:'daniel',id:'daniel:tf:1',q:'Daniel přestal s modlitbou, aby se vyhnul potrestání.',a:['Pravda','Omyl'],correct:1,why:'Podle Daniela 6 se nadále modlil.'},
+ {kind:'where',storyId:'daniel',id:'daniel:where:1',q:'Ve které knize čteme o Danielovi ve lví jámě?',a:['Daniel','Rút','Lukáš'],correct:0,why:'Jde o šestou kapitolu knihy Daniel.'},
+ {kind:'riddle',storyId:'pavel',id:'pavel:riddle:1',q:'Na cestě do Říma jsem přežil bouři a ztroskotání. Kdo jsem?',a:['Pavel','Jonáš','Petr'],correct:0,why:'Ve Skutcích 27 čteme o Pavlově plavbě.'},
+ {kind:'truefalse',storyId:'pavel',id:'pavel:tf:1',q:'Při Pavlově ztroskotání se zachránili všichni lidé na lodi.',a:['Pravda','Omyl'],correct:0,why:'Skutky 27,44 uvádějí, že se všichni dostali na břeh.'},
+ {kind:'where',storyId:'pavel',id:'pavel:where:1',q:'Kde najdeme Pavlovu plavbu do Říma?',a:['Skutky','Žalmy','Genesis'],correct:0,why:'Plavba a bouře jsou popsány ve Skutcích 27.'},
+ {kind:'riddle',storyId:'elisa',id:'elisa:riddle:1',q:'Prosil jsem Boha, aby můj služebník uviděl ohnivé vozy. Kdo jsem?',a:['Elíša','Elijáš','Samuel'],correct:0,why:'Elíša se modlil v 2Kr 6,17.'},
+ {kind:'truefalse',storyId:'elisa',id:'elisa:tf:1',q:'Elíša doporučil aramejské vojáky pohostit a propustit.',a:['Pravda','Omyl'],correct:0,why:'Ve 2Kr 6,22–23 jim izraelský král připravil hostinu.'},
+ {kind:'where',storyId:'elisa',id:'elisa:where:1',q:'Kde se odehrává příběh o Elíšovi a neviditelném vojsku?',a:['2. Královská','Leviticus','Marek'],correct:0,why:'Příběh je ve 2Kr 6,8–23.'}
+];
+let playScope='unlocked',activePlayQuestions=[];
+function taggedPlaySet(){
+ const unlocked=linkedPlayQuestions.filter(q=>state.completed?.[q.storyId]!==undefined);
+ if(playScope==='all')return [...linkedPlayQuestions,...playQuestions.map((q,i)=>({...q,id:'classic:'+i}))].filter(q=>q.kind===playMode);
+ return unlocked.filter(q=>q.kind===playMode);
+}
+function currentPlaySet(){return activePlayQuestions;}
+function startPlay(mode){
+ playMode=playModes.some(m=>m[0]===mode)?mode:'riddle';
+ activePlayQuestions=taggedPlaySet();
+ if(!activePlayQuestions.length){renderPlayHub();return;}
+ // V režimu nových otázek nejprve zobrazíme ty dosud nezodpovězené.
+ activePlayQuestions.sort((a,b)=>(state.questionHistory[a.id]?1:0)-(state.questionHistory[b.id]?1:0));
+ playStep=0;playScore=0;playSelected=null;navigate('play-quiz',playMode);
+}
+function renderPlayHub(){
+ const unlockedIds=stories.filter(st=>state.completed?.[st.id]!==undefined);
+ const modeCards=playModes.map(([id,emoji,title,desc])=>{
+ const count=playScope==='all'?[...linkedPlayQuestions,...playQuestions].filter(q=>q.kind===id).length:linkedPlayQuestions.filter(q=>q.kind===id&&unlockedIds.some(st=>st.id===q.storyId)).length;
+ return `<button class="play-mode-card illustrated" data-play-mode="${id}" style="--tile-img:url(assets/${id==='riddle'?'tile-detective':id==='quiz'?'tile-quiz':id==='truefalse'?'tile-truefalse':'tile-find'}.webp)" ${count?'':'disabled'}><span class="mode-emoji">${emoji}</span><strong>${title}</strong><small>${desc}</small><b>${count?count+' otázek · Hrát →':'🔒 Zatím zamčeno'}</b></button>`;}).join('');
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="home">← Na úvod</button><span class="eyebrow dark">HRY A VÝZVY</span><h1>🎲 Co si dnes zahraješ?</h1><p>V běžném režimu získáš otázky jen z dobrodružství, která jsi dokončil(a). Pro odvážné je tu i celá Bible.</p></div><div class="play-scope"><button class="mode-card ${playScope==='unlocked'?'active':''}" data-play-scope="unlocked">🔓 Moje odemčené otázky</button><button class="mode-card ${playScope==='all'?'active':''}" data-play-scope="all">🌍 Výzva z celé Bible</button></div><div class="detail-box"><h2>${playScope==='all'?'🌍 Pro biblické nadšence':'📖 Tvoje cesta'}</h2><p>${playScope==='all'?'Otevřená výzva: můžeš narazit i na příběhy, které ještě neznáš. Je to dobrovolný trénink navíc.':'Odemčeno z '+unlockedIds.length+' příběhů. Dokonči příběh a jeho kvíz a objeví se tu další hádanky i kvízy.'}</p><p>⭐ Máš <strong>${starsTotal()} hvězdiček</strong>. Za první správnou odpověď v herní výzvě získáš 2 hvězdičky. Za opakování už znovu nepřibývají.</p>${!unlockedIds.length&&playScope==='unlocked'?'<button class="btn" data-page="library">📚 Vybrat první příběh</button>':''}</div><div class="play-mode-grid illustrated">${modeCards}</div><div class="detail-box"><h2>🧩 Herní dílna</h2><p>Detektiv, pexeso a další hry. Odemčené náměty využívají přečtené příběhy; otevřené hry jsou dostupné všem.</p><div class="extra-game-grid illustrated"><button class="art-button" style="--tile-img:url(assets/tile-detective.webp)" data-extra-game="detective"><span>🔎</span><strong>Detektiv 2.0</strong><small>Více případů a postupné indicie</small></button><button class="art-button" style="--tile-img:url(assets/tile-memory.webp)" data-extra-game="memory"><span>🃏</span><strong>Pexeso 1–4 hráči</strong><small>Větší karty a férovější konec hry</small></button><button class="art-button" style="--tile-img:url(assets/tile-puzzle.webp)" data-extra-game="puzzle"><span>🧩</span><strong>Obrázkové puzzle</strong><small>3×3 až 5×5 dílků a časomíra</small></button><button class="art-button" style="--tile-img:url(assets/tile-maze.webp)" data-extra-game="maze"><span>🐑</span><strong>Bludiště</strong><small>Najdi cestu v náročnější mapě</small></button><button class="art-button" style="--tile-img:url(assets/tile-timeline.webp)" data-extra-game="timeline"><span>🕰️</span><strong>Časová osa</strong><small>Seřaď události podle pořadí</small></button><button class="art-button jericho-hub-card" style="--tile-img:url(assets/tile-challenge.webp)" data-page="jericho"><span>🏰</span><strong>Cesta do Jericha</strong><small>1–6 hráčů, původních 1 203 otázek</small></button></div></div><div class="detail-box"><h2>🏅 Osobní rekordy</h2><div class="record-grid">${playModes.map(([id,emoji,title])=>`<div><span>${emoji} ${title}</span><strong>${state.playBest?.[id]??'Ještě nehráno'}</strong></div>`).join('')}</div><p class="muted">Pokrok je zatím uložený jen na tomto zařízení.</p></div>`;
+}
+
+function renderPlayQuiz(){
+ const qs=currentPlaySet(),q=qs[playStep],mode=playModes.find(m=>m[0]===playMode),finished=playStep>=qs.length;
+ if(finished){const old=state.playBest?.[playMode]??0;state.playBest={...(state.playBest||{}),[playMode]:Math.max(old,playScore)};save();app.innerHTML=`<div class="page-head"><button class="back" data-page="play-hub">← Zpět do her</button></div><section class="paper quiz-finish"><span class="quiz-big">🎉</span><h1>Výprava dokončena!</h1><p>Získal(a) jsi <strong>${playScore} z ${qs.length} bodů</strong>.</p><p>⭐ Celkem nasbíráno ${starsTotal()} hvězdiček. Opakování je zdarma, ale hvězdičky za stejnou otázku získáš jen jednou.</p><p>Každou otázku si můžeš zkusit znovu.</p><div class="game-buttons"><button class="btn" data-play-restart>Hrát znovu</button><button class="btn alt" data-page="play-hub">Vybrat jinou hru</button></div></section>`;return;}
+ const options=seededShuffle(q.a.map((a,i)=>({a,i})),(playStep+1)*51+playMode.length*17);
+ const selected=playSelected!==null,correct=selected&&playSelected===q.correct;
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="play-hub">← Zpět do her</button><span class="eyebrow dark">${mode[1]} ${mode[2].toUpperCase()}</span></div><section class="paper play-paper"><div class="game-top"><span class="pill">Otázka ${playStep+1} z ${qs.length}</span><strong>${playScore} bodů</strong></div><div class="progress"><span style="width:${100*playStep/qs.length}%"></span></div><div class="play-question-art">${mode[1]}</div><h1>${escapeHtml(q.q)}</h1><div class="voice-tools"><button class="read-chip" data-read-question>🔊 Přečíst</button></div><div class="play-answers">${options.map(o=>`<button data-play-answer="${o.i}" ${selected?'disabled':''} class="${selected&&o.i===q.correct?'is-correct':selected&&o.i===playSelected?'is-wrong':''}">${escapeHtml(o.a)}</button>`).join('')}</div>${selected?`<div class="play-explain"><strong>${correct?'✅ Správně!':'💡 Zkus si zapamatovat:'}</strong><p>${escapeHtml(q.why)}</p></div><button class="btn" data-play-next>${playStep===qs.length-1?'Zobrazit výsledky →':'Další otázka →'}</button>`:'<p class="muted">Vyber jednu odpověď. U každé se dozvíš vysvětlení a biblický odkaz.</p>'}</section>`;
+}
+
+function renderTopic(id){const topic=topics.find(t=>t.id===id);if(!topic)return navigate('home');const items=stories.filter(s=>s.topic===id);app.innerHTML=`<div class="page-head"><button class="back" data-page="home">← Všechna témata</button><h1>${topic.emoji} ${escapeHtml(topic.name)}</h1><p class="muted">${escapeHtml(topic.desc)}</p></div>${items.length?items.map(s=>`<article class="story-card"><span class="emoji">${s.emoji}</span><div class="body"><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.ref)} · ${state.completed?.[s.id]?'✅ Dokončeno':'Nový příběh'}</p></div><button class="btn" data-page="${s.id==='elisa'?'elisha':'story'}" data-id="${s.id}">Otevřít</button></article>`).join(''):'<div class="empty-card">Tady brzy přibudou nová dobrodružství. Prozatím zkus jiné téma.</div>'}`}
+function renderStory(id){if(id==='creation'){renderCreation();return;}if(id==='malomocni'){renderMalo();return;}if(id==='sekera'){renderSekera();return;}if(id==='eutychos'){renderEutych();return;}if(id==='ehud'){renderEhud();return;}const s=stories.find(x=>x.id===id);if(!s)return navigate('home');app.innerHTML=`<button class="back" data-page="topic" data-id="${s.topic}">← Zpět k příběhům</button><article class="paper">${s.image?`<img class="story-feature-art" src="${s.image}" alt="Symbolická ilustrace k příběhu" loading="lazy">`:`<div class="story-illustration" aria-hidden="true">${s.emoji}</div>`}<h1 style="text-align:center">${escapeHtml(s.name)}</h1><p class="muted" style="text-align:center">Podle ${escapeHtml(s.ref)} · Zjednodušené vyprávění</p><div class="tools"><button class="btn ghost" id="read-story">🔊 Přečti mi</button><button class="btn ghost" id="stop-reading">⏹ Zastavit čtení</button></div><div class="story-text">${s.text.map(p=>`<p>${escapeHtml(p)}</p>`).join('')}</div>${s.background?`<div class="detail-box readable-block"><div class="readable-head"><h2>🏺 Dobové pozadí</h2>${readerButton()}</div><div class="readable-content">${s.background.map(([t,x])=>`<p><strong>${escapeHtml(t)}</strong> ${escapeHtml(x)}</p>`).join('')}</div></div><div class="detail-box readable-block"><div class="readable-head"><h2>❤️ K zamyšlení</h2>${readerButton()}</div><div class="readable-content"><ol>${s.reflection.map(t=>`<li>${escapeHtml(t)}</li>`).join('')}</ol></div></div><div class="detail-box verse-box readable-block"><div class="readable-head"><h2>📜 Verš k zapamatování</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(s.verse.text)} (${escapeHtml(s.verse.ref)})</p><small>${escapeHtml(s.verse.note||'')}</small></div></div>`:''}<div class="tools"><button class="btn" data-page="quiz" data-id="${s.id}">Vyzkoušet ${s.questions.length} otázek →</button></div></article>`;document.getElementById('read-story').onclick=(e)=>speakCzech(s.name+'. '+s.text.join(' '),e.currentTarget);document.getElementById('stop-reading').onclick=stopSpeech}
+function renderQuiz(id){const s=stories.find(x=>x.id===id);if(!s)return navigate('home');const q=s.questions[currentQuestion];app.innerHTML=`<button class="back" data-page="${id==='elisa'?'elisha':'story'}" data-id="${id}">← Zpět k příběhu</button><section class="paper"><span class="pill">Otázka ${currentQuestion+1} z ${s.questions.length}</span><div class="progress"><span style="width:${100*currentQuestion/s.questions.length}%"></span></div><h1 style="font-size:27px">${escapeHtml(s.name)}</h1><p class="question">${escapeHtml(q.q)}</p><button class="read-chip" type="button" data-read-story-question>🔊 Přečíst</button><div id="answers">${q.a.map((a,i)=>`<button class="answer" data-answer="${i}">${escapeHtml(a)}</button>`).join('')}</div><div id="response"></div></section>`}
+function selectAnswer(i){if(selected!==null)return;selected=i;const s=stories.find(x=>x.id===current.id),q=s.questions[currentQuestion];const right=i===q.correct;if(right)quizCorrect++;document.querySelectorAll('[data-answer]').forEach(el=>{el.disabled=true;if(Number(el.dataset.answer)===i)el.classList.add('selected')});document.getElementById('response').innerHTML=`<div class="feedback ${right?'':'wrong'}">${right?'✅ Správně!':'💡 Tentokrát ne.'} ${escapeHtml(q.why)}</div><button class="btn" id="next-q">${currentQuestion+1<s.questions.length?'Další otázka →':'Zobrazit výsledek →'}</button>`;document.getElementById('next-q').onclick=()=>{if(currentQuestion+1<s.questions.length){currentQuestion++;selected=null;rememberScreen();renderQuiz(current.id)}else{const old=state.completed?.[s.id]??0;state.completed[s.id]=Math.max(old,quizCorrect);grantStars('story:'+s.id,20+2*state.completed[s.id]);save();navigate('finish',s.id)}}}
+
+function storyUnlockedGames(id){
+ const unlocked=state.completed?.[id]!==undefined;
+ const desc=id==='creation'?'Stvoření nebe a země':id==='malomocni'?'Čtyři muži a prázdný tábor':id==='eutychos'?'Eutychův příběh':id==='ehud'?'Ehúd – levoruký zachránce':'Plovoucí sekera';
+ return `<section class="detail-box story-unlocks"><h2>${unlocked?'🔓 Odemčené hry':'🔒 Hry k dobrodružství'}</h2><p>${unlocked?'Výborně! Můžeš si procvičit '+desc+' i jinak.':'Dokonči příběhový kvíz a tyto hry se odemknou.'}</p><div class="story-game-links"><button ${unlocked?'':'disabled'} data-story-game="detective" data-story-id="${id}">🔎 Detektivka</button><button ${unlocked?'':'disabled'} data-story-game="timeline" data-story-id="${id}">🕰️ Časová osa</button><button ${unlocked?'':'disabled'} data-story-game="puzzle" data-story-id="${id}">🧩 Puzzle</button></div></section>`;
+}
+function openStoryGame(id,mode){
+ if(!['creation','malomocni','sekera','eutychos','ehud'].includes(id)||state.completed?.[id]===undefined)return;
+ playScope='unlocked';
+ if(mode==='detective'){
+   const available=detectiveAvailable();
+   const index=available.findIndex(c=>c.story===id);
+   if(index<0)return;
+   detectiveIndex=index;detectiveHints=1;detectiveGuess=null;navigate('detective');
+ }else if(mode==='timeline'){
+   const found=timelineSets.find(s=>s.story===id);if(!found)return;
+   timelineSet=found;timelinePicked=[];navigate('timeline');
+ }else if(mode==='puzzle'){
+   puzzleStoryMode=id;setupPuzzle(3);navigate('puzzle');
+ }
+}
+
+function renderFinish(id){const s=stories.find(x=>x.id===id);app.innerHTML=`<section class="paper" style="text-align:center"><div class="story-illustration">🎉</div><h1>Dobrodružství dokončeno!</h1><p class="muted">${escapeHtml(s.name)}</p><h2>Správných odpovědí: ${state.completed[id]} / ${s.questions.length}</h2><p class="star-reward">⭐ Za toto dobrodružství až ${20+2*s.questions.length} hvězdiček. Celkem máš ${starsTotal()}.</p><p>🔓 Odemkly se nové otázky v sekci Hry a výzvy!</p>${['creation','malomocni','sekera','eutychos','ehud'].includes(id)?storyUnlockedGames(id):''}<p>Úkol si můžeš kdykoliv zopakovat. ${s.verse?'📜 Verš z příběhu je nyní v tvé Pokladnici!':''}</p><div class="tools"><button class="btn" data-page="topic" data-id="${s.topic}">Další dobrodružství</button><button class="btn alt" data-page="verses">Pokladnice veršů</button></div></section>`}
+function renderProfile(){const name=escapeHtml(state.name||'Dobrodruh');app.innerHTML=`<button class="back" data-page="home">← Na hlavní stránku</button><section class="paper"><h1>👤 Můj profil</h1><p class="star-reward">⭐ ${starsTotal()} hvězdiček</p><p class="muted">Hvězdičky jsou jen pro zábavu v biblické aplikaci, nejsou propojené s Home Assistantem.</p><p class="muted">V této první verzi jde jen o přezdívku na tomto zařízení – nikoli o online účet.</p><label class="field">Moje přezdívka<input id="name-input" value="${name}" maxlength="30" autocomplete="nickname" placeholder="Např. Ester"></label><button class="btn" id="save-name">Uložit přezdívku</button><div class="profile-stats"><div class="stat">Splněné příběhy<strong>${completedCount()}</strong></div><div class="stat">Správné odpovědi (nejlepší výsledky)<strong>${Object.values(state.completed||{}).reduce((a,b)=>a+b,0)}</strong></div></div><button class="btn alt" data-page="verses">📜 Moje pokladnice veršů</button><h2>Moje dokončená dobrodružství</h2>${stories.filter(s=>state.completed?.[s.id]!==undefined).map(s=>`<p>✅ ${s.emoji} ${escapeHtml(s.name)} (${state.completed[s.id]}/${s.questions.length})</p>`).join('')||'<p class="muted">Zatím žádné. Vydej se na první dobrodružství!</p>'}<p class="notice"><strong>Pozor:</strong> Údaje zůstávají jen v tomto prohlížeči. Vymazáním jeho dat o ně můžeš přijít. Synchronizaci účtů teprve připravujeme.</p></section>`;document.getElementById('save-name').onclick=()=>{state.name=document.getElementById('name-input').value.trim().slice(0,30);save();render()}}
+app.addEventListener('click',e=>{
+  const read=e.target.closest('[data-read-block]');if(read){const parent=read.closest('.readable-block,.lesson-card,.detail-box,.book-detail-body');const body=parent?.querySelector('.readable-content');const heading=parent?.querySelector('h2,h3');speakCzech((heading?.textContent||'')+'. '+(body?.innerText||body?.textContent||''),read);return;}
+  const comicZoom=e.target.closest('[data-comic-zoom]');if(comicZoom){openComicZoom(comicZoom.dataset.comicZoom);return;}
+  const comicButton=e.target.closest('[data-comic-chapter]');if(comicButton){const to=Number(comicButton.dataset.comicChapter);if(to>=0&&to<4&&to!==elishaChapter){stopSpeech();elishaChapter=to;rememberScreen();renderComic();window.scrollTo(0,0);}return;}
+  const sg=e.target.closest('[data-story-game]');if(sg){openStoryGame(sg.dataset.storyId,sg.dataset.storyGame);return;}
+  const jclick=e.target.closest('[data-j-players],[data-j-mode],[data-j-mute],[data-j-name],[data-j-person],[data-j-choose-person],[data-j-close-picker],[data-j-start],[data-j-resume],[data-j-history],[data-j-reset],[data-j-level],[data-j-answer],[data-j-read],[data-j-next]');if(jclick){jHandleClick(jclick);return;}
+  const game=e.target.closest('[data-extra-game]');if(game){beginExtraGame(game.dataset.extraGame);return;}
+  if(e.target.closest('[data-det-hint]')){detectiveHints=Math.min(3,detectiveHints+1);renderDetective();return;}
+  if(e.target.closest('[data-det-next]')){detectiveIndex=(detectiveIndex+1)%detectiveCases.length;detectiveHints=1;detectiveGuess=null;renderDetective();return;}
+  const dg=e.target.closest('[data-det-guess]');if(dg){detectiveGuess=Number(dg.dataset.detGuess);const c=detectiveCases[detectiveIndex];if(detectiveGuess===c.correct)grantStars('detective:'+c.id,8);renderDetective();return;}
+  const mc=e.target.closest('[data-memory-card]');if(mc){flipMemory(Number(mc.dataset.memoryCard));return;}
+  if(e.target.closest('[data-memory-restart]')){memoryConfigured=false;setupMemory(memoryPlayers,memorySize);renderMemory();return;}
+  if(e.target.closest('[data-memory-config]')){memoryConfigured=false;renderMemory();return;}
+  if(e.target.closest('[data-memory-start]')){document.querySelectorAll('[data-memory-name]').forEach(input=>{const i=Number(input.dataset.memoryName);memoryNames[i]=input.value.trim().slice(0,24)||`Hráč ${i+1}`;});memoryConfigured=true;setupMemory(memoryPlayers,memorySize);renderMemory();return;}
+  const ms=e.target.closest('[data-memory-size]');if(ms){document.querySelectorAll('[data-memory-name]').forEach(input=>{const i=Number(input.dataset.memoryName);memoryNames[i]=input.value.trim().slice(0,24)||`Hráč ${i+1}`;});memoryConfigured=false;setupMemory(memoryPlayers,ms.dataset.memorySize);renderMemory();return;}
+  const mp=e.target.closest('[data-memory-player]');if(mp){document.querySelectorAll('[data-memory-name]').forEach(input=>{memoryNames[Number(input.dataset.memoryName)]=input.value.trim().slice(0,24)||`Hráč ${Number(input.dataset.memoryName)+1}`;});memoryConfigured=false;setupMemory(Number(mp.dataset.memoryPlayer),memorySize);renderMemory();return;}
+  const mt=e.target.closest('[data-memory-theme]');if(mt){setupMemory(memoryPlayers,memorySize);renderMemory();return;}
+  const pz=e.target.closest('[data-puzzle-size]');if(pz){setupPuzzle(Number(pz.dataset.puzzleSize));renderPuzzle();return;}
+  const pu=e.target.closest('[data-puzzle-piece]');if(pu){selectPuzzlePiece(Number(pu.dataset.puzzlePiece));return;}
+  if(e.target.closest('[data-puzzle-reset]')){setupPuzzle();renderPuzzle();return;}
+  const mz=e.target.closest('[data-maze-direction]');if(mz){moveMaze(mz.dataset.mazeDirection);return;}
+  if(e.target.closest('[data-maze-new]')){resetMaze();renderMaze();return;}
+  const tl=e.target.closest('[data-timeline-item]');if(tl){pickTimeline(Number(tl.dataset.timelineItem));return;}
+  if(e.target.closest('[data-timeline-reset]')){setupTimeline();renderTimeline();return;}
+
+  if(e.target.closest('#exit-home')){showExitDialog();return;}
+  if(e.target.closest('[data-stop-read]')){stopSpeech();return;}
+  if(e.target.closest('[data-read-area]')){const clone=app.cloneNode(true);clone.querySelectorAll('button,nav,.voice-tools,footer').forEach(n=>n.remove());speakCzech(clone.innerText||clone.textContent);return;}
+  const scope=e.target.closest('[data-play-scope]');if(scope){playScope=scope.dataset.playScope;renderPlayHub();return;}
+  const pm=e.target.closest('[data-play-mode]');if(pm){startPlay(pm.dataset.playMode);return;}
+  if(e.target.closest('[data-read-question]')){const q=currentPlaySet()[playStep];if(q)speakCzech(q.q+'. '+q.a.map((a,i)=>(i+1)+'. '+a).join('. '),e.target.closest('[data-read-question]'));return;}
+  const pa=e.target.closest('[data-play-answer]');if(pa&&playSelected===null){playSelected=Number(pa.dataset.playAnswer);const q=currentPlaySet()[playStep];const correct=playSelected===q.correct;if(correct){playScore++;grantStars('question:'+q.id,2);}state.questionHistory[q.id]={correct,at:Date.now()};save();renderPlayQuiz();return;}
+  if(e.target.closest('[data-play-next]')){playStep++;playSelected=null;renderPlayQuiz();return;}
+  if(e.target.closest('[data-play-restart]')){startPlay(playMode);return;}
+  const filter=e.target.closest('[data-filter]');if(filter){libraryFilter=filter.dataset.filter;renderLibrary();return;}
+  const btest=e.target.closest('[data-book-testament]');if(btest){setupBookGame(btest.dataset.bookTestament);return;}
+  if(e.target.closest('[data-read-book-question]')){const instr=app.querySelector('.game-instruction')?.textContent||'';const answers=[...app.querySelectorAll('.book-options button')].map(x=>x.textContent).join(', ');speakCzech(instr+'. Možnosti: '+answers,e.target.closest('[data-read-book-question]'));return;}
+  const bp=e.target.closest('[data-book-pick]');if(bp){pickBook(bp.dataset.bookPick);return;}
+  const bm=e.target.closest('[data-game-mode]');if(bm){bookMode=bm.dataset.gameMode;resetGame();renderBookGame();return;}
+  const bl=e.target.closest('[data-book-level]');if(bl){bookLevel=Number(bl.dataset.bookLevel);resetGame();renderBookGame();return;}
+  if(e.target.closest('[data-game-undo]')){bookPicked.pop();bookFeedback='Poslední krok vrácen.';renderBookGame();return;}
+  if(e.target.closest('[data-game-reset]')){resetGame();renderBookGame();return;}
+  if(e.target.closest('[data-game-next]')){bookLevel=(bookLevel+1)%bookGroups(bookTestament).length;resetGame();renderBookGame();return;}
+  if(e.target.closest('[data-read-story-question]')){const st=stories.find(x=>x.id===current.id),q=st?.questions[currentQuestion];if(q)speakCzech(q.q+'. '+q.a.map((a,i)=>(i+1)+'. '+a).join('. '),e.target.closest('[data-read-story-question]'));return;}
+  const answer=e.target.closest('[data-answer]');
+  if(answer){selectAnswer(Number(answer.dataset.answer));return}
+  const nav=e.target.closest('[data-page]');
+  if(!nav||nav.disabled)return;
+  // Šipky „Zpět“ se chovají stejně jako systémové tlačítko Androidu.
+  if(nav.classList.contains('back')){goBack();return}
+  const p=nav.dataset.page;
+  if(p==='elisha'||p==='comic')elishaChapter=0;if(p==='story'&&nav.dataset.id==='creation')creationChapter=0;if(p==='story'&&nav.dataset.id==='malomocni')maloChapter=0;if(p==='story'&&nav.dataset.id==='sekera')sekeraChapter=0;if(p==='story'&&nav.dataset.id==='ehud')ehudChapter=0;
+  currentQuestion=0;quizCorrect=0;
+  navigate(p,nav.dataset.id);
+});
+document.getElementById('home-btn').onclick=()=>{if(current.page!=='home')navigate('home')};
+document.getElementById('global-back').onclick=goBack;
+document.getElementById('profile-btn').onclick=()=>{if(current.page!=='profile')navigate('profile')};
+const initialRoute=routeFromHash();
+const homeRoute={app:APP_ROUTE,page:'home',id:null,chapter:0,question:0,correct:0,depth:0};
+history.replaceState(homeRoute,'',routeUrl(homeRoute));
+if(initialRoute&&initialRoute.page!=='home'){
+  history.pushState({...initialRoute,depth:1},'',routeUrl(initialRoute));
+  restoreScreen({...initialRoute,depth:1});
+}else restoreScreen(homeRoute);
+window.addEventListener('popstate',event=>{
+  const route=event.state?.app===APP_ROUTE?event.state:routeFromHash();
+  if(route)restoreScreen({...route,depth:event.state?.app===APP_ROUTE?event.state.depth:0});
+});
+// Hashchange je záloha pro prohlížeče, které vyvolají změnu fragmentu
+// bez spolehlivého state objektu.
+window.addEventListener('hashchange',()=>{
+  if(history.state?.app!==APP_ROUTE){const route=routeFromHash();if(route)restoreScreen(route);}
+});
+
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
