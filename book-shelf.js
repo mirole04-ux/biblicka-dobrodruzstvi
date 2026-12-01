@@ -87,7 +87,7 @@ function renderBookShelf(){
   const name=shelfOptions[j],taken=Object.values(shelfPlaced).includes(name);
   if(taken)continue;
   const marked=shelfErrors.has(shelfSelected+'|'+name);
-  sections.push('<button type="button" data-shelf-choice="'+j+'" class="lost-offer '+(marked?'lost-offer-wrong':'')+'" '+(done?'disabled':'')+'>'+escapeHtml(name)+(marked?' ✕':'')+'</button>');
+  sections.push('<button type="button" data-shelf-choice="'+j+'" class="lost-offer '+(marked?'lost-offer-wrong':'')+'" draggable="true" '+(done?'disabled':'')+'>'+escapeHtml(name)+(marked?' ✕':'')+'</button>');
  }
  sections.push('</div><p class="lost-feedback" role="status" aria-live="polite">'+escapeHtml(shelfMessage)+'</p>');
  sections.push('<div class="game-buttons"><button class="btn alt" type="button" data-shelf-new>Jiná police ↻</button><button class="btn" type="button" data-shelf-next '+(!done?'disabled':'')+'>Další police →</button></div>');
@@ -95,3 +95,27 @@ function renderBookShelf(){
  sections.push('</section>');
  app.innerHTML=sections.join('');
 }
+
+/* Přetahování myší/trackpadem, zatímco dotykové ovládání zůstává na dvě klepnutí. */
+document.addEventListener('DOMContentLoaded',()=>{
+ const surface=document.getElementById('app');
+ if(!surface)return;
+ surface.addEventListener('dragstart',e=>{
+  const book=e.target.closest('[data-shelf-choice]');
+  if(!book||current.page!=='book-shelf')return;
+  e.dataTransfer.effectAllowed='move';
+  e.dataTransfer.setData('text/plain',book.dataset.shelfChoice);
+ });
+ surface.addEventListener('dragover',e=>{
+  if(current.page==='book-shelf'&&e.target.closest('[data-shelf-slot]'))e.preventDefault();
+ });
+ surface.addEventListener('drop',e=>{
+  const slot=e.target.closest('[data-shelf-slot]');
+  if(current.page!=='book-shelf'||!slot)return;
+  e.preventDefault();
+  const idx=Number(e.dataTransfer.getData('text/plain'));
+  if(!Number.isInteger(idx)||idx<0||idx>=shelfOptions.length)return;
+  selectBookShelfSlot(Number(slot.dataset.shelfSlot));
+  pickBookShelfChoice(idx);
+ });
+});
