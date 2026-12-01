@@ -50,6 +50,7 @@ function speakCzech(text){
 }
 let demoView='home',demoTestament='SZ';
 function demoHome(){
+ if(demoView==='jericho'&&typeof jClearTimers==='function'){jClearTimers();if(typeof jEndVictoryTimers==='function')jEndVictoryTimers();if(typeof jerichoGame!=='undefined')jerichoGame=null;}
  demoView='home';
  app.innerHTML='<section class="demo-home"><h1>🌟 Vyber si dobrodružství</h1><p>Dnes můžeš vyzkoušet tyto dvě části naší aplikace.</p><div class="demo-grid"><button class="demo-card" data-demo="jericho">🏰 <b>Cesta do Jericha</b><small>Odpovídej a dojdi k hradbám</small></button><button class="demo-card" data-demo="books">📚 <b>Knihy Bible</b><small>Objev knihy Starého a Nového zákona</small></button></div></section>';
 }
