@@ -961,6 +961,186 @@
       "reference": "Jozue 3,15–16",
       "category": "Bible",
       "book": "Jozue"
+    },
+    {
+      "id": "dec2026-013",
+      "level": 2,
+      "question": "Jak se jmenoval otec Jana Křtitele?",
+      "options": [
+        "Zachariáš",
+        "Josef",
+        "Jairus",
+        "Simeon"
+      ],
+      "correct": 0,
+      "reference": "Lukáš 1,13",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "dec2026-014",
+      "level": 2,
+      "question": "Kdo byl Ježíšovým příbuzným a připravoval lid na jeho příchod?",
+      "options": [
+        "Jan Křtitel",
+        "Pavel",
+        "Barnabáš",
+        "Matouš"
+      ],
+      "correct": 0,
+      "reference": "Lukáš 1,36; 3,3",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "dec2026-015",
+      "level": 2,
+      "question": "Kdo sloužil v chrámu, když Bůh v noci zavolal Samuela?",
+      "options": [
+        "Élí",
+        "Samuelův otec",
+        "Elíša",
+        "Nátan"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 3,1–10",
+      "category": "Bible",
+      "book": ". Samuelova"
+    },
+    {
+      "id": "dec2026-016",
+      "level": 2,
+      "question": "Jak se jmenoval muž, kterého Ježíš uzdravil ze slepoty u Jericha?",
+      "options": [
+        "Bartimeus",
+        "Lazar",
+        "Zacheus",
+        "Jairus"
+      ],
+      "correct": 0,
+      "reference": "Marek 10,46–52",
+      "category": "Bible",
+      "book": "Marek"
+    },
+    {
+      "id": "dec2026-017",
+      "level": 2,
+      "question": "Kdo byl v Babylonu se třemi přáteli v ohnivé peci?",
+      "options": [
+        "Daniel v peci nebyl",
+        "Mojžíš",
+        "Ester",
+        "Ezdráš"
+      ],
+      "correct": 0,
+      "reference": "Daniel 3",
+      "category": "Bible",
+      "book": "Daniel"
+    },
+    {
+      "id": "dec2026-018",
+      "level": 2,
+      "question": "Čím se vyznačoval Josefův oděv darovaný otcem?",
+      "options": [
+        "Byl pestře zdobený",
+        "Byl celý černý",
+        "Byl ze zlata",
+        "Byl z kůže lva"
+      ],
+      "correct": 0,
+      "reference": "Genesis 37,3",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "dec2026-019",
+      "level": 2,
+      "question": "Kdo zachránil izraelské zvědy v Jerichu?",
+      "options": [
+        "Rachab",
+        "Debora",
+        "Anna",
+        "Rút"
+      ],
+      "correct": 0,
+      "reference": "Jozue 2,4–6",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "dec2026-020",
+      "level": 2,
+      "question": "Který prorok se postavil proti prorokům Baala?",
+      "options": [
+        "Eliáš",
+        "Jonáš",
+        "Ozeáš",
+        "Amos"
+      ],
+      "correct": 0,
+      "reference": "1. Královská 18",
+      "category": "Bible",
+      "book": ". Královská"
+    },
+    {
+      "id": "dec2026-021",
+      "level": 2,
+      "question": "Kdo nastoupil jako král Izraele po Saulovi?",
+      "options": [
+        "David",
+        "Šalomoun",
+        "Jozue",
+        "Samuel"
+      ],
+      "correct": 0,
+      "reference": "2. Samuelova 5,3–4",
+      "category": "Bible",
+      "book": ". Samuelova"
+    },
+    {
+      "id": "dec2026-022",
+      "level": 2,
+      "question": "Kdo se rozhodl opustit Moáb a zůstal s Noemi?",
+      "options": [
+        "Rút",
+        "Orpa",
+        "Ester",
+        "Marta"
+      ],
+      "correct": 0,
+      "reference": "Rút 1,16–17",
+      "category": "Bible",
+      "book": "Rút"
+    },
+    {
+      "id": "dec2026-023",
+      "level": 2,
+      "question": "Kdo se narodil ve stáří Sáře?",
+      "options": [
+        "Izák",
+        "Josef",
+        "Benjamin",
+        "Samuel"
+      ],
+      "correct": 0,
+      "reference": "Genesis 21,1–3",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "dec2026-024",
+      "level": 2,
+      "question": "Které město navštívil Ježíš a setkal se v něm se Zacheem?",
+      "options": [
+        "Jericho",
+        "Nazaret",
+        "Betsaida",
+        "Kána"
+      ],
+      "correct": 0,
+      "reference": "Lukáš 19,1–5",
+      "category": "Bible",
+      "book": "Lukáš"
     }
   ]
 }

@@ -931,6 +931,186 @@
       "reference": "Daniel 6,17",
       "category": "Bible",
       "book": "Daniel"
+    },
+    {
+      "id": "dec2026-001",
+      "level": 1,
+      "question": "Komu Bůh slíbil, že jeho potomků bude jako hvězd?",
+      "options": [
+        "Abrahamovi",
+        "Davidovi",
+        "Mojžíšovi",
+        "Jonášovi"
+      ],
+      "correct": 0,
+      "reference": "Genesis 15,5",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "dec2026-002",
+      "level": 1,
+      "question": "Kdo přišel za Ježíšem v noci?",
+      "options": [
+        "Nikodém",
+        "Pilát",
+        "Tomáš",
+        "Herodes"
+      ],
+      "correct": 0,
+      "reference": "Jan 3,1–2",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "dec2026-003",
+      "level": 1,
+      "question": "Jak se jmenoval Ježíšův přítel, který měl sestry Martu a Marii?",
+      "options": [
+        "Lazar",
+        "Zacheus",
+        "Petr",
+        "Bartimeus"
+      ],
+      "correct": 0,
+      "reference": "Jan 11,1",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "dec2026-004",
+      "level": 1,
+      "question": "Kdo dostal od Boha desky s Desaterem?",
+      "options": [
+        "Mojžíš",
+        "Josef",
+        "Noe",
+        "Jozue"
+      ],
+      "correct": 0,
+      "reference": "Exodus 31,18",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "dec2026-005",
+      "level": 1,
+      "question": "Ve kterém městě žil Zacheus?",
+      "options": [
+        "Jericho",
+        "Betlém",
+        "Nazaret",
+        "Damašek"
+      ],
+      "correct": 0,
+      "reference": "Lukáš 19,1–2",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "dec2026-006",
+      "level": 1,
+      "question": "Jak se jmenoval syn Sáry a Abrahama?",
+      "options": [
+        "Izák",
+        "Izmael",
+        "Josef",
+        "Samuel"
+      ],
+      "correct": 0,
+      "reference": "Genesis 21,3",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "dec2026-007",
+      "level": 1,
+      "question": "Kdo vyrůstal u faraonova dvora?",
+      "options": [
+        "Mojžíš",
+        "David",
+        "Samuel",
+        "Jozue"
+      ],
+      "correct": 0,
+      "reference": "Exodus 2,10",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "dec2026-008",
+      "level": 1,
+      "question": "Která žena se starala o Ježíše a jeho učedníky v Betanii?",
+      "options": [
+        "Marta",
+        "Ester",
+        "Debora",
+        "Mirjam"
+      ],
+      "correct": 0,
+      "reference": "Lukáš 10,38–40",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "dec2026-009",
+      "level": 1,
+      "question": "Kdo dostal od Boha úkol postavit archu?",
+      "options": [
+        "Noe",
+        "Lót",
+        "Abraham",
+        "Jozue"
+      ],
+      "correct": 0,
+      "reference": "Genesis 6,13–14",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "dec2026-010",
+      "level": 1,
+      "question": "Co spadlo ze stolu boháče chudému Lazarovi v podobenství?",
+      "options": [
+        "Drobty",
+        "Zlaté mince",
+        "Ryby",
+        "Jablka"
+      ],
+      "correct": 0,
+      "reference": "Lukáš 16,21",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "dec2026-011",
+      "level": 1,
+      "question": "Který král byl známý svou moudrostí?",
+      "options": [
+        "Šalomoun",
+        "Saul",
+        "Herodes",
+        "Achab"
+      ],
+      "correct": 0,
+      "reference": "1. Královská 3,12",
+      "category": "Bible",
+      "book": ". Královská"
+    },
+    {
+      "id": "dec2026-012",
+      "level": 1,
+      "question": "Kdo šel za Ježíšem po vodě a začal se topit?",
+      "options": [
+        "Petr",
+        "Tomáš",
+        "Jakub",
+        "Filip"
+      ],
+      "correct": 0,
+      "reference": "Matouš 14,29–30",
+      "category": "Bible",
+      "book": "Matouš"
     }
   ]
 }

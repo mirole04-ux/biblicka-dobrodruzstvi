@@ -1,0 +1,981 @@
+{
+  "version": 1,
+  "difficulty": 3,
+  "questions": [
+    {
+      "id": "kid-52",
+      "level": 3,
+      "question": "Jak se jmenoval Abrahamův syn, kterého měl se Sárou?",
+      "options": [
+        "Josef",
+        "Izák",
+        "Izmael",
+        "Jákob"
+      ],
+      "correct": 1,
+      "reference": "Genesis 21,3",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-53",
+      "level": 3,
+      "question": "Jaké nové jméno dostal Jákob?",
+      "options": [
+        "Izrael",
+        "Edom",
+        "Samuel",
+        "Judah"
+      ],
+      "correct": 0,
+      "reference": "Genesis 32,29",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-54",
+      "level": 3,
+      "question": "Kolik let trvala hojnost v Egyptě před hladomorem?",
+      "options": [
+        "Tři",
+        "Dvanáct",
+        "Deset",
+        "Sedm"
+      ],
+      "correct": 3,
+      "reference": "Genesis 41,29–30",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-55",
+      "level": 3,
+      "question": "Jak se jmenovala Mojžíšova sestra?",
+      "options": [
+        "Ester",
+        "Debora",
+        "Mirjam",
+        "Rút"
+      ],
+      "correct": 2,
+      "reference": "Exodus 15,20",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "kid-56",
+      "level": 3,
+      "question": "Kdo byl veleknězem a Mojžíšovým bratrem?",
+      "options": [
+        "Lévi",
+        "Áron",
+        "Jozue",
+        "Káleb"
+      ],
+      "correct": 1,
+      "reference": "Exodus 4,14",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "kid-57",
+      "level": 3,
+      "question": "Kolikrát obešli Izraelité Jericho sedmý den?",
+      "options": [
+        "Sedmkrát",
+        "Jednou",
+        "Dvakrát",
+        "Dvanáctkrát"
+      ],
+      "correct": 0,
+      "reference": "Jozue 6,15",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "kid-58",
+      "level": 3,
+      "question": "Jaké znamení nechala Rachab v okně?",
+      "options": [
+        "Bílou látku",
+        "Hořící lampu",
+        "Zelenou ratolest",
+        "Červenou šňůru"
+      ],
+      "correct": 3,
+      "reference": "Jozue 2,18",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "kid-59",
+      "level": 3,
+      "question": "Jak se jmenovala soudkyně, která vedla Izrael?",
+      "options": [
+        "Mirjam",
+        "Rút",
+        "Debora",
+        "Ester"
+      ],
+      "correct": 2,
+      "reference": "Soudců 4,4",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "kid-60",
+      "level": 3,
+      "question": "Která žena nasbírala klasy na Bóazově poli?",
+      "options": [
+        "Marta",
+        "Rút",
+        "Abigail",
+        "Anna"
+      ],
+      "correct": 1,
+      "reference": "Rút 2,2–3",
+      "category": "Bible",
+      "book": "Rút"
+    },
+    {
+      "id": "kid-61",
+      "level": 3,
+      "question": "Kdo byl nejlepším přítelem Davida, syn krále Saula?",
+      "options": [
+        "Jónatan",
+        "Abšalóm",
+        "Eliáš",
+        "Šalomoun"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 18,1",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "kid-62",
+      "level": 3,
+      "question": "Jak se jmenoval chlapec, který slyšel Boha volat v noci?",
+      "options": [
+        "David",
+        "Daniel",
+        "Josef",
+        "Samuel"
+      ],
+      "correct": 3,
+      "reference": "1. Samuelova 3,4",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "kid-63",
+      "level": 3,
+      "question": "Který král našel při opravě chrámu knihu Zákona?",
+      "options": [
+        "Herodes",
+        "Saul",
+        "Jóšijáš",
+        "Achab"
+      ],
+      "correct": 2,
+      "reference": "2. Královská 22,8–11",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "kid-64",
+      "level": 3,
+      "question": "Který prorok dostal od Boha úkol jít do Ninive?",
+      "options": [
+        "Ámos",
+        "Jonáš",
+        "Ozeáš",
+        "Elíša"
+      ],
+      "correct": 1,
+      "reference": "Jonáš 1,2",
+      "category": "Bible",
+      "book": "Jonáš"
+    },
+    {
+      "id": "kid-65",
+      "level": 3,
+      "question": "Kterého muže Ježíš uzdravil od slepoty u Jericha?",
+      "options": [
+        "Bartimea",
+        "Lazara",
+        "Jaira",
+        "Zachea"
+      ],
+      "correct": 0,
+      "reference": "Marek 10,46–52",
+      "category": "Bible",
+      "book": "Marek"
+    },
+    {
+      "id": "kid-66",
+      "level": 3,
+      "question": "Kdo Ježíši pomohl nést kříž?",
+      "options": [
+        "Nikodém",
+        "Josef z Arimatie",
+        "Tomáš",
+        "Šimon z Kyrény"
+      ],
+      "correct": 3,
+      "reference": "Marek 15,21",
+      "category": "Bible",
+      "book": "Marek"
+    },
+    {
+      "id": "kid-67",
+      "level": 3,
+      "question": "Jak se jmenoval celník, kterého Ježíš povolal mezi učedníky?",
+      "options": [
+        "Jan",
+        "Jakub",
+        "Matouš",
+        "Petr"
+      ],
+      "correct": 2,
+      "reference": "Matouš 9,9",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "kid-68",
+      "level": 3,
+      "question": "Který apoštol byl známý jako učedník, kterého Ježíš miloval?",
+      "options": [
+        "Ondřej",
+        "Jan",
+        "Pavel",
+        "Jidáš"
+      ],
+      "correct": 1,
+      "reference": "Jan 13,23",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "kid-69",
+      "level": 3,
+      "question": "Kdo napsal mnoho dopisů křesťanským sborům?",
+      "options": [
+        "Pavel",
+        "Zacheus",
+        "Pilát",
+        "Herodes"
+      ],
+      "correct": 0,
+      "reference": "Římanům 1,1",
+      "category": "Bible",
+      "book": "Římanům"
+    },
+    {
+      "id": "kid-70",
+      "level": 3,
+      "question": "Na kterém ostrově Pavel ztroskotal?",
+      "options": [
+        "Kypr",
+        "Kréta",
+        "Sicílie",
+        "Malta"
+      ],
+      "correct": 3,
+      "reference": "Skutky 28,1",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-71",
+      "level": 3,
+      "question": "Kdo přijal ve svém domě apoštola Petra po vidění o čistých a nečistých zvířatech?",
+      "options": [
+        "Apollos",
+        "Felix",
+        "Kornélius",
+        "Gamaliel"
+      ],
+      "correct": 2,
+      "reference": "Skutky 10,24–25",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-72",
+      "level": 3,
+      "question": "Kolik knih má Bible v protestantském kánonu?",
+      "options": [
+        "Sedmdesát tři",
+        "Šedesát šest",
+        "Sedmdesát",
+        "Padesát"
+      ],
+      "correct": 1,
+      "reference": "Bible – obsah",
+      "category": "Bible",
+      "book": "Bible – obsah"
+    },
+    {
+      "id": "kid-73",
+      "level": 3,
+      "question": "Jak se jmenuje poslední kniha Nového zákona?",
+      "options": [
+        "Zjevení Janovo",
+        "Skutky apoštolů",
+        "Žalmy",
+        "Římanům"
+      ],
+      "correct": 0,
+      "reference": "Bible – obsah",
+      "category": "Bible",
+      "book": "Bible – obsah"
+    },
+    {
+      "id": "kid-104",
+      "level": 3,
+      "question": "Který soudce chtěl znamení s mokrým rounem?",
+      "options": [
+        "Ehúd",
+        "Gedeón",
+        "Samson",
+        "Jefta"
+      ],
+      "correct": 1,
+      "reference": "Soudců 6,36–40",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "kid-105",
+      "level": 3,
+      "question": "Jak se jmenoval Elíšův služebník, který spatřil nebeské vojsko?",
+      "options": [
+        "Jméno není uvedeno",
+        "Géchazí",
+        "Timoteus",
+        "Barnabáš"
+      ],
+      "correct": 0,
+      "reference": "2. Královská 6,15–17",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "kid-106",
+      "level": 3,
+      "question": "Jakou práci dělal apoštol Pavel při výrobě stanů?",
+      "options": [
+        "Rybář",
+        "Tesař",
+        "Celník",
+        "Výrobce stanů"
+      ],
+      "correct": 3,
+      "reference": "Skutky 18,3",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-107",
+      "level": 3,
+      "question": "Kdo se vydával za bratra Ezaua, aby dostal požehnání?",
+      "options": [
+        "Juda",
+        "Benjamin",
+        "Jákob",
+        "Josef"
+      ],
+      "correct": 2,
+      "reference": "Genesis 27",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-108",
+      "level": 3,
+      "question": "Jak se jmenovala žena, kterou Petr vzkřísil v Joppe?",
+      "options": [
+        "Ester",
+        "Tabita",
+        "Lydie",
+        "Rút"
+      ],
+      "correct": 1,
+      "reference": "Skutky 9,36–40",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-109",
+      "level": 3,
+      "question": "Ve kterém městě byli učedníci poprvé nazváni křesťany?",
+      "options": [
+        "Antiochie",
+        "Betlém",
+        "Jericho",
+        "Nazaret"
+      ],
+      "correct": 0,
+      "reference": "Skutky 11,26",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-110",
+      "level": 3,
+      "question": "Kdo byl římským setníkem, který pozval Petra do svého domu?",
+      "options": [
+        "Pilát",
+        "Felix",
+        "Agrippa",
+        "Kornélius"
+      ],
+      "correct": 3,
+      "reference": "Skutky 10",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-111",
+      "level": 3,
+      "question": "Jak se jmenoval král, který dal Daniela hodit lvům?",
+      "options": [
+        "Saul",
+        "Achab",
+        "Dareios",
+        "Nebúkadnesar"
+      ],
+      "correct": 2,
+      "reference": "Daniel 6,17",
+      "category": "Bible",
+      "book": "Daniel"
+    },
+    {
+      "id": "kid-112",
+      "level": 3,
+      "question": "Který apoštol napsal dva listy adresované Timoteovi?",
+      "options": [
+        "Jan",
+        "Pavel",
+        "Petr",
+        "Jakub"
+      ],
+      "correct": 1,
+      "reference": "1. Timoteovi 1,1",
+      "category": "Bible",
+      "book": "1. Timoteovi"
+    },
+    {
+      "id": "kid-113",
+      "level": 3,
+      "question": "Jak se jmenoval učedník, kterému Ježíš řekl Pojď za mnou u celnice?",
+      "options": [
+        "Matouš",
+        "Petr",
+        "Tomáš",
+        "Jan"
+      ],
+      "correct": 0,
+      "reference": "Matouš 9,9",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "extra-49",
+      "level": 3,
+      "question": "Který judský král slavil veliké Velikonoce po nalezení knihy Zákona?",
+      "options": [
+        "Jóšijáš",
+        "Achab",
+        "Saul",
+        "Herodes"
+      ],
+      "correct": 0,
+      "reference": "2. Paralipomenon 35,1",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-50",
+      "level": 3,
+      "question": "Jak se jmenoval prorok, který napomenul Davida po hříchu s Bat-šebou?",
+      "options": [
+        "Nátan",
+        "Elíša",
+        "Ozeáš",
+        "Ámos"
+      ],
+      "correct": 0,
+      "reference": "2. Samuelova 12,1–7",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-51",
+      "level": 3,
+      "question": "Která žena porazila Síseru ve svém stanu?",
+      "options": [
+        "Jáel",
+        "Debora",
+        "Rút",
+        "Ester"
+      ],
+      "correct": 0,
+      "reference": "Soudců 4,21",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "extra-52",
+      "level": 3,
+      "question": "Který soudce byl levák a vysvobodil Izrael od moábského krále Eglóna?",
+      "options": [
+        "Ehúd",
+        "Gedeón",
+        "Samson",
+        "Jefta"
+      ],
+      "correct": 0,
+      "reference": "Soudců 3,15–21",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "extra-53",
+      "level": 3,
+      "question": "Jak se jmenoval Mefíbóšetův otec?",
+      "options": [
+        "Jónatan",
+        "Saul",
+        "David",
+        "Šalomoun"
+      ],
+      "correct": 0,
+      "reference": "2. Samuelova 9,6",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-54",
+      "level": 3,
+      "question": "Kdo odmítl prosbu krále Achaba o svou vinici?",
+      "options": [
+        "Nábot",
+        "Elíša",
+        "Gedeón",
+        "Ámos"
+      ],
+      "correct": 0,
+      "reference": "1. Královská 21,3",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-55",
+      "level": 3,
+      "question": "Který prorok viděl vyschlé kosti, které ožily?",
+      "options": [
+        "Ezechiel",
+        "Jeremjáš",
+        "Izajáš",
+        "Daniel"
+      ],
+      "correct": 0,
+      "reference": "Ezechiel 37,1–10",
+      "category": "Bible",
+      "book": "Ezechiel"
+    },
+    {
+      "id": "extra-56",
+      "level": 3,
+      "question": "Jak se jmenoval král, který byl uzdraven po modlitbě Izajáše?",
+      "options": [
+        "Chizkijáš",
+        "Achab",
+        "Saul",
+        "Jóšijáš"
+      ],
+      "correct": 0,
+      "reference": "2. Královská 20,5–7",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-57",
+      "level": 3,
+      "question": "Který prorok koupil pole jako znamení naděje v době obléhání?",
+      "options": [
+        "Jeremjáš",
+        "Ámos",
+        "Jonáš",
+        "Eliáš"
+      ],
+      "correct": 0,
+      "reference": "Jeremjáš 32,7–15",
+      "category": "Bible",
+      "book": "Jeremjáš"
+    },
+    {
+      "id": "extra-58",
+      "level": 3,
+      "question": "Kdo sloužil králi Artaxerxovi jako číšník?",
+      "options": [
+        "Nehemjáš",
+        "Ezdráš",
+        "Daniel",
+        "Ester"
+      ],
+      "correct": 0,
+      "reference": "Nehemjáš 1,11",
+      "category": "Bible",
+      "book": "Nehemjáš"
+    },
+    {
+      "id": "extra-59",
+      "level": 3,
+      "question": "Který prorok byl spolknut velkou rybou cestou od Božího úkolu?",
+      "options": [
+        "Jonáš",
+        "Ámos",
+        "Ozeáš",
+        "Abakuk"
+      ],
+      "correct": 0,
+      "reference": "Jonáš 2,1",
+      "category": "Bible",
+      "book": "Jonáš"
+    },
+    {
+      "id": "extra-60",
+      "level": 3,
+      "question": "Kdo byl římský setník, v jehož domě promluvil Petr?",
+      "options": [
+        "Kornélius",
+        "Pilát",
+        "Agrippa",
+        "Felix"
+      ],
+      "correct": 0,
+      "reference": "Skutky 10,24",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-61",
+      "level": 3,
+      "question": "Jak se jmenoval muž, kterého Petr uzdravil v Lyddě?",
+      "options": [
+        "Aineas",
+        "Eutychos",
+        "Barnabáš",
+        "Ananiáš"
+      ],
+      "correct": 0,
+      "reference": "Skutky 9,33–34",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-62",
+      "level": 3,
+      "question": "Kdo vzkřísil Tabitu v Joppe?",
+      "options": [
+        "Petr",
+        "Pavel",
+        "Štěpán",
+        "Jakub"
+      ],
+      "correct": 0,
+      "reference": "Skutky 9,40",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-63",
+      "level": 3,
+      "question": "Jak se jmenoval muž, který v Damašku navštívil osleplého Saula?",
+      "options": [
+        "Ananiáš",
+        "Barnabáš",
+        "Filip",
+        "Silas"
+      ],
+      "correct": 0,
+      "reference": "Skutky 9,10–17",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-64",
+      "level": 3,
+      "question": "Kdo byl nazýván synem povzbuzení?",
+      "options": [
+        "Barnabáš",
+        "Timoteus",
+        "Titus",
+        "Apollos"
+      ],
+      "correct": 0,
+      "reference": "Skutky 4,36",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-65",
+      "level": 3,
+      "question": "Kdo byl po Ježíšově vzkříšení vybrán místo Jidáše mezi Dvanáct?",
+      "options": [
+        "Matěj",
+        "Pavel",
+        "Štěpán",
+        "Silas"
+      ],
+      "correct": 0,
+      "reference": "Skutky 1,26",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-66",
+      "level": 3,
+      "question": "Na které místo byl Jan vyhnán, když měl vidění?",
+      "options": [
+        "Patmos",
+        "Malta",
+        "Kypr",
+        "Kréta"
+      ],
+      "correct": 0,
+      "reference": "Zjevení 1,9",
+      "category": "Bible",
+      "book": "Zjevení"
+    },
+    {
+      "id": "extra-67",
+      "level": 3,
+      "question": "Který učedník byl nazýván Dvojče?",
+      "options": [
+        "Tomáš",
+        "Petr",
+        "Ondřej",
+        "Filip"
+      ],
+      "correct": 0,
+      "reference": "Jan 20,24",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "extra-68",
+      "level": 3,
+      "question": "Koho Pavel zanechal na Krétě, aby ustanovil starší?",
+      "options": [
+        "Tita",
+        "Timotea",
+        "Silase",
+        "Barnabáše"
+      ],
+      "correct": 0,
+      "reference": "Titovi 1,5",
+      "category": "Bible",
+      "book": "Titovi"
+    },
+    {
+      "id": "extra-69",
+      "level": 3,
+      "question": "Kdo byl mladým spolupracovníkem Pavla a pocházel z Lystry?",
+      "options": [
+        "Timoteus",
+        "Titus",
+        "Lukáš",
+        "Marek"
+      ],
+      "correct": 0,
+      "reference": "Skutky 16,1–3",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-70",
+      "level": 3,
+      "question": "Který král přikázal vhodit Daniela do jámy se lvy?",
+      "options": [
+        "Dareios",
+        "Nebúkadnesar",
+        "Belšasar",
+        "Kýros"
+      ],
+      "correct": 0,
+      "reference": "Daniel 6,17",
+      "category": "Bible",
+      "book": "Daniel"
+    },
+    {
+      "id": "dec2026-025",
+      "level": 3,
+      "question": "Který judský král nechal očistit chrám a znovu slavit velikonoční slavnost?",
+      "options": [
+        "Chizkijáš",
+        "Achab",
+        "Saul",
+        "Roboám"
+      ],
+      "correct": 0,
+      "reference": "2. Paralipomenon 29–30",
+      "category": "Bible",
+      "book": ". Paralipomenon"
+    },
+    {
+      "id": "dec2026-026",
+      "level": 3,
+      "question": "Komu prorok Nátan řekl podobenství o ukradené ovečce?",
+      "options": [
+        "Davidovi",
+        "Šalomounovi",
+        "Saulovi",
+        "Achabovi"
+      ],
+      "correct": 0,
+      "reference": "2. Samuelova 12,1–7",
+      "category": "Bible",
+      "book": ". Samuelova"
+    },
+    {
+      "id": "dec2026-027",
+      "level": 3,
+      "question": "Kdo byl otcem Mefíbóšeta?",
+      "options": [
+        "Jónatan",
+        "David",
+        "Saul",
+        "Abšalóm"
+      ],
+      "correct": 0,
+      "reference": "2. Samuelova 9,6",
+      "category": "Bible",
+      "book": ". Samuelova"
+    },
+    {
+      "id": "dec2026-028",
+      "level": 3,
+      "question": "Který prorok měl vidění údolí suchých kostí?",
+      "options": [
+        "Ezechiel",
+        "Izajáš",
+        "Jeremjáš",
+        "Elíša"
+      ],
+      "correct": 0,
+      "reference": "Ezechiel 37,1–10",
+      "category": "Bible",
+      "book": "Ezechiel"
+    },
+    {
+      "id": "dec2026-029",
+      "level": 3,
+      "question": "Který římský setník přijal Petra do svého domu?",
+      "options": [
+        "Kornélius",
+        "Pilát",
+        "Felix",
+        "Agrippa"
+      ],
+      "correct": 0,
+      "reference": "Skutky 10,24",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "dec2026-030",
+      "level": 3,
+      "question": "Kdo vyslal Pavla na první misijní cestu z Antiochie společně s Barnabášem?",
+      "options": [
+        "Duch svatý skrze sbor",
+        "Římský císař",
+        "Herodes",
+        "Faraon"
+      ],
+      "correct": 0,
+      "reference": "Skutky 13,2–3",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "dec2026-031",
+      "level": 3,
+      "question": "Kdo byl královským číšníkem perského krále Artaxerxa?",
+      "options": [
+        "Nehemjáš",
+        "Ezdráš",
+        "Daniel",
+        "Jozue"
+      ],
+      "correct": 0,
+      "reference": "Nehemjáš 1,11; 2,1",
+      "category": "Bible",
+      "book": "Nehemjáš"
+    },
+    {
+      "id": "dec2026-032",
+      "level": 3,
+      "question": "Jak se jmenovala žena, kterou apoštol Petr vzkřísil v Joppe?",
+      "options": [
+        "Tabita",
+        "Ester",
+        "Rút",
+        "Lydie"
+      ],
+      "correct": 0,
+      "reference": "Skutky 9,36–40",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "dec2026-033",
+      "level": 3,
+      "question": "Kdo napsal listy Timoteovi podle jejich úvodních veršů?",
+      "options": [
+        "Pavel",
+        "Petr",
+        "Jakub",
+        "Jan"
+      ],
+      "correct": 0,
+      "reference": "1. Timoteovi 1,1",
+      "category": "Bible",
+      "book": ". Timoteovi"
+    },
+    {
+      "id": "dec2026-035",
+      "level": 3,
+      "question": "Který soudce zabil moábského krále Eglóna?",
+      "options": [
+        "Ehúd",
+        "Gedeón",
+        "Samson",
+        "Jefta"
+      ],
+      "correct": 0,
+      "reference": "Soudců 3,21",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "dec2026-036",
+      "level": 3,
+      "question": "Kdo ukryl zvědy na střeše mezi stébly lnu?",
+      "options": [
+        "Rachab",
+        "Rút",
+        "Ester",
+        "Debora"
+      ],
+      "correct": 0,
+      "reference": "Jozue 2,6",
+      "category": "Bible",
+      "book": "Jozue"
+    }
+  ]
+}
