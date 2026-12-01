@@ -219,10 +219,19 @@ function renderLibrary(){
  const search=document.getElementById('story-search');
  search.addEventListener('input',()=>{const pos=search.selectionStart;librarySearch=search.value;renderLibrary();const newSearch=document.getElementById('story-search');newSearch.focus();newSearch.setSelectionRange(pos,pos)});
 }
-const bookTestaments=[{id:'SZ',title:'Starý zákon',desc:'39 knih – od Genesis po Malachiáše',emoji:'🌿'},{id:'NZ',title:'Nový zákon',desc:'27 knih – od Matouše po Zjevení',emoji:'🕊️'}];
+const bookTestaments=[{id:'SZ',title:'Starý zákon',desc:'39 knih – od Genesis po Malachiáše',emoji:'🌿'},{id:'NZ',title:'Nový zákon',desc:'27 knih – od Matouše po Zjevení',emoji:'🕊️'},{id:'ALL',title:'Celá Bible',desc:'Všech 66 knih – poznávej oba zákony',emoji:'🌍'}];
 let bookMode='order',bookTestament='SZ',bookLevel=0,bookPicked=[],bookFeedback='',gameAnswered=false,gameMistakes=0;
 let bookOrderVariant='consecutive',bookOrderRandomIds=[],bookOrderChoices=[],bookEarned=0;
-let bookNeighborVariant='consecutive',bookNeighborQuestions=[];
+let bookNeighborVariant='consecutive',bookNeighborQuestions=[],bookClassifyQuestions=[];
+function bookPool(){return bookTestament==='ALL'?bibleBooks:bibleBooks.filter(b=>b.testament===bookTestament);}
+function bookScopeLabel(){return bookTestament==='SZ'?'Starého zákona':bookTestament==='NZ'?'Nového zákona':'celé Bible';}
+function nextRandomClassifySet(){
+ const prev=state.bookClassifyHistory||[],recent=new Set(prev.slice(0,4).flat());
+ const old=bibleBooks.map((b,i)=>b.testament==='SZ'?i:null).filter(x=>x!==null),newer=bibleBooks.map((b,i)=>b.testament==='NZ'?i:null).filter(x=>x!==null);
+ let selected=[],minRepeat=99;
+ for(let k=0;k<100;k++){const trial=[...bookShuffle(old).slice(0,k%2?2:3),...bookShuffle(newer).slice(0,k%2?3:2)];const repeat=trial.filter(x=>recent.has(x)).length;if(repeat<minRepeat){selected=trial;minRepeat=repeat;}if(repeat===0)break;}
+ bookClassifyQuestions=bookShuffle(selected).map(i=>bibleBooks[i]);state.bookClassifyHistory=[selected,...prev].slice(0,20);save();
+}
 function bookGroups(testament){const a=bibleBooks.filter(b=>b.testament===testament),res=[];for(let i=0;i<a.length;i+=5)res.push(a.slice(i,i+5));return res;}
 function gameProgress(){return Object.keys(state.bookGames||{}).filter(k=>state.bookGames[k]).length}
 function seededShuffle(items,seed){let x=(seed+1)*7919;const r=items.slice();for(let i=r.length-1;i>0;i--){x=x*48271%2147483647;const j=x%(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;}
@@ -243,13 +252,13 @@ function nextRandomBookSet(){
 }
 
 function bookIsNeighbor(){return bookMode==='next'||bookMode==='previous';}
-function bookScoredMode(){return bookMode==='order'||bookIsNeighbor();}
+function bookScoredMode(){return true;}
 function bookNeighborCandidates(){
- const all=bibleBooks.filter(b=>b.testament===bookTestament);
+ const all=bookPool();
  return Array.from({length:all.length-1},(_,i)=>bookMode==='next'?i:i+1);
 }
 function bookNeighborRound(){
- const all=bibleBooks.filter(b=>b.testament===bookTestament);
+ const all=bookPool();
  const candidates=bookNeighborCandidates();
  let sourceIndices;
  if(bookNeighborVariant==='random'){
@@ -283,19 +292,20 @@ function bookNeighborKey(){
   tag+'-random-'+bookNeighborQuestions.map(q=>q.sourceIndex).slice().sort((a,b)=>a-b).join('_'):
   tag+'-sequence-'+bookLevel;
 }
-function bookGameLevelCount(){return bookIsNeighbor()?Math.ceil((bibleBooks.filter(b=>b.testament===bookTestament).length-1)/5):bookGroups(bookTestament).length;}
+function bookGameLevelCount(){return bookMode==='classify'?1:bookIsNeighbor()?Math.ceil((bookPool().length-1)/5):bookGroups(bookTestament).length;}
 function bookOrderKey(){
+ if(bookMode==='classify')return 'ALL-classify-'+bookClassifyQuestions.map(b=>bibleBooks.indexOf(b)).sort((a,b)=>a-b).join('_');
  if(bookIsNeighbor())return bookNeighborKey();
  if(bookMode!=='order')return bookTestament+'-'+bookLevel+'-'+bookMode;
  return bookOrderVariant==='random'?bookTestament+'-random-'+bookOrderRandomIds.join('_')+'-order':bookTestament+'-'+bookLevel+'-order';
 }
-function bookMaxPoints(){return (bookMode==='order'&&bookOrderVariant==='random')||(bookIsNeighbor()&&bookNeighborVariant==='random')?10:5;}
+function bookMaxPoints(){return bookMode==='classify'?5:(bookMode==='order'&&bookOrderVariant==='random')||(bookIsNeighbor()&&bookNeighborVariant==='random')?10:5;}
 function bookPointsNow(){return Math.max(0,bookMaxPoints()-gameMistakes);}
 function bookBestScore(){return Number(state.starAwards?.['books:'+bookOrderKey()]||0);}
 function bookRoundChoices(){if(bookMode==='order')return bookOrderChoices;if(bookIsNeighbor())return bookNeighborQuestions[bookPicked.length]?.options||[];return optionsForCurrent();}
-function resetGame(){bookPicked=[];bookFeedback='';gameAnswered=false;gameMistakes=0;bookEarned=0;if(bookMode==='order'){if(bookOrderVariant==='random')nextRandomBookSet();bookOrderChoices=bookShuffle(activeGameGroup().map(b=>b.name));}if(bookIsNeighbor())bookNeighborRound();}
+function resetGame(){bookPicked=[];bookFeedback='';gameAnswered=false;gameMistakes=0;bookEarned=0;if(bookMode==='order'){if(bookOrderVariant==='random')nextRandomBookSet();bookOrderChoices=bookShuffle(activeGameGroup().map(b=>b.name));}if(bookIsNeighbor())bookNeighborRound();if(bookMode==='classify')nextRandomClassifySet();}
 function renderBooks(){
- app.innerHTML=`<div class="page-head"><button class="back" data-page="home">← Na úvod</button><span class="eyebrow dark">HRAVÉ UČENÍ</span><h1>📚 Poznej knihy Bible</h1><p>Nejdřív se můžeš podívat, co která kniha vypráví. Pak si vyber jednu ze čtyř různých her.</p></div><div class="book-stat-strip"><strong>39</strong><span>knih Starého zákona</span><strong>27</strong><span>knih Nového zákona</span><strong>${gameProgress()}</strong><span>dokončených herních sad</span></div><div class="book-world-grid">${bookTestaments.map(t=>`<div class="book-world"><span class="book-world-icon">${t.emoji}</span><h2>${t.title}</h2><p>${t.desc}</p><div class="book-world-actions"><button class="btn" data-page="book-list" data-id="${t.id}">Prozkoumat knihy</button><button class="btn alt" data-book-testament="${t.id}">Hrát hry →</button></div></div>`).join('')}</div><div class="detail-box"><h2>🎲 Čtyři způsoby procvičování</h2><p><strong>Seřaď knihy:</strong> pět knih v pořadí. <strong>Kdo je další?:</strong> jednotlivé otázky se čtyřmi možnostmi. <strong>Starý, nebo Nový?:</strong> poznávej, kam kniha patří. <strong>Kdo je před?:</strong> najdi předcházející knihu.</p></div>`;
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="home">← Na úvod</button><span class="eyebrow dark">HRAVÉ UČENÍ</span><h1>📚 Poznej knihy Bible</h1><p>Vyber si Starý zákon, Nový zákon nebo celou Bibli. Každá část má vlastní hry.</p></div><div class="book-stat-strip"><strong>39</strong><span>knih Starého zákona</span><strong>27</strong><span>knih Nového zákona</span><strong>${gameProgress()}</strong><span>dokončených výzev</span></div><div class="book-world-grid">${bookTestaments.map(t=>`<div class="book-world"><span class="book-world-icon">${t.emoji}</span><h2>${t.title}</h2><p>${t.desc}</p><div class="book-world-actions">${t.id==='ALL'?'':`<button class="btn" data-page="book-list" data-id="${t.id}">📖 Prozkoumat knihy</button>`}${t.id==='ALL'? `<button class="btn" data-book-start="ALL" data-book-mode="classify">Starý, nebo Nový zákon?</button><button class="btn alt" data-book-start="ALL" data-book-mode="next">Kdo je další?</button><button class="btn alt" data-book-start="ALL" data-book-mode="previous">Kdo je před?</button>`: `<button class="btn alt" data-book-start="${t.id}" data-book-mode="order">Seřaď knihy</button><button class="btn alt" data-book-start="${t.id}" data-book-mode="next">Kdo je další?</button><button class="btn alt" data-book-start="${t.id}" data-book-mode="previous">Kdo je před?</button>`}</div></div>`).join('')}</div><div class="detail-box"><h2>🎲 Uč se podle vybrané části</h2><p>Po dokončení pokračuj další pěticí. U řazení knih a hledání sousedních knih je na výběr postupné nebo náhodné zadání.</p></div>`;
 }
 function renderBookList(id){
  bookTestament=id==='NZ'?'NZ':'SZ';const books=bibleBooks.filter(b=>b.testament===bookTestament), title=bookTestament==='SZ'?'Starý zákon':'Nový zákon';
@@ -346,10 +356,10 @@ function renderBookDetail(id){
   <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1><div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div><div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
 }
 
-function setupBookGame(testament,mode='order',level=0){bookTestament=testament;bookMode=mode;bookOrderVariant='consecutive';bookNeighborVariant='consecutive';bookLevel=Math.max(0,Math.min(bookGameLevelCount()-1,level));resetGame();navigate('book-game');}
-function activeGameGroup(){if(bookIsNeighbor())return bookNeighborQuestions.map(q=>q.target);if(bookMode==='order'){const all=bibleBooks.filter(b=>b.testament===bookTestament);return bookOrderVariant==='random'?bookOrderRandomIds.map(i=>bibleBooks[i]).filter(Boolean):bookLevel===bookGroups(bookTestament).length-1?all.slice(-5):bookGroups(bookTestament)[bookLevel];}if(bookMode!=='classify')return bookGroups(bookTestament)[bookLevel];const a=bibleBooks.filter(b=>b.testament===bookTestament),other=bibleBooks.filter(b=>b.testament!==bookTestament);return Array.from({length:5},(_,i)=>i%2===0?a[(bookLevel*5+i)%a.length]:other[(bookLevel*5+i)%other.length]);}
+function setupBookGame(testament,mode='order',level=0){bookTestament=testament;bookMode=testament==='ALL'&&mode==='order'?'classify':mode;bookOrderVariant='consecutive';bookNeighborVariant='consecutive';bookLevel=Math.max(0,Math.min(bookGameLevelCount()-1,level));resetGame();navigate('book-game');}
+function activeGameGroup(){if(bookIsNeighbor())return bookNeighborQuestions.map(q=>q.target);if(bookMode==='order'){const all=bibleBooks.filter(b=>b.testament===bookTestament);return bookOrderVariant==='random'?bookOrderRandomIds.map(i=>bibleBooks[i]).filter(Boolean):bookLevel===bookGroups(bookTestament).length-1?all.slice(-5):bookGroups(bookTestament)[bookLevel];}if(bookMode==='classify')return bookClassifyQuestions;return bookGroups(bookTestament)[bookLevel];}
 function modeTarget(){
- const books=bibleBooks.filter(b=>b.testament===bookTestament),grp=activeGameGroup(),i=bookPicked.length;
+ const books=bookPool(),grp=activeGameGroup(),i=bookPicked.length;
  if(bookMode==='order')return grp[i]?.name;
  if(bookIsNeighbor())return bookNeighborQuestions[i]?.target.name;
  return grp[i]?.testament;
@@ -364,23 +374,23 @@ function optionsForCurrent(){
 }
 function markGameComplete(){const key=bookOrderKey(),score=bookPointsNow();state.bookGames[key]=true;if(bookMode==='order'&&bookOrderVariant==='consecutive')state.bookGames[bookTestament+'-'+bookLevel]=true;bookEarned=grantStars('books:'+key,bookScoredMode()?score:5);save();}
 function renderBookGame(){
- const groups=bookGroups(bookTestament),group=activeGameGroup(),names=group.map(b=>b.name),i=bookPicked.length,win=i>=names.length,all=bibleBooks.filter(b=>b.testament===bookTestament);
+ const groups=bookTestament==='ALL'?[]:bookGroups(bookTestament),group=activeGameGroup(),names=group.map(b=>b.name),i=bookPicked.length,win=i>=names.length,all=bookPool();
  let instruction='';
- if(bookMode==='order')instruction=bookOrderVariant==='random'?'Pět knih náhodně vybraných z celého zákona. Seřaď je podle pořadí v Bibli.':'Klikej na pět po sobě jdoucích knih ve správném pořadí.';
+ if(bookMode==='order')instruction=bookOrderVariant==='random'?'Pět knih náhodně vybraných z celého '+(bookTestament==='SZ'?'Starého':'Nového')+' zákona. Seřaď je podle pořadí v Bibli.':'Klikej na pět po sobě jdoucích knih ve správném pořadí.';
  if(bookMode==='next')instruction='Která kniha následuje po „'+escapeHtml(bookNeighborQuestions[i]?.source.name||'')+'“?';
  if(bookMode==='previous')instruction='Která kniha je před „'+escapeHtml(bookNeighborQuestions[i]?.source.name||'')+'“?';
  if(bookMode==='classify')instruction='Kam patří kniha „'+escapeHtml(group[i]?.name||'')+'“?';
  const choices=win?'':bookRoundChoices().filter(n=>bookMode!=='order'||!bookPicked.includes(n)).map(n=>`<button data-book-pick="${escapeHtml(n)}">${n==='SZ'?'Starý zákon':n==='NZ'?'Nový zákon':escapeHtml(n)}</button>`).join('');
- const modeLabel={order:'Seřaď knihy',next:'Kdo je další?',previous:'Kdo je před?',classify:'Starý, nebo Nový zákon?'};
+ const modeLabel=bookTestament==='ALL'?{classify:'Starý, nebo Nový zákon?',next:'Kdo je další?',previous:'Kdo je před?'}:{order:'Seřaď knihy',next:'Kdo je další?',previous:'Kdo je před?'};
  const orderChoice=bookMode==='order'?`<div class="book-order-variants" role="group" aria-label="Výběr způsobu řazení"><button class="${bookOrderVariant==='consecutive'?'active':''}" data-order-variant="consecutive">📚 Pět knih po sobě · 5 ⭐</button><button class="${bookOrderVariant==='random'?'active':''}" data-order-variant="random">🎲 Pět náhodných knih · 10 ⭐</button></div>`:'';
- const neighborChoice=bookIsNeighbor()?`<div class="book-order-variants" role="group" aria-label="Výběr pořadí otázek"><button class="${bookNeighborVariant==='consecutive'?'active':''}" data-neighbor-variant="consecutive">📚 Postupně · 5 ⭐</button><button class="${bookNeighborVariant==='random'?'active':''}" data-neighbor-variant="random">🎲 Náhodně z celého zákona · 10 ⭐</button></div>`:'';
+ const neighborChoice=bookIsNeighbor()?`<div class="book-order-variants" role="group" aria-label="Výběr pořadí otázek"><button class="${bookNeighborVariant==='consecutive'?'active':''}" data-neighbor-variant="consecutive">📚 Postupně · 5 ⭐</button><button class="${bookNeighborVariant==='random'?'active':''}" data-neighbor-variant="random">🎲 Náhodně z ${bookScopeLabel()} · 10 ⭐</button></div>`:'';
  const points=bookScoredMode()?`<div class="book-order-score"><strong>⭐ ${bookPointsNow()} / ${bookMaxPoints()}</strong><span>Chyby: ${gameMistakes}</span><span>Nejlepší získaný výsledek této sady: ${bookBestScore()} ⭐</span></div>`:'';
  const randomMode=(bookMode==='order'&&bookOrderVariant==='random')||(bookIsNeighbor()&&bookNeighborVariant==='random');
- const title=randomMode?'NÁHODNÝ VÝBĚR Z CELÉHO ZÁKONA':`SADA ${bookLevel+1} Z ${bookGameLevelCount()}`;
+ const title=bookMode==='classify'?'NÁHODNÉ KNIHY Z CELÉ BIBLE':randomMode?'NÁHODNĚ Z '+bookScopeLabel().toUpperCase():`POSTUPNĚ · VÝZVA ${bookLevel+1}`;
  const winText=win?`<h2>🎉 Výborně! Sada dokončena.</h2><p class="book-win-points">${escapeHtml(bookFeedback)}</p>`:'';
- const nextLabel=randomMode?'Dalších 5 náhodných otázek →':bookLevel===bookGameLevelCount()-1?'První sada ↺':'Další sada →';
- const levels=randomMode?'':`<div class="detail-box"><h3>Vyber sadu</h3><div class="level-row">${Array.from({length:bookGameLevelCount()},(_,j)=>`<button data-book-level="${j}" class="level-chip ${bookLevel===j?'active':''}">${Object.keys(state.bookGames||{}).some(key=>key.startsWith(bookTestament+'-'+j+'-')&&state.bookGames[key])?'✓ ':''}${j+1}</button>`).join('')}</div><p class="muted">Každou sadu můžeš zkusit znovu a vylepšit svůj nejlepší výsledek.</p></div>`;
- app.innerHTML=`<div class="page-head"><button class="back" data-page="books">← Poznej knihy Bible</button><span class="eyebrow dark">${bookTestament==='SZ'?'STARÝ':'NOVÝ'} ZÁKON · ${title}</span><h1>🎲 Hry s knihami Bible</h1></div><div class="game-mode-grid">${Object.entries(modeLabel).map(([key,label])=>`<button class="mode-card ${bookMode===key?'active':''}" data-game-mode="${key}">${label}</button>`).join('')}</div>${orderChoice}${neighborChoice}<section class="paper game-paper"><div class="game-top"><span class="pill">${modeLabel[bookMode]}</span><span class="muted">${i} / ${names.length}</span></div><div class="progress"><span style="width:${Math.round(100*i/names.length)}%"></span></div>${points}${winText}${win?'':`<div class="game-instruction-row"><p class="game-instruction">${instruction}</p><button class="read-chip" data-read-book-question>🔊 Přečíst</button></div>`}<div class="chosen-books">${bookPicked.map((n,j)=>`<span class="chosen-book filled">${escapeHtml(bookMode==='classify'?group[j].name:n)}</span>`).join('')}</div><div class="book-options">${choices}</div>${win?'':`<div class="game-feedback" role="status" aria-live="polite">${escapeHtml(bookFeedback||'Vyber správnou odpověď. Chyby snižují body, ale můžeš to zkoušet dál.')}</div>`}<div class="game-buttons">${bookScoredMode()?'':`<button class="btn alt" data-game-undo ${!i?'disabled':''}>↶ Vrátit krok</button><button class="btn alt" data-game-reset>Začít znovu</button>`}<button class="btn" data-game-next ${!win?'disabled':''}>${nextLabel}</button></div></section>${levels}`;
+ const nextLabel=bookMode==='classify'?'Dalších 5 náhodných knih →':randomMode?'Dalších 5 náhodných otázek →':bookLevel===bookGameLevelCount()-1?'Znovu od začátku ↺':'Dalších 5 otázek →';
+ const levels='';
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="books">← Poznej knihy Bible</button><span class="eyebrow dark">${bookTestament==='ALL'?'CELÁ BIBLE':bookTestament==='SZ'?'STARÝ ZÁKON':'NOVÝ ZÁKON'} · ${title}</span><h1>🎲 Hry s knihami Bible</h1></div><div class="game-mode-grid">${Object.entries(modeLabel).map(([key,label])=>`<button class="mode-card ${bookMode===key?'active':''}" data-game-mode="${key}">${label}</button>`).join('')}</div>${orderChoice}${neighborChoice}<section class="paper game-paper"><div class="game-top"><span class="pill">${modeLabel[bookMode]}</span><span class="muted">${i} / ${names.length}</span></div><div class="progress"><span style="width:${Math.round(100*i/names.length)}%"></span></div>${points}${winText}${win?'':`<div class="game-instruction-row"><p class="game-instruction">${instruction}</p><button class="read-chip" data-read-book-question>🔊 Přečíst</button></div>`}<div class="chosen-books">${bookPicked.map((n,j)=>`<span class="chosen-book filled">${escapeHtml(bookMode==='classify'?group[j].name:n)}</span>`).join('')}</div><div class="book-options">${choices}</div>${win?'':`<div class="game-feedback" role="status" aria-live="polite">${escapeHtml(bookFeedback||'Vyber správnou odpověď. Chyby snižují body, ale můžeš to zkoušet dál.')}</div>`}<div class="game-buttons">${bookScoredMode()?'':`<button class="btn alt" data-game-undo ${!i?'disabled':''}>↶ Vrátit krok</button><button class="btn alt" data-game-reset>Začít znovu</button>`}<button class="btn" data-game-next ${!win?'disabled':''}>${nextLabel}</button></div></section>${levels}`;
 }
 function pickBook(name){
  const target=modeTarget();if(bookPicked.length>=activeGameGroup().length)return;
@@ -520,6 +530,7 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-play-next]')){playStep++;playSelected=null;renderPlayQuiz();return;}
   if(e.target.closest('[data-play-restart]')){startPlay(playMode);return;}
   const filter=e.target.closest('[data-filter]');if(filter){libraryFilter=filter.dataset.filter;renderLibrary();return;}
+  const bstart=e.target.closest('[data-book-start]');if(bstart){setupBookGame(bstart.dataset.bookStart,bstart.dataset.bookMode);return;}
   const btest=e.target.closest('[data-book-testament]');if(btest){setupBookGame(btest.dataset.bookTestament);return;}
   if(e.target.closest('[data-read-book-question]')){const instr=app.querySelector('.game-instruction')?.textContent||'';const answers=[...app.querySelectorAll('.book-options button')].map(x=>x.textContent).join(', ');speakCzech(instr+'. Možnosti: '+answers,e.target.closest('[data-read-book-question]'));return;}
   const bp=e.target.closest('[data-book-pick]');if(bp){pickBook(bp.dataset.bookPick);return;}
@@ -529,7 +540,7 @@ app.addEventListener('click',e=>{
   const bl=e.target.closest('[data-book-level]');if(bl){bookLevel=Number(bl.dataset.bookLevel);resetGame();renderBookGame();return;}
   if(e.target.closest('[data-game-undo]')&&!bookScoredMode()){if(bookPicked.length){bookPicked.pop();bookFeedback='Poslední krok vrácen. Chyby zůstávají započítané.';}renderBookGame();return;}
   if(e.target.closest('[data-game-reset]')&&!bookScoredMode()){resetGame();renderBookGame();return;}
-  if(e.target.closest('[data-game-next]')){if(!((bookMode==='order'&&bookOrderVariant==='random')||(bookIsNeighbor()&&bookNeighborVariant==='random')))bookLevel=(bookLevel+1)%bookGameLevelCount();resetGame();renderBookGame();return;}
+  if(e.target.closest('[data-game-next]')){if(bookMode!=='classify'&&!((bookMode==='order'&&bookOrderVariant==='random')||(bookIsNeighbor()&&bookNeighborVariant==='random')))bookLevel=(bookLevel+1)%bookGameLevelCount();resetGame();renderBookGame();return;}
   if(e.target.closest('[data-read-story-question]')){const st=stories.find(x=>x.id===current.id),q=st?.questions[currentQuestion];if(q)speakCzech(q.q+'. '+q.a.map((a,i)=>(i+1)+'. '+a).join('. '),e.target.closest('[data-read-story-question]'));return;}
   const answer=e.target.closest('[data-answer]');
   if(answer){selectAnswer(Number(answer.dataset.answer));return}
