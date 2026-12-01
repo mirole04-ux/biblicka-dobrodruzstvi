@@ -707,3 +707,15 @@
 .book-world-art.book-world-all .book-world-picture{height:100%;min-height:215px;background-color:#b3d2c8}
 @media(max-width:760px){.book-world-art .book-world-picture{height:165px;min-height:165px}.book-world-art.book-world-all .book-world-picture{min-height:165px}}
 @media(max-width:590px){.book-world-art .book-world-picture,.book-world-art.book-world-all .book-world-picture{height:auto;min-height:0;aspect-ratio:1200/520;background-size:100% 100%}}
+
+/* v0.52 – štíhlejší nadpisy her s knihami, ilustrace jen jako jemný doprovod */
+.compact-book-heading{position:relative;display:flex;align-items:center;min-height:94px;padding:12px 142px 12px 0;margin:6px 0 15px;overflow:hidden}
+.compact-book-heading:after{content:'';position:absolute;right:2px;top:3px;width:134px;height:85px;background-image:var(--book-head-image);background-repeat:no-repeat;background-size:contain;background-position:center;border-radius:13px;opacity:.92;pointer-events:none}
+.compact-book-heading h1{font-size:clamp(23px,3.8vw,33px);line-height:1.19;margin:0;color:#19483d}
+.compact-book-heading h1 small{display:inline-block;font-size:.57em;line-height:1.25;color:#5a7769;font-family:inherit;font-weight:600;white-space:nowrap;margin-left:.28em}
+.book-games-head.compact-book-heading{margin-bottom:13px}
+.book-games-head + .book-games-selection{margin-top:0}
+.active-book-heading{min-height:78px;margin-bottom:8px}
+.active-book-heading:after{height:75px}
+.game-paper>.book-order-score{margin:18px 0 2px;background:#fff8e6;border-color:#e4d7b2}
+@media(max-width:590px){.compact-book-heading{min-height:70px;padding:7px 83px 7px 0;margin:0 0 12px}.compact-book-heading:after{width:80px;height:62px;right:0;top:3px}.active-book-heading{min-height:66px}.active-book-heading:after{height:61px}.compact-book-heading h1{font-size:clamp(20px,5.1vw,27px)}.compact-book-heading h1 small{font-size:.6em;white-space:normal}}
