@@ -811,6 +811,171 @@
       "reference": "Daniel 6,17",
       "category": "Bible",
       "book": "Daniel"
+    },
+    {
+      "id": "dec2026-025",
+      "level": 3,
+      "question": "Který judský král nechal očistit chrám a znovu slavit velikonoční slavnost?",
+      "options": [
+        "Chizkijáš",
+        "Achab",
+        "Saul",
+        "Roboám"
+      ],
+      "correct": 0,
+      "reference": "2. Paralipomenon 29–30",
+      "category": "Bible",
+      "book": ". Paralipomenon"
+    },
+    {
+      "id": "dec2026-026",
+      "level": 3,
+      "question": "Komu prorok Nátan řekl podobenství o ukradené ovečce?",
+      "options": [
+        "Davidovi",
+        "Šalomounovi",
+        "Saulovi",
+        "Achabovi"
+      ],
+      "correct": 0,
+      "reference": "2. Samuelova 12,1–7",
+      "category": "Bible",
+      "book": ". Samuelova"
+    },
+    {
+      "id": "dec2026-027",
+      "level": 3,
+      "question": "Kdo byl otcem Mefíbóšeta?",
+      "options": [
+        "Jónatan",
+        "David",
+        "Saul",
+        "Abšalóm"
+      ],
+      "correct": 0,
+      "reference": "2. Samuelova 9,6",
+      "category": "Bible",
+      "book": ". Samuelova"
+    },
+    {
+      "id": "dec2026-028",
+      "level": 3,
+      "question": "Který prorok měl vidění údolí suchých kostí?",
+      "options": [
+        "Ezechiel",
+        "Izajáš",
+        "Jeremjáš",
+        "Elíša"
+      ],
+      "correct": 0,
+      "reference": "Ezechiel 37,1–10",
+      "category": "Bible",
+      "book": "Ezechiel"
+    },
+    {
+      "id": "dec2026-029",
+      "level": 3,
+      "question": "Který římský setník přijal Petra do svého domu?",
+      "options": [
+        "Kornélius",
+        "Pilát",
+        "Felix",
+        "Agrippa"
+      ],
+      "correct": 0,
+      "reference": "Skutky 10,24",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "dec2026-030",
+      "level": 3,
+      "question": "Kdo vyslal Pavla na první misijní cestu z Antiochie společně s Barnabášem?",
+      "options": [
+        "Duch svatý skrze sbor",
+        "Římský císař",
+        "Herodes",
+        "Faraon"
+      ],
+      "correct": 0,
+      "reference": "Skutky 13,2–3",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "dec2026-031",
+      "level": 3,
+      "question": "Kdo byl královským číšníkem perského krále Artaxerxa?",
+      "options": [
+        "Nehemjáš",
+        "Ezdráš",
+        "Daniel",
+        "Jozue"
+      ],
+      "correct": 0,
+      "reference": "Nehemjáš 1,11; 2,1",
+      "category": "Bible",
+      "book": "Nehemjáš"
+    },
+    {
+      "id": "dec2026-032",
+      "level": 3,
+      "question": "Jak se jmenovala žena, kterou apoštol Petr vzkřísil v Joppe?",
+      "options": [
+        "Tabita",
+        "Ester",
+        "Rút",
+        "Lydie"
+      ],
+      "correct": 0,
+      "reference": "Skutky 9,36–40",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "dec2026-033",
+      "level": 3,
+      "question": "Kdo napsal listy Timoteovi podle jejich úvodních veršů?",
+      "options": [
+        "Pavel",
+        "Petr",
+        "Jakub",
+        "Jan"
+      ],
+      "correct": 0,
+      "reference": "1. Timoteovi 1,1",
+      "category": "Bible",
+      "book": ". Timoteovi"
+    },
+    {
+      "id": "dec2026-035",
+      "level": 3,
+      "question": "Který soudce zabil moábského krále Eglóna?",
+      "options": [
+        "Ehúd",
+        "Gedeón",
+        "Samson",
+        "Jefta"
+      ],
+      "correct": 0,
+      "reference": "Soudců 3,21",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "dec2026-036",
+      "level": 3,
+      "question": "Kdo ukryl zvědy na střeše mezi stébly lnu?",
+      "options": [
+        "Rachab",
+        "Rút",
+        "Ester",
+        "Debora"
+      ],
+      "correct": 0,
+      "reference": "Jozue 2,6",
+      "category": "Bible",
+      "book": "Jozue"
     }
   ]
 }
