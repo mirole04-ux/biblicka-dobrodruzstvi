@@ -698,3 +698,12 @@
 .book-mode-choice-arrow{align-self:flex-end;font-size:23px;font-weight:800}
 @media(max-width:760px){.book-stat-strip.book-stat-compact{gap:7px}.book-stat-item{padding:11px 9px;flex-direction:column;gap:5px;text-align:center}.book-stat-item span{font-size:.74rem}.book-world-grid.book-world-grid-art{gap:11px}.book-world-body{padding:14px 14px 17px}.book-world-picture{height:125px;min-height:125px}.book-world-all .book-world-picture{min-height:155px}.book-games-selection{grid-template-columns:1fr;gap:11px}.book-mode-choice{min-height:0;flex-direction:row;align-items:center;gap:14px;padding:15px}.book-mode-choice-copy{gap:4px}.book-mode-choice-icon{font-size:28px}.book-mode-choice-arrow{margin-left:auto}}
 @media(max-width:590px){.book-world-grid.book-world-grid-art{grid-template-columns:1fr}.book-world-art.book-world-all{grid-column:auto;display:flex}.book-world-all .book-world-picture{height:145px;min-height:145px}.book-world-all .book-world-body{padding:14px 14px 17px}.book-world-picture{height:148px;min-height:148px}.book-world-actions .btn{flex:1 1 auto}.book-stat-item strong{font-size:25px}}
+
+/* v0.51 – každá ilustrace je navržena pro svoji kartu; hlavní motivy se neořezávají */
+.book-world-art .book-world-picture{height:205px;min-height:205px;background-size:contain;background-position:center center;background-color:#b9d6cb}
+.book-world-art .book-world-picture:after{background:none}
+.book-world-art.book-world-sz .book-world-picture{background-color:#b9d3d5}
+.book-world-art.book-world-nz .book-world-picture{background-color:#a9d8d6}
+.book-world-art.book-world-all .book-world-picture{height:100%;min-height:215px;background-color:#b3d2c8}
+@media(max-width:760px){.book-world-art .book-world-picture{height:165px;min-height:165px}.book-world-art.book-world-all .book-world-picture{min-height:165px}}
+@media(max-width:590px){.book-world-art .book-world-picture,.book-world-art.book-world-all .book-world-picture{height:auto;min-height:0;aspect-ratio:1200/520;background-size:100% 100%}}
