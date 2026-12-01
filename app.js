@@ -307,7 +307,7 @@ function bookRoundChoices(){if(bookMode==='order')return bookOrderChoices;if(boo
 function resetGame(){bookPicked=[];bookFeedback='';gameAnswered=false;gameMistakes=0;bookEarned=0;if(bookMode==='order'){if(bookOrderVariant==='random')nextRandomBookSet();bookOrderChoices=bookShuffle(activeGameGroup().map(b=>b.name));}if(bookIsNeighbor())bookNeighborRound();if(bookMode==='classify')nextRandomClassifySet();}
 
 function renderBooks(){
- const illustrations={SZ:'book-creation.webp',NZ:'book-jesus.webp',ALL:'tile-books.webp'};
+ const illustrations={SZ:'card-old-testament.svg',NZ:'card-new-testament.svg',ALL:'card-whole-bible.svg'};
  app.innerHTML=`<div class="page-head book-library-head"><span class="eyebrow dark">HRAVÉ UČENÍ</span><h1>📚 Poznej knihy Bible</h1></div>
  <div class="book-stat-strip book-stat-compact"><div class="book-stat-item"><strong>39</strong><span>knih Starého zákona</span></div><div class="book-stat-item"><strong>27</strong><span>knih Nového zákona</span></div><div class="book-stat-item"><strong>${gameProgress()}</strong><span>dokončených výzev</span></div></div>
  <div class="book-world-grid book-world-grid-art">${bookTestaments.map(t=>`<article class="book-world book-world-art book-world-${t.id.toLowerCase()}"><div class="book-world-picture" style="background-image:url('assets/${illustrations[t.id]}')" aria-hidden="true"></div><div class="book-world-body"><h2>${t.title}</h2><p>${t.desc}</p><div class="book-world-actions">${t.id==='ALL'?'':`<button class="btn" data-page="book-list" data-id="${t.id}">📖 Prozkoumat knihy</button>`}<button class="btn alt" data-page="book-games" data-id="${t.id}">🎲 Přejdi na hry →</button></div></div></article>`).join('')}</div>`;
