@@ -605,3 +605,30 @@
 @keyframes j-final-mist{from{transform:translateX(-7%) scale(1.05);opacity:.21}to{transform:translateX(7%) scale(1.2);opacity:.6}}
 @keyframes j-final-dust{from{transform:translateX(-9%) translateY(3%) scale(.91);opacity:.31}to{transform:translateX(7%) translateY(-4%) scale(1.15);opacity:.75}}
 @media (prefers-reduced-motion:reduce){.j-final-ruins,.j-final-ruins::before,.j-final-ruins::after{animation:none!important}}
+
+/* Jericho 2.5 / PC: vejde se krajina + otázka + výsledek + Další na jednu obrazovku.
+   Krajina si zachovává poměr 836:470, takže postavy zůstávají na cestě. */
+@media (min-width:850px) and (min-height:650px){
+ .j-app{max-width: min(1100px,100%)}
+ .j-game{gap:3px!important}
+ .j-game-world{
+  width:min(100%,calc((100dvh - 410px) * 1.779))!important;
+  max-width:100%!important;
+  height:auto!important; min-height:0!important;
+  aspect-ratio:836/470!important;align-self:center;flex:none!important;
+  margin:0 auto!important;
+ }
+ .j-landscape{min-height:0!important;aspect-ratio:836/470!important}
+ .j-panel{margin:3px 7px 5px!important;padding:7px 10px 8px!important;border-width:2px!important}
+ .j-control-top{font-size:clamp(12px,1.3vw,16px)!important;padding-bottom:3px!important}
+ .j-question-head{padding:4px 0!important;align-items:center!important}
+ .j-question-head h2{font-size:clamp(16px,1.55vw,21px)!important;line-height:1.13!important}
+ .j-question-head button{padding:3px 7px!important}
+ .j-answer-grid{gap:4px 7px!important}
+ .j-answer-grid button{min-height:32px!important;padding:3px 7px!important;font-size:clamp(12px,1.15vw,15px)!important;border-width:1px!important}
+ .j-answer-grid button b{width:24px!important;height:24px!important}
+ .j-feedback{margin:5px 0 2px!important;padding:5px 8px!important;gap:4px!important;font-size:12px!important;line-height:1.25!important}
+ .j-next{margin:5px 0 0 auto!important;padding:6px 12px!important}
+ .j-bonus-burst{font-size:20px!important;padding:5px!important;margin:4px 0!important}
+ .j-top{min-height:33px!important;padding:5px 10px!important}
+}
