@@ -742,3 +742,37 @@
 .book-level-button span{color:#2e9963;font-weight:900}
 .book-level-button.active span{color:#fff7c0}
 @media(max-width:590px){.book-level-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.book-level-button{padding:11px 3px}.book-level-button strong{font-size:.84rem}.book-level-button small{font-size:.69rem}}
+
+/* v0.54 – Ztracené knihy Bible: ilustrovaná starobylá knihovna, interaktivní knihy */
+.lost-library{max-width:920px;margin:12px auto 16px;overflow:hidden;border:5px solid #9a6b3e;border-radius:22px;background:#573e31;box-shadow:0 12px 28px #2c382b2b}
+.lost-library-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(95deg,#69503b,#9b7044);color:#fff4d8;padding:12px 17px;font-size:clamp(13px,2.4vw,18px)}
+.lost-library-top span{padding:4px 12px;border:1px solid #f1d6a8;border-radius:22px;background:#4d372b}
+.lost-library-scene{position:relative;overflow:hidden;isolation:isolate;padding:42px 18px 22px;background:
+ radial-gradient(ellipse at 50% 20%,#f6d79a99,transparent 58%),
+ repeating-linear-gradient(90deg,transparent 0 42px,#281b2012 42px 48px),
+ linear-gradient(110deg,#49362f,#a17a50 45%,#634633);min-height:290px}
+.lost-library-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#ffe8ab88,transparent 60%);pointer-events:none;z-index:-1}
+.lost-library-bookcase{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:clamp(5px,1.3vw,16px);min-height:194px;max-width:760px;margin:0 auto}
+.lost-book{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;min-width:0;min-height:170px;height:clamp(170px,23vw,245px);padding:10px 6px;border:3px solid #653d25;border-radius:8px 13px 10px 8px;color:#fff4d8;box-shadow:inset -7px 0 0 #0002,inset 3px 0 0 #ffffff35,5px 5px 8px #2e171940;font:700 clamp(12px,1.8vw,20px)/1.2 Georgia,serif;text-align:center;overflow-wrap:anywhere;word-break:normal}
+.lost-book span{display:block;max-height:90%;overflow:hidden}
+.lost-book:nth-child(5n+1){background:linear-gradient(90deg,#9b3d2c,#bf7151,#762e25)}
+.lost-book:nth-child(5n+2){background:linear-gradient(90deg,#315b67,#4e8794,#254752)}
+.lost-book:nth-child(5n+3){background:linear-gradient(90deg,#7c6732,#be9757,#70512f)}
+.lost-book:nth-child(5n+4){background:linear-gradient(90deg,#476343,#69986a,#2e513c)}
+.lost-book:nth-child(5n){background:linear-gradient(90deg,#705075,#99799f,#513e65)}
+.lost-book.fixed-book:before,.lost-book.placed-book:before{content:'✦';position:absolute;top:7px;left:8px;font-size:12px;color:#f6dfa3}
+.lost-book.missing-book,.lost-book.active-hole{cursor:pointer;background:#2c2525a1;border:3px dashed #e2bc73;color:#f4d8a5;box-shadow:inset 0 0 24px #0005,0 0 12px #f4c36822}
+.lost-book.active-hole{border:3px solid #ffdb77;background:#5d4b37;box-shadow:0 0 0 3px #fff3bb77,0 0 30px #ffd17d70;transform:translateY(-5px)}
+.lost-book .shelf-question,.lost-book b{font:800 clamp(40px,7vw,68px)/1 Georgia,serif;color:#ffdd91}
+.lost-book small{font:600 clamp(10px,1.5vw,14px)/1.2 system-ui;margin-top:8px}
+.lost-book.placed-book{border-color:#f6d18b}
+.lost-shelf-wood{height:20px;max-width:830px;margin:0 auto;background:linear-gradient(#cda36a 0 25%,#8d5d34 32%,#5f3d28 65%,#c09a65);border-radius:8px;box-shadow:0 7px 12px #211a1b80}
+.lost-workspace{max-width:920px;margin:0 auto 20px}
+.lost-workspace h2{color:#235646;font:700 clamp(22px,3vw,28px) Georgia,serif;margin:3px 0 12px}
+.lost-workspace p{color:#556a60;line-height:1.55}
+.lost-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.lost-offer{min-height:62px;padding:12px 10px;border:2px solid #c1d9c9;border-radius:12px;background:linear-gradient(#fffdf1,#e8f4e9);font-weight:750;color:#254f43;box-shadow:0 3px 6px #173a3111;cursor:pointer}
+.lost-offer:hover:not(:disabled),.lost-offer:focus-visible{border-color:#3b8564;background:#e6f4df}
+.lost-offer-wrong,.lost-offer-wrong:hover:not(:disabled){background:#ffe3e0;border-color:#c44743;color:#9a2929}
+.lost-feedback{min-height:27px;font-weight:650}
+@media(max-width:590px){.lost-library{border-width:3px}.lost-library-scene{min-height:185px;padding:24px 10px 14px}.lost-library-bookcase{min-height:128px;gap:5px}.lost-book{height:clamp(119px,32vw,159px);min-height:119px;border-width:2px;font-size:clamp(9px,2.5vw,14px);padding:6px 3px}.lost-book.missing-book,.lost-book.active-hole{border-width:2px}.lost-book b{font-size:35px}.lost-book small{font-size:10px}.lost-shelf-wood{height:14px}.lost-offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lost-offer{min-height:56px;padding:10px 6px;font-size:14px}}
