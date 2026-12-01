@@ -569,3 +569,28 @@
  .j-walker{width:clamp(29px,7vw,47px)!important;height:clamp(45px,11vw,75px)!important}
 }
 @media (prefers-reduced-motion:reduce){.j-walker.walking .j-figure{animation:none!important}}
+
+/* Jericho 2.3 – multi-stage cinema with real final-scene switch */
+.j-final-stage{isolation:isolate;overflow:hidden!important}
+.j-final-stage .j-stage-tag{z-index:25}
+.j-final-stage .j-crack-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:22;pointer-events:none;filter:drop-shadow(0 0 2px #dfb56c);animation:j-cracks .8s ease-out both}
+@keyframes j-cracks{0%{opacity:0;transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
+.j-stage-cracking,.j-stage-falling{animation:j-stage-shake .16s ease-in-out 12 alternate}
+@keyframes j-stage-shake{from{background-position:49.4% 50%}to{background-position:50.6% 49.5%}}
+.j-big-block{position:absolute;left:var(--bx);top:var(--by);width:clamp(16px,5vw,47px);height:clamp(16px,4vw,36px);background:linear-gradient(140deg,#ffe2a1 0%,#d1a26d 43%,#8a5d37 100%);border:2px solid #6f4a2d;border-radius:4px 7px 3px 4px;box-shadow:inset 4px 3px 3px #fff3cd78,4px 7px 6px #30201677;z-index:27;animation:j-bigfall 2.3s cubic-bezier(.15,.55,.42,1) var(--delay) both}
+.j-big-block::before{content:'';position:absolute;top:3px;left:6px;right:5px;height:4px;background:#ffe8b18a;border-radius:2px}
+@keyframes j-bigfall{0%{transform:translate(0,-10px) rotate(0);opacity:1}30%{transform:translate(var(--dx),28px) rotate(12deg);opacity:1}75%{transform:translate(calc(var(--dx)*1.6),130px) rotate(var(--rotation));opacity:1}100%{transform:translate(calc(var(--dx)*2.1),310px) rotate(calc(var(--rotation)*1.8));opacity:.15}}
+.j-full-dust{position:absolute;inset:-15%;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 42% 52%,#dbc297 0%,#d7b688 43%,#bc9c78 70%,#967855 100%);filter:blur(14px);animation:j-all-dust 2.4s ease-in-out both}
+.j-full-dust::before,.j-full-dust::after{content:'';position:absolute;inset:3%;background:radial-gradient(ellipse at 40% 40%,#f2dfb6ce,transparent 58%),radial-gradient(ellipse at 70% 65%,#ad886acc,transparent 60%);animation:j-dust-waves 1.8s ease-in-out infinite alternate}
+.j-full-dust::after{animation-delay:.45s;transform:scale(1.1)}
+@keyframes j-all-dust{0%{opacity:0;transform:scale(.6)}35%{opacity:.93;transform:scale(1.2)}100%{opacity:1;transform:scale(1.4)}}
+@keyframes j-dust-waves{from{opacity:.68;transform:translateX(-20px)}to{opacity:1;transform:translateX(20px)}}
+.j-final-caption{position:absolute;z-index:45;left:50%;bottom:3.5%;transform:translateX(-50%);white-space:nowrap;max-width:95%;padding:7px 14px;border:2px solid #eed39f;border-radius:13px;background:#432c1bc9;color:#fff4d1;font-size:clamp(12px,2.4vw,24px);font-weight:900;text-align:center;text-shadow:0 2px 3px #24170d;box-shadow:0 4px 15px #1e1309a0}
+.j-stage-dust .j-final-caption{bottom:42%}
+.j-final-ruins{background-size:100% 100%!important}
+.j-final-ruins .j-walker{z-index:28!important;filter:drop-shadow(0 0 4px #fff7cd) drop-shadow(0 4px 4px #1a1409)!important}
+.j-final-ruins .j-walker .j-figure{filter:brightness(1.14) contrast(1.15)!important;animation:none!important}
+.j-final-ruins .j-road-stone,.j-final-ruins .j-crack-overlay{display:none!important}
+.j-final-wait{font-size:clamp(15px,2vw,22px);font-weight:900;text-align:center;padding:12px;color:#604020}
+.j-stage-ruins .j-final-caption{background:#215c43e0}
+@media (prefers-reduced-motion:reduce){.j-full-dust,.j-big-block,.j-crack-overlay,.j-stage-cracking,.j-stage-falling{animation:none!important}}
