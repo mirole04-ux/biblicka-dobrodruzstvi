@@ -594,3 +594,14 @@
 .j-final-wait{font-size:clamp(15px,2vw,22px);font-weight:900;text-align:center;padding:12px;color:#604020}
 .j-stage-ruins .j-final-caption{background:#215c43e0}
 @media (prefers-reduced-motion:reduce){.j-full-dust,.j-big-block,.j-crack-overlay,.j-stage-cracking,.j-stage-falling{animation:none!important}}
+
+/* Jericho 2.4 – jemně animovaná finální krajina; bez textu přes prach. */
+.j-final-ruins{isolation:isolate;animation:j-ruins-reveal 1.8s ease-out both}
+.j-final-ruins::before{content:"";position:absolute;inset:-9%;z-index:18;pointer-events:none;background:radial-gradient(ellipse at 42% 42%,#fff5df88,transparent 58%),radial-gradient(ellipse at 78% 39%,#eacfa472,transparent 57%);filter:blur(19px);opacity:.46;animation:j-final-mist 10s ease-in-out infinite alternate}
+.j-final-ruins::after{content:"";position:absolute;left:16%;right:7%;top:36%;height:28%;z-index:17;pointer-events:none;background:radial-gradient(ellipse,#f4d2a55a,transparent 72%);filter:blur(13px);animation:j-final-dust 9s ease-in-out infinite alternate}
+.j-final-ruins .j-walker{z-index:29!important}
+.j-final-ruins .j-final-caption{z-index:36}
+@keyframes j-ruins-reveal{from{filter:sepia(.4) brightness(1.16);opacity:.85}to{filter:none;opacity:1}}
+@keyframes j-final-mist{from{transform:translateX(-7%) scale(1.05);opacity:.21}to{transform:translateX(7%) scale(1.2);opacity:.6}}
+@keyframes j-final-dust{from{transform:translateX(-9%) translateY(3%) scale(.91);opacity:.31}to{transform:translateX(7%) translateY(-4%) scale(1.15);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.j-final-ruins,.j-final-ruins::before,.j-final-ruins::after{animation:none!important}}
