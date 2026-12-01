@@ -1,0 +1,966 @@
+{
+  "version": 1,
+  "difficulty": 2,
+  "questions": [
+    {
+      "id": "kid-26",
+      "level": 2,
+      "question": "Kterému člověku Bůh slíbil mnoho potomků jako hvězd?",
+      "options": [
+        "Noemu",
+        "Jozuovi",
+        "Gedeónovi",
+        "Abrahamovi"
+      ],
+      "correct": 3,
+      "reference": "Genesis 15,5",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-27",
+      "level": 2,
+      "question": "Který syn Jákoba dostal pestrý oděv?",
+      "options": [
+        "Benjamin",
+        "Lévi",
+        "Josef",
+        "Juda"
+      ],
+      "correct": 2,
+      "reference": "Genesis 37,3",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-28",
+      "level": 2,
+      "question": "Kdo vyložil faraonovi sen o sedmi letech hojnosti a hladu?",
+      "options": [
+        "Samuel",
+        "Josef",
+        "Mojžíš",
+        "Daniel"
+      ],
+      "correct": 1,
+      "reference": "Genesis 41,25–30",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-29",
+      "level": 2,
+      "question": "Která řeka se proměnila v krev při první egyptské ráně?",
+      "options": [
+        "Nil",
+        "Jordán",
+        "Eufrat",
+        "Tigris"
+      ],
+      "correct": 0,
+      "reference": "Exodus 7,20",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "kid-30",
+      "level": 2,
+      "question": "Kdo vedl Izraelity po Mojžíšovi?",
+      "options": [
+        "Áron",
+        "Samson",
+        "Samuel",
+        "Jozue"
+      ],
+      "correct": 3,
+      "reference": "Jozue 1,1–2",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "kid-31",
+      "level": 2,
+      "question": "Kolik zvědů poslal Jozue do Jericha?",
+      "options": [
+        "Sedm",
+        "Tři",
+        "Dva",
+        "Dvanáct"
+      ],
+      "correct": 2,
+      "reference": "Jozue 2,1",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "kid-32",
+      "level": 2,
+      "question": "Kdo ukryl zvědy v Jerichu?",
+      "options": [
+        "Mirjam",
+        "Rachab",
+        "Rút",
+        "Ester"
+      ],
+      "correct": 1,
+      "reference": "Jozue 2,4",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "kid-33",
+      "level": 2,
+      "question": "Kolik dní Izraelité obcházeli Jericho?",
+      "options": [
+        "Sedm",
+        "Tři",
+        "Dvanáct",
+        "Čtyřicet"
+      ],
+      "correct": 0,
+      "reference": "Jozue 6,14–16",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "kid-34",
+      "level": 2,
+      "question": "Jaký nástroj zazněl u hradeb Jericha?",
+      "options": [
+        "Bubny",
+        "Harfa",
+        "Flétna",
+        "Rohy"
+      ],
+      "correct": 3,
+      "reference": "Jozue 6,4–5",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "kid-35",
+      "level": 2,
+      "question": "Kdo byl odvážný soudce s pouhými 300 bojovníky?",
+      "options": [
+        "Jefta",
+        "Ehúd",
+        "Gedeón",
+        "Samson"
+      ],
+      "correct": 2,
+      "reference": "Soudců 7,7",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "kid-36",
+      "level": 2,
+      "question": "Která žena zůstala věrná své tchyni Noemi?",
+      "options": [
+        "Marta",
+        "Rút",
+        "Ester",
+        "Debora"
+      ],
+      "correct": 1,
+      "reference": "Rút 1,16",
+      "category": "Bible",
+      "book": "Rút"
+    },
+    {
+      "id": "kid-37",
+      "level": 2,
+      "question": "Který prorok se postavil Baalovým prorokům na Karmelu?",
+      "options": [
+        "Eliáš",
+        "Elíša",
+        "Jonáš",
+        "Ámos"
+      ],
+      "correct": 0,
+      "reference": "1. Královská 18",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "kid-38",
+      "level": 2,
+      "question": "Který prorok viděl ohnivé vozy kolem města?",
+      "options": [
+        "Izajáš",
+        "Jeremjáš",
+        "Ezechiel",
+        "Elíša"
+      ],
+      "correct": 3,
+      "reference": "2. Královská 6,17",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "kid-39",
+      "level": 2,
+      "question": "Co spadlo do Jordánu jednomu z Elíšových učedníků?",
+      "options": [
+        "Prsten",
+        "Svítilna",
+        "Železná hlava sekery",
+        "Meč"
+      ],
+      "correct": 2,
+      "reference": "2. Královská 6,5",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "kid-40",
+      "level": 2,
+      "question": "Kdo se modlil i přes královský zákaz a skončil mezi lvy?",
+      "options": [
+        "Jób",
+        "Daniel",
+        "Ezdráš",
+        "Nehemjáš"
+      ],
+      "correct": 1,
+      "reference": "Daniel 6",
+      "category": "Bible",
+      "book": "Daniel"
+    },
+    {
+      "id": "kid-41",
+      "level": 2,
+      "question": "Které tři muže zachránil Bůh v ohnivé peci?",
+      "options": [
+        "Šadraka, Méšaka a Abed-nega",
+        "Petra, Jakuba a Jana",
+        "Kaina, Ábela a Seta",
+        "Saula, Davida a Jonatana"
+      ],
+      "correct": 0,
+      "reference": "Daniel 3",
+      "category": "Bible",
+      "book": "Daniel"
+    },
+    {
+      "id": "kid-42",
+      "level": 2,
+      "question": "Kdo se vrátil a opravil hradby Jeruzaléma?",
+      "options": [
+        "Jóšua",
+        "Jonáš",
+        "Bileám",
+        "Nehemjáš"
+      ],
+      "correct": 3,
+      "reference": "Nehemjáš 2–6",
+      "category": "Bible",
+      "book": "Nehemjáš"
+    },
+    {
+      "id": "kid-43",
+      "level": 2,
+      "question": "Kdo řekl Marii, že se jí narodí Ježíš?",
+      "options": [
+        "Jan Křtitel",
+        "Josef",
+        "Anděl Gabriel",
+        "Císař Augustus"
+      ],
+      "correct": 2,
+      "reference": "Lukáš 1,26–31",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "kid-44",
+      "level": 2,
+      "question": "Kolika lidem Ježíš dal najíst pěti chleby a dvěma rybami?",
+      "options": [
+        "Padesáti",
+        "Asi pěti tisícům mužů, kromě žen a dětí",
+        "Dvanácti",
+        "Sto lidem"
+      ],
+      "correct": 1,
+      "reference": "Matouš 14,19–21",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "kid-45",
+      "level": 2,
+      "question": "Kdo byl muž, kterého Ježíš vzkřísil z hrobu po čtyřech dnech?",
+      "options": [
+        "Lazar",
+        "Bartimeus",
+        "Zacheus",
+        "Jairus"
+      ],
+      "correct": 0,
+      "reference": "Jan 11,39–44",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "kid-46",
+      "level": 2,
+      "question": "Kdo zapřel Ježíše třikrát?",
+      "options": [
+        "Ondřej",
+        "Tomáš",
+        "Matouš",
+        "Petr"
+      ],
+      "correct": 3,
+      "reference": "Lukáš 22,61",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "kid-47",
+      "level": 2,
+      "question": "Kdo po Ježíšově vzkříšení nechtěl uvěřit bez důkazu?",
+      "options": [
+        "Ondřej",
+        "Filip",
+        "Tomáš",
+        "Jidáš"
+      ],
+      "correct": 2,
+      "reference": "Jan 20,25",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "kid-48",
+      "level": 2,
+      "question": "Kdo se setkal s Ježíšem na cestě do Damašku?",
+      "options": [
+        "Barnabáš",
+        "Saul",
+        "Petr",
+        "Jan"
+      ],
+      "correct": 1,
+      "reference": "Skutky 9,3–6",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-49",
+      "level": 2,
+      "question": "Který apoštol zpíval s Pavlem ve vězení?",
+      "options": [
+        "Silas",
+        "Matouš",
+        "Tomáš",
+        "Jakub"
+      ],
+      "correct": 0,
+      "reference": "Skutky 16,25",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-50",
+      "level": 2,
+      "question": "Kdo usnul u okna při Pavlově dlouhé řeči?",
+      "options": [
+        "Timoteus",
+        "Titus",
+        "Zacheus",
+        "Eutychos"
+      ],
+      "correct": 3,
+      "reference": "Skutky 20,9",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-51",
+      "level": 2,
+      "question": "Jaký strom se v Ježíšově podobenství nečekaně stal úkrytem pro ptáky?",
+      "options": [
+        "Olivový",
+        "Cedr",
+        "Hořčičný",
+        "Fíkový"
+      ],
+      "correct": 2,
+      "reference": "Matouš 13,31–32",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "kid-89",
+      "level": 2,
+      "question": "Kdo přivedl Rút na Bóazovo pole?",
+      "options": [
+        "Nikdo, šla tam sbírat klasy",
+        "Mojžíš",
+        "Ježíš",
+        "Jozue"
+      ],
+      "correct": 0,
+      "reference": "Rút 2,2–3",
+      "category": "Bible",
+      "book": "Rút"
+    },
+    {
+      "id": "kid-90",
+      "level": 2,
+      "question": "Kdo ukryl malého Mojžíše v košíku na řece?",
+      "options": [
+        "Faraon",
+        "Rút",
+        "Ester",
+        "Jeho matka"
+      ],
+      "correct": 3,
+      "reference": "Exodus 2,3",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "kid-91",
+      "level": 2,
+      "question": "Kdo našel malého Mojžíše v košíku?",
+      "options": [
+        "Mirjam",
+        "Rachab",
+        "Faraonova dcera",
+        "Královna Ester"
+      ],
+      "correct": 2,
+      "reference": "Exodus 2,5",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "kid-92",
+      "level": 2,
+      "question": "Kdo vyslal z archy havrana?",
+      "options": [
+        "Eliáš",
+        "Noe",
+        "Jozue",
+        "Abraham"
+      ],
+      "correct": 1,
+      "reference": "Genesis 8,7",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-93",
+      "level": 2,
+      "question": "Kdo vystoupil na horu Sinaj pro Boží zákon?",
+      "options": [
+        "Mojžíš",
+        "David",
+        "Samuel",
+        "Gedeón"
+      ],
+      "correct": 0,
+      "reference": "Exodus 19",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "kid-94",
+      "level": 2,
+      "question": "Kdo zápasil v noci u potoka Jabok?",
+      "options": [
+        "Josef",
+        "Jozue",
+        "Petr",
+        "Jákob"
+      ],
+      "correct": 3,
+      "reference": "Genesis 32,25",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "kid-95",
+      "level": 2,
+      "question": "Kdo postavil první chrám v Jeruzalémě?",
+      "options": [
+        "Saul",
+        "Nehemjáš",
+        "Šalomoun",
+        "David"
+      ],
+      "correct": 2,
+      "reference": "1. Královská 6",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "kid-96",
+      "level": 2,
+      "question": "Jak se jmenoval Samuelův učitel v chrámu?",
+      "options": [
+        "Áron",
+        "Élí",
+        "Elíša",
+        "Jozue"
+      ],
+      "correct": 1,
+      "reference": "1. Samuelova 3",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "kid-97",
+      "level": 2,
+      "question": "Kdo požádal o Ježíšovo tělo a uložil je do hrobu?",
+      "options": [
+        "Josef z Arimatie",
+        "Petr",
+        "Zacheus",
+        "Nikodém"
+      ],
+      "correct": 0,
+      "reference": "Matouš 27,57–60",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "kid-98",
+      "level": 2,
+      "question": "Kdo byl vyhozen z lodi, aby se utišila bouře?",
+      "options": [
+        "Pavel",
+        "Petr",
+        "Mojžíš",
+        "Jonáš"
+      ],
+      "correct": 3,
+      "reference": "Jonáš 1,15",
+      "category": "Bible",
+      "book": "Jonáš"
+    },
+    {
+      "id": "kid-99",
+      "level": 2,
+      "question": "Kdo uviděl hořící keř, který neshořel?",
+      "options": [
+        "Daniel",
+        "Jonáš",
+        "Mojžíš",
+        "Samuel"
+      ],
+      "correct": 2,
+      "reference": "Exodus 3,2",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "kid-100",
+      "level": 2,
+      "question": "Jak se jmenoval muž, kterého Ježíš uzdravil u rybníka Bethesda?",
+      "options": [
+        "Prorok Eliáš",
+        "Ochrnutý muž",
+        "Celník Zacheus",
+        "Král Saul"
+      ],
+      "correct": 1,
+      "reference": "Jan 5,5–9",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "kid-101",
+      "level": 2,
+      "question": "Který učedník vytáhl meč v Getsemane?",
+      "options": [
+        "Petr",
+        "Jan",
+        "Tomáš",
+        "Filip"
+      ],
+      "correct": 0,
+      "reference": "Jan 18,10",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "kid-102",
+      "level": 2,
+      "question": "Kdo vysvětlil etiopskému dvořanovi proroka Izajáše?",
+      "options": [
+        "Petr",
+        "Štěpán",
+        "Barnabáš",
+        "Filip"
+      ],
+      "correct": 3,
+      "reference": "Skutky 8,30–35",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "kid-103",
+      "level": 2,
+      "question": "Kdo opravil oltář na hoře Karmel?",
+      "options": [
+        "Samuel",
+        "Šalomoun",
+        "Eliáš",
+        "Elíša"
+      ],
+      "correct": 2,
+      "reference": "1. Královská 18,30",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "extra-24",
+      "level": 2,
+      "question": "Kdo získal požehnání místo svého bratra Ezaua?",
+      "options": [
+        "Jákob",
+        "Josef",
+        "Juda",
+        "Áron"
+      ],
+      "correct": 0,
+      "reference": "Genesis 27,27–29",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "extra-25",
+      "level": 2,
+      "question": "Jak se jmenovala žena, která napojila Abrahamova služebníka u studny?",
+      "options": [
+        "Rebeka",
+        "Sára",
+        "Rút",
+        "Mirjam"
+      ],
+      "correct": 0,
+      "reference": "Genesis 24,18–20",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "extra-26",
+      "level": 2,
+      "question": "Co přikázal Bůh Mojžíšovi zout u hořícího keře?",
+      "options": [
+        "Obuv",
+        "Plášť",
+        "Prsten",
+        "Čepici"
+      ],
+      "correct": 0,
+      "reference": "Exodus 3,5",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "extra-27",
+      "level": 2,
+      "question": "Kolik let putoval Izrael pouští?",
+      "options": [
+        "Čtyřicet",
+        "Sedm",
+        "Dvanáct",
+        "Sto"
+      ],
+      "correct": 0,
+      "reference": "Numeri 14,33–34",
+      "category": "Bible",
+      "book": "Numeri"
+    },
+    {
+      "id": "extra-28",
+      "level": 2,
+      "question": "Co Izraelité jedli na poušti jako dar z nebe?",
+      "options": [
+        "Manu",
+        "Hrozny",
+        "Jablka",
+        "Rýži"
+      ],
+      "correct": 0,
+      "reference": "Exodus 16,15",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "extra-29",
+      "level": 2,
+      "question": "Jak se jmenovali dva věrní zvědové, kteří důvěřovali Bohu?",
+      "options": [
+        "Jozue a Káleb",
+        "Mojžíš a Áron",
+        "Petr a Jan",
+        "David a Šalomoun"
+      ],
+      "correct": 0,
+      "reference": "Numeri 14,6–9",
+      "category": "Bible",
+      "book": "Numeri"
+    },
+    {
+      "id": "extra-31",
+      "level": 2,
+      "question": "Kdo byl matkou proroka Samuela?",
+      "options": [
+        "Chana",
+        "Rút",
+        "Debora",
+        "Ester"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 1,20",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-32",
+      "level": 2,
+      "question": "Kdo pomazal Davida za krále?",
+      "options": [
+        "Samuel",
+        "Nátan",
+        "Elíša",
+        "Áron"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 16,13",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-33",
+      "level": 2,
+      "question": "Kdo byl Davidovým blízkým přítelem a synem Saula?",
+      "options": [
+        "Jónatan",
+        "Abšalóm",
+        "Šalomoun",
+        "Jákob"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 18,1",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-34",
+      "level": 2,
+      "question": "Jak se jmenovala žena, která zachránila svůj lid před Hamanem?",
+      "options": [
+        "Ester",
+        "Rút",
+        "Marta",
+        "Debora"
+      ],
+      "correct": 0,
+      "reference": "Ester 7,3–6",
+      "category": "Bible",
+      "book": "Ester"
+    },
+    {
+      "id": "extra-35",
+      "level": 2,
+      "question": "Kdo odmítl poklonit se zlaté soše v Babylonu?",
+      "options": [
+        "Tři Danielovi přátelé",
+        "Král Saul",
+        "Mojžíš",
+        "Noe"
+      ],
+      "correct": 0,
+      "reference": "Daniel 3,12",
+      "category": "Bible",
+      "book": "Daniel"
+    },
+    {
+      "id": "extra-36",
+      "level": 2,
+      "question": "Kdo jako prorok utíkal před úkolem do Ninive?",
+      "options": [
+        "Jonáš",
+        "Ámos",
+        "Elíša",
+        "Samuel"
+      ],
+      "correct": 0,
+      "reference": "Jonáš 1,3",
+      "category": "Bible",
+      "book": "Jonáš"
+    },
+    {
+      "id": "extra-37",
+      "level": 2,
+      "question": "Kdo uzdravil Naamána tím, že ho poslal do Jordánu?",
+      "options": [
+        "Elíša",
+        "Eliáš",
+        "Izajáš",
+        "Jeremjáš"
+      ],
+      "correct": 0,
+      "reference": "2. Královská 5,10",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-38",
+      "level": 2,
+      "question": "Kdo se dotkl Ježíšova šatu a byl uzdraven?",
+      "options": [
+        "Nemocná žena",
+        "Pilát",
+        "Zacheus",
+        "Herodes"
+      ],
+      "correct": 0,
+      "reference": "Marek 5,27–29",
+      "category": "Bible",
+      "book": "Marek"
+    },
+    {
+      "id": "extra-39",
+      "level": 2,
+      "question": "Jak se jmenoval učedník, který pochyboval o vzkříšení?",
+      "options": [
+        "Tomáš",
+        "Petr",
+        "Ondřej",
+        "Filip"
+      ],
+      "correct": 0,
+      "reference": "Jan 20,25",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "extra-40",
+      "level": 2,
+      "question": "Kdo pomohl Ježíši nést kříž?",
+      "options": [
+        "Šimon z Kyrény",
+        "Josef z Arimatie",
+        "Petr",
+        "Jan"
+      ],
+      "correct": 0,
+      "reference": "Marek 15,21",
+      "category": "Bible",
+      "book": "Marek"
+    },
+    {
+      "id": "extra-41",
+      "level": 2,
+      "question": "Kdo byl první křesťanský mučedník uvedený ve Skutcích?",
+      "options": [
+        "Štěpán",
+        "Petr",
+        "Pavel",
+        "Filip"
+      ],
+      "correct": 0,
+      "reference": "Skutky 7,59–60",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-42",
+      "level": 2,
+      "question": "Kdo pokřtil etiopského dvořana?",
+      "options": [
+        "Filip",
+        "Pavel",
+        "Štěpán",
+        "Barnabáš"
+      ],
+      "correct": 0,
+      "reference": "Skutky 8,38",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-43",
+      "level": 2,
+      "question": "Kdo přivítal Pavla a Silase ve svém domě ve Filipech?",
+      "options": [
+        "Lydie",
+        "Rút",
+        "Ester",
+        "Marta"
+      ],
+      "correct": 0,
+      "reference": "Skutky 16,14–15",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-45",
+      "level": 2,
+      "question": "Co se stalo s Petrem ve vězení, když se sbor modlil?",
+      "options": [
+        "Anděl ho vyvedl",
+        "Ztratil klíč",
+        "Byl prodán",
+        "Utekl oknem"
+      ],
+      "correct": 0,
+      "reference": "Skutky 12,7–10",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "extra-46",
+      "level": 2,
+      "question": "Co shromáždil mladý David do svého pastýřského vaku?",
+      "options": [
+        "Pět hladkých kamenů",
+        "Tři meče",
+        "Deset chlebů",
+        "Sedm rohů"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 17,40",
+      "category": "Bible",
+      "book": ""
+    },
+    {
+      "id": "extra-47",
+      "level": 2,
+      "question": "Kdo odhalil Josefovým bratrům, že je správcem Egypta?",
+      "options": [
+        "Josef sám",
+        "Faraon",
+        "Mojžíš",
+        "Benjamin"
+      ],
+      "correct": 0,
+      "reference": "Genesis 45,3",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "extra-48",
+      "level": 2,
+      "question": "Co se stalo s vodou v Jordánu, když kněží vstoupili do řeky?",
+      "options": [
+        "Zastavila se",
+        "Zčervenala",
+        "Začala vřít",
+        "Zmrzla"
+      ],
+      "correct": 0,
+      "reference": "Jozue 3,15–16",
+      "category": "Bible",
+      "book": "Jozue"
+    }
+  ]
+}
