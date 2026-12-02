@@ -1,4 +1,15 @@
 'use strict';
+// Omezená veřejná ochutnávka pro děti se zapíná pouze na samostatné stránce.
+const BIBLE_TRIAL_ONLY=window.BIBLE_TRIAL_ONLY===true;
+function trialRouteAllowed(page,id){
+ if(!BIBLE_TRIAL_ONLY)return true;
+ if(['home','memory','jericho','books','book-game','book-shelf'].includes(page))return true;
+ if(['book-games','book-list'].includes(page))return id==null||['SZ','NZ','ALL'].includes(id);
+ if(page==='book-detail')return Number.isInteger(Number(id))&&Number(id)>=0&&Number(id)<66;
+ if(['story','quiz','finish'].includes(page))return id==='creation';
+ if(page==='creation-comic')return true;
+ return false;
+}
 // Pilotní verze: obsah je v aplikaci, pokrok pouze v tomto prohlížeči.
 // Synchronizované účty přijdou až s bezpečně nakonfigurovaným backendem.
 const topics = [
@@ -102,10 +113,12 @@ function routeFromHash(){
     const page=decodeURIComponent(pagePart||'home');
     if(!['home','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','testament','book-list','book-detail','topic-section','play-hub','play-quiz','detective','memory','puzzle','maze','timeline','jericho'].includes(page))return null;
     const params=new URLSearchParams(query);
+    if(!trialRouteAllowed(page,params.get('id')))return null;
     return {app:APP_ROUTE,page,id:params.get('id'),chapter:Math.max(0,Math.min(3,Number(params.get('chapter'))||0)),question:Math.max(0,Number(params.get('question'))||0),correct:0};
   } catch {return null}
 }
 function restoreScreen(route){
+  if(!trialRouteAllowed(route.page,route.id))route={...route,page:'home',id:null,depth:0};
   isRestoring=true;
   stopSpeech();selected=null;
   routeDepth=Math.max(0,Number(route.depth)||0);
@@ -125,6 +138,7 @@ function rememberScreen(replace=false){
   updateBackButton();
 }
 function navigate(page,id,record=true){
+  if(!trialRouteAllowed(page,id)){page='home';id=undefined;}
   stopSpeech();selected=null;
   current={page,id};
   if(record)rememberScreen();
@@ -135,6 +149,13 @@ function switchChapter(next){
   stopSpeech();elishaChapter=next;rememberScreen();renderElisha();window.scrollTo(0,0);
 }
 function fallbackPage(){
+  if(BIBLE_TRIAL_ONLY){
+    if(['quiz','finish','creation-comic'].includes(current.page))return {page:'story',id:'creation'};
+    if(['book-game','book-shelf'].includes(current.page))return {page:'book-games',id:bookTestament};
+    if(current.page==='book-games'||current.page==='book-list')return {page:'books'};
+    if(current.page==='book-detail')return {page:'book-list',id:bookTestament};
+    return {page:'home'};
+  }
   switch(current.page){
     case 'quiz':return {page:current.id==='elisa'?'elisha':'story',id:current.id};
     case 'story':return {page:'topic',id:stories.find(s=>s.id===current.id)?.topic||'hrdinove'};
@@ -186,12 +207,31 @@ function completedCount(){return Object.keys(state.completed||{}).length}
 function render(){document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
   if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-games')renderBookGames(current.id);if(current.page==='book-game')renderBookGame();if(current.page==='book-shelf')renderBookShelf();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
   if(['play-hub','play-quiz','books','book-games','book-shelf','book-list','book-detail','book-game','testament','topic-section','profile','verses','quiz','finish'].includes(current.page))app.insertAdjacentHTML('afterbegin',speakButtons());
+  if(BIBLE_TRIAL_ONLY){
+    app.querySelectorAll('[data-page]').forEach(el=>{
+      if(!trialRouteAllowed(el.dataset.page,el.dataset.id??null))el.remove();
+    });
+    app.querySelectorAll('.story-unlocks,[data-story-game],[data-extra-game]').forEach(el=>el.remove());
+    app.querySelectorAll('p').forEach(el=>{
+      if(/odemkne detektivka|odemkly se nové otázky|odemkne se detektivka/i.test(el.textContent||''))el.textContent='Pro zábavu můžeš pokračovat příběhem, pexesem, Jerichem nebo knihami Bible.';
+    });
+  }
 }
 const themeSections={
  SZ:[['🌱','Počátky: stvoření až Noe','pocatky',['creation','noe']],['🏕️','Patriarchové a putování','patriarchove',[]],['🌊','Egypt, Mojžíš a exodus','exodus',[]],['⚔️','Jozue a soudci','soudci',['ehud']],['👑','Králové a královny','kralove',['josias','mefiboset']],['🔥','Proroci a jejich příběhy','proroci',['daniel','elisa','josias','mefiboset','malomocni','sekera']],['🏛️','Zajetí a návrat','zajeti',[]],['🎵','Moudrost, žalmy a poezie','moudrost',[]]],
  NZ:[['🌟','Ježíšovo narození a dětství','narozeni',[]],['💧','Ježíšův život a zázraky','zazraky',[]],['🌾','Podobenství a učení','podobenstvi',[]],['❤️','Poslední týden a vzkříšení','vzkriseni',[]],['🕊️','První křesťané','prvnicirkev',[]],['⛵','Apoštolové a Pavlovy cesty','apostolove',['pavel','eutychos']],['✉️','Dopisy první církve','dopisy',[]],['🌅','Zaslíbení a naděje','nadeje',[]]]
 };
 function renderHome(){
+ if(BIBLE_TRIAL_ONLY){
+  app.innerHTML=`<section class="trial-hero"><span class="eyebrow">🌟 VYZKOUŠEJ BIBLICKÁ DOBRODRUŽSTVÍ</span><h1>Čtyři dobrodružství na zkoušku</h1><p>Přečti si, jak vznikl svět, zahraj si s kamarády pexeso, vydej se k Jerichu a poznej biblické knihy.</p></section>
+  <div class="trial-game-grid">
+    <button class="trial-game-card" data-page="story" data-id="creation"><img src="assets/creation-cover.webp" alt="" loading="eager"><span class="trial-card-text"><strong>🌍 Stvoření nebe a země</strong><small>7 dní, komiks a kvíz</small><b>Otevřít příběh →</b></span></button>
+    <button class="trial-game-card" data-page="memory"><img src="assets/memory-17.webp" alt="" loading="eager"><span class="trial-card-text"><strong>🃏 Biblické pexeso</strong><small>1–4 hráči, několik obtížností</small><b>Hrát pexeso →</b></span></button>
+    <button class="trial-game-card" data-page="jericho"><img src="assets/jericho-land-4.webp" alt="" loading="lazy"><span class="trial-card-text"><strong>🏰 Cesta do Jericha</strong><small>Otázky, postavičky a cesta k hradbám</small><b>Vyrazit do Jericha →</b></span></button>
+    <button class="trial-game-card" data-page="books"><img src="assets/book-creation.webp" alt="" loading="lazy"><span class="trial-card-text"><strong>📚 Knihy Bible</strong><small>Starý a Nový zákon, všechny hry a poznávání knih</small><b>Prozkoumat knihy →</b></span></button>
+  </div><p class="trial-footer-note">Toto je zkušební výběr. Hry i výsledky se ukládají jen v tomto zařízení.</p>`;
+  return;
+ }
  app.innerHTML=`<section class="hero new-hero"><span class="eyebrow">✦ OTEVŘI • OBJEVUJ • PŘEMÝŠLEJ</span><div class="star-home">⭐ ${starsTotal()} hvězdiček · ${completedCount()} dobrodružství</div><h1>Biblická dobrodružství</h1><p>Prozkoumej příběhy od stvoření až po první křesťany. Každý příběh má své místo a každá otázka otevírá další objev.</p><div class="hero-actions"><button class="btn" data-page="testament" data-id="SZ">🌿 Starý zákon</button><button class="btn alt" data-page="testament" data-id="NZ">🕊️ Nový zákon</button></div></section>
  <div class="testament-cards"><button class="testament-card old" data-page="testament" data-id="SZ"><span class="testament-icon">🌿</span><small>39 knih</small><h2>Starý zákon</h2><p>Stvoření, patriarchové, exodus, soudci, králové a proroci</p><b>Prozkoumat témata →</b></button><button class="testament-card new" data-page="testament" data-id="NZ"><span class="testament-icon">🕊️</span><small>27 knih</small><h2>Nový zákon</h2><p>Ježíšův život, podobenství, apoštolové a zaslíbení</p><b>Prozkoumat témata →</b></button></div>
  <h2 class="section-title">Uč se a objevuj</h2><div class="home-tiles illustrated"><button class="home-tile art-tile fun-tile" style="--tile-img:url(assets/tile-games.webp)" data-page="play-hub"><span class="tile-badge">🎲</span><strong>Hry a výzvy</strong><small>Detektivky, pexeso, puzzle, bludiště a kvízy</small></button><button class="home-tile art-tile" style="--tile-img:url(assets/tile-books.webp)" data-page="books"><span class="tile-badge">📚</span><strong>Knihy Bible</strong><small>66 knih, obrázky, zajímavosti a související hry</small></button><button class="home-tile art-tile" style="--tile-img:url(assets/tile-stories.webp)" data-page="library"><span class="tile-badge">🔎</span><strong>Všechny příběhy</strong><small>Vyhledávání podle názvu a biblického odkazu</small></button><button class="home-tile art-tile" style="--tile-img:url(assets/tile-challenge.webp)" data-page="verses"><span class="tile-badge">📜</span><strong>Pokladnice veršů</strong><small>Verše z dokončených dobrodružství</small></button><button class="home-tile art-tile" style="--tile-img:url(assets/tile-journey.webp)" data-page="profile"><span class="tile-badge">🧭</span><strong>Moje cesta ⭐ ${starsTotal()}</strong><small>${completedCount()} dokončených příběhů</small></button></div>
@@ -577,7 +617,7 @@ app.addEventListener('click',e=>{
 });
 document.getElementById('home-btn').onclick=()=>{if(current.page!=='home')navigate('home')};
 document.getElementById('global-back').onclick=goBack;
-document.getElementById('profile-btn').onclick=()=>{if(current.page!=='profile')navigate('profile')};
+document.getElementById('profile-btn').onclick=()=>{if(!BIBLE_TRIAL_ONLY&&current.page!=='profile')navigate('profile')};
 const initialRoute=routeFromHash();
 const homeRoute={app:APP_ROUTE,page:'home',id:null,chapter:0,question:0,correct:0,depth:0};
 history.replaceState(homeRoute,'',routeUrl(homeRoute));
@@ -595,4 +635,4 @@ window.addEventListener('hashchange',()=>{
   if(history.state?.app!==APP_ROUTE){const route=routeFromHash();if(route)restoreScreen(route);}
 });
 
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if(!BIBLE_TRIAL_ONLY&&'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
