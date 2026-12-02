@@ -551,8 +551,6 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-play-restart]')){startPlay(playMode);return;}
   const filter=e.target.closest('[data-filter]');if(filter){libraryFilter=filter.dataset.filter;renderLibrary();return;}
   const bstart=e.target.closest('[data-book-start]');if(bstart){if(bstart.dataset.bookMode==='shelf')beginBookShelf(bstart.dataset.bookStart);else setupBookGame(bstart.dataset.bookStart,bstart.dataset.bookMode);return;}
-  const shelfSlot=e.target.closest('[data-shelf-slot]');if(shelfSlot){selectBookShelfSlot(Number(shelfSlot.dataset.shelfSlot));return;}
-  const shelfChoice=e.target.closest('[data-shelf-choice]');if(shelfChoice){pickBookShelfChoice(Number(shelfChoice.dataset.shelfChoice));return;}
   if(e.target.closest('[data-shelf-next]')){setupBookShelf();renderBookShelf();return;}
   if(e.target.closest('[data-shelf-new]')){setupBookShelf();renderBookShelf();return;}
   const btest=e.target.closest('[data-book-testament]');if(btest){setupBookGame(btest.dataset.bookTestament);return;}
