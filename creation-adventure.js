@@ -52,7 +52,7 @@ const creationChapters=[
   'Člověk dostal úkol starat se o svět, ne ho bezmyšlenkovitě ničit. V rajské zahradě vidíme vztah, důvěru a péči. Adam a Eva dostali místo, kde mohli žít s Bohem a z Boží dobroty přijímat.',
   'Večer a ráno – den šestý. Bůh se podíval na všechno, co učinil, a bylo to velmi dobré.'
  ],points:[
-  {x:49,y:55,title:'Adam a Eva',text:'Genesis 1,27 shrnuje stvoření člověka jako muže a ženy. Obrázek je dětské, cudné výtvarné ztvárnění.'},
+  {x:49,y:55,title:'Adam a Eva',text:'Genesis 1,27 shrnuje stvoření člověka jako muže a ženy. Obrázek je dětské výtvarné ztvárnění.'},
   {x:79,y:52,title:'Péče o svět',text:'Lidé dostávají odpovědnost pečovat o zemi. V příběhu jde o správcovství, ne o bezohledné panování.'}
  ]},
  {title:'Sedmý den – den odpočinku a požehnání',paragraphs:[
