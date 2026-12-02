@@ -776,3 +776,14 @@
 .lost-offer-wrong,.lost-offer-wrong:hover:not(:disabled){background:#ffe3e0;border-color:#c44743;color:#9a2929}
 .lost-feedback{min-height:27px;font-weight:650}
 @media(max-width:590px){.lost-library{border-width:3px}.lost-library-scene{min-height:185px;padding:24px 10px 14px}.lost-library-bookcase{min-height:128px;gap:5px}.lost-book{height:clamp(119px,32vw,159px);min-height:119px;border-width:2px;font-size:clamp(9px,2.5vw,14px);padding:6px 3px}.lost-book.missing-book,.lost-book.active-hole{border-width:2px}.lost-book b{font-size:35px}.lost-book small{font-size:10px}.lost-shelf-wood{height:14px}.lost-offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lost-offer{min-height:56px;padding:10px 6px;font-size:14px}}
+
+
+/* v0.55: knihy se skutečně přetahují, dotyková i myší varianta. */
+.lost-offer-draggable{display:flex;align-items:center;justify-content:center;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.lost-offer-draggable:active{cursor:grabbing}
+.lost-offer-grabbed{opacity:.42;transform:scale(.97)}
+.lost-drag-ghost{position:fixed;z-index:99999;pointer-events:none;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px;border:3px solid #d5ab59;border-radius:12px;background:linear-gradient(130deg,#fff1bc,#dfb879);color:#40301d;font-weight:800;box-shadow:0 10px 24px #2c201f66;opacity:.97;transform:scale(.94);transform-origin:center}
+.lost-book.lost-drop-target{background:#3a8261!important;border:3px solid #ffe99b!important;box-shadow:0 0 0 4px #f4d284a6,0 0 30px #fff0a18a!important;transform:translateY(-5px);transition:transform .12s,background .12s}
+.lost-book.missing-book,.lost-book.active-hole{cursor:default}
+.lost-offer-draggable.lost-keyboard-grabbed{outline:3px solid #d4a84e;outline-offset:3px}
+@media(max-width:590px){.lost-drag-ghost{font-size:14px;padding:8px}.lost-book.lost-drop-target{border-width:2px!important}}
