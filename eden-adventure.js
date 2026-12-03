@@ -1,0 +1,86 @@
+'use strict';
+/* BD-002 z katalogu – Zahrada Eden a první lidé, Genesis 2,4–25.
+   Fantazijní dialogy jsou v převyprávění a komiksu, nejsou doslovným biblickým textem. */
+const edenStoryChapters=[
+ {title:'Tajemství prachu a dechu života',paras:[
+ 'Představ si zemi na samém začátku. Na obloze se rozlévá měkké ranní světlo, kolem ještě není žádné město, silnice ani lidský hlas. Jen země, nebe a Boží veliký plán. První příběh Bible nám vyprávěl o sedmi dnech stvoření. Ten druhý se přiblíží k jednomu člověku tak blízko, jako bys seděl vedle něj a sledoval jeho první probuzení.',
+ 'Na zemi ještě nebyl člověk, který by ji obdělával. Biblický text vypráví, že ze země vystupovala vláha a zavlažovala její povrch. Prach a hlína možná nevypadají jako něco zvláštního. Kdybys je nabral do ruky, snadno by ti propadly mezi prsty. A přece se právě z prachu země rozhodl Bůh utvořit člověka.',
+ 'Zkus si představit okamžik, kdy se v tichu zahrady objevila lidská postava. Nemusíme vědět, jak přesně to vypadalo. Bible nám však říká to nejdůležitější: Hospodin Bůh člověka utvořil a vdechl mu dech života. Z člověka se stala živá bytost. To, co bylo před chvílí jen prachem, začalo žít. První nadechnutí! První otevření očí!',
+ 'Co asi člověk spatřil jako první? Světlo? Oblohu? Zelené větve? Bible to neprozrazuje. Ale můžeš si představit jeho úžas: všechno bylo nové. Každý zvuk, každý list, každičká barva. Nemusel si nic pamatovat ze včerejška. Žádné včerejšky ještě nezažil.',
+ 'Bůh člověka nestvořil proto, aby se cítil ztracený a zbytečný. Dal mu život, místo k bydlení a později i úkol. Už na úplném začátku tak biblický příběh připomíná něco důležitého: lidský život není bezcenný. Každý člověk má důstojnost. A stejně jako první člověk potřebuje životodárný dech, také my jsme závislí na darech, které jsme si sami nevytvořili.'
+ ]},
+ {title:'Zahrada, kterou stojí za to chránit',paras:[
+ 'Bůh vysadil zahradu v Edenu a člověka do ní uvedl. V představách by mohla být jako nejkrásnější botanická zahrada, kterou jsi kdy viděl, a ještě mnohem krásnější. Stromy se větvemi plnými ovoce, příjemný stín, voda, květiny, vůně a život všude kolem. Bible říká, že tam rostly stromy příjemné na pohled a dobré k jídlu.',
+ 'Uprostřed zahrady se nacházel strom života a také strom poznání dobrého a zlého. Tyto dva stromy jsou pro celý biblický příběh důležité. O tom, co se stalo se stromem poznání později, si budeme vyprávět až v příštím dobrodružství. Prozatím víme, že Bůh dal člověku v zahradě velkou svobodu, ale také jeden jasný pokyn.',
+ 'Nedal mu jen nádherné místo na odpočinek. Svěřil mu zahradu, aby ji obdělával a střežil. To je zvláštní a krásná myšlenka: i v ráji měla práce svůj dobrý smysl. Nešlo o těžké trápení, ale o starostlivou péči. Člověk mohl sledovat, jak rostliny rostou, poznávat, co potřebují, a učit se chránit to, co mu bylo svěřeno.',
+ 'Představ si, že bys měl na starosti kouzelně krásnou zahradu. Co bys udělal jako první? Vybral by sis strom s tím nejsladším ovocem? Zkoumal bys vodopád? Nebo bys hledal, které zvíře zanechalo ve vlhké hlíně zvláštní stopu? Bible nám neříká, jak vypadaly Adamovy první pracovní dny. Zato nám ukazuje, že svět nebyl určený k bezmyšlenkovitému ničení.',
+ 'Z Edenu vytékala řeka, která zahradu zavlažovala a dále se rozdělovala do čtyř toků. Bible uvádí jejich jména: Píšon, Gíchon, Chidekel a Eufrat. Známe některé zeměpisné názvy, ale přesnou polohu zahrady Eden dnes neumíme spolehlivě určit. Když si proto v aplikaci nakreslíme čtyři řeky, bude to obrázkové vysvětlení, nikoli skutečná mapa pradávného světa.',
+ 'Zahrada byla darem a současně odpovědností. Je to podobné jako s domovem, školním záhonkem nebo lesem, do kterého chodíš na výlet. Pokud o něco pečujeme, dáváme tím najevo, že si toho vážíme. Možná nemáme na starosti rajskou zahradu, ale i malý dobrý skutek je způsob, jak o Boží stvoření pečovat.'
+ ]},
+ {title:'Neobvyklá přehlídka zvířat',paras:[
+ 'A teď se připrav na jednu opravdu zajímavou událost. Před prvním člověkem se začali objevovat živí tvorové. Bible vypráví, že Bůh přivedl k člověku polní zvěř a nebeské ptactvo, aby viděl, jak je pojmenuje. Každý tvor dostal své označení. Člověk tak začal poznávat a pojmenovávat svět kolem sebe.',
+ 'Zkus si představit, jaké by to bylo. Před tebou stojí žirafa, pták s obrovskými barevnými křídly a vedle něj poskakuje malé zvířátko s dlouhýma ušima. Jak by ses rozhodl? Vymyslel bys názvy podle velikosti, barvy nebo zvuku? „Ty budeš… dlouhokrkáč!“ To je samozřejmě jen naše veselá představa; Bible konkrétní jména neuvádí.',
+ 'Adam se mohl těšit z rozmanitosti života, kterou kolem sebe viděl. Někdo uměl létat, někdo běhat a jiný se plazil nebo skákal. Každé zvíře bylo jiné. Názvy mu pomáhaly tvory rozpoznávat. Ale mezi všemi těmi živými bytostmi nebyla žádná, která by byla člověku rovnocenným lidským protějškem.',
+ 'Tady se příběh na chvíli zastaví. Člověk nebyl sám v tom smyslu, že by kolem něj nebyl nikdo živý. Kolem něj byl celý úžasný svět. A přece mu chyběl někdo, s kým by mohl prožívat život jako rovný s rovným. Někdo, kdo by mu rozuměl lidským způsobem, s kým by si mohl povídat, spolupracovat a radovat se.',
+ 'Bůh řekl, že není dobré, aby byl člověk sám, a že mu učiní vhodnou pomoc. Slovo „pomoc“ tady neznamená sluhu ani někoho méně důležitého. Jde o skutečného partnera, který může stát vedle něj. Bible tak ukazuje, že lidé jsou stvořeni pro vztahy. A také že samota uprostřed mnoha věcí může být opravdu veliká.',
+ 'Možná znáš ten pocit, když máš kolem sebe hračky, knihy a spoustu zajímavých věcí, ale nejraději bys je s někým sdílel. Právě do takové chvíle teď vstupuje další Boží překvapení. Bůh dobře věděl, co člověku chybí, a připravoval něco, co první muž nemohl očekávat.'
+ ]},
+ {title:'Veliké překvapení a první lidské přátelství',paras:[
+ 'Bůh dopustil na člověka hluboký spánek. Adam usnul a nevěděl, co se právě děje. Bible vypráví, že Bůh vzal z jeho boku jedno žebro a místo uzavřel. Potom z něj utvořil ženu a přivedl ji k muži. Příběh nepopisuje všechny podrobnosti. Jeho hlavním poselstvím je, že muž a žena k sobě patří a mají stejnou lidskou důstojnost.',
+ 'Představ si tu chvíli: Adam otevřel oči a uviděl někoho, koho ještě nikdy nepotkal. Nebyl to další pták ani zvíře. Stála před ním lidská bytost podobná jemu. Někdo, s kým mohl mluvit, sdílet radost, společně se starat o zahradu a objevovat svět. V biblickém příběhu zaznívá veliká radost ze setkání.',
+ 'Adam poznal, že žena je skutečně jeho protějškem. Bible tuto blízkost vyjadřuje slovy o kosti a těle – o tom, že k sobě oba patří. Nejde o soutěž, kdo je důležitější. Ani jeden nemá být pánem druhého. Jsou dvěma lidmi, kteří se mohou navzájem podporovat, respektovat a společně pečovat o svěřený svět.',
+ 'Adam a jeho žena dostali společný domov. Měli před sebou spoustu věcí, které mohli objevovat: cesty mezi stromy, zvuky ptáků, břehy řek a plody zahrady. Bible na konci druhé kapitoly připomíná jejich nevinnost a to, že se jeden před druhým nemuseli stydět. Je to obraz důvěry, bezpečí a života beze strachu.',
+ 'Možná by se dalo říct, že Eden nebyl jen krásné místo. Byl to také příběh o darovaném životě, dobré práci, odpovědnosti a vztahu. Bůh člověku dal mnohem více než jen to, co potřeboval k přežití: dal mu prostor pro radost a někoho, s kým ji mohl sdílet.',
+ 'Příště se ale v zahradě objeví otázka, která všechno změní. Budou lidé důvěřovat Bohu? To už je další biblický příběh: Pád člověka a zaslíbení, Genesis 3. Dnešní dobrodružství však končí krásným obrazem: dva první lidé stojí společně v zahradě a před nimi se otevírá celý svět.'
+ ]}
+];
+const edenComicPanels=[
+ {title:'Zahrada na začátku',caption:'V Edenu vyrostla zahrada plná stromů, vody, barev a života.',speech:'Jak krásné místo!'},
+ {title:'Dech života',caption:'Bůh utvořil člověka z prachu země a dal mu dech života.',speech:'Život je vzácný dar.'},
+ {title:'První probuzení',caption:'Člověk poprvé otevřel oči a uviděl svět kolem sebe.',speech:'To je… neuvěřitelné!'},
+ {title:'Strážce zahrady',caption:'Člověk dostal úkol zahradu obdělávat a chránit.',speech:'O všechno se budu starat.'},
+ {title:'Zvířecí návštěva',caption:'Bůh přiváděl zvířata a ptáky. Člověk je pojmenovával.',speech:'Každý jste jiný!'},
+ {title:'Někdo chybí',caption:'Mezi zvířaty se nenašel lidský protějšek. Člověk potřeboval někoho blízkého.',speech:'S kým se budu dělit o radost?'},
+ {title:'Překvapení ve spánku',caption:'Bůh dopustil na člověka hluboký spánek a utvořil ženu.',speech:'Bůh ví, co člověk potřebuje.'},
+ {title:'Dva lidé v Edenu',caption:'Muž a žena se setkali. Společně mohli poznávat svět a pečovat o zahradu.',speech:'Teď už jsme dva!'}
+];
+const edenQuestions=[
+ {q:'Z čeho Bůh podle Genesis 2 utvořil člověka?',a:['Z prachu země','Z mořské pěny','Ze zlata'],correct:0,why:'Genesis 2,7 mluví o prachu země a Božím dechu života.'},
+ {q:'Kde Bůh člověku připravil domov?',a:['V paláci','V zahradě v Edenu','Na lodi'],correct:1,why:'Bůh vysadil zahradu Eden a člověka do ní postavil.'},
+ {q:'Jaký úkol dostal člověk v zahradě?',a:['Postavit hradby','Obdělávat ji a střežit','Vykopat hlubokou jeskyni'],correct:1,why:'Genesis 2,15 mluví o obdělávání a střežení zahrady.'},
+ {q:'Kolik řek jmenuje vyprávění o vodě z Edenu?',a:['Dvě','Tři','Čtyři'],correct:2,why:'Text jmenuje Píšon, Gíchon, Chidekel a Eufrat.'},
+ {q:'Co měl člověk dělat se zvířaty, která k němu Bůh přivedl?',a:['Pojmenovat je','Naučit je psát','Zavřít je do klecí'],correct:0,why:'Bůh člověka nechal, aby tvory pojmenovával.'},
+ {q:'Co podle příběhu člověku mezi živými tvory chybělo?',a:['Další strom','Vhodný lidský protějšek','Větší řeka'],correct:1,why:'Člověk neměl sobě rovnocenného lidského partnera.'},
+ {q:'Co se stalo před stvořením ženy?',a:['Adam usnul hlubokým spánkem','Přišla potopa','Byl postaven chrám'],correct:0,why:'Bůh dopustil na člověka hluboký spánek.'},
+ {q:'Kde končí dnešní příběh podle Genesis 2?',a:['Vyhnáním z Edenu','Setkáním muže a ženy v zahradě','Stavbou babylonské věže'],correct:1,why:'Pád a vyhnání patří až do další kapitoly Genesis 3.'}
+];
+additionalStories.push({
+ id:'eden',name:'Zahrada Eden a první lidé',topic:'pocatky',emoji:'🌿',ref:'Genesis 2,4–25',
+ image:'assets/creation-chapter-6.webp',
+ text:edenStoryChapters.flatMap(x=>x.paras),questions:edenQuestions,
+ background:[['Kde se odehrává děj?','Příběh popisuje zahradu v Edenu. Její přesná poloha dnes není spolehlivě známá.'],['Kdo jsou první lidé?','Genesis 2 vypráví o utvoření člověka a ženy a vysvětluje jejich vzájemnou blízkost.'],['Důležitý rozdíl','Tato část je o darovaném životě a vztahu. Pád člověka je až v následující kapitole.']],
+ reflection:['Co pro tebe znamená starat se o přírodu a věci, které máš?', 'Jak můžeme poznat, že se někdo cítí osamělý?', 'Jak můžeme projevovat úctu druhým lidem?'],
+ verse:{ref:'Genesis 2,15',text:'Bůh postavil člověka do zahrady, aby ji obdělával a střežil.',note:'Volné dětské shrnutí biblického verše.'}
+});
+let edenChapter=0;
+function renderEden(){
+ const story=stories.find(x=>x.id==='eden'),c=edenStoryChapters[edenChapter],done=state.completed?.eden!==undefined;
+ app.innerHTML='<div class="page-head compact-book-heading eden-heading"><h1>🌿 Zahrada Eden <small>Genesis 2,4–25</small></h1></div>'+
+ '<div class="eden-banner"><span>BD-002 · BIBLICKÉ DOBRODRUŽSTVÍ</span><h2>Zahrada Eden a první lidé</h2><p>Čtyři kapitoly o prvním člověku, krásné zahradě a velikém překvapení</p></div>'+
+ '<div class="eden-story-actions"><button class="btn" data-page="eden-comic">📖 Komiks – 8 scén</button><button class="btn alt" data-eden-read>🔊 Přečíst kapitolu</button><button class="btn alt" data-eden-stop>⏹ Zastavit</button></div>'+
+ '<div class="eden-chapter-tabs">'+edenStoryChapters.map((x,i)=>'<button data-eden-chapter="'+i+'" class="'+(edenChapter===i?'active':'')+'">'+(i+1)+'. kapitola</button>').join('')+'</div>'+
+ '<article class="paper eden-reading"><div class="reading-heading"><span class="pill">Kapitola '+(edenChapter+1)+' ze 4</span><h2>'+escapeHtml(c.title)+'</h2></div>'+
+ '<div class="eden-scene-preview" role="img" aria-label="Ilustrovaná zahrada Eden"><img src="assets/creation-chapter-6.webp" alt="Ilustrovaná zahrada plná přírody"></div>'+
+ '<div class="story-text">'+c.paras.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+'</div>'+
+ '<div class="chapter-controls"><button class="btn alt" data-eden-chapter="'+(edenChapter-1)+'" '+(edenChapter===0?'disabled':'')+'>← Předchozí</button><button class="btn" data-eden-chapter="'+(edenChapter+1)+'" '+(edenChapter===edenStoryChapters.length-1?'disabled':'')+'>Další kapitola →</button></div></article>'+
+ '<section class="detail-box"><h2>🧭 Čtyři řeky Edenu</h2><p>Genesis uvádí řeky Píšon, Gíchon, Chidekel a Eufrat. Toto schéma jen pomáhá zapamatovat si jejich názvy. Nejde o mapu skutečné polohy Edenu.</p><div class="eden-rivers"><div class="eden-river-center">🌳 Eden</div><div class="eden-river-names"><span>💧 Píšon</span><span>💧 Gíchon</span><span>💧 Chidekel</span><span>💧 Eufrat</span></div></div></section>'+
+ '<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>🏺 K příběhu</h2>'+readerButton()+'</div><div class="readable-content">'+story.background.map(([t,d])=>'<p><strong>'+escapeHtml(t)+':</strong> '+escapeHtml(d)+'</p>').join('')+'</div></section><section class="lesson-card warm"><div class="readable-head"><h2>❤️ K zamyšlení</h2>'+readerButton()+'</div><div class="readable-content"><ol>'+story.reflection.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ol></div></section></div>'+
+ '<section class="detail-box verse-box readable-block"><div class="readable-head"><h2>📜 Verš k zapamatování</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(story.verse.text)+'</p><strong>'+escapeHtml(story.verse.ref)+'</strong><p>'+escapeHtml(story.verse.note)+'</p><p>'+(done?'✅ Verš je odemčený.':'🔒 Odemkne se po kvízu.')+'</p></div></section>'+
+ '<section class="detail-box"><h2>🎯 Kvíz k Edenu</h2><p>Osm otázek o zahradě, prvních lidech a jejich úkolu. Vyzkoušej, co sis zapamatoval(a).</p><button class="btn" data-page="quiz" data-id="eden">Spustit kvíz →</button></section>';
+}
+function renderEdenComic(){
+ app.innerHTML='<div class="page-head compact-book-heading eden-heading"><h1>🌿 Eden <small>Ilustrovaný komiks</small></h1></div><p class="eden-comic-intro">Osm scén z Genesis 2. Bubliny jsou dětské převyprávění, ne doslovné biblické citace.</p><div class="eden-comic-grid">'+edenComicPanels.map((p,i)=>{
+ const col=i%2,row=Math.floor(i/2);
+ return '<article class="eden-comic-panel"><div class="eden-comic-art" style="--eden-x:'+(col*100)+'%;--eden-y:'+(row*(100/3))+'%;background-image:url(assets/eden-komiks.webp),url(assets/creation-chapter-6.webp)"><span class="eden-comic-number">'+(i+1)+'</span><div class="eden-comic-bubble">'+escapeHtml(p.speech)+'</div></div><div class="eden-comic-text"><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.caption)+'</p></div></article>';
+ }).join('')+'</div><div class="game-buttons"><button class="btn" data-page="story" data-id="eden">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="eden">🎯 Vyzkoušet kvíz</button></div>';
+}
