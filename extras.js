@@ -198,4 +198,4 @@ detectiveCases.push({
  correct:0,ref:'Genesis 2,4–25',story:'eden',
  explanation:'Genesis 2 vypráví o daru života, péči o Eden a setkání prvního muže a ženy.'
 });
-puzzlePictures.push(['creation-chapter-6.webp','První lidé v zahradě Eden']);
+puzzlePictures.push(['eden-puzzle.webp','Zahrada Eden – první lidé']);
