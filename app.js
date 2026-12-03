@@ -543,6 +543,11 @@ function selectAnswer(i){if(selected!==null)return;selected=i;const s=stories.fi
 
 function storyUnlockedGames(id){
  const unlocked=state.completed?.[id]!==undefined;
+ if(id==='eden')return `<section class="detail-box story-unlocks eden-unlock-gallery"><div class="readable-head"><h2>${unlocked?'🔓 Hry k Edenu':'🔒 Hry k dobrodružství'}</h2>${readerButton()}</div><p>${unlocked?'Příběh je dokončený. Vyzkoušej tři další úkoly z Edenu.':'Nejdřív dokonči kvíz k Edenu a odemknou se hry.'}</p><div class="eden-game-cards">
+  <button ${unlocked?'':'disabled'} data-story-game="detective" data-story-id="eden"><img src="assets/eden-detective.webp" alt=""><strong>🔎 Detektivka</strong><small>Postupně odhal tři indicie</small></button>
+  <button ${unlocked?'':'disabled'} data-story-game="memory" data-story-id="eden"><img src="assets/eden-memory.webp" alt=""><strong>🃏 Pexeso</strong><small>Šest dvojic · 1 až 4 hráči</small></button>
+  <button ${unlocked?'':'disabled'} data-story-game="puzzle" data-story-id="eden"><img src="assets/eden-puzzle.webp" alt=""><strong>🧩 Puzzle</strong><small>Slož zahradu Eden</small></button>
+ </div></section>`;
  const desc=id==='eden'?'Zahrada Eden a první lidé':id==='creation'?'Stvoření nebe a země':id==='malomocni'?'Čtyři muži a prázdný tábor':id==='eutychos'?'Eutychův příběh':id==='ehud'?'Ehúd – levoruký zachránce':'Plovoucí sekera';
  return `<section class="detail-box story-unlocks"><h2>${unlocked?'🔓 Odemčené hry':'🔒 Hry k dobrodružství'}</h2><p>${unlocked?'Výborně! Můžeš si procvičit '+desc+' i jinak.':'Dokonči příběhový kvíz a tyto hry se odemknou.'}</p><div class="story-game-links"><button ${unlocked?'':'disabled'} data-story-game="detective" data-story-id="${id}">🔎 Detektivka</button><button ${unlocked?'':'disabled'} data-story-game="${id==='eden'?'memory':'timeline'}" data-story-id="${id}">${id==='eden'?'🃏 Pexeso':'🕰️ Časová osa'}</button><button ${unlocked?'':'disabled'} data-story-game="puzzle" data-story-id="${id}">🧩 Puzzle</button></div></section>`;
 }
