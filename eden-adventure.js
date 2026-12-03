@@ -63,20 +63,53 @@ additionalStories.push({
  verse:{ref:'Genesis 2,15',text:'Bůh postavil člověka do zahrady, aby ji obdělával a střežil.',note:'Volné dětské shrnutí biblického verše.'}
 });
 let edenChapter=0;
+
+const edenChapterArtwork=['creation-chapter-6.webp','creation-chapter-3.webp','creation-chapter-5.webp','creation-cover.webp'];
+const edenChapterPoints=[
+ [{x:24,y:32,title:'Dech života',text:'Hospodin utvořil člověka z prachu země a vdechl mu dech života (Genesis 2,7).'},{x:75,y:34,title:'Hodnota života',text:'Každý člověk má hodnotu. Život je dar, za který můžeme být vděční.'}],
+ [{x:25,y:28,title:'Úkol zahrady',text:'Bůh člověka uvedl do Edenu, aby jej obdělával a střežil.'},{x:76,y:37,title:'Čtyři řeky',text:'Píšon, Gíchon, Chidekel a Eufrat jsou čtyři řeky jmenované v Genesis 2.'}],
+ [{x:25,y:35,title:'Jména tvorů',text:'Člověk poznával zvířata a ptáky a dával jim jména.'},{x:76,y:52,title:'Někdo chybí',text:'Mezi zvířaty se nenašel člověku rovnocenný lidský protějšek.'}],
+ [{x:26,y:31,title:'Hluboký spánek',text:'Bůh dopustil na člověka hluboký spánek a utvořil ženu.'},{x:77,y:42,title:'První setkání',text:'Muž a žena se setkali jako sobě blízcí lidé, kteří si mohou vzájemně pomáhat.'}]
+];
+const edenInteresting=[
+ ['Dech života','Genesis 2,7 spojuje prach země s Božím dechem.'],
+ ['Péče o zahradu','Práce v Edenu znamenala starat se a chránit.'],
+ ['Zvířata dostávají jména','Člověk mohl pojmenovat tvory, které mu Bůh přivedl.'],
+ ['První lidé','Muž a žena dostali dar blízkosti a vzájemné pomoci.']
+];
+
 function renderEden(){
  const story=stories.find(x=>x.id==='eden'),c=edenStoryChapters[edenChapter],done=state.completed?.eden!==undefined;
- app.innerHTML='<div class="page-head compact-book-heading eden-heading"><h1>🌿 Zahrada Eden <small>Genesis 2,4–25</small></h1></div>'+
- '<div class="eden-banner"><span>BD-002 · BIBLICKÉ DOBRODRUŽSTVÍ</span><h2>Zahrada Eden a první lidé</h2><p>Čtyři kapitoly o prvním člověku, krásné zahradě a velikém překvapení</p></div>'+
- '<div class="eden-story-actions"><button class="btn" data-page="eden-comic">📖 Komiks – 8 scén</button><button class="btn alt" data-eden-read>🔊 Přečíst kapitolu</button><button class="btn alt" data-eden-stop>⏹ Zastavit</button></div>'+
- '<div class="eden-chapter-tabs">'+edenStoryChapters.map((x,i)=>'<button data-eden-chapter="'+i+'" class="'+(edenChapter===i?'active':'')+'">'+(i+1)+'. kapitola</button>').join('')+'</div>'+
- '<article class="paper eden-reading"><div class="reading-heading"><span class="pill">Kapitola '+(edenChapter+1)+' ze 4</span><h2>'+escapeHtml(c.title)+'</h2></div>'+
- '<div class="eden-scene-preview" role="img" aria-label="Ilustrovaná zahrada Eden"><img src="assets/creation-chapter-6.webp" alt="Ilustrovaná zahrada plná přírody"></div>'+
- '<div class="story-text">'+c.paras.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+'</div>'+
- '<div class="chapter-controls"><button class="btn alt" data-eden-chapter="'+(edenChapter-1)+'" '+(edenChapter===0?'disabled':'')+'>← Předchozí</button><button class="btn" data-eden-chapter="'+(edenChapter+1)+'" '+(edenChapter===edenStoryChapters.length-1?'disabled':'')+'>Další kapitola →</button></div></article>'+
- '<section class="detail-box"><h2>🧭 Čtyři řeky Edenu</h2><p>Genesis uvádí řeky Píšon, Gíchon, Chidekel a Eufrat. Toto schéma jen pomáhá zapamatovat si jejich názvy. Nejde o mapu skutečné polohy Edenu.</p><div class="eden-rivers"><div class="eden-river-center">🌳 Eden</div><div class="eden-river-names"><span>💧 Píšon</span><span>💧 Gíchon</span><span>💧 Chidekel</span><span>💧 Eufrat</span></div></div></section>'+
- '<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>🏺 K příběhu</h2>'+readerButton()+'</div><div class="readable-content">'+story.background.map(([t,d])=>'<p><strong>'+escapeHtml(t)+':</strong> '+escapeHtml(d)+'</p>').join('')+'</div></section><section class="lesson-card warm"><div class="readable-head"><h2>❤️ K zamyšlení</h2>'+readerButton()+'</div><div class="readable-content"><ol>'+story.reflection.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ol></div></section></div>'+
- '<section class="detail-box verse-box readable-block"><div class="readable-head"><h2>📜 Verš k zapamatování</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(story.verse.text)+'</p><strong>'+escapeHtml(story.verse.ref)+'</strong><p>'+escapeHtml(story.verse.note)+'</p><p>'+(done?'✅ Verš je odemčený.':'🔒 Odemkne se po kvízu.')+'</p></div></section>'+
- '<section class="detail-box"><h2>🎯 Kvíz k Edenu</h2><p>Osm otázek o zahradě, prvních lidech a jejich úkolu. Vyzkoušej, co sis zapamatoval(a).</p><button class="btn" data-page="quiz" data-id="eden">Spustit kvíz →</button></section>';
+ const html=[];
+ html.push('<button class="back" data-page="topic" data-id="pocatky">← Zpět k příběhům</button>');
+ html.push('<div class="adventure-banner eden-adventure-banner"><span class="eyebrow">STARÝ ZÁKON · POČÁTKY</span><h1>Zahrada Eden a první lidé</h1><p>Čtyři kapitoly o životě, zahradě a prvním setkání</p><span class="banner-ref">Genesis 2,4–25</span></div>');
+ html.push('<div class="tools comic-entry"><button class="btn comic-entry-button" data-page="eden-comic">📖 Otevřít komiks →</button></div>');
+ html.push('<div class="chapter-tabs eden-chapter-tabs">'+edenStoryChapters.map((x,i)=>'<button class="chapter-tab '+(edenChapter===i?'active':'')+'" data-eden-chapter="'+i+'">'+(i+1)+'. kapitola</button>').join('')+'</div>');
+ html.push('<article class="paper long-read eden-reading"><div class="reading-heading"><span class="pill">Kapitola '+(edenChapter+1)+' ze 4</span><h2>'+escapeHtml(c.title)+'</h2></div>');
+ html.push('<figure class="scene-card eden-scene"><div class="scene-image-wrap"><img class="scene-img" src="assets/'+edenChapterArtwork[edenChapter]+'" alt="Ilustrace: '+escapeHtml(c.title)+'">');
+ edenChapterPoints[edenChapter].forEach((p,i)=>html.push('<button type="button" class="scene-hotspot" data-eden-point="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="Vysvětlivka: '+escapeHtml(p.title)+'">✦</button>'));
+ html.push('<aside class="scene-popover" id="eden-tip" hidden></aside></div><figcaption>Klepni na hvězdičky a objev vysvětlení.</figcaption></figure>');
+ html.push('<div class="tools"><button class="btn ghost" data-eden-read>🔊 Přečíst kapitolu</button><button class="btn ghost" data-eden-stop>⏹ Zastavit</button></div>');
+ html.push('<div class="story-text">'+c.paras.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+'</div>');
+ html.push('<div class="chapter-controls"><button class="btn alt" data-eden-chapter="'+(edenChapter-1)+'" '+(edenChapter===0?'disabled':'')+'>← Předchozí</button><button class="btn" data-eden-chapter="'+(edenChapter+1)+'" '+(edenChapter===edenStoryChapters.length-1?'disabled':'')+'>Další kapitola →</button></div></article>');
+ html.push('<section class="detail-box readable-block"><div class="readable-head"><h2>🧭 Přehled čtyř kapitol</h2>'+readerButton()+'</div><div class="readable-content"><ol class="creation-timeline">'+edenStoryChapters.map((x,i)=>'<li><strong>'+(i+1)+'. kapitola:</strong> '+escapeHtml(x.title)+'</li>').join('')+'</ol></div></section>');
+ html.push('<section class="detail-box readable-block"><div class="readable-head"><h2>🌿 Zajímavosti k příběhu</h2>'+readerButton()+'</div><div class="readable-content"><div class="facts-grid">'+edenInteresting.map(([title,text])=>'<div><h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(text)+'</p></div>').join('')+'</div></div></section>');
+ html.push('<section class="detail-box readable-block"><div class="readable-head"><h2>🏺 K příběhu</h2>'+readerButton()+'</div><div class="readable-content"><div class="facts-grid">'+story.background.map(([t,d])=>'<div><h3>'+escapeHtml(t)+'</h3><p>'+escapeHtml(d)+'</p></div>').join('')+'</div></div></section>');
+ html.push('<section class="detail-box readable-block"><div class="readable-head"><h2>❤️ Zamyšlení</h2>'+readerButton()+'</div><div class="readable-content"><ol>'+story.reflection.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ol></div></section>');
+ html.push('<section class="detail-box verse-box readable-block"><div class="readable-head"><h2>📜 Verš k zapamatování</h2>'+readerButton()+'</div><div class="readable-content"><p>„'+escapeHtml(story.verse.text)+'“</p><strong>'+escapeHtml(story.verse.ref)+'</strong><p>'+(done?'✅ Verš je odemčený.':'🔒 Odemkne se po kvízu.')+'</p></div></section>');
+ html.push(storyUnlockedGames('eden'));
+ html.push('<section class="detail-box"><h2>🎯 Kvíz k příběhu</h2><p>8 otázek. Po dokončení se odemknou detektivka, pexeso a puzzle.</p><button class="btn" data-page="quiz" data-id="eden">Spustit kvíz →</button></section>');
+ app.innerHTML=html.join('');
+ app.querySelectorAll('[data-eden-point]').forEach(button=>button.onclick=e=>{
+  e.stopPropagation();
+  const point=edenChapterPoints[edenChapter][Number(button.dataset.edenPoint)],box=app.querySelector('#eden-tip');
+  box.hidden=false;
+  box.innerHTML='<button type="button" class="scene-popover-close">×</button><strong>⭐ '+escapeHtml(point.title)+'</strong><p>'+escapeHtml(point.text)+'</p>';
+  box.querySelector('button').onclick=()=>box.hidden=true;
+ });
+ app.querySelector('.eden-scene .scene-image-wrap').onclick=e=>{
+  if(!e.target.closest('.scene-hotspot')&&!e.target.closest('#eden-tip'))app.querySelector('#eden-tip').hidden=true;
+ };
 }
 function renderEdenComic(){
  app.innerHTML='<div class="page-head compact-book-heading eden-heading"><h1>🌿 Eden <small>Ilustrovaný komiks</small></h1></div><p class="eden-comic-intro">Osm scén z Genesis 2. Bubliny jsou dětské převyprávění, ne doslovné biblické citace.</p><div class="eden-comic-grid">'+edenComicPanels.map((p,i)=>{
