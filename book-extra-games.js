@@ -73,7 +73,7 @@ function bgSetup(){
       return {q:i>0?'Která kniha následuje po „'+source.name+'“?':'Která kniha následuje po „'+b.name+'“?',correct,options:bookShuffle([correct,...picks.map(x=>x.name)])};
     }
     const picks=bgRandom(pool.filter(x=>bgGroupKey(x)!==bgGroupKey(b)),3);
-    return {q:'Která kniha patří do stejné skupiny jako „'+b.name+'“?',correct:bgGroupName(b),options:bookShuffle([bgGroupName(b),...new Set(picks.map(bgGroupName))].filter((x,j,a)=>a.indexOf(x)===j))};
+    return {q:'Do jaké skupiny patří kniha „'+b.name+'“?',correct:bgGroupName(b),options:bookShuffle([bgGroupName(b),...new Set(picks.map(bgGroupName))].filter((x,j,a)=>a.indexOf(x)===j))};
   });
   // Skupinová otázka musí mít dost různých skupin a alespoň jednu vhodnou možnost.
   bgJourneyTasks=bgJourneyTasks.map((task,j)=>{
