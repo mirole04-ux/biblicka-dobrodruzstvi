@@ -853,3 +853,19 @@
  .bg-pair-card{min-height:76px;padding:4px;font-size:clamp(10px,2.7vw,13px)}
  .bg-answer-grid button{font-size:14px;min-height:58px}
 }
+
+/* v0.59 – pexeso knih pro 1–4 hráče, nastavení a skóre */
+.bg-pair-setup{max-width:760px;margin:12px auto;padding:clamp(15px,3vw,25px);background:#fffaf0;border:1px solid #e3d4b8;border-radius:20px}
+.bg-pair-setup h3{margin:0 0 11px;font:700 25px Georgia,serif;color:#235a46}
+.bg-pair-setup h4{margin:18px 0 8px;color:#245a47}
+.bg-pair-setup p{line-height:1.55;color:#5a7264}
+.bg-pair-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0 18px}
+.bg-pair-names label{display:flex;flex-direction:column;gap:6px;color:#386553;font-weight:750}
+.bg-pair-names input{border:1px solid #aac5b5;border-radius:10px;background:#fff;padding:12px;font:inherit;width:100%;box-sizing:border-box}
+.bg-pair-scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0 15px}
+.bg-pair-scoreboard span{padding:10px 12px;border:1px solid #d6dfd0;border-radius:12px;background:#f7f8f2;text-align:center;color:#335f50}
+.bg-pair-scoreboard span.active{background:#1f6b55;border-color:#1f6b55;color:#fff4d8;box-shadow:0 2px 10px #1c574333}
+.bg-pair-turn{text-align:center;background:#e8f4e9;color:#215b44;border-radius:12px;padding:12px 10px;font-weight:750}
+.bg-pair-winner{text-align:center;background:#fff2cb;color:#765512;border:1px solid #ead08c;border-radius:12px;padding:13px;font-weight:850}
+.bg-pair-card.found{background:#dcefd8!important;opacity:.72}
+@media(max-width:590px){.bg-pair-names{grid-template-columns:1fr}.bg-pair-scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
