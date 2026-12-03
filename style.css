@@ -921,3 +921,30 @@
  .bg-pair-scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))}
  .bg-pair-names{grid-template-columns:1fr}
 }
+
+
+/* v0.61 – vlastní scény Edenu. Úvod a první kapitoly zobrazují pouze Adama. */
+.eden-adventure-banner{
+ background-image:linear-gradient(92deg,rgba(13,42,36,.87),rgba(22,70,53,.13)),url('assets/eden-hero.webp'),url('assets/book-creation.webp');
+ background-position:center,center 45%,center 45%;
+ background-size:cover;
+ min-height:245px;
+}
+.eden-reading .scene-img{aspect-ratio:4/3;object-fit:cover}
+.eden-comic .creation-comic-frame{background:#e8e4d7}
+.eden-comic .creation-comic-frame img{display:block;width:100%;height:auto;aspect-ratio:8/3;object-fit:contain}
+.eden-unlock-gallery{margin-top:16px}
+.eden-game-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}
+.eden-game-cards button{display:flex;flex-direction:column;text-align:left;overflow:hidden;padding:0 0 15px;border:1px solid #d5dacd;border-radius:16px;background:#fffef9;color:#245347;box-shadow:0 5px 16px #113d2715;cursor:pointer}
+.eden-game-cards button:disabled{opacity:.55;filter:grayscale(.4);cursor:not-allowed}
+.eden-game-cards button img{width:100%;aspect-ratio:5/4;object-fit:cover;background:#d7e5d4}
+.eden-game-cards strong{font:700 clamp(16px,2.1vw,21px) Georgia,serif;padding:11px 12px 2px}
+.eden-game-cards small{font-size:13px;color:#627567;line-height:1.35;padding:0 12px}
+.eden-game-cards button:not(:disabled):hover{transform:translateY(-2px);border-color:#81a895}
+@media(max-width:620px){
+ .eden-game-cards{grid-template-columns:1fr;gap:10px}
+ .eden-game-cards button{display:grid;grid-template-columns:110px 1fr;grid-template-rows:auto auto;align-content:center;padding:0;min-height:91px}
+ .eden-game-cards button img{grid-row:1/3;grid-column:1;width:110px;height:100%;aspect-ratio:auto}
+ .eden-game-cards strong{grid-column:2;padding:10px 12px 1px}
+ .eden-game-cards small{grid-column:2;padding:0 12px 9px}
+}
