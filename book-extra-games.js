@@ -219,6 +219,7 @@ function bgRenderIntruder(){
 }
 function renderBookExtra(){
  if(window.BIBLE_TRIAL_ONLY===true){navigate('home');return;}
+ if((bgType==='sort'||bgType==='intruder'||bgType==='pairs')&&!bgItems.length||bgType==='journey'&&!bgJourneyTasks.length)bgSetup();
  const body=bgType==='sort'?bgRenderSort():bgType==='journey'?bgRenderJourney():bgType==='pairs'?bgRenderPairs():bgRenderIntruder();
  const buttonLabel=bgType==='journey'?'Další část cesty →':bgType==='pairs'?'Nové pexeso →':'Další kolo →';
  app.innerHTML=bgTop()+'<section class="bg-game-stage">'+bgHeader()+body+'<p class="bg-feedback" role="status" aria-live="polite">'+bgHtml(bgFeedback)+'</p>'+(bgDone?'<div class="bg-win">🎉 Splněno! '+bgHtml(bgEarned)+' nových hvězdiček.</div>':'')+'<div class="game-buttons"><button class="btn alt" data-bg-restart>Nová hra ↻</button><button class="btn" data-bg-next '+(!bgDone?'disabled':'')+'>'+buttonLabel+'</button></div>'+bgScore()+'</section>';
