@@ -64,7 +64,7 @@ additionalStories.push({
 });
 let edenChapter=0;
 
-const edenChapterArtwork=['creation-chapter-6.webp','creation-chapter-3.webp','creation-chapter-5.webp','creation-cover.webp'];
+const edenChapterArtwork=['creation-chapter-6.webp','creation-chapter-3.webp','creation-chapter-5.webp','memory-17.webp'];
 const edenChapterPoints=[
  [{x:24,y:32,title:'Dech života',text:'Hospodin utvořil člověka z prachu země a vdechl mu dech života (Genesis 2,7).'},{x:75,y:34,title:'Hodnota života',text:'Každý člověk má hodnotu. Život je dar, za který můžeme být vděční.'}],
  [{x:25,y:28,title:'Úkol zahrady',text:'Bůh člověka uvedl do Edenu, aby jej obdělával a střežil.'},{x:76,y:37,title:'Čtyři řeky',text:'Píšon, Gíchon, Chidekel a Eufrat jsou čtyři řeky jmenované v Genesis 2.'}],
