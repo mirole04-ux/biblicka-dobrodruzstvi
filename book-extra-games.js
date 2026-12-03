@@ -9,6 +9,7 @@ const bgKinds={
 let bgType='sort',bgScope='SZ',bgMistakes=new Set(),bgFeedback='',bgEarned=0;
 let bgItems=[],bgStep=0,bgSuccess=0,bgSelection=null,bgDone=false,bgRoundKey='',bgChoices=[];
 let bgJourneyLevel=0,bgJourneyTasks=[],bgPairsDeck=[],bgPairsOpen=[],bgPairsFound=new Set(),bgPairsBusy=false,bgPairsTimer=null;
+let bgPairPlayers=1,bgPairNames=['Hráč 1','Hráč 2','Hráč 3','Hráč 4'],bgPairScores=[0],bgPairTurn=0,bgPairConfigured=false;
 const bgScopeText=()=>bgScope==='SZ'?'Starý zákon':bgScope==='NZ'?'Nový zákon':'Celá Bible';
 const bgScopeBooks=()=>bgScope==='ALL'?bibleBooks:bibleBooks.filter(b=>b.testament===bgScope);
 const bgHtml=x=>escapeHtml(String(x));
@@ -42,7 +43,7 @@ function beginBookExtra(scope,type){
  navigate('book-extra');
 }
 function bgSetup(){
- bgClearTimer();bgMistakes=new Set();bgFeedback='';bgEarned=0;bgItems=[];bgStep=0;bgSuccess=0;bgSelection=null;bgDone=false;bgChoices=[];bgPairsFound=new Set();bgPairsOpen=[];bgPairsBusy=false;
+ bgClearTimer();if(bgType==='pairs'){bgPairTurn=0;bgPairScores=Array(bgPairPlayers).fill(0);}bgMistakes=new Set();bgFeedback='';bgEarned=0;bgItems=[];bgStep=0;bgSuccess=0;bgSelection=null;bgDone=false;bgChoices=[];bgPairsFound=new Set();bgPairsOpen=[];bgPairsBusy=false;
  const pool=bgScopeBooks();
  if(bgType==='sort'){
   // Šest skutečných knih, čtyři plné skupiny (pokud jsou dostupné).
@@ -86,11 +87,11 @@ function bgSetup(){
  }else if(bgType==='pairs'){
   const curated={
    'Genesis':'Stvoření světa','Exodus':'Odchod z Egypta','Leviticus':'Svatyně a kněžská služba','Numeri':'Putování pouští','Deuteronomium':'Mojžíšovo připomenutí zákona',
-   'Jozue':'Dobytí Jericha','Soudců':'Samson a Gedeón','Rút':'Věrnost Rút a Noemi','1. Samuelova':'Samuel a král Saul','2. Samuelova':'Davidovo kralování',
-   '1. Královská':'Šalomoun a Elijáš','2. Královská':'Elíša a králové','Ezdráš':'Návrat z babylonského zajetí','Nehemjáš':'Obnova jeruzalémských hradeb',
-   'Ester':'Královna Ester zachraňuje lid','Jób':'Zkouška víry v utrpení','Žalmy':'Biblické písně a modlitby','Přísloví':'Moudrá životní ponaučení',
+   'Jozue':'Přechod Jordánu a pád hradeb Jericha','Soudců':'Samson a Gedeón','Rút':'Věrnost moábské ženy a její tchyně','1. Samuelova':'Povolání mladého proroka a první izraelský král','2. Samuelova':'Davidovo kralování',
+   '1. Královská':'Šalomoun a Elijáš','2. Královská':'Elíša a králové','Ezdráš':'Návrat z babylonského zajetí','Nehemjáš':'Znovupostavení hradeb Jeruzaléma',
+   'Ester':'Odvážná královna zachraňuje svůj lid','Jób':'Zkouška víry v utrpení','Žalmy':'Biblické písně a modlitby','Přísloví':'Moudrá životní ponaučení',
    'Kazatel':'Přemýšlení o smyslu života','Píseň písní':'Básně o lásce','Izajáš':'Zaslíbení Mesiáše','Jeremjáš':'Prorok před pádem Jeruzaléma',
-   'Daniel':'Daniel ve lví jámě','Ezechiel':'Vidění suchých kostí','Jonáš':'Prorok a veliká ryba','Amos':'Výzva ke spravedlnosti',
+   'Daniel':'Odvaha ve lví jámě','Ezechiel':'Vidění suchých kostí','Jonáš':'Bouře, moře a veliká ryba','Amos':'Výzva ke spravedlnosti',
    'Abakuk':'Prorok se ptá Boha proč','Malachiáš':'Poslední kniha Starého zákona',
    'Matouš':'Ježíšův rodokmen a Kázání na hoře','Marek':'Stručné vyprávění o Ježíšových činech','Lukáš':'Podobenství o milosrdném Samařanovi','Jan':'Na počátku bylo Slovo',
    'Skutky apoštolů':'Letnice a první křesťané','Římanům':'Pavel píše o víře a milosti','1. Korintským':'Pavlova kapitola o lásce',
@@ -157,19 +158,19 @@ function bgAnswer(index){
  }
 }
 function bgPairFlip(index){
- if(bgType!=='pairs'||bgDone||bgPairsBusy||bgPairsFound.has(bgPairsDeck[index]?.pair)||bgPairsOpen.includes(index))return;
+ if(!bgPairConfigured||bgType!=='pairs'||bgDone||bgPairsBusy||bgPairsFound.has(bgPairsDeck[index]?.pair)||bgPairsOpen.includes(index))return;
  if(!bgPairsDeck[index])return;
  bgPairsOpen.push(index);
  if(bgPairsOpen.length<2)return;
  const [a,b]=bgPairsOpen.map(i=>bgPairsDeck[i]);
  if(a.pair===b.pair&&a.kind!==b.kind){
-  bgPairsFound.add(a.pair);bgPairsOpen=[];bgFeedback='✅ Správná dvojice!';
+  bgPairsFound.add(a.pair);bgPairScores[bgPairTurn]++;bgPairsOpen=[];bgFeedback='✅ Správná dvojice! '+bgPairNames[bgPairTurn]+' pokračuje.';
   if(bgPairsFound.size===bgItems.length)bgFinish();
  }else{
   bgMistakes.add([a.pair,b.pair].sort((x,y)=>x-y).join(':')+'|'+[a.kind,b.kind].sort().join(':'));
   bgFeedback='Zkus si dvojici zapamatovat. Karty se otočí zpět.';
   bgPairsBusy=true;bgClearTimer();
-  bgPairsTimer=setTimeout(()=>{bgPairsOpen=[];bgPairsBusy=false;bgPairsTimer=null;if(current.page==='book-extra'&&bgType==='pairs')renderBookExtra();},1250);
+  bgPairsTimer=setTimeout(()=>{bgPairsOpen=[];bgPairsBusy=false;bgPairTurn=(bgPairTurn+1)%bgPairPlayers;bgPairsTimer=null;if(current.page==='book-extra'&&bgType==='pairs')renderBookExtra();},1750);
  }
 }
 function bgJourneySelect(level){
@@ -178,9 +179,12 @@ function bgJourneySelect(level){
  if(!Number.isInteger(level)||level<0||level>=max||level>unlocked)return;
  bgJourneyLevel=level;bgSetup();renderBookExtra();
 }
+function bgPairStart(){if(bgType!=='pairs')return;bgPairConfigured=true;bgSetup();renderBookExtra();}
+function bgPairChoosePlayers(count){if(bgType!=='pairs')return;bgPairPlayers=Math.max(1,Math.min(4,Number(count)||1));bgPairConfigured=false;bgSetup();renderBookExtra();}
+function bgPairRename(index,name){if(!Number.isInteger(index)||index<0||index>=4)return;bgPairNames[index]=String(name||'').trim().slice(0,22)||'Hráč '+(index+1);}
 function bgChangeSize(size){
  if(bgType!=='pairs'||![4,6,8].includes(size))return;
- state.bookPairSize=size;save();bgSetup();renderBookExtra();
+ state.bookPairSize=size;save();bgPairConfigured=false;bgSetup();renderBookExtra();
 }
 function bgTop(){
  const art={SZ:'card-old-testament.svg',NZ:'card-new-testament.svg',ALL:'card-whole-bible.svg'}[bgScope];
@@ -207,11 +211,19 @@ function bgRenderJourney(){
 }
 function bgRenderPairs(){
  const sizes=[4,6,8].map(n=>'<button data-bg-size="'+n+'" class="'+(bgItems.length===n?'active':'')+'">'+n+' dvojice</button>').join('');
+ const players='<div class="bg-pair-options">'+[1,2,3,4].map(n=>'<button data-bg-players="'+n+'" class="'+(bgPairPlayers===n?'active':'')+'">'+n+' '+(n===1?'hráč':'hráči')+'</button>').join('')+'</div>';
+ if(!bgPairConfigured){
+  const names='<div class="bg-pair-names">'+Array.from({length:bgPairPlayers},(_,i)=>'<label>Jméno hráče '+(i+1)+'<input data-bg-name="'+i+'" maxlength="22" value="'+bgHtml(bgPairNames[i])+'" autocomplete="off"></label>').join('')+'</div>';
+  return '<div class="bg-pair-setup"><h3>🃏 Připrav pexeso knih</h3><p>Najdi název biblické knihy a její téma. Za nalezenou dvojici získáš jeden bod a hraješ znovu. Když dvojice nesouhlasí, hraje další hráč.</p><h4>Počet hráčů</h4>'+players+'<h4>Počet dvojic</h4><div class="bg-pair-options">'+sizes+'</div>'+names+'<button class="btn" data-bg-pair-start>▶ Začít hrát</button></div>';
+ }
+ const scores='<div class="bg-pair-scoreboard">'+bgPairScores.map((n,i)=>'<span class="'+(bgPairTurn===i&&!bgDone?'active':'')+'">'+bgHtml(bgPairNames[i])+': <strong>'+n+' b</strong></span>').join('')+'</div>';
  const cards=bgPairsDeck.map((card,i)=>{
   const found=bgPairsFound.has(card.pair),face=found||bgPairsOpen.includes(i);
   return '<button class="bg-pair-card '+(face?'open':'')+(found?' found':'')+'" data-bg-flip="'+i+'" '+(found||bgPairsBusy?'disabled':'')+' aria-label="'+(face?bgHtml(card.text):'Otoč kartičku')+'">'+(face?'<span>'+bgHtml(card.text)+'</span>':'<span class="bg-card-back">✦</span>')+'</button>';
  }).join('');
- return '<div class="bg-pair-options">'+sizes+'</div><p>Jedna kartička má název knihy, druhá říká něco o jejím obsahu. Otoč správnou dvojici.</p><div class="bg-pairs-board">'+cards+'</div>';
+ const max=Math.max(...bgPairScores),winners=bgPairScores.map((n,i)=>n===max?bgPairNames[i]:null).filter(Boolean);
+ const result=bgDone?'<p class="bg-pair-winner">🏆 '+(bgPairPlayers===1?'Našel(a) jsi všech '+bgPairsFound.size+' dvojic!':winners.length>1?'Remíza: '+bgHtml(winners.join(' a ')): 'Vyhrává '+bgHtml(winners[0]))+'</p>':'<p class="bg-pair-turn">🎯 Na tahu: <strong>'+bgHtml(bgPairNames[bgPairTurn])+'</strong>'+(bgPairsBusy?' · zapamatujte si kartičky!':'')+'</p>';
+ return scores+result+'<p>Najdi dvojici: <strong>název biblické knihy + charakteristické téma</strong>. Karty se při chybě otočí po chvíli zpět.</p><div class="bg-pairs-board">'+cards+'</div><button class="btn alt" data-bg-pair-config>⚙ Hráči a velikost</button>';
 }
 function bgRenderIntruder(){
  const first=bgItems.find(x=>!x.odd);
@@ -238,6 +250,9 @@ function bgRouteClick(e){
  if(current.page!=='book-extra')return false;
  const start=e.target.closest('[data-bg-answer]');
  if(start){bgAnswer(Number(start.dataset.bgAnswer));renderBookExtra();return true;}
+ const players=e.target.closest('[data-bg-players]');if(players){bgPairChoosePlayers(Number(players.dataset.bgPlayers));return true;}
+ if(e.target.closest('[data-bg-pair-start]')){app.querySelectorAll('[data-bg-name]').forEach(x=>bgPairRename(Number(x.dataset.bgName),x.value));bgPairStart();return true;}
+ if(e.target.closest('[data-bg-pair-config]')){bgPairConfigured=false;bgSetup();renderBookExtra();return true;}
  const flip=e.target.closest('[data-bg-flip]');
  if(flip){bgPairFlip(Number(flip.dataset.bgFlip));renderBookExtra();return true;}
  const level=e.target.closest('[data-bg-level]');
