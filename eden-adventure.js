@@ -35,14 +35,14 @@ const edenStoryChapters=[
  ]}
 ];
 const edenComicPanels=[
- {title:'Zahrada na začátku',caption:'V Edenu vyrostla zahrada plná stromů, vody, barev a života.',speech:'Jak krásné místo!'},
- {title:'Dech života',caption:'Bůh utvořil člověka z prachu země a dal mu dech života.',speech:'Život je vzácný dar.'},
- {title:'První probuzení',caption:'Člověk poprvé otevřel oči a uviděl svět kolem sebe.',speech:'To je… neuvěřitelné!'},
- {title:'Strážce zahrady',caption:'Člověk dostal úkol zahradu obdělávat a chránit.',speech:'O všechno se budu starat.'},
- {title:'Zvířecí návštěva',caption:'Bůh přiváděl zvířata a ptáky. Člověk je pojmenovával.',speech:'Každý jste jiný!'},
- {title:'Někdo chybí',caption:'Mezi zvířaty se nenašel lidský protějšek. Člověk potřeboval někoho blízkého.',speech:'S kým se budu dělit o radost?'},
- {title:'Překvapení ve spánku',caption:'Bůh dopustil na člověka hluboký spánek a utvořil ženu.',speech:'Bůh ví, co člověk potřebuje.'},
- {title:'Dva lidé v Edenu',caption:'Muž a žena se setkali. Společně mohli poznávat svět a pečovat o zahradu.',speech:'Teď už jsme dva!'}
+ {title:'Bůh tvoří člověka',caption:'Hospodin utvořil člověka z prachu země a připravil mu dar života.',speech:'Učiňme člověka.'},
+ {title:'První nádech',caption:'Bůh vdechl člověku dech života. Adam se probouzí do světa.',speech:'Adam ožil!'},
+ {title:'Nový domov',caption:'První člověk dostává zahradu, kterou má obdělávat a chránit.',speech:'Tady budeš žít.'},
+ {title:'Stromy a důležitý pokyn',caption:'V zahradě rostou rozmanité stromy. Bůh dává Adamovi i důležitý pokyn.',speech:'Je tu jeden strom, ze kterého nemáš jíst.'},
+ {title:'Zvířata dostávají jména',caption:'Člověk poznává ptáky i polní zvěř a pojmenovává je.',speech:'Ty budeš lev!'},
+ {title:'Hluboký spánek',caption:'Člověk potřebuje někoho sobě blízkého. Bůh ho uvádí do hlubokého spánku.',speech:'Není dobré, aby byl člověk sám.'},
+ {title:'Stvoření ženy',caption:'Bůh tvoří ženu jako člověku rovnocennou pomoc a společnici.',speech:'Přivedu mu pomoc jemu rovnou.'},
+ {title:'První muž a žena',caption:'Adam s radostí vítá ženu a společně mohou pečovat o krásný svět.',speech:'To je kost z mých kostí!'}
 ];
 const edenQuestions=[
  {q:'Z čeho Bůh podle Genesis 2 utvořil člověka?',a:['Z prachu země','Z mořské pěny','Ze zlata'],correct:0,why:'Genesis 2,7 mluví o prachu země a Božím dechu života.'},
@@ -64,7 +64,7 @@ additionalStories.push({
 });
 let edenChapter=0;
 
-const edenChapterArtwork=['creation-chapter-6.webp','creation-chapter-3.webp','creation-chapter-5.webp','memory-17.webp'];
+const edenChapterArtwork=['eden-chapter-1.webp','eden-chapter-2.webp','eden-chapter-3.webp','eden-chapter-4.webp'];
 const edenChapterPoints=[
  [{x:24,y:32,title:'Dech života',text:'Hospodin utvořil člověka z prachu země a vdechl mu dech života (Genesis 2,7).'},{x:75,y:34,title:'Hodnota života',text:'Každý člověk má hodnotu. Život je dar, za který můžeme být vděční.'}],
  [{x:25,y:28,title:'Úkol zahrady',text:'Bůh člověka uvedl do Edenu, aby jej obdělával a střežil.'},{x:76,y:37,title:'Čtyři řeky',text:'Píšon, Gíchon, Chidekel a Eufrat jsou čtyři řeky jmenované v Genesis 2.'}],
@@ -112,16 +112,12 @@ function renderEden(){
  };
 }
 
-const edenComicArt=[
- 'creation-chapter-3.webp','creation-chapter-6.webp','creation-chapter-6.webp',
- 'creation-chapter-3.webp','creation-chapter-5.webp','book-creation.webp',
- 'creation-chapter-6.webp','creation-cover.webp'
-];
+const edenComicArt=Array.from({length:8},(_,i)=>'eden-comic-'+(i+1)+'.webp');
 function renderEdenComic(){
  app.innerHTML='<button class="back" data-page="story" data-id="eden">← Zpět k Edenu</button>'+
  '<section class="comic-long-header"><h1>Zahrada Eden a první lidé</h1><p>Osm scén podle Genesis 2,4–25. Roluj dolů.</p></section>'+
  '<section class="malo-comic-feed creation-comic eden-comic">'+edenComicPanels.map((p,i)=>
  '<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p.title)+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p.caption)+'</p></div></div>'+
- '<div class="creation-comic-frame '+(i%2?'right':'left')+'"><img src="assets/'+edenComicArt[i]+'" alt="Scéna '+(i+1)+': '+escapeHtml(p.title)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"><div class="creation-comic-bubble">'+escapeHtml(p.speech)+'</div></div></article>'
+ '<div class="creation-comic-frame '+(i%2?'right':'left')+'"><img src="assets/'+edenComicArt[i]+'" alt="Scéna '+(i+1)+': '+escapeHtml(p.title)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></div></article>'
  ).join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="eden">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="eden">🎯 Vyzkoušet kvíz →</button></div>';
 }
