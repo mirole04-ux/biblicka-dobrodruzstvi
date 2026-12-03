@@ -81,6 +81,7 @@ function renderEden(){
 function renderEdenComic(){
  app.innerHTML='<div class="page-head compact-book-heading eden-heading"><h1>🌿 Eden <small>Ilustrovaný komiks</small></h1></div><p class="eden-comic-intro">Osm scén z Genesis 2. Bubliny jsou dětské převyprávění, ne doslovné biblické citace.</p><div class="eden-comic-grid">'+edenComicPanels.map((p,i)=>{
  const col=i%2,row=Math.floor(i/2);
- return '<article class="eden-comic-panel"><div class="eden-comic-art" style="--eden-x:'+(col*100)+'%;--eden-y:'+(row*(100/3))+'%;background-image:url(assets/eden-komiks.webp),url(assets/creation-chapter-6.webp)"><span class="eden-comic-number">'+(i+1)+'</span><div class="eden-comic-bubble">'+escapeHtml(p.speech)+'</div></div><div class="eden-comic-text"><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.caption)+'</p></div></article>';
+ const alternative=['creation-chapter-3.webp','creation-chapter-6.webp','creation-chapter-1.webp','creation-chapter-3.webp','creation-chapter-5.webp','creation-chapter-6.webp','creation-chapter-6.webp','creation-chapter-6.webp'][i];
+ return '<article class="eden-comic-panel"><div class="eden-comic-art" style="--eden-x:'+(col*100)+'%;--eden-y:'+(row*(100/3))+'%;background-image:url(assets/eden-komiks.webp),url(assets/'+alternative+')"><span class="eden-comic-number">'+(i+1)+'</span><div class="eden-comic-bubble">'+escapeHtml(p.speech)+'</div></div><div class="eden-comic-text"><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.caption)+'</p></div></article>';
  }).join('')+'</div><div class="game-buttons"><button class="btn" data-page="story" data-id="eden">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="eden">🎯 Vyzkoušet kvíz</button></div>';
 }
