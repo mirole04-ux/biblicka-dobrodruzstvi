@@ -111,10 +111,17 @@ function renderEden(){
   if(!e.target.closest('.scene-hotspot')&&!e.target.closest('#eden-tip'))app.querySelector('#eden-tip').hidden=true;
  };
 }
+
+const edenComicArt=[
+ 'creation-chapter-3.webp','creation-chapter-6.webp','creation-chapter-6.webp',
+ 'creation-chapter-3.webp','creation-chapter-5.webp','book-creation.webp',
+ 'creation-chapter-6.webp','creation-cover.webp'
+];
 function renderEdenComic(){
- app.innerHTML='<div class="page-head compact-book-heading eden-heading"><h1>🌿 Eden <small>Ilustrovaný komiks</small></h1></div><p class="eden-comic-intro">Osm scén z Genesis 2. Bubliny jsou dětské převyprávění, ne doslovné biblické citace.</p><div class="eden-comic-grid">'+edenComicPanels.map((p,i)=>{
- const col=i%2,row=Math.floor(i/2);
- const alternative=['creation-chapter-3.webp','creation-chapter-6.webp','creation-chapter-1.webp','creation-chapter-3.webp','creation-chapter-5.webp','creation-chapter-6.webp','creation-chapter-6.webp','creation-chapter-6.webp'][i];
- return '<article class="eden-comic-panel"><div class="eden-comic-art" style="--eden-x:'+(col*100)+'%;--eden-y:'+(row*(100/3))+'%;background-image:url(assets/eden-komiks.webp),url(assets/'+alternative+')"><span class="eden-comic-number">'+(i+1)+'</span><div class="eden-comic-bubble">'+escapeHtml(p.speech)+'</div></div><div class="eden-comic-text"><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.caption)+'</p></div></article>';
- }).join('')+'</div><div class="game-buttons"><button class="btn" data-page="story" data-id="eden">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="eden">🎯 Vyzkoušet kvíz</button></div>';
+ app.innerHTML='<button class="back" data-page="story" data-id="eden">← Zpět k Edenu</button>'+
+ '<section class="comic-long-header"><h1>Zahrada Eden a první lidé</h1><p>Osm scén podle Genesis 2,4–25. Roluj dolů.</p></section>'+
+ '<section class="malo-comic-feed creation-comic eden-comic">'+edenComicPanels.map((p,i)=>
+ '<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p.title)+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p.caption)+'</p></div></div>'+
+ '<div class="creation-comic-frame '+(i%2?'right':'left')+'"><img src="assets/'+edenComicArt[i]+'" alt="Scéna '+(i+1)+': '+escapeHtml(p.title)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"><div class="creation-comic-bubble">'+escapeHtml(p.speech)+'</div></div></article>'
+ ).join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="eden">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="eden">🎯 Vyzkoušet kvíz →</button></div>';
 }
