@@ -64,7 +64,7 @@ additionalStories.push({
 });
 let edenChapter=0;
 
-const edenChapterArtwork=['eden-chapter-1-safe.svg','eden-chapter-2.webp','eden-chapter-3.webp','eden-chapter-4.webp'];
+const edenChapterArtwork=['eden-chapter-1.webp','eden-chapter-2.webp','eden-chapter-3.webp','eden-chapter-4.webp'];
 // Souřadnice interaktivních hvězdiček jsou umístěny mimo obličeje, těla a hlavní děj.
 // Obrázky samotné neobsahují hvězdičky: všechny body jsou samostatná klikací tlačítka.
 const edenChapterPoints=[
