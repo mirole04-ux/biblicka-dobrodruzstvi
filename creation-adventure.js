@@ -48,7 +48,7 @@ const creationChapters=[
  ]},
  {title:'Šestý den – zvířata země a člověk',paragraphs:[
   'Šestý den Bůh stvořil suchozemská zvířata: domácí zvířata, divokou zvěř i drobné živočichy. Země byla najednou plná života každého druhu.',
-  'Pak přišel vrchol stvořitelského týdne: Bůh stvořil člověka ke svému obrazu – muže a ženu. To neznamená, že lidé vypadají jako Bůh. Znamená to, že mají zvláštní důstojnost a odpovědnost.',
+  'Šestý den Bůh stvořil také člověka – muže a ženu – ke svému obrazu. Genesis 1 nám tento důležitý okamžik shrnuje. Neříká tím, jak Bůh vypadá, ale připomíná zvláštní důstojnost a odpovědnost lidí. Jak vznikl Adam, jak poznával zahradu a jak dostal za společnici Evu, se podrobněji dozvíme v následujícím příběhu Zahrada Eden (Genesis 2). Je to návrat ke stejnému šestému dni, ne událost až po sedmém dni.',
   'Člověk dostal úkol starat se o svět, ne ho bezmyšlenkovitě ničit. V rajské zahradě vidíme vztah, důvěru a péči. Adam a Eva dostali místo, kde mohli žít s Bohem a z Boží dobroty přijímat.',
   'Večer a ráno – den šestý. Bůh se podíval na všechno, co učinil, a bylo to velmi dobré.'
  ],points:[
