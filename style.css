@@ -953,3 +953,8 @@
 .eden-chronology{max-width:900px;margin:12px auto 16px;padding:13px 18px;border-left:4px solid #a87b37;border-radius:12px;background:#f6efd9;color:#3a5548;font-size:clamp(14px,2.1vw,17px);line-height:1.55}
 .eden-chronology strong{color:#235747}
 .eden-comic .creation-comic-frame img{display:block;width:100%;height:auto;object-fit:contain}
+
+/* Eden v0.65: komiks s vlastními širokoúhlými bublinovými scénami. */
+.eden-comic .eden-comic-frame{position:relative;overflow:hidden;border-radius:8px;background:#f5f0e2}
+.eden-comic .eden-comic-frame img{display:block;width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain!important;object-position:center;border:0!important}
+.eden-comic .malo-comic-lead{padding-bottom:8px}
