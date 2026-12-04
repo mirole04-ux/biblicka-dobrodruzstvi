@@ -115,7 +115,7 @@ function renderEden(){
  };
 }
 
-const edenComicArt=Array.from({length:8},(_,i)=>'eden-comic-v65-'+(i+1)+'.webp');
+const edenComicArt=['eden-comic-safe-1.svg',...Array.from({length:6},(_,i)=>'eden-comic-v66-'+(i+2)+'.webp'),'eden-comic-8.webp'];
 const edenComicFallback=Array.from({length:8},(_,i)=>i<4?'eden-comic-safe-'+(i+1)+'.svg':'eden-comic-'+(i+1)+'.webp');
 function renderEdenComic(){
  app.innerHTML='<button class="back" data-page="story" data-id="eden">← Zpět k Edenu</button>'+
