@@ -35,8 +35,8 @@ const edenStoryChapters=[
  ]}
 ];
 const edenComicPanels=[
- {title:'Bůh tvoří člověka',caption:'Hospodin utvořil člověka z prachu země a připravil mu dar života.',speech:'Učiňme člověka.'},
- {title:'První nádech',caption:'Bůh vdechl člověku dech života. Adam se probouzí do světa.',speech:'Adam ožil!'},
+ {title:'První nádech',caption:'Bůh dal Adamovi dech života. Adam poprvé otevírá oči a objevuje svět kolem sebe.',speech:'Jak nádherný svět!'},
+ {title:'Zahrada Eden',caption:'Bůh vysadil krásnou zahradu a připravil člověku domov.',speech:'Bůh připravil krásný domov.'},
  {title:'Nový domov',caption:'První člověk dostává zahradu, kterou má obdělávat a chránit.',speech:'Tady budeš žít.'},
  {title:'Stromy a důležitý pokyn',caption:'V zahradě rostou rozmanité stromy. Bůh dává Adamovi i důležitý pokyn.',speech:'Je tu jeden strom, ze kterého nemáš jíst.'},
  {title:'Zvířata dostávají jména',caption:'Člověk poznává ptáky i polní zvěř a pojmenovává je.',speech:'Ty budeš lev!'},
