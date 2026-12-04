@@ -3,7 +3,7 @@
    Fantazijní dialogy jsou v převyprávění a komiksu, nejsou doslovným biblickým textem. */
 const edenStoryChapters=[
  {title:'Tajemství prachu a dechu života',paras:[
- 'Představ si zemi na samém začátku. Na obloze se rozlévá měkké ranní světlo, kolem ještě není žádné město, silnice ani lidský hlas. Jen země, nebe a Boží veliký plán. První příběh Bible nám vyprávěl o sedmi dnech stvoření. Ten druhý se přiblíží k jednomu člověku tak blízko, jako bys seděl vedle něj a sledoval jeho první probuzení.',
+ 'Představ si zemi na samém začátku. Na obloze se rozlévá měkké ranní světlo, kolem ještě není žádné město, silnice ani lidský hlas. Jen země, nebe a Boží veliký plán. V předchozím příběhu jsme si prošli všech sedm dnů stvoření. Teď se ve vyprávění vrátíme zpět k šestému dni, kdy Bůh stvořil člověka. Genesis 1 nám poskytla přehled, zatímco Genesis 2 nám tentýž začátek přiblíží podrobněji. Podíváme se na Adamovo probuzení, zahradu Eden i setkání s Evou.',
  'Na zemi ještě nebyl člověk, který by ji obdělával. Biblický text vypráví, že ze země vystupovala vláha a zavlažovala její povrch. Prach a hlína možná nevypadají jako něco zvláštního. Kdybys je nabral do ruky, snadno by ti propadly mezi prsty. A přece se právě z prachu země rozhodl Bůh utvořit člověka.',
  'Zkus si představit okamžik, kdy se v tichu zahrady objevila lidská postava. Nemusíme vědět, jak přesně to vypadalo. Bible nám však říká to nejdůležitější: Hospodin Bůh člověka utvořil a vdechl mu dech života. Z člověka se stala živá bytost. To, co bylo před chvílí jen prachem, začalo žít. První nadechnutí! První otevření očí!',
  'Co asi člověk spatřil jako první? Světlo? Oblohu? Zelené větve? Bible to neprozrazuje. Ale můžeš si představit jeho úžas: všechno bylo nové. Každý zvuk, každý list, každičká barva. Nemusel si nic pamatovat ze včerejška. Žádné včerejšky ještě nezažil.',
@@ -56,7 +56,7 @@ const edenQuestions=[
 ];
 additionalStories.push({
  id:'eden',name:'Zahrada Eden a první lidé',topic:'pocatky',emoji:'🌿',ref:'Genesis 2,4–25',
- image:'assets/creation-chapter-6.webp',
+ image:'assets/eden-hero.webp',
  text:edenStoryChapters.flatMap(x=>x.paras),questions:edenQuestions,
  background:[['Kde se odehrává děj?','Příběh popisuje zahradu v Edenu. Její přesná poloha dnes není spolehlivě známá.'],['Kdo jsou první lidé?','Genesis 2 vypráví o utvoření člověka a ženy a vysvětluje jejich vzájemnou blízkost.'],['Důležitý rozdíl','Tato část je o darovaném životě a vztahu. Pád člověka je až v následující kapitole.']],
  reflection:['Co pro tebe znamená starat se o přírodu a věci, které máš?', 'Jak můžeme poznat, že se někdo cítí osamělý?', 'Jak můžeme projevovat úctu druhým lidem?'],
@@ -64,7 +64,7 @@ additionalStories.push({
 });
 let edenChapter=0;
 
-const edenChapterArtwork=['eden-chapter-1.webp','eden-chapter-2.webp','eden-chapter-3.webp','eden-chapter-4.webp'];
+const edenChapterArtwork=['eden-chapter-1-safe.svg','eden-chapter-2.webp','eden-chapter-3.webp','eden-chapter-4.webp'];
 const edenChapterPoints=[
  [{x:24,y:32,title:'Dech života',text:'Hospodin utvořil člověka z prachu země a vdechl mu dech života (Genesis 2,7).'},{x:75,y:34,title:'Hodnota života',text:'Každý člověk má hodnotu. Život je dar, za který můžeme být vděční.'}],
  [{x:25,y:28,title:'Úkol zahrady',text:'Bůh člověka uvedl do Edenu, aby jej obdělával a střežil.'},{x:76,y:37,title:'Čtyři řeky',text:'Píšon, Gíchon, Chidekel a Eufrat jsou čtyři řeky jmenované v Genesis 2.'}],
@@ -82,8 +82,9 @@ function renderEden(){
  const story=stories.find(x=>x.id==='eden'),c=edenStoryChapters[edenChapter],done=state.completed?.eden!==undefined;
  const html=[];
  html.push('<button class="back" data-page="topic" data-id="pocatky">← Zpět k příběhům</button>');
- html.push('<div class="adventure-banner eden-adventure-banner"><span class="eyebrow">STARÝ ZÁKON · POČÁTKY</span><h1>Zahrada Eden a první lidé</h1><p>Čtyři kapitoly o životě, zahradě a prvním setkání</p><span class="banner-ref">Genesis 2,4–25</span></div>');
+ html.push('<div class="adventure-banner eden-adventure-banner"><span class="eyebrow">STARÝ ZÁKON · POČÁTKY</span><h1>Zahrada Eden a první lidé</h1><p>Návrat k šestému dni stvoření · čtyři kapitoly o Adamovi, Edenu a Evě</p><span class="banner-ref">Genesis 2,4–25</span></div>');
  html.push('<div class="tools comic-entry"><button class="btn comic-entry-button" data-page="eden-comic">📖 Otevřít komiks →</button></div>');
+ html.push('<p class="eden-chronology"><strong>Jak příběhy navazují?</strong> Stvoření (Genesis 1) shrnulo všech sedm dní. Zahrada Eden (Genesis 2) se vrací k šestému dni a podrobněji vypráví o prvních lidech. Eva tedy nevzniká až po sedmém dni.</p>');
  html.push('<div class="chapter-tabs eden-chapter-tabs">'+edenStoryChapters.map((x,i)=>'<button class="chapter-tab '+(edenChapter===i?'active':'')+'" data-eden-chapter="'+i+'">'+(i+1)+'. kapitola</button>').join('')+'</div>');
  html.push('<article class="paper long-read eden-reading"><div class="reading-heading"><span class="pill">Kapitola '+(edenChapter+1)+' ze 4</span><h2>'+escapeHtml(c.title)+'</h2></div>');
  html.push('<figure class="scene-card eden-scene"><div class="scene-image-wrap"><img class="scene-img" src="assets/'+edenChapterArtwork[edenChapter]+'" alt="Ilustrace: '+escapeHtml(c.title)+'">');
@@ -112,7 +113,7 @@ function renderEden(){
  };
 }
 
-const edenComicArt=Array.from({length:8},(_,i)=>'eden-comic-'+(i+1)+'.webp');
+const edenComicArt=Array.from({length:8},(_,i)=>i<4?'eden-comic-safe-'+(i+1)+'.svg':'eden-comic-'+(i+1)+'.webp');
 function renderEdenComic(){
  app.innerHTML='<button class="back" data-page="story" data-id="eden">← Zpět k Edenu</button>'+
  '<section class="comic-long-header"><h1>Zahrada Eden a první lidé</h1><p>Osm scén podle Genesis 2,4–25. Roluj dolů.</p></section>'+
