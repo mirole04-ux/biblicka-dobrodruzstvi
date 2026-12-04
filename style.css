@@ -975,3 +975,5 @@
 .royal-scene-mefiboset-1{background:linear-gradient(140deg,#efd0a0,#e1c4a4,#b8cad0)}
 .royal-scene-mefiboset-2{background:linear-gradient(140deg,#c8d6e5,#f3dbb6,#a8d0b1)}
 .royal-scene-mefiboset-3{background:linear-gradient(140deg,#eed4ae,#f5edca,#bddac4)}
+
+.royal-chapter-image{display:block;width:100%;height:auto;object-fit:cover}.royal-chapter-image[hidden]{display:none}.royal-scene-art[hidden]{display:none}.royal-history-map{width:100%;height:auto;display:block;border-radius:16px;border:2px solid #d5c6a9;margin:12px 0 18px}.royal-history-map[hidden]{display:none}
