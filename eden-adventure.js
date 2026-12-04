@@ -115,12 +115,16 @@ function renderEden(){
  };
 }
 
-const edenComicArt=Array.from({length:8},(_,i)=>i<4?'eden-comic-safe-'+(i+1)+'.svg':'eden-comic-'+(i+1)+'.webp');
+const edenComicArt=Array.from({length:8},(_,i)=>'eden-comic-v65-'+(i+1)+'.webp');
+const edenComicFallback=Array.from({length:8},(_,i)=>i<4?'eden-comic-safe-'+(i+1)+'.svg':'eden-comic-'+(i+1)+'.webp');
 function renderEdenComic(){
  app.innerHTML='<button class="back" data-page="story" data-id="eden">← Zpět k Edenu</button>'+
  '<section class="comic-long-header"><h1>Zahrada Eden a první lidé</h1><p>Osm scén podle Genesis 2,4–25. Roluj dolů.</p></section>'+
  '<section class="malo-comic-feed creation-comic eden-comic">'+edenComicPanels.map((p,i)=>
  '<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p.title)+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p.caption)+'</p></div></div>'+
- '<div class="creation-comic-frame '+(i%2?'right':'left')+'"><img src="assets/'+edenComicArt[i]+'" alt="Scéna '+(i+1)+': '+escapeHtml(p.title)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></div></article>'
+ '<div class="creation-comic-frame eden-comic-frame"><img src="assets/'+edenComicArt[i]+'" data-eden-fallback="assets/'+edenComicFallback[i]+'" alt="Scéna '+(i+1)+': '+escapeHtml(p.title)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></div></article>'
  ).join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="eden">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="eden">🎯 Vyzkoušet kvíz →</button></div>';
+ app.querySelectorAll('.eden-comic-frame img').forEach(img=>{
+  img.addEventListener('error',()=>{if(img.dataset.edenFallback){img.src=img.dataset.edenFallback;delete img.dataset.edenFallback;}},{once:true});
+ });
 }
