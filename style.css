@@ -958,3 +958,6 @@
 .eden-comic .eden-comic-frame{position:relative;overflow:hidden;border-radius:8px;background:#f5f0e2}
 .eden-comic .eden-comic-frame img{display:block;width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain!important;object-position:center;border:0!important}
 .eden-comic .malo-comic-lead{padding-bottom:8px}
+
+/* Royal adventures: illustrated panels are temporary until unique comic artworks are ready. */
+.royal-comic-placeholder{min-height:210px;border:3px solid #253d39;border-radius:20px;margin:6px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:18px;color:#213a39}.royal-comic-icon{font-size:clamp(54px,12vw,110px)}.royal-comic-dialogue{font-size:clamp(18px,3vw,27px);font-weight:850;background:#fff;border:3px solid #20333b;border-radius:40px;padding:14px 22px;max-width:90%}.royal-comic-placeholder small{opacity:.7}
