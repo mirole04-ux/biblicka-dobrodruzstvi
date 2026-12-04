@@ -961,3 +961,17 @@
 
 /* Royal adventures: illustrated panels are temporary until unique comic artworks are ready. */
 .royal-comic-placeholder{min-height:210px;border:3px solid #253d39;border-radius:20px;margin:6px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:18px;color:#213a39}.royal-comic-icon{font-size:clamp(54px,12vw,110px)}.royal-comic-dialogue{font-size:clamp(18px,3vw,27px);font-weight:850;background:#fff;border:3px solid #20333b;border-radius:40px;padding:14px 22px;max-width:90%}.royal-comic-placeholder small{opacity:.7}
+
+.royal-scene-wrap{position:relative;min-height:290px;overflow:hidden}
+.royal-scene-art{min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 52px;gap:12px;background:radial-gradient(circle at 75% 15%,#fff4c4,transparent 35%),linear-gradient(135deg,#dceabb,#7bb29a);color:#163d3b}
+.royal-scene-art strong{font-size:clamp(20px,4vw,32px);max-width:530px;text-shadow:0 1px 0 #fff8}
+.royal-scene-art span:last-child{font-size:12px;opacity:.65}
+.royal-scene-symbol{font-size:clamp(60px,13vw,105px);filter:drop-shadow(0 6px 6px #0002)}
+.royal-scene-josias-0{background:linear-gradient(140deg,#eacb97,#faefd0,#93bb9e)}
+.royal-scene-josias-1{background:linear-gradient(140deg,#e9c27f,#faf1c9,#c4b998)}
+.royal-scene-josias-2{background:linear-gradient(140deg,#b3c9df,#fbecd5,#c7b5d8)}
+.royal-scene-josias-3{background:linear-gradient(140deg,#f8d894,#b9d5bd,#efc4b5)}
+.royal-scene-mefiboset-0{background:linear-gradient(140deg,#b7d4be,#ead7b7,#b1c9e6)}
+.royal-scene-mefiboset-1{background:linear-gradient(140deg,#efd0a0,#e1c4a4,#b8cad0)}
+.royal-scene-mefiboset-2{background:linear-gradient(140deg,#c8d6e5,#f3dbb6,#a8d0b1)}
+.royal-scene-mefiboset-3{background:linear-gradient(140deg,#eed4ae,#f5edca,#bddac4)}
