@@ -65,11 +65,13 @@ additionalStories.push({
 let edenChapter=0;
 
 const edenChapterArtwork=['eden-chapter-1-safe.svg','eden-chapter-2.webp','eden-chapter-3.webp','eden-chapter-4.webp'];
+// Souřadnice interaktivních hvězdiček jsou umístěny mimo obličeje, těla a hlavní děj.
+// Obrázky samotné neobsahují hvězdičky: všechny body jsou samostatná klikací tlačítka.
 const edenChapterPoints=[
- [{x:24,y:32,title:'Dech života',text:'Hospodin utvořil člověka z prachu země a vdechl mu dech života (Genesis 2,7).'},{x:75,y:34,title:'Hodnota života',text:'Každý člověk má hodnotu. Život je dar, za který můžeme být vděční.'}],
- [{x:25,y:28,title:'Úkol zahrady',text:'Bůh člověka uvedl do Edenu, aby jej obdělával a střežil.'},{x:76,y:37,title:'Čtyři řeky',text:'Píšon, Gíchon, Chidekel a Eufrat jsou čtyři řeky jmenované v Genesis 2.'}],
- [{x:25,y:35,title:'Jména tvorů',text:'Člověk poznával zvířata a ptáky a dával jim jména.'},{x:76,y:52,title:'Někdo chybí',text:'Mezi zvířaty se nenašel člověku rovnocenný lidský protějšek.'}],
- [{x:26,y:31,title:'Hluboký spánek',text:'Bůh dopustil na člověka hluboký spánek a utvořil ženu.'},{x:77,y:42,title:'První setkání',text:'Muž a žena se setkali jako sobě blízcí lidé, kteří si mohou vzájemně pomáhat.'}]
+ [{x:13,y:82,title:'Dech života',text:'Hospodin utvořil člověka z prachu země a vdechl mu dech života (Genesis 2,7).'},{x:84,y:78,title:'Hodnota života',text:'Každý člověk má hodnotu. Život je dar, za který můžeme být vděční.'}],
+ [{x:19,y:76,title:'Úkol zahrady',text:'Bůh člověka uvedl do Edenu, aby jej obdělával a střežil.'},{x:73,y:83,title:'Čtyři řeky',text:'Píšon, Gíchon, Chidekel a Eufrat jsou čtyři řeky jmenované v Genesis 2.'}],
+ [{x:12,y:80,title:'Jména tvorů',text:'Člověk poznával zvířata a ptáky a dával jim jména.'},{x:80,y:82,title:'Někdo chybí',text:'Mezi zvířaty se nenašel člověku rovnocenný lidský protějšek.'}],
+ [{x:16,y:79,title:'Hluboký spánek',text:'Bůh dopustil na člověka hluboký spánek a utvořil ženu.'},{x:82,y:83,title:'První setkání',text:'Muž a žena se setkali jako sobě blízcí lidé, kteří si mohou vzájemně pomáhat.'}]
 ];
 const edenInteresting=[
  ['Dech života','Genesis 2,7 spojuje prach země s Božím dechem.'],
