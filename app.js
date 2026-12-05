@@ -673,11 +673,43 @@ function renderProfile(){
   '</section>'+
   '<section class="journey-section"><h2>🏅 Moje milníky</h2><div class="journey-milestones" id="journey-milestones">'+milestonesHtml+'</div>'+
    '<button type="button" class="journey-milestones-toggle" id="journey-milestones-toggle" aria-expanded="false" aria-controls="journey-milestones">🏅 Zobrazit všechny milníky ('+milestones.length+')</button></section>'+
+  '<section class="journey-section journey-reward-section"><h2>🎁 Truhlička odměn</h2>'+
+   '<p class="journey-reward-explainer">Za významné milníky tu časem získáš zvláštní odznaky. Truhlička je už připravená!</p>'+
+   '<button class="journey-reward-preview" id="journey-reward-preview" type="button" aria-haspopup="dialog">'+
+    '<span class="journey-reward-preview-art" aria-hidden="true"></span>'+
+    '<span class="journey-reward-preview-label"><strong>Vyzkoušet truhličku</strong><small>Ukázka otevření – bez přidávání hvězdiček</small></span>'+
+    '<span aria-hidden="true">›</span></button></section>'+
   '<section class="journey-section"><h2>🏆 Dokončená dobrodružství</h2><div class="journey-story-list">'+
    (cards||'<p class="journey-empty">Zatím žádná. Vydej se za svým prvním příběhem!</p>')+
   '</div></section>'+
   '<button class="journey-treasure" type="button" data-page="verses"><span>📜</span><strong>Moje pokladnice veršů</strong><span aria-hidden="true">›</span></button>'+
-  '</section>';
+  '</section>'+
+  '<dialog class="journey-reward-dialog" id="journey-reward-dialog" aria-label="Truhlička odměn">'+
+   '<div class="journey-reward-dialog-body">'+
+    '<button type="button" class="journey-reward-close" id="journey-reward-close" aria-label="Zavřít truhličku">✕</button>'+
+    '<h2>🎁 Objev svůj poklad!</h2>'+
+    '<div class="journey-reward-scene" role="img" aria-label="Zlatá otevřená truhla s pokladem a světlem"></div>'+
+    '<div class="journey-reward-reveal" aria-live="polite"><strong>🌟 Skvělá práce, dobrodruhu!</strong>'+
+    '<p>Až získáš milník, objeví se tu tvůj nový odznak.</p>'+
+    '<small>Toto je pouze ukázka. Hvězdičky ani postup se nemění.</small></div>'+
+    '<button type="button" class="btn journey-reward-done" id="journey-reward-done">Pokračovat v dobrodružství</button>'+
+   '</div></dialog>';
+ const rewardDialog=document.getElementById('journey-reward-dialog');
+ document.getElementById('journey-reward-preview').addEventListener('click',()=>{
+  rewardDialog.classList.remove('reward-playing');
+  if(typeof rewardDialog.showModal==='function')rewardDialog.showModal();
+  else rewardDialog.setAttribute('open','');
+  void rewardDialog.offsetWidth;
+  rewardDialog.classList.add('reward-playing');
+ });
+ const closeReward=()=>{
+  rewardDialog.classList.remove('reward-playing');
+  if(typeof rewardDialog.close==='function')rewardDialog.close();
+  else rewardDialog.removeAttribute('open');
+ };
+ document.getElementById('journey-reward-close').addEventListener('click',closeReward);
+ document.getElementById('journey-reward-done').addEventListener('click',closeReward);
+ rewardDialog.addEventListener('click',e=>{if(e.target===rewardDialog)closeReward();});
  const milestonesToggle=document.getElementById('journey-milestones-toggle');
  milestonesToggle.addEventListener('click',()=>{
   const expanded=milestonesToggle.getAttribute('aria-expanded')!=='true';
