@@ -1002,3 +1002,96 @@
 .royal-map-no-image{min-height:90px;background:#f8eedb;border:1px dashed #bbac92;border-radius:13px}
 .royal-map-no-image .royal-map-pin{display:none}
 @media(max-width:500px){.royal-map-pin{width:29px;height:29px;font-size:19px;border-width:1px}.royal-map-detail{padding:10px 12px}}
+
+/* Přehledná dětská herna a krátké hry, mobil / tablet / desktop */
+.mini-hub-nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 25px}
+.mini-hub-nav a{background:#e8f0ea;color:#19554b;text-decoration:none;padding:10px 16px;border:1px solid #cadecf;border-radius:999px;font-weight:800}
+.mini-hub-section{margin:22px 0 28px;background:#fff;border:1px solid #dde7df;border-radius:20px;padding:clamp(14px,2.4vw,25px)}
+.mini-section-head h2{color:#235e53;font-size:clamp(20px,2.5vw,26px);margin:0 0 6px}
+.mini-section-head p{margin:0 0 16px;color:#516960}
+.mini-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:13px}
+.mini-hub-card{border:2px solid #e4e6d9;border-radius:18px;background:#f7f6f0;min-height:256px;position:relative;text-align:left;overflow:hidden;padding:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mini-hub-card:hover{transform:translateY(-3px);box-shadow:0 7px 22px #193b332c}
+.mini-hub-card img{width:100%;height:166px;display:block;object-fit:cover}
+.mini-hub-text{display:flex;flex-direction:column;gap:5px;padding:12px 14px;min-height:130px}
+.mini-hub-text strong{font-size:1.04rem;color:#204a40}
+.mini-hub-text small{color:#526a61;line-height:1.35}
+.mini-hub-text b{margin-top:auto;color:#1b7562}
+.mini-hub-icon{position:absolute;top:10px;left:11px;border-radius:12px;padding:7px;background:#fffdeaed;font-size:23px}
+.mini-story-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.mini-story-link{border:1px solid #bfd6ca;border-radius:12px;background:#eaf3ed;color:#1a5449;text-align:left;padding:13px;font-weight:750;display:flex;flex-direction:column;gap:5px;cursor:pointer}
+.mini-story-link span{font-size:.87rem;font-weight:650}
+.mini-hub-more{border:1px solid #d5e0d7;border-radius:14px;padding:12px 16px;margin:17px 0;background:#f6faf6}
+.mini-hub-more summary{cursor:pointer;font-weight:800;color:#275c50;padding:4px}
+.mini-small-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.mini-small-card{display:flex;align-items:center;text-align:left;gap:10px;border:1px solid #d5e2d6;background:#fff;border-radius:12px;padding:7px;cursor:pointer}
+.mini-small-card img{width:65px;height:68px;object-fit:cover;border-radius:9px}
+.mini-small-card span{display:flex;flex-direction:column;gap:4px}
+.mini-small-card strong{font-size:.97rem;color:#1d584c}
+.mini-small-card small{color:#5d7468}
+.mini-stage{max-width:950px;margin:10px auto 28px;border:1px solid #d5ded2;background:#fff;border-radius:20px;padding:clamp(14px,3vw,26px);box-shadow:0 5px 20px #0000000c}
+.mini-head{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+.mini-head h1{font-size:clamp(24px,4vw,36px);margin:4px 0;color:#21564c}
+.mini-head p{margin:0;color:#47675d}
+.mini-icon{display:grid;place-items:center;flex:none;width:66px;height:66px;background:#f4dfaa;border-radius:17px;font-size:35px}
+.mini-toolbar,.mini-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.mini-content{margin-top:16px}
+.mini-content h2{color:#2a574d;font-size:clamp(19px,3vw,25px)}
+.mini-content button{touch-action:manipulation}
+.mini-progress{display:inline-block;background:#e7f2e9;border-radius:999px;padding:8px 13px;font-weight:800;color:#285d52}
+.mini-note,.mini-feedback{background:#f1f8ef;color:#345a50;border-radius:12px;padding:12px 14px;line-height:1.5}
+.mini-question{font-size:clamp(1.15rem,2.8vw,1.4rem);font-weight:750;background:#fff6dd;padding:20px;border-radius:16px}
+.mini-find-scene{position:relative;width:100%;min-height:330px;aspect-ratio:16/9;background-size:cover;background-position:center;border:4px solid #b5cda9;border-radius:17px;overflow:hidden}
+.mini-object{position:absolute;transform:translate(-50%,-50%);border:0;background:#fff8dfc7;border-radius:50%;font-size:clamp(26px,4vw,42px);width:clamp(44px,6.6vw,65px);height:clamp(44px,6.6vw,65px);display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 2px 3px #0004)}
+.mini-object:hover,.mini-object:focus-visible{outline:3px solid #ffca55}
+.mini-object.found{background:#d7f0dd;outline:3px solid #328e63}
+.mini-targets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mini-targets span{font-size:24px;padding:7px 13px;background:#fef0c9;border:1px solid #d5bc72;border-radius:12px}
+.mini-targets span.done{background:#dbf3df;border-color:#80bf88}
+.mini-build-visual{min-height:250px;display:flex;align-items:center;justify-content:center;padding:15px;border-radius:15px;background-size:cover;background-position:center}
+.mini-build-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px;width:100%;gap:12px}
+.mini-build-slot{background:#fffaf0ea;border:2px dashed #9f8d62;border-radius:15px;min-height:100px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:#4a5340;font-weight:750}
+.mini-build-slot span{font-size:34px}
+.mini-build-slot.done{background:#ddf0db;border-style:solid;border-color:#5b9e72}
+.mini-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.mini-piece{border:2px solid #c8d7c5;background:#fff8e7;border-radius:13px;padding:13px 9px;min-height:75px;display:flex;align-items:center;gap:10px;text-align:left;font-weight:750}
+.mini-piece span{font-size:30px}
+.mini-piece.done{opacity:.55}
+.mini-match-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-match-columns h3{text-align:center}
+.mini-match-option{display:block;width:100%;min-height:57px;margin:7px 0;padding:10px;border:2px solid #d0e0d4;border-radius:12px;background:#f4f8f2;text-align:center;font-size:clamp(13px,1.9vw,17px);font-weight:700;color:#254d43}
+.mini-match-option.picked{background:#ffe5a7;border-color:#d3962c}
+.mini-match-option.done{background:#e0f3db;border-color:#64af73}
+.mini-answer-grid{display:grid;gap:11px;margin:18px 0}
+.mini-answer-grid button,.mini-fill-options button{background:#f6f6ed;border:2px solid #d0dbd0;border-radius:14px;padding:16px;text-align:left;font-weight:750;color:#23483f;min-height:65px;font-size:1.05rem}
+.mini-answer-grid button.selected,.mini-fill-options button.selected{background:#e1f3df;border-color:#4c9e64}
+.mini-explanation{border-left:5px solid #67a884;border-radius:12px;background:#ecf7ee;padding:16px;margin:16px 0}
+.mini-fill-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0}
+.mini-fill-options button{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mini-fill-options button span{font-size:40px}
+.mini-diff-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-diff-pair h3{margin:8px 0;color:#42675c;text-align:center;font-size:1rem}
+.mini-diff-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px;background:linear-gradient(130deg,#d9e8ca,#f8e4ae);border:3px solid #9aaf8b;border-radius:14px}
+.mini-diff-tile{min-width:0;aspect-ratio:1;border:1px solid #ffffff94;background:#fafff0a8;border-radius:9px;font-size:clamp(22px,5vw,48px);display:grid;place-items:center}
+.mini-diff-tile.done{outline:3px solid #3fa56b;background:#b9eaba}
+.mini-complete{text-align:center;background:#eaf6e8;border:2px solid #9dc99e;padding:22px;border-radius:17px;margin:14px 0}
+.mini-complete .mini-actions{justify-content:center}
+@media(max-width:600px){
+ .mini-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mini-hub-card{min-height:240px}
+ .mini-hub-card img{height:110px}
+ .mini-hub-text{padding:9px;min-height:134px}
+ .mini-hub-text strong{font-size:.96rem}
+ .mini-hub-text small{font-size:.8rem}
+ .mini-icon{width:50px;height:50px;font-size:27px}
+ .mini-find-scene{min-height:280px;aspect-ratio:4/3}
+ .mini-object{width:42px;height:42px;font-size:26px}
+ .mini-fill-options{gap:6px}
+ .mini-fill-options button{padding:8px 5px;font-size:.81rem}
+ .mini-fill-options button span{font-size:29px}
+ .mini-build-slot{min-height:80px;font-size:.82rem}
+ .mini-pieces{gap:7px}
+ .mini-piece{font-size:.85rem}
+ .mini-diff-pair{gap:6px}
+ .mini-diff-board{padding:4px;gap:3px}
+}
