@@ -86,7 +86,7 @@ const verseArt={
  elisa:'assets/elisha-chariots.webp',creation:'assets/creation-cover.webp',
  eden:'assets/eden-hero.webp',ehud:'assets/ehud-cover.webp',
  josias:'assets/royal-josias-chapter-1.webp',mefiboset:'assets/royal-mefiboset-chapter-1.webp',
- malomocni:'assets/malo-cover.webp',sekera:'assets/story-sekera.webp',
+ malomocni:'assets/malo-chapter-1.webp',sekera:'assets/story-sekera.webp',
  eutychos:'assets/story-eutychos.webp'
 };
 function verseNorm(x){
@@ -163,7 +163,7 @@ function showVerseExact(id){
  content.innerHTML='<p class="treasury-exact-ref">'+escapeHtml(st.verse.ref)+'</p>'+
   (exact?'<p class="treasury-exact-quote">'+escapeHtml(exact)+'</p><p class="treasury-exact-source">Přesné znění: Bible21 (B21).</p>':
   '<p>Přesné znění tohoto verše ještě nebylo ověřeno. Otevři si ho přímo v Bibli21.</p>')+
-  '<p class="treasury-exact-license">Citáty označené zkratkou B21 jsou z Bible, překladu 21. století. © 2009–2023 BIBLION. Použito se svolením nakladatele. Všechna práva vyhrazena.</p>'+
+  '<p class="treasury-exact-license">Zdroj: Bible21 (B21). Překlad © Biblion. Přesné citace jsou použity v rozsahu zveřejněných citačních podmínek.</p>'+
   '<a class="btn treasury-csp-link" href="'+url+'" target="_blank" rel="noopener noreferrer">📖 Otevřít Bible21 →</a>';
  if(typeof dialog.showModal==='function')dialog.showModal();
  else dialog.setAttribute('open','');
