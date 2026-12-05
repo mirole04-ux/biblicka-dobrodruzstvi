@@ -1578,3 +1578,57 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
   background-position:center 45%,center 45%;
  }
 }
+
+/* Poznej knihy Bible: tři původní ilustrace, čistý nadpis a výrazné jemné rámy. */
+.book-library-head{
+ margin:0 0 11px!important;
+ padding:0 2px 3px!important;
+ min-height:0;
+}
+.book-library-head .eyebrow.dark{
+ margin:0 0 7px!important;
+ display:block;
+ font-size:clamp(11px,1.5vw,13px);
+ letter-spacing:1.55px;
+ color:#376f60;
+}
+.book-library-head h1{
+ margin:0!important;
+ color:#184b40;
+ font:750 clamp(26px,3.8vw,35px)/1.16 Georgia,"Times New Roman",serif;
+}
+.book-world-grid.book-world-grid-art{
+ margin-top:11px;
+ gap:clamp(13px,2.4vw,20px);
+}
+.book-world-art{
+ border:2px solid #d5b972!important;
+ border-radius:23px!important;
+ background:#fffdf6!important;
+ box-shadow:0 4px 0 rgba(206,174,93,.13),0 8px 25px rgba(37,71,49,.11)!important;
+ transition:transform .19s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.book-world-art:nth-child(2){
+ border-color:#a9cabb!important;
+ box-shadow:0 4px 0 rgba(108,167,143,.12),0 8px 25px rgba(37,71,49,.11)!important;
+}
+.book-world-art:nth-child(3){border-color:#d6bd82!important}
+.book-world-art .book-world-picture{border-bottom:1px solid #eadcbd}
+.book-world-art .book-world-body{background:linear-gradient(180deg,#fffefa,#fffdf5)}
+.book-world-art .book-world-body h2{color:#204f43}
+.book-world-art .book-world-actions .btn{border-radius:14px}
+@media(hover:hover) and (pointer:fine){
+ .book-world-art:hover{
+  transform:translateY(-2px);
+  border-color:#c49b43!important;
+  box-shadow:0 5px 0 rgba(206,174,93,.13),0 12px 26px rgba(37,71,49,.16)!important;
+ }
+}
+@media(max-width:650px){
+ .book-library-head{margin:0 0 8px!important;padding-top:0!important}
+ .book-library-head .eyebrow.dark{font-size:clamp(11px,3vw,13px);margin-top:0!important}
+ .book-library-head h1{font-size:clamp(26px,6.6vw,32px)}
+ .book-world-grid.book-world-grid-art{gap:15px;margin-top:8px}
+ .book-world-art{border-radius:20px!important}
+}
+@media(prefers-reduced-motion:reduce){.book-world-art{transition:none}}
