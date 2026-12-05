@@ -1419,3 +1419,74 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .library-intro-card+.library-toolbar .filter-chip,
  .library-intro-card+.library-toolbar input{transition:none}
 }
+
+/* Obrazová čistota: text a ilustrace mají vlastní prostor bez překrývání. */
+.library-intro-card{
+ display:grid;
+ grid-template-columns:minmax(0, 60%) minmax(0, 40%);
+ padding:0;
+ min-height:180px;
+ background:#fff9eb;
+ align-items:stretch;
+}
+.library-intro-copy{
+ grid-column:1;
+ padding:clamp(16px,2.4vw,25px);
+ max-width:none;
+ align-self:center;
+}
+.library-intro-copy h1{
+ font-size:clamp(23px,3.3vw,31px);
+ overflow-wrap:normal;
+}
+.library-intro-copy p{font-size:clamp(13px,1.55vw,15px);max-width:44ch}
+.library-intro-art{
+ grid-column:2;
+ display:block;
+ min-height:180px;
+ background:url('assets/tile-stories.webp') center center / cover no-repeat;
+ border-left:1px solid #e6dcbf;
+}
+.home-redesign .home-journey-link{
+ background:linear-gradient(90deg,#fff9e9 0%,rgba(255,249,233,.99) 29%,rgba(255,249,233,.93) 43%,rgba(255,249,233,.35) 61%,rgba(255,249,233,0) 73%),var(--home-art) right center/auto 175%;
+}
+.home-redesign .home-testaments .testament-card.old{
+ background-image:linear-gradient(0deg,rgba(13,50,44,.84),rgba(18,65,46,.08) 80%),url('assets/book-creation.webp');
+}
+.home-redesign .home-testaments .testament-card.new{
+ background-image:linear-gradient(0deg,rgba(17,47,62,.85),rgba(16,54,67,.08) 80%),url('assets/book-jesus.webp');
+}
+@media(max-width:650px){
+ .library-intro-card{
+  grid-template-columns:1fr;
+  min-height:0;
+  background:#fff9eb;
+ }
+ .library-intro-copy{
+  grid-column:1;
+  padding:17px 18px 15px;
+  max-width:none;
+ }
+ .library-intro-copy h1{
+  max-width:none;
+  font-size:clamp(22px,6.1vw,28px);
+  line-height:1.16;
+ }
+ .library-intro-copy p{
+  max-width:none;
+  font-size:clamp(13px,3.5vw,15px);
+  line-height:1.4;
+ }
+ .library-intro-art{
+  grid-column:1;
+  min-height:105px;
+  height:105px;
+  border-left:0;
+  border-top:1px solid #eadcbb;
+  background-position:center 47%;
+  background-size:cover;
+ }
+ .home-redesign .home-journey-link{
+  background:linear-gradient(90deg,#fff9e9 0%,rgba(255,249,233,.99) 31%,rgba(255,249,233,.93) 55%,rgba(255,249,233,.05) 86%),var(--home-art) right center/auto 160%;
+ }
+}
