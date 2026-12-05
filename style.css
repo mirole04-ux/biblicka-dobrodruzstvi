@@ -2105,7 +2105,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 .journey-reward-preview-art{
  width:94px;height:76px;flex:none;border-radius:12px;
- background:#f7d780 url('assets/truhlicka-odmen.webp') center / cover no-repeat;
+ background:#f7d780 url('assets/truhlicka-odmen.webp') center / cover no-repeat, url('assets/tile-challenge.webp') center / cover no-repeat;
 }
 .journey-reward-preview-label{display:flex;flex-direction:column;gap:5px;flex:1}
 .journey-reward-preview-label strong{font:750 clamp(17px,2.4vw,23px)/1.2 Georgia,serif}
@@ -2131,7 +2131,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .journey-reward-scene{
  width:100%;aspect-ratio:4/3;max-height:360px;
  border-radius:17px;border:1px solid #debd77;
- background:#f0d48b url('assets/truhlicka-odmen.webp') center/cover no-repeat;
+ background:#f0d48b url('assets/truhlicka-odmen.webp') center/cover no-repeat, url('assets/tile-challenge.webp') center/cover no-repeat;
  box-shadow:0 7px 26px #e4ab4e4d;
  transform:scale(.88);opacity:.5;
 }
