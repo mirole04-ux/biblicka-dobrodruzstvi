@@ -982,3 +982,8 @@
 .royal-comic-frame{width:100%;overflow:hidden;border-radius:12px}
 .royal-comic-frame>img{display:block;width:100%;height:auto;object-fit:contain}
 .royal-comic-frame>img[hidden],.royal-comic-placeholder[hidden]{display:none!important}
+
+/* Pexeso: děti rozhodují, kdy schovat nesprávnou dvojici. */
+.memory-hide-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:14px auto 18px;text-align:center}
+.memory-hide-action p{margin:0;color:#31514b;font-weight:650}
+.memory-hide-action .btn{min-width:210px;min-height:48px;font-size:1.04rem;box-shadow:0 3px 8px #0001}
