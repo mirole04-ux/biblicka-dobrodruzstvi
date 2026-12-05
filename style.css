@@ -1632,3 +1632,113 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .book-world-art{border-radius:20px!important}
 }
 @media(prefers-reduced-motion:reduce){.book-world-art{transition:none}}
+
+/* Pokladnice veršů v2: krásné a snadno prohledatelné kartičky. */
+.treasury-screen{display:flex;flex-direction:column;gap:15px}
+.treasury-kicker{
+ margin:1px 3px -6px;
+ color:#376f60;
+ font-size:clamp(12px,1.6vw,14px);
+ font-weight:850;letter-spacing:1.75px;
+}
+.treasury-intro{
+ background:linear-gradient(125deg,#fffaf0,#f6f7ed);
+ border:1px solid #d9c892;border-radius:20px;
+ padding:clamp(18px,3vw,26px);
+ box-shadow:0 6px 19px #25473112;
+}
+.treasury-intro h1{
+ margin:0 0 12px;color:#204b3f;
+ font:750 clamp(26px,4.2vw,37px)/1.16 Georgia,"Times New Roman",serif;
+}
+.treasury-intro>p{
+ font-size:clamp(15px,2vw,18px);
+ line-height:1.48;
+ color:#31574d;
+ margin:7px 0;
+}
+.treasury-intro .treasury-note{
+ border-left:3px solid #e5bc69;
+ background:#fff3d6c9;border-radius:0 10px 10px 0;
+ padding:10px 13px;margin-top:15px;
+ font-size:clamp(13px,1.65vw,15px);
+}
+.treasury-search{
+ display:flex;flex-direction:column;gap:10px;
+ background:#fff;border:1px solid #d7e4d9;
+ border-radius:20px;padding:clamp(16px,2.4vw,23px);
+ box-shadow:0 4px 17px rgba(34,77,51,.07);
+}
+.treasury-search label{font-size:clamp(16px,2.2vw,19px);font-weight:800;color:#27564b}
+.treasury-search input{
+ display:block;width:100%;min-height:51px;
+ border:2px solid #c6d9cd;border-radius:13px;
+ background:#fffefa;
+ padding:10px 14px;
+ font:inherit;font-size:clamp(14px,1.9vw,17px);
+ color:#274b41;outline:none;
+ transition:border-color .18s ease,box-shadow .18s ease;
+}
+.treasury-search input:focus{border-color:#3e9877;box-shadow:0 0 0 3px rgba(62,152,119,.14)}
+.treasury-search small{color:#65776b;font-size:clamp(11px,1.5vw,13px)}
+.treasury-list{display:grid;grid-template-columns:1fr;gap:14px}
+.treasury-card{
+ overflow:hidden;
+ background:linear-gradient(135deg,#fffefa,#fff9e9);
+ border:2px solid #d8c28c;border-radius:20px;
+ padding:clamp(14px,2.5vw,23px);
+ box-shadow:0 5px 17px rgba(44,68,42,.08);
+}
+.treasury-card-head{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:14px}
+.treasury-card-art{
+ overflow:hidden;display:grid;place-items:center;
+ width:84px;height:68px;border-radius:12px;
+ background:#e9dfba;
+ color:#346452;font-size:39px;
+ border:1px solid #d7ca9f;
+}
+.treasury-card-art img{height:100%;width:100%;object-fit:cover;display:block}
+.treasury-card-head h2{
+ font:700 clamp(18px,2.4vw,25px)/1.2 Georgia,"Times New Roman",serif;
+ margin:0;color:#204b40;
+}
+.treasury-actions{display:flex;align-items:center;gap:8px}
+.treasury-action{
+ width:45px;height:45px;display:grid;place-items:center;
+ border:1px solid #bfd4c8;border-radius:13px;
+ background:#edf7ef;color:#27554a;
+ font-size:23px;cursor:pointer;flex:none;
+ transition:transform .15s,background-color .15s;
+}
+.treasury-action:hover{background:#dcefe3;transform:translateY(-2px)}
+.treasury-action:focus-visible{outline:3px solid #e7ba54;outline-offset:2px}
+.treasury-text{
+ margin:18px 0 11px;
+ padding:0;
+ font:italic clamp(18px,2.65vw,25px)/1.55 Georgia,"Times New Roman",serif;
+ color:#34544a;
+}
+.treasury-ref{margin:0;font-size:clamp(15px,1.8vw,18px);font-weight:800;color:#215b4b}
+@keyframes treasuryAppear{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.treasury-kicker,.treasury-intro{animation:treasuryAppear .3s ease-out both}
+.treasury-intro{animation-delay:.06s}
+@media(max-width:650px){
+ .treasury-screen{gap:12px}
+ .treasury-kicker{font-size:clamp(11px,3vw,13px)}
+ .treasury-intro{padding:18px 17px}
+ .treasury-intro h1{font-size:clamp(25px,6.6vw,32px)}
+ .treasury-card{padding:13px 15px}
+ .treasury-card-head{grid-template-columns:67px minmax(0,1fr);gap:10px}
+ .treasury-card-art{width:67px;height:61px}
+ .treasury-card-head h2{font-size:clamp(17px,4.6vw,21px)}
+ .treasury-actions{grid-column:2;justify-content:flex-end;gap:9px}
+ .treasury-action{width:43px;height:43px}
+ .treasury-text{margin-top:14px;font-size:clamp(18px,4.8vw,22px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .treasury-kicker,.treasury-intro{animation:none}
+ .treasury-action,.treasury-search input{transition:none}
+}
