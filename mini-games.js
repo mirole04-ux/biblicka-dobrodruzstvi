@@ -107,10 +107,10 @@ function miniMatch(){
  return '<h2>🎒 '+miniEsc(pack.title)+'</h2><p>Vyber postavu vlevo a odpovídající předmět vpravo. Správné dvojice se označí <strong>stejnou barvou a výraznou fajfkou.</strong></p><div class="mini-match-columns"><div><h3>Postavy</h3>'+pairs.map((_,i)=>tile(i,false)).join('')+'</div><div><h3>Předměty</h3>'+order.map(i=>tile(i,true)).join('')+'</div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Začni výběrem postavy vlevo.')+'</p>'+(done?miniCompleteText():'');
 }
 function miniDiff(){
- const scene=miniDiffScenes[miniLevel%miniDiffScenes.length],done=scene.different.every(n=>miniFound.has(n));
- if(done)miniReward();
- const tile=(val,i,right)=>'<button type="button" class="mini-diff-tile '+(right&&miniFound.has(i)?'done':'')+'" '+(right?'data-mini-diff="'+i+'"':'disabled')+' aria-label="'+(right?'Zkontrolovat políčko '+(i+1):'Vzorové políčko')+'">'+miniEsc(val)+'</button>';
- return '<h2>🖼️ '+miniEsc(scene.title)+'</h2><p>Najdi rozdíly a klepni na změněná políčka <strong>v pravém obrázku</strong>.</p><div class="mini-diff-pair"><div><h3>1. Původní obrázek</h3><div class="mini-diff-board" style="background-image:linear-gradient(#fff9,#fff6),url(assets/'+scene.back+')">'+scene.left.map((v,i)=>tile(v,i,false)).join('')+'</div></div><div><h3>2. Najdi změny</h3><div class="mini-diff-board" style="background-image:linear-gradient(#fff9,#fff6),url(assets/'+scene.back+')">'+scene.right.map((v,i)=>tile(v,i,true)).join('')+'</div></div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Nalezeno '+miniFound.size+' z '+scene.different.length+' rozdílů.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
+ const done=miniFound.size===3;if(done)miniReward();
+ const points=[[44,30],[31,44],[14,83]];
+ const image=(side)=>'<div class="mini-real-diff-image"><img src="assets/mini-difference-eden-'+side+'.webp" alt="'+(side==='left'?'Zahrada Eden, původní obrázek':'Zahrada Eden, obrázek se třemi rozdíly')+'" draggable="false" onerror="this.closest(\' .mini-real-diff-image\')">'+(side==='right'?points.map((p,i)=>miniFound.has(i)?'<span class="mini-diff-found" style="left:'+p[0]+'%;top:'+p[1]+'%">✓</span>':'').join(''):'')+'</div>';
+ return '<h2>🖼️ Zahrada Eden – najdi 3 rozdíly</h2><p>Prohlédni si <strong>dva téměř stejné obrázky</strong>. Na pravém klikni tam, kde se liší.</p><div class="mini-diff-pair mini-real-diff-pair"><div><h3>1. Původní obrázek</h3>'+image('left')+'</div><div><h3>2. Najdi změny</h3><div class="mini-diff-interactive" data-mini-diff-image>'+image('right')+'</div></div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Nalezeno '+miniFound.size+' ze 3 rozdílů.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
 }
 function miniFill(){
  const done=miniStep>=miniFillQuestions.length;
@@ -158,6 +158,18 @@ function miniAdvance(){
 }
 function miniHandleClick(event){
  if(current.page!=='mini-game')return;
+ if(miniType==='diff'){
+  const imgWrap=event.target.closest('[data-mini-diff-image]');
+  if(imgWrap){
+   const image=imgWrap.querySelector('img'),rect=image.getBoundingClientRect();
+   const x=(event.clientX-rect.left)/rect.width*100,y=(event.clientY-rect.top)/rect.height*100;
+   const marks=[[44,30],[31,44],[14,83]];
+   const target=marks.findIndex(([mx,my],i)=>!miniFound.has(i)&&Math.hypot((x-mx)*rect.width/100,(y-my)*rect.height/100)<Math.max(28,rect.width*.09));
+   if(target>=0){miniFound.add(target);miniMessage='✅ Skvěle, rozdíl '+miniFound.size+' ze 3 nalezen!';}
+   else miniMessage='Tohle místo vypadá stejně. Podívej se pozorněji.';
+   renderMiniGame();return;
+  }
+ }
  const control=event.target.closest('button');
  if(!control||!app.contains(control))return;
  if(control.hasAttribute('data-mini-reset')){miniStart(miniType);return;}
@@ -169,7 +181,7 @@ function miniHandleClick(event){
  }
  if(control.hasAttribute('data-mini-hint')){
   if(miniType==='seek'){const scene=miniSeekScenes[miniLevel%miniSeekScenes.length];const t=scene.targets[miniStep],p=scene.objects.find(o=>o[0]===t);miniMessage='Hledej '+(p[2]<40?'nahoře':p[2]>65?'dole':'uprostřed')+' '+(p[1]<40?'vlevo':p[1]>65?'vpravo':'ve středu')+'.';}
-  if(miniType==='diff'){const scene=miniDiffScenes[miniLevel%miniDiffScenes.length];const p=scene.different.find(x=>!miniFound.has(x));miniMessage='Zkus se podívat na '+(p<3?'horní':p<6?'prostřední':'spodní')+' řadu.';}
+  if(miniType==='diff'){const messages=['Zkus porovnat motýly.','Kolik uší má větší králík?','Prohlédni si květiny úplně dole vlevo.'];const n=[0,1,2].find(i=>!miniFound.has(i));miniMessage=messages[n]||'Výborně!';}
   renderMiniGame();return;
  }
  if(control.hasAttribute('data-mini-object')){
