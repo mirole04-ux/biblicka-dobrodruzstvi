@@ -124,28 +124,46 @@ function verseResults(){
   const picture=art?'<img src="'+escapeHtml(art)+'" alt="" loading="lazy" onerror="this.hidden=true;this.parentElement.textContent='+String.fromCharCode(39)+'📜'+String.fromCharCode(39)+'">':'<span aria-hidden="true">'+escapeHtml(st.emoji||'📜')+'</span>';
   return '<article class="treasury-card">'+
    '<div class="treasury-card-head">'+
-    '<div class="treasury-card-art">'+picture+'</div>'+
     '<h2>'+escapeHtml(st.name)+'</h2>'+
     '<div class="treasury-actions">'+
      '<button type="button" class="treasury-action" data-verse-speak="'+escapeHtml(st.id)+'" aria-label="Přečíst verš" title="Přečíst verš">🔊</button>'+
      '<button type="button" class="treasury-action" data-page="'+(st.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(st.id)+'" aria-label="Přejít na příběh '+escapeHtml(st.name)+'" title="Otevřít příběh">📖</button>'+
     '</div></div>'+
+   '<div class="treasury-card-art">'+picture+'</div>'+
    '<blockquote class="treasury-text">„'+escapeHtml(st.verse.text)+'“</blockquote>'+
    '<p class="treasury-ref">'+escapeHtml(st.verse.ref)+'</p></article>';
  }).join(''):'<p class="empty-card">'+(unlocked.length?'Žádný verš tomuto hledání neodpovídá. Zkus jiné slovo nebo biblický odkaz.':'Zatím žádný odemčený verš. Dokonči první příběh a jeho kvíz.')+'</p>';
 }
+let verseSearchVisible=false;
 function renderVerses(){
  app.innerHTML='<section class="treasury-screen">'+
  '<div class="treasury-kicker">POKLADNICE VERŠŮ</div>'+
- '<div class="treasury-intro"><h1>📜 Moje verše</h1>'+
- '<p>Jakmile dokončíš příběh a jeho kvíz, objeví se tu verš k zapamatování.</p>'+
- '<p class="treasury-note">✨ Verše jsou převyprávěné vlastními slovy. Jejich význam vychází z Bible, ale nejsou to přesné citace.</p></div>'+
- '<div class="treasury-search"><label for="verse-search">🔎 Najít verš</label>'+
+ '<div class="treasury-intro">'+
+ '<div class="treasury-intro-line"><h1>📜 Moje verše</h1>'+
+ '<button type="button" class="treasury-search-toggle" id="verse-search-toggle" aria-controls="verse-search-panel" aria-expanded="'+String(verseSearchVisible)+'" aria-label="Vyhledat verš" title="Vyhledat verš">🔍</button></div>'+
+ '<p class="treasury-intro-short">Verše z dokončených dobrodružství.</p>'+
+ '<details class="treasury-help"><summary>ℹ️ Jak to funguje?</summary>'+
+ '<div class="treasury-help-content"><p>Po dokončení příběhu a jeho kvízu získáš verš k zapamatování.</p>'+
+ '<p>Verše jsou převyprávěné vlastními slovy. Jejich význam vychází z Bible, ale nejsou to přesné citace.</p></div></details>'+
+ '</div>'+
+ '<div id="verse-search-panel" class="treasury-search" '+(verseSearchVisible?'':'hidden')+'>'+
+ '<label for="verse-search">🔎 Najít verš</label>'+
  '<input id="verse-search" type="search" autocomplete="off" placeholder="Název příběhu, slovo nebo biblický odkaz…" value="'+escapeHtml(verseSearchQuery)+'">'+
  '<small>Řazeno podle knih Bible, od Genesis dál · Nalezeno: <strong id="verse-count">0</strong></small></div>'+
  '<div id="verse-results" class="treasury-list"></div></section>';
- document.getElementById('verse-search').addEventListener('input',e=>{
-  verseSearchQuery=e.target.value;verseResults();
+ const field=document.getElementById('verse-search');
+ const panel=document.getElementById('verse-search-panel');
+ const toggle=document.getElementById('verse-search-toggle');
+ toggle.addEventListener('click',()=>{
+  verseSearchVisible=!verseSearchVisible;
+  panel.hidden=!verseSearchVisible;
+  toggle.setAttribute('aria-expanded',String(verseSearchVisible));
+  toggle.setAttribute('aria-label',verseSearchVisible?'Skrýt vyhledávání':'Vyhledat verš');
+  if(verseSearchVisible)field.focus();
+  else if(verseSearchQuery){verseSearchQuery='';field.value='';verseResults();}
+ });
+ field.addEventListener('input',()=>{
+  verseSearchQuery=field.value;verseResults();
  });
  app.querySelector('.treasury-screen').addEventListener('click',e=>{
   const button=e.target.closest('[data-verse-speak]');
