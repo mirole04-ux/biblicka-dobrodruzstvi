@@ -86,7 +86,7 @@ const verseArt={
  elisa:'assets/elisha-chariots.webp',creation:'assets/creation-cover.webp',
  eden:'assets/eden-hero.webp',ehud:'assets/ehud-cover.webp',
  josias:'assets/royal-josias-chapter-1.webp',mefiboset:'assets/royal-mefiboset-chapter-1.webp',
- malomocni:'assets/ctyri-muzi-prazdny-tabor-bez-bublin.webp',sekera:'assets/story-sekera.webp',
+ malomocni:'assets/malo-chapter-1.webp',sekera:'assets/story-sekera.webp',
  eutychos:'assets/story-eutychos.webp'
 };
 function verseNorm(x){
@@ -129,7 +129,7 @@ function verseResults(){
      '<button type="button" class="treasury-action" data-verse-speak="'+escapeHtml(st.id)+'" aria-label="Přečíst verš" title="Přečíst verš">🔊</button>'+
      '<button type="button" class="treasury-action" data-page="'+(st.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(st.id)+'" aria-label="Přejít na příběh '+escapeHtml(st.name)+'" title="Otevřít příběh">📖</button>'+
     '</div></div>'+
-   '<div class="treasury-card-art">'+picture+'</div>'+
+   '<div class="treasury-card-art'+(st.id==='malomocni'?' treasury-samaria-scene':'')+'">'+picture+'</div>'+
    '<blockquote class="treasury-text">„'+escapeHtml(st.verse.text)+'“</blockquote>'+
    '<div class="treasury-ref-row"><p class="treasury-ref">'+escapeHtml(st.verse.ref)+'</p>'+
    '<button type="button" class="treasury-exact-button" data-verse-exact="'+escapeHtml(st.id)+'" aria-label="Zobrazit přesné znění biblického verše" title="Přesné znění verše">📜</button></div></article>';
