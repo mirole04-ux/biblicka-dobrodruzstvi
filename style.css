@@ -2092,3 +2092,75 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .journey-stat small{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.journey-milestones-toggle{transition:none}}
+
+/* Připravená truhlička pro budoucí ocenění. Obrázek se po nahrání do assets automaticky načte. */
+.journey-reward-explainer{margin:0;color:#557465;font-size:clamp(13px,1.8vw,16px);line-height:1.45}
+.journey-reward-preview{
+ display:flex;align-items:center;gap:14px;width:100%;
+ padding:10px 15px 10px 10px;
+ background:linear-gradient(110deg,#fff8df,#f1e7c7);
+ border:2px solid #d5b56d;border-radius:17px;
+ text-align:left;color:#294f40;cursor:pointer;
+ box-shadow:0 6px 18px rgba(58,74,36,.12);
+}
+.journey-reward-preview-art{
+ width:94px;height:76px;flex:none;border-radius:12px;
+ background:#f7d780 url('assets/truhlicka-odmen.webp') center / cover no-repeat;
+}
+.journey-reward-preview-label{display:flex;flex-direction:column;gap:5px;flex:1}
+.journey-reward-preview-label strong{font:750 clamp(17px,2.4vw,23px)/1.2 Georgia,serif}
+.journey-reward-preview-label small{font-size:clamp(11px,1.5vw,13px);color:#688070;line-height:1.3}
+.journey-reward-preview>span:last-child{font-size:29px}
+.journey-reward-dialog{
+ border:2px solid #d6ba70;border-radius:23px;
+ padding:0;width:min(92vw,580px);max-height:88vh;overflow-y:auto;
+ background:#fff8e6;color:#255043;
+ box-shadow:0 18px 70px #112c2799;
+}
+.journey-reward-dialog::backdrop{background:rgba(9,34,32,.73)}
+.journey-reward-dialog-body{position:relative;padding:clamp(16px,3vw,26px);text-align:center}
+.journey-reward-dialog h2{
+ font:750 clamp(23px,4vw,32px)/1.15 Georgia,serif;
+ margin:7px 38px 16px;color:#234c40;
+}
+.journey-reward-close{
+ position:absolute;right:13px;top:13px;width:36px;height:36px;
+ border:1px solid #dbc592;border-radius:11px;background:#fff9ed;
+ color:#365a4d;font-size:21px;cursor:pointer;
+}
+.journey-reward-scene{
+ width:100%;aspect-ratio:4/3;max-height:360px;
+ border-radius:17px;border:1px solid #debd77;
+ background:#f0d48b url('assets/truhlicka-odmen.webp') center/cover no-repeat;
+ box-shadow:0 7px 26px #e4ab4e4d;
+ transform:scale(.88);opacity:.5;
+}
+.journey-reward-dialog.reward-playing .journey-reward-scene{
+ animation:rewardChestReveal 1.15s cubic-bezier(.2,.8,.25,1) both;
+}
+.journey-reward-reveal{opacity:0;transform:translateY(12px);margin:18px 0}
+.journey-reward-dialog.reward-playing .journey-reward-reveal{
+ animation:rewardMessageReveal .55s 0.8s ease-out both;
+}
+.journey-reward-reveal strong{
+ font:750 clamp(20px,3vw,26px)/1.25 Georgia,serif;color:#28634d;
+}
+.journey-reward-reveal p{margin:10px 0;font-size:15px}
+.journey-reward-reveal small{font-size:12px;color:#697c6c}
+.journey-reward-done{margin:5px auto 0}
+@keyframes rewardChestReveal{
+ 0%{opacity:.45;transform:scale(.86);filter:brightness(.7)}
+ 55%{opacity:1;transform:scale(1.035);filter:brightness(1.3) drop-shadow(0 0 16px #f4c35d)}
+ 100%{opacity:1;transform:scale(1);filter:brightness(1)}
+}
+@keyframes rewardMessageReveal{to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){
+ .journey-reward-preview-art{width:75px;height:68px}
+ .journey-reward-dialog h2{margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .journey-reward-dialog.reward-playing .journey-reward-scene,
+ .journey-reward-dialog.reward-playing .journey-reward-reveal{
+  animation:none;transform:none;opacity:1;filter:none;
+ }
+}
