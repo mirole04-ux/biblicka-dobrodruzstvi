@@ -1880,3 +1880,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .treasury-exact-button{padding:7px 10px;font-size:12px}
  .treasury-exact-dialog{width:calc(100vw - 24px)}
 }
+
+/* Drobné uvedení licence přímo v okénku s citovaným veršem B21. */
+.treasury-exact-license{font-size:11px;line-height:1.45;color:#67756c;margin:15px 0 5px;padding-top:12px;border-top:1px solid #e8dfc9}
