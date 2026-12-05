@@ -86,7 +86,7 @@ const verseArt={
  elisa:'assets/elisha-chariots.webp',creation:'assets/creation-cover.webp',
  eden:'assets/eden-hero.webp',ehud:'assets/ehud-cover.webp',
  josias:'assets/royal-josias-chapter-1.webp',mefiboset:'assets/royal-mefiboset-chapter-1.webp',
- malomocni:'assets/malo-chapter-2.webp',sekera:'assets/story-sekera.webp',
+ malomocni:'assets/malo-cover.webp',sekera:'assets/story-sekera.webp',
  eutychos:'assets/story-eutychos.webp'
 };
 function verseNorm(x){
@@ -137,12 +137,15 @@ function verseResults(){
 }
 let verseSearchVisible=false;
 
-/* Přesně ověřené verše ze starého veřejně dostupného překladu.
-   ČSP je chráněný: pro něj otevíráme přímo autorizované Bible.com. */
+/* Krátké ověřené citace Bible21 v rámci podmínek nakladatele Biblion. */
 const verseExactVerified={
- creation:'A viděl Bůh vše, což učinil, a aj, bylo velmi dobré. I byl večer a bylo jitro, den šestý.',
- elisa:'Kterýž odpověděl: Neboj se, nebo mnohem více jich s námi jest, než s nimi.',
- malomocni:'I řekli vespolek: Nedobře děláme. Den tento jest den dobrých novin, a my mlčíme. Budeme-li čekati až do svitání, postihne nás nepravost; protož nyní poďte, vejdouce, oznamme to domu královskému.'
+ creation:'Bůh viděl všechno, co učinil, a hle, bylo to velmi dobré! Byl večer a bylo ráno, den šestý.',
+ eden:'Hospodin Bůh tedy vzal člověka a usadil ho do zahrady Eden, aby ji obdělával a střežil.',
+ elisa:'„Neboj se,“ odpověděl mu. „S námi jich je víc než s nimi.“',
+ malomocni:'Potom si ale řekli: „Neděláme dobře. Dnes je den dobrých zpráv, a my mlčíme! Bylo by trestuhodné čekat až do rána. Pojďme to raději hned oznámit v královském paláci.“',
+ josias:'Svíce mým krokům je slovo tvé, svítí mi na cestě.',
+ mefiboset:'Oznámil ti, člověče, co je dobré a co od tebe žádá Hospodin: Abys jednal spravedlivě, miloval milosrdenství a kráčel se svým Bohem v pokoře.',
+ ehud:'Přikazuji ti: Buď silný a statečný, neboj se a nestrachuj, neboť Hospodin, tvůj Bůh, je s tebou, kamkoli půjdeš.'
 };
 const verseCspCodes={
  creation:'GEN.1.31',elisa:'2KI.6.16',malomocni:'2KI.7.9',
@@ -156,12 +159,12 @@ function showVerseExact(id){
  if(!dialog)return;
  const content=document.getElementById('treasury-exact-content');
  const exact=verseExactVerified[id];
- const url=verseCspCodes[id]?'https://www.bible.com/cs/bible/509/'+verseCspCodes[id]+'.CSP':'https://www.bible.com/cs/versions/509-csp';
+ const url=verseCspCodes[id]?'https://www.bible.com/cs/bible/15/'+verseCspCodes[id]+'.B21':'https://www.bible.com/cs/versions/15';
  content.innerHTML='<p class="treasury-exact-ref">'+escapeHtml(st.verse.ref)+'</p>'+
-  (exact?'<p class="treasury-exact-quote">„'+escapeHtml(exact)+'“</p><p class="treasury-exact-source">Doslovné znění: Bible kralická (1613).</p>':
-  '<p>Doslovný text tohoto verše zatím nemáme ověřený pro zobrazení přímo v aplikaci.</p>')+
-  '<p>Pro moderní přesné znění otevři Český studijní překlad na Bible.com.'+(verseCspCodes[id]?'':' Najdi tam uvedený biblický odkaz.')+'</p>'+
-  '<a class="btn treasury-csp-link" href="'+url+'" target="_blank" rel="noopener noreferrer">📖 Otevřít ČSP →</a>';
+  (exact?'<p class="treasury-exact-quote">'+escapeHtml(exact)+'</p><p class="treasury-exact-source">Přesné znění: Bible21 (B21).</p>':
+  '<p>Přesné znění tohoto verše ještě nebylo ověřeno. Otevři si ho přímo v Bibli21.</p>')+
+  '<p class="treasury-exact-license">Citáty označené zkratkou B21 jsou z Bible, překladu 21. století. © 2009–2023 BIBLION. Použito se svolením nakladatele. Všechna práva vyhrazena.</p>'+
+  '<a class="btn treasury-csp-link" href="'+url+'" target="_blank" rel="noopener noreferrer">📖 Otevřít Bible21 →</a>';
  if(typeof dialog.showModal==='function')dialog.showModal();
  else dialog.setAttribute('open','');
 }
