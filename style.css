@@ -1244,3 +1244,58 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .home-redesign .home-progress{gap:5px;padding:8px}
  .home-redesign .home-progress-stat{font-size:10.5px}
 }
+
+/* Knihovna v2: jedna horní navigace, kompaktní nadpis a čitelný katalog. */
+.topbar:has(.global-back:not([hidden]))~main .back,
+.topbar:has(.global-back:not([hidden]))~main button.back{display:none!important}
+.library-page-head{
+ margin:6px 0 15px;
+ padding:15px 17px 12px;
+ border:1px solid #e1d6b8;
+ border-radius:17px;
+ background:linear-gradient(112deg,#fffaf0 0%,#f6f7ed 100%);
+ box-shadow:0 4px 15px rgba(32,59,46,.045);
+}
+.library-page-head .eyebrow.dark{
+ margin:0 0 8px;
+ display:block;
+ color:#376f60;
+ font-size:clamp(10px,1.3vw,12px);
+ letter-spacing:1.55px;
+}
+.library-page-head h1{
+ margin:0;
+ color:#20483f;
+ font-family:Georgia,"Times New Roman",serif;
+ font-size:clamp(18px,2.4vw,27px);
+ font-weight:750;
+ line-height:1.15;
+ letter-spacing:-.4px;
+ white-space:nowrap;
+}
+.library-page-head+.library-toolbar{
+ margin:0 0 19px;
+ padding:clamp(13px,2.3vw,19px);
+ background:linear-gradient(140deg,#fff 40%,#f7faf4 100%);
+ border:1px solid #d6e3d8;
+ box-shadow:0 5px 16px #163c2a0a;
+}
+.library-page-head+.library-toolbar label{font-size:clamp(13px,1.75vw,16px);color:#284e45}
+.library-page-head+.library-toolbar input{
+ border-color:#c5d8ce;
+ background:#fffefa;
+ min-height:46px;
+}
+.library-page-head~#catalog-results .section-title{font-size:clamp(19px,2.6vw,25px);margin:23px 0 12px}
+.library-page-head~#catalog-results .story-card{
+ border-color:#dbe5d9;
+ border-radius:17px;
+ box-shadow:0 3px 10px #22473409;
+}
+@media(max-width:650px){
+ .library-page-head{padding:13px 10px;margin:2px 0 12px}
+ .library-page-head .eyebrow.dark{font-size:clamp(9px,2.35vw,11px);letter-spacing:1.05px}
+ .library-page-head h1{font-size:clamp(14px,3.8vw,20px);letter-spacing:-.65px}
+ .library-page-head+.library-toolbar{padding:13px 12px}
+}
+@media(max-width:360px){.library-page-head h1{font-size:13px;letter-spacing:-.6px}}
