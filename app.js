@@ -696,8 +696,21 @@ window.addEventListener('popstate',event=>{
     showExitDialog();
     return;
   }
-  const route=nativeRoute||routeFromHash();
-  if(route)restoreScreen({...route,depth:nativeRoute?nativeRoute.depth:0});
+  if(!nativeRoute){
+    // Některé mobilní prohlížeče při navigaci vracejí stav bez značky aplikace.
+    // Obnovíme známý krok a nenecháme uživatele skončit na prázdné stránce.
+    const route=routeFromHash();
+    if(route&&route.page!=='home'){
+      history.replaceState({...route,app:APP_ROUTE,depth:Math.max(1,routeDepth)},'',routeUrl(route));
+      restoreScreen({...route,depth:Math.max(1,routeDepth)});
+    }else{
+      history.pushState({...homeRoute,exitBoundary:false},'',routeUrl(homeRoute));
+      restoreScreen(homeRoute);
+      if(!allowAppExit)showExitDialog();
+    }
+    return;
+  }
+  restoreScreen({...nativeRoute,depth:nativeRoute.depth||0});
 });
 // Hashchange je záloha pro prohlížeče, které vyvolají změnu fragmentu
 // bez spolehlivého state objektu.
