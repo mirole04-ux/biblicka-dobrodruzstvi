@@ -1095,3 +1095,7 @@
  .mini-diff-pair{gap:6px}
  .mini-diff-board{padding:4px;gap:3px}
 }
+
+.mini-diff-board{background-size:cover;background-position:center}
+.mini-diff-tile{background:#fffae5c4;text-shadow:0 1px 3px #fff}
+.mini-daily-hero{font-size:clamp(65px,12vw,110px);line-height:1;text-align:center;background:linear-gradient(120deg,#f7eac5,#e6f4df);border-radius:16px;padding:24px;margin:12px auto;max-width:330px}
