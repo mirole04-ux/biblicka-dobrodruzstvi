@@ -1841,7 +1841,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  min-height:39px;padding:7px 12px;
  border:1px solid #c9dbc9;border-radius:12px;
  background:#eef5e9;color:#275748;
- font:750 clamp(12px,1.7vw,15px)/1.2 inherit;
+ font-family:inherit;font-weight:750;font-size:clamp(12px,1.7vw,15px);line-height:1.2;
  cursor:pointer;
 }
 .treasury-exact-button:hover{background:#e3efd9}
