@@ -1005,7 +1005,7 @@
 
 /* Přehledná dětská herna a krátké hry, mobil / tablet / desktop */
 .mini-hub-nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 25px}
-.mini-hub-nav a{background:#e8f0ea;color:#19554b;text-decoration:none;padding:10px 16px;border:1px solid #cadecf;border-radius:999px;font-weight:800}
+.mini-hub-nav button{background:#e8f0ea;color:#19554b;text-decoration:none;padding:10px 16px;border:1px solid #cadecf;border-radius:999px;font-weight:800;cursor:pointer}.mini-hub-nav button:focus-visible{outline:3px solid #e8ba4d}
 .mini-hub-section{margin:22px 0 28px;background:#fff;border:1px solid #dde7df;border-radius:20px;padding:clamp(14px,2.4vw,25px)}
 .mini-section-head h2{color:#235e53;font-size:clamp(20px,2.5vw,26px);margin:0 0 6px}
 .mini-section-head p{margin:0 0 16px;color:#516960}
