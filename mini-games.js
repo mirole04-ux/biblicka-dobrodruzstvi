@@ -90,8 +90,12 @@ function miniChoose(){
 function miniMatch(){
  const pack=miniMatches[miniLevel%miniMatches.length],pairs=pack.pairs,done=miniMatched.size===pairs.length;
  if(done)miniReward();
- const rightOrder=[...pairs.keys()].sort((a,b)=>((a*7+3)%pairs.length)-((b*7+3)%pairs.length));
- return '<h2>🎒 '+miniEsc(pack.title)+'</h2><p>Vyber postavu vlevo a odpovídající předmět vpravo. Při špatné volbě se nic nestane, můžeš zkusit jinou.</p><div class="mini-match-columns"><div><h3>Postavy</h3>'+pairs.map((p,i)=>'<button class="mini-match-option '+(miniMatchLeft===i?'picked':'')+' '+(miniMatched.has(i)?'done':'')+'" data-mini-left="'+i+'" '+(miniMatched.has(i)?'disabled':'')+'>'+miniEsc(p[0])+'</button>').join('')+'</div><div><h3>Předměty</h3>'+rightOrder.map(i=>'<button class="mini-match-option '+(miniMatched.has(i)?'done':'')+'" data-mini-right="'+i+'" '+(miniMatched.has(i)?'disabled':'')+'>'+pairs[i][1]+' '+miniEsc(pairs[i][2])+'</button>').join('')+'</div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Začni výběrem postavy vlevo.')+'</p>'+(done?miniCompleteText():'');
+ const order=[3,0,5,1,4,2],colors=['#e6f4df','#e3edf9','#fce8e7','#f9efd3','#eee3fa','#dcf4f2'];
+ function tile(i,right){
+  const found=miniMatched.has(i),p=pairs[i];
+  return '<button class="mini-match-option '+(miniMatchLeft===i&&!right?'picked':'')+' '+(found?'done':'')+'" style="--pair-match:'+colors[i]+'" data-mini-'+(right?'right':'left')+'="'+i+'" '+(found?'disabled':'')+'>'+(found?'✅ ':'')+(right?p[1]+' '+miniEsc(p[2]):miniEsc(p[0]))+'</button>';
+ }
+ return '<h2>🎒 '+miniEsc(pack.title)+'</h2><p>Vyber postavu vlevo a odpovídající předmět vpravo. Správné dvojice se označí <strong>stejnou barvou a výraznou fajfkou.</strong></p><div class="mini-match-columns"><div><h3>Postavy</h3>'+pairs.map((_,i)=>tile(i,false)).join('')+'</div><div><h3>Předměty</h3>'+order.map(i=>tile(i,true)).join('')+'</div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Začni výběrem postavy vlevo.')+'</p>'+(done?miniCompleteText():'');
 }
 function miniDiff(){
  const scene=miniDiffScenes[miniLevel%miniDiffScenes.length],done=scene.different.every(n=>miniFound.has(n));
