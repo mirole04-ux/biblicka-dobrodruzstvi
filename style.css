@@ -2062,3 +2062,33 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .journey-hero,.journey-trail-section{animation:none}
  .journey-progress-track span,.journey-story{transition:none}
 }
+
+/* Moje cesta – dlouhodobé milníky a přehledné poměrové statistiky. */
+.journey-stat strong{
+ font-size:clamp(19px,2.7vw,29px);
+ white-space:nowrap;
+}
+.journey-stat small{line-height:1.22}
+.journey-milestone[hidden]{display:none!important}
+.journey-milestones-toggle{
+ display:flex;align-items:center;justify-content:center;
+ width:100%;margin-top:4px;padding:12px 15px;
+ background:#e9f2e7;border:1px solid #c5d8c9;
+ color:#275a49;border-radius:13px;font:700 15px/1.35 inherit;
+ cursor:pointer;
+ transition:background .18s ease,transform .18s ease;
+}
+.journey-milestones-toggle:hover{background:#dcebdd}
+.journey-milestones-toggle:focus-visible{
+ outline:3px solid #e8bc5c;outline-offset:3px;
+}
+@media(max-width:650px){
+ .journey-stat strong{font-size:clamp(16px,4.1vw,22px);letter-spacing:-.3px}
+ .journey-stat small{font-size:clamp(9px,2.5vw,11px)}
+ .journey-milestones-toggle{font-size:13px;padding:12px}
+}
+@media(max-width:360px){
+ .journey-stat strong{font-size:15px}
+ .journey-stat small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.journey-milestones-toggle{transition:none}}
