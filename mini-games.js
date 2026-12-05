@@ -103,7 +103,7 @@ function miniFill(){
  const done=miniStep>=miniFillQuestions.length;
  if(done){miniReward();return miniCompleteText();}
  const item=miniFillQuestions[miniStep];
- return '<div class="mini-progress">Věta '+(miniStep+1)+' z '+miniFillQuestions.length+'</div><h2>📜 Doplň chybějící slovo</h2><p class="mini-question">'+miniEsc(item.q)+'</p><div class="mini-fill-options">'+item.opts.map((v,i)=>'<button type="button" data-mini-fill="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'><span>'+v[0]+'</span>'+miniEsc(v[1])+'</button>').join('')+'</div>'+(miniFillAnswered?'<div class="mini-explanation"><strong>'+(miniSelected===item.correct?'✅ Správně!':'💡 Příběh to vypráví takhle:')+'</strong><p>'+miniEsc(item.why)+'</p><button type="button" class="btn" data-mini-advance>Další věta →</button></div>':'');
+ return '<div class="mini-progress">Věta '+(miniStep+1)+' z '+miniFillQuestions.length+'</div><h2>📜 Doplň chybějící slovo</h2><p class="mini-question">'+miniEsc(item.q)+'</p><div class="mini-fill-options">'+item.opts.map((v,i)=>'<button type="button" data-mini-fill="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'\"><span>'+v[0]+'</span>'+miniEsc(v[1])+'</button>').join('')+'</div>'+(miniFillAnswered?'<div class="mini-explanation"><strong>'+(miniSelected===item.correct?'✅ Správně!':'💡 Příběh to vypráví takhle:')+'</strong><p>'+miniEsc(item.why)+'</p><button type="button" class="btn" data-mini-advance>Další věta →</button></div>':'');
 }
 function miniDaily(){
  if(miniDailyDate!==miniToday())miniDailyDate=miniToday();
@@ -124,7 +124,7 @@ function miniDaily(){
   title='🤔 Co bys udělal ty?';intro=q.story;
   opts=q.options;correct=q.correct;why=q.why;
  }
- return '<div class="mini-progress">Dnešní výzva · úkol '+(miniStep+1)+' ze 3</div><h2>'+miniEsc(title)+'</h2>'+visual+'<p class="mini-question">'+miniEsc(intro)+'</p><div class="mini-answer-grid">'+opts.map((text,i)=>'<button type="button" data-mini-daily="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'>'+miniEsc(text)+'</button>').join('')+'</div>'+(miniFillAnswered?'<div class="mini-explanation"><strong>'+(miniSelected===correct?'✅ Správně!':'💡 Tady je vysvětlení:')+'</strong><p>'+miniEsc(why)+'</p><button class="btn" type="button" data-mini-advance>Pokračovat →</button></div>':'');
+ return '<div class="mini-progress">Dnešní výzva · úkol '+(miniStep+1)+' ze 3</div><h2>'+miniEsc(title)+'</h2>'+visual+'<p class="mini-question">'+miniEsc(intro)+'</p><div class="mini-answer-grid">'+opts.map((text,i)=>'<button type="button" data-mini-daily="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'\">'+miniEsc(text)+'</button>').join('')+'</div>'+(miniFillAnswered?'<div class="mini-explanation"><strong>'+(miniSelected===correct?'✅ Správně!':'💡 Tady je vysvětlení:')+'</strong><p>'+miniEsc(why)+'</p><button class="btn" type="button" data-mini-advance>Pokračovat →</button></div>':'');
 }
 function renderMiniGame(){
  if(!miniCatalog[current.id]){navigate('play-hub');return;}
