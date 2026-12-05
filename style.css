@@ -1173,3 +1173,74 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .home-end-scene{height:38px}
 }
 @media(prefers-reduced-motion:reduce){.home-redesign button{transition:none}}
+
+/* Home v2.1: pevná navigace a kompaktnější ilustrace na mobilu. */
+.topbar{
+ position:sticky;top:0;z-index:100;
+ box-shadow:0 3px 14px rgba(8,38,34,.22);
+ padding-left:clamp(13px,3vw,24px);padding-right:clamp(13px,3vw,24px);
+}
+.topbar .brand{
+ flex:1 1 auto;min-width:0;margin-left:clamp(7px,1.8vw,15px);
+ font-family:Georgia,"Times New Roman",serif;
+ font-size:clamp(17px,2.4vw,23px);font-weight:800;
+ letter-spacing:.12px;line-height:1.16;
+}
+.topbar .brand-icon{vertical-align:middle}
+.topbar .profile-pill{flex:0 0 auto}
+.topbar .global-back{flex:0 0 auto}
+.home-redesign .home-progress{
+ align-self:center;width:fit-content;max-width:100%;
+ padding:9px clamp(13px,2.6vw,23px);
+ border-radius:999px;
+ background:linear-gradient(115deg,#fff1bc,#fffbed 53%,#ffedaa);
+ border-color:#d8b86c;
+ box-shadow:inset 0 1px 0 #fff9,0 4px 12px #856a2520;
+}
+.home-redesign .home-progress-stat{font-weight:650}
+.home-redesign .home-progress-stat strong{font-weight:850}
+.home-redesign .home-welcome{
+ min-height:156px;
+ background-position:center,center 21%;
+}
+.home-redesign .home-welcome .eyebrow{
+ font-size:clamp(12px,1.8vw,15px);
+ letter-spacing:1.6px;
+}
+.home-redesign .home-testaments .testament-card{min-height:218px}
+.home-redesign .home-testaments .testament-card.old{
+ background-position:center,center 23%;
+}
+.home-redesign .home-testaments .testament-card.new{
+ background-position:center,center 18%;
+}
+@media(max-width:650px){
+ .topbar{gap:7px;padding:12px 12px}
+ .topbar .brand{margin-left:7px;font-size:clamp(15px,4.2vw,19px)}
+ .topbar .brand-icon{height:30px;width:30px;margin-right:5px}
+ .topbar .profile-pill{padding:8px 10px;font-size:12px}
+ .topbar .global-back{font-size:12px;padding:8px 7px}
+ .home-redesign .home-progress{padding:9px 13px;gap:8px}
+ .home-redesign .home-progress-stat{font-size:clamp(11px,3.05vw,13px)}
+ .home-redesign .home-welcome{
+  min-height:148px;padding:20px 22px 18px;
+  background-position:center,center 18%;
+  gap:10px;
+ }
+ .home-redesign .home-welcome p{font-size:clamp(14px,3.8vw,17px);line-height:1.43}
+ .home-redesign .home-testaments .testament-card{
+  min-height:185px;padding:17px 19px 16px;
+ }
+ .home-redesign .home-testaments .testament-card.old{background-position:center,center 19%}
+ .home-redesign .home-testaments .testament-card.new{background-position:center,center 13%}
+ .home-redesign .home-testaments h2{margin:5px 0;font-size:clamp(27px,6.6vw,34px)}
+ .home-redesign .home-testaments p{margin:2px 0 8px;line-height:1.35}
+ .home-redesign .home-testaments b{padding:8px 13px}
+}
+@media(max-width:375px){
+ .topbar .brand{font-size:14px;margin-left:4px}
+ .topbar .profile-pill{padding:7px 8px}
+ .topbar:has(.global-back:not([hidden])) .brand{font-size:13px}
+ .home-redesign .home-progress{gap:5px;padding:8px}
+ .home-redesign .home-progress-stat{font-size:10.5px}
+}
