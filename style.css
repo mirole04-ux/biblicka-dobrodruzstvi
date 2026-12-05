@@ -1883,3 +1883,13 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 /* Drobné uvedení licence přímo v okénku s citovaným veršem B21. */
 .treasury-exact-license{font-size:11px;line-height:1.45;color:#67756c;margin:15px 0 5px;padding-top:12px;border-top:1px solid #e8dfc9}
+
+/* Pokladnice: Samaří v obležení – výřez z původní ilustrace 1. kapitoly.
+   Spodní výřez schová komiksovou bublinu v horní části původního souboru. */
+.treasury-card-art.treasury-samaria-scene{overflow:hidden}
+.treasury-card-art.treasury-samaria-scene img{
+ object-fit:cover;
+ object-position:center bottom;
+ transform:scale(1.40);
+ transform-origin:center bottom;
+}
