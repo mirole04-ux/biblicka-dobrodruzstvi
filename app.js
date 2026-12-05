@@ -676,14 +676,26 @@ document.getElementById('global-back').onclick=goBack;
 document.getElementById('profile-btn').onclick=()=>{if(!BIBLE_TRIAL_ONLY&&current.page!=='profile')navigate('profile')};
 const initialRoute=routeFromHash();
 const homeRoute={app:APP_ROUTE,page:'home',id:null,chapter:0,question:0,correct:0,depth:0};
-history.replaceState(homeRoute,'',routeUrl(homeRoute));
+// Necháváme jediný základní krok a aktivní HOME nad ním. Systémové
+// Zpět z Androidu tak nejdřív zpracuje aplikace místo okamžitého odchodu.
+history.replaceState({...homeRoute,exitBoundary:true},'',routeUrl(homeRoute));
+history.pushState({...homeRoute,exitBoundary:false},'',routeUrl(homeRoute));
 if(initialRoute&&initialRoute.page!=='home'){
-  history.pushState({...initialRoute,depth:1},'',routeUrl(initialRoute));
+  history.pushState({...initialRoute,depth:1,exitBoundary:false},'',routeUrl(initialRoute));
   restoreScreen({...initialRoute,depth:1});
 }else restoreScreen(homeRoute);
 window.addEventListener('popstate',event=>{
-  const route=event.state?.app===APP_ROUTE?event.state:routeFromHash();
-  if(route)restoreScreen({...route,depth:event.state?.app===APP_ROUTE?event.state.depth:0});
+  const nativeRoute=event.state?.app===APP_ROUTE?event.state:null;
+  if(nativeRoute?.exitBoundary){
+    // Nikdy nevytvářej druhé okno: při opakovaném stisknutí Zpět
+    // se obnoví jen ochranná položka historie.
+    history.pushState({...homeRoute,exitBoundary:false},'',routeUrl(homeRoute));
+    restoreScreen(homeRoute);
+    showExitDialog();
+    return;
+  }
+  const route=nativeRoute||routeFromHash();
+  if(route)restoreScreen({...route,depth:nativeRoute?nativeRoute.depth:0});
 });
 // Hashchange je záloha pro prohlížeče, které vyvolají změnu fragmentu
 // bez spolehlivého state objektu.
