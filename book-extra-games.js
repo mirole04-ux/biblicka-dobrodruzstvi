@@ -168,10 +168,16 @@ function bgPairFlip(index){
   if(bgPairsFound.size===bgItems.length)bgFinish();
  }else{
   bgMistakes.add([a.pair,b.pair].sort((x,y)=>x-y).join(':')+'|'+[a.kind,b.kind].sort().join(':'));
-  bgFeedback='Zkus si dvojici zapamatovat. Karty se otočí zpět.';
+  bgFeedback='Karty zůstávají otevřené. Přečti si je a potom stiskni Schovat.';
   bgPairsBusy=true;bgClearTimer();
-  bgPairsTimer=setTimeout(()=>{bgPairsOpen=[];bgPairsBusy=false;bgPairTurn=(bgPairTurn+1)%bgPairPlayers;bgPairsTimer=null;if(current.page==='book-extra'&&bgType==='pairs')renderBookExtra();},1750);
  }
+}
+function bgPairsHideMismatch(){
+ if(bgType!=='pairs'||!bgPairsBusy||bgPairsOpen.length!==2)return;
+ bgPairsOpen=[];bgPairsBusy=false;
+ bgPairTurn=(bgPairTurn+1)%bgPairPlayers;
+ bgFeedback='Na tahu je '+bgPairNames[bgPairTurn]+'.';
+ if(current.page==='book-extra')renderBookExtra();
 }
 function bgJourneySelect(level){
  if(bgType!=='journey')return;
@@ -223,7 +229,7 @@ function bgRenderPairs(){
  }).join('');
  const max=Math.max(...bgPairScores),winners=bgPairScores.map((n,i)=>n===max?bgPairNames[i]:null).filter(Boolean);
  const result=bgDone?'<p class="bg-pair-winner">🏆 '+(bgPairPlayers===1?'Našel(a) jsi všech '+bgPairsFound.size+' dvojic!':winners.length>1?'Remíza: '+bgHtml(winners.join(' a ')): 'Vyhrává '+bgHtml(winners[0]))+'</p>':'<p class="bg-pair-turn">🎯 Na tahu: <strong>'+bgHtml(bgPairNames[bgPairTurn])+'</strong>'+(bgPairsBusy?' · zapamatujte si kartičky!':'')+'</p>';
- return scores+result+'<p>Najdi dvojici: <strong>název biblické knihy + charakteristické téma</strong>. Karty se při chybě otočí po chvíli zpět.</p><div class="bg-pairs-board">'+cards+'</div><button class="btn alt" data-bg-pair-config>⚙ Hráči a velikost</button>';
+ return scores+result+'<p>Najdi dvojici: <strong>název biblické knihy + charakteristické téma</strong>. Nesprávné karty zůstanou otevřené, dokud nestiskneš Schovat.</p><div class="bg-pairs-board">'+cards+'</div>'+(bgPairsBusy?'<div class="memory-hide-action"><button class="btn" type="button" data-bg-pair-hide>🙈 Schovat karty →</button></div>':'')+'<button class="btn alt" data-bg-pair-config>⚙ Hráči a velikost</button>';
 }
 function bgRenderIntruder(){
  const first=bgItems.find(x=>!x.odd);
@@ -253,6 +259,7 @@ function bgRouteClick(e){
  const players=e.target.closest('[data-bg-players]');if(players){bgPairChoosePlayers(Number(players.dataset.bgPlayers));return true;}
  if(e.target.closest('[data-bg-pair-start]')){app.querySelectorAll('[data-bg-name]').forEach(x=>bgPairRename(Number(x.dataset.bgName),x.value));bgPairStart();return true;}
  if(e.target.closest('[data-bg-pair-config]')){bgPairConfigured=false;bgSetup();renderBookExtra();return true;}
+ if(e.target.closest('[data-bg-pair-hide]')){bgPairsHideMismatch();return true;}
  const flip=e.target.closest('[data-bg-flip]');
  if(flip){bgPairFlip(Number(flip.dataset.bgFlip));renderBookExtra();return true;}
  const level=e.target.closest('[data-bg-level]');
