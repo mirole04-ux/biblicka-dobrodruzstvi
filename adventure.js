@@ -132,7 +132,7 @@ function verseResults(){
     '</div></div>'+
    '<blockquote class="treasury-text">„'+escapeHtml(st.verse.text)+'“</blockquote>'+
    '<p class="treasury-ref">'+escapeHtml(st.verse.ref)+'</p></article>';
- }).join(''):'<p class="empty-card">Žádný verš tomuto hledání neodpovídá. Zkus jiné slovo nebo biblický odkaz.</p>';
+ }).join(''):'<p class="empty-card">'+(unlocked.length?'Žádný verš tomuto hledání neodpovídá. Zkus jiné slovo nebo biblický odkaz.':'Zatím žádný odemčený verš. Dokonči první příběh a jeho kvíz.')+'</p>';
 }
 function renderVerses(){
  app.innerHTML='<section class="treasury-screen">'+
