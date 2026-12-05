@@ -86,7 +86,7 @@ const verseArt={
  elisa:'assets/elisha-chariots.webp',creation:'assets/creation-cover.webp',
  eden:'assets/eden-hero.webp',ehud:'assets/ehud-cover.webp',
  josias:'assets/royal-josias-chapter-1.webp',mefiboset:'assets/royal-mefiboset-chapter-1.webp',
- malomocni:'assets/malo-chapter-1.webp',sekera:'assets/story-sekera.webp',
+ malomocni:'assets/story-malomocni.webp',sekera:'assets/story-sekera.webp',
  eutychos:'assets/story-eutychos.webp'
 };
 function verseNorm(x){
