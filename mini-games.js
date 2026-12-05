@@ -76,11 +76,18 @@ function miniSeek(){
  return '<h2>🔍 '+miniEsc(scene.title)+'</h2><p>Najdi tyto čtyři předměty. Ostatní jsou tam pro zábavu!</p><div class="mini-targets">'+targets.map(v=>'<span class="'+(miniFound.has(v)?'done':'')+'">'+v+' '+(miniFound.has(v)?'✓':'?')+'</span>').join('')+'</div><div class="mini-find-scene" style="background-image:linear-gradient(#fff4,#fff2),url(assets/'+scene.back+')">'+objects+'</div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Klepni přímo na předmět na obrázku.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
 }
 function miniBuild(){
- const set=miniBuildSets[miniLevel%miniBuildSets.length],done=miniFound.size===set.parts.length;
+ const set=miniBuildSets[miniLevel%miniBuildSets.length],done=miniStep>=set.parts.length;
  if(done)miniReward();
- let slots=set.parts.map((p,i)=>'<button class="mini-build-slot '+(miniFound.has(i)?'done':'')+'" type="button" data-mini-slot="'+i+'" '+(miniFound.has(i)?'disabled':'')+'><span>'+ (miniFound.has(i)?p[0]:'＋')+'</span><strong>'+miniEsc(p[1])+'</strong></button>').join('');
- let pieces=set.parts.map((p,i)=>'<button class="mini-piece '+(miniFound.has(i)?'done':'')+'" type="button" data-mini-piece="'+i+'" '+(miniFound.has(i)?'disabled':'')+'><span>'+p[0]+'</span><strong>'+miniEsc(p[1])+'</strong></button>').join('');
- return '<h2>🏗️ '+miniEsc(set.title)+'</h2><p>'+miniEsc(set.info)+'</p><p><strong>Jak hrát:</strong> Klepni na dílek dole a potom na správné prázdné místo.</p><div class="mini-build-visual" style="background-image:linear-gradient(#e9f4e3b8,#e9f4e3b8),url(assets/royal-josias-chapter-2.webp)"><div class="mini-build-slots">'+slots+'</div></div><div class="mini-pieces">'+pieces+'</div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Vyber první dílek. Postavíme to společně!')+'</p>'+(done?miniCompleteText():'');
+ const hints=[
+ 'Co musí být postavené jako první, aby stavba držela?',
+ 'Co umožňuje lidem bezpečný vstup?',
+ 'Co patří k vybavení nebo osvětlení?',
+ 'Co chybí k dokončení celého díla?'
+ ];
+ const num=Math.min(miniStep,set.parts.length-1);
+ const blocks=set.parts.map((p,i)=>'<div class="mini-construction-part '+(i<miniStep?'placed':'')+'">'+(i<miniStep?p[0]:'◻')+'<small>'+(i<miniStep?miniEsc(p[1]):'')+'</small></div>').join('');
+ const options=[num,(num+1)%4,(num+2)%4].sort((a,b)=>(a*5+num*3)%7-(b*5+num*3)%7);
+ return '<h2>🏗️ '+miniEsc(set.title)+'</h2><p>'+miniEsc(set.info)+'</p><p><strong>Jak hrát:</strong> Přečti nápovědu a vyber jednu ze tří nabízených částí. Správný dílek se objeví ve stavbě.</p><div class="mini-build-visual" style="background-image:linear-gradient(#f7f4dfb8,#e9f4e3b8),url(assets/royal-josias-chapter-2.webp)"><div class="mini-construction">'+blocks+'</div></div>'+(done?miniCompleteText():'<div class="mini-build-question"><span>Krok '+(miniStep+1)+' ze '+set.parts.length+'</span><p>'+miniEsc(hints[num])+'</p><div class="mini-build-choices">'+options.map(n=>'<button class="mini-piece" type="button" data-mini-build-choice="'+n+'"><span>'+set.parts[n][0]+'</span><strong>'+miniEsc(set.parts[n][1])+'</strong></button>').join('')+'</div></div>')+'<p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Kterou součást stavby vybereš?')+'</p>';
 }
 function miniChoose(){
  const item=miniChoices[miniStep%miniChoices.length],answer=miniChoice,done=miniStep>=miniChoices.length;
@@ -168,6 +175,12 @@ function miniHandleClick(event){
   if(!o)return;
   if(scene.targets.includes(o[0])){miniFound.add(o[0]);miniMessage='✅ Našel(a) jsi '+o[0]+'!';}
   else miniMessage='Tohle je jen doplněk obrázku. Zkus najít hledané věci.';
+  renderMiniGame();return;
+ }
+ if(control.hasAttribute('data-mini-build-choice')){
+  const n=Number(control.dataset.miniBuildChoice),set=miniBuildSets[miniLevel%miniBuildSets.length];
+  if(n===miniStep){miniFound.add(n);miniMessage='✅ '+set.notes[n];miniStep++;}
+  else miniMessage='Tohle ještě není správná součást. Podívej se na nápovědu.';
   renderMiniGame();return;
  }
  if(control.hasAttribute('data-mini-piece')){miniSelected=Number(control.dataset.miniPiece);miniMessage='Teď vyber odpovídající políčko ve stavbě.';renderMiniGame();return;}
