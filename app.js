@@ -580,6 +580,7 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-det-hint]')){detectiveHints=Math.min(3,detectiveHints+1);renderDetective();return;}
   if(e.target.closest('[data-det-next]')){detectiveIndex=(detectiveIndex+1)%detectiveCases.length;detectiveHints=1;detectiveGuess=null;renderDetective();return;}
   const dg=e.target.closest('[data-det-guess]');if(dg){detectiveGuess=Number(dg.dataset.detGuess);const c=detectiveCases[detectiveIndex];if(detectiveGuess===c.correct)grantStars('detective:'+c.id,8);renderDetective();return;}
+  if(e.target.closest('[data-memory-hide]')){memoryHideMismatch();return;}
   const mc=e.target.closest('[data-memory-card]');if(mc){flipMemory(Number(mc.dataset.memoryCard));return;}
   if(e.target.closest('[data-memory-restart]')){memoryConfigured=false;setupMemory(memoryPlayers,memorySize);renderMemory();return;}
   if(e.target.closest('[data-memory-config]')){memoryConfigured=false;renderMemory();return;}
