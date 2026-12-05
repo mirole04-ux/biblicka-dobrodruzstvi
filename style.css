@@ -1742,3 +1742,74 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .treasury-kicker,.treasury-intro{animation:none}
  .treasury-action,.treasury-search input{transition:none}
 }
+
+/* Pokladnice v3: kompaktní záhlaví, vyhledávání na lupu a široké ilustrace. */
+.treasury-intro{padding:clamp(15px,2.4vw,23px)}
+.treasury-intro-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.treasury-intro-line h1{margin:0;min-width:0}
+.treasury-search-toggle{
+ display:grid;place-items:center;flex:none;width:47px;height:47px;
+ border:1px solid #d5bd79;border-radius:14px;
+ background:#fff0c7;color:#235a49;font-size:26px;
+ cursor:pointer;transition:background .18s,transform .18s;
+}
+.treasury-search-toggle[aria-expanded="true"]{background:#e2f0e5;border-color:#76ac91}
+.treasury-search-toggle:hover{transform:translateY(-1px)}
+.treasury-intro .treasury-intro-short{
+ margin:7px 0 0;color:#3b6253;
+ font-size:clamp(14px,1.9vw,17px);line-height:1.35;
+}
+.treasury-help{margin-top:9px;color:#3a6759;font-size:clamp(13px,1.7vw,15px)}
+.treasury-help summary{
+ display:inline-block;cursor:pointer;list-style:none;
+ padding:6px 0;font-weight:750;
+}
+.treasury-help summary::-webkit-details-marker{display:none}
+.treasury-help summary:focus-visible,.treasury-search-toggle:focus-visible{outline:3px solid #e6b450;outline-offset:3px}
+.treasury-help-content{
+ margin-top:5px;padding:10px 13px;
+ background:#fff3d8;border-left:3px solid #d9b560;
+ border-radius:0 10px 10px 0;color:#3a574b;line-height:1.45;
+}
+.treasury-help-content p{margin:4px 0 8px;font-size:clamp(13px,1.7vw,15px)}
+.treasury-search[hidden]{display:none!important}
+.treasury-search{animation:treasuryAppear .2s ease-out both}
+.treasury-card-head{
+ display:flex;align-items:center;justify-content:space-between;gap:13px;
+}
+.treasury-card-head h2{flex:1;min-width:0}
+.treasury-actions{flex:0 0 auto;grid-column:auto}
+.treasury-card-art{
+ display:grid;place-items:center;
+ width:100%;height:auto;min-height:0;
+ aspect-ratio:16/7;
+ margin-top:14px;
+ border-radius:14px;
+ background:#f0e2b9;
+ overflow:hidden;
+ font-size:45px;
+}
+.treasury-card-art img{
+ width:100%;height:100%;
+ object-fit:cover;object-position:center;
+}
+.treasury-text{margin-top:17px}
+@media(max-width:650px){
+ .treasury-intro{padding:14px 16px}
+ .treasury-intro-line h1{font-size:clamp(25px,6.6vw,32px)}
+ .treasury-search-toggle{width:43px;height:43px;font-size:23px}
+ .treasury-card-head{display:flex;gap:9px}
+ .treasury-card-head h2{font-size:clamp(17px,4.7vw,22px)}
+ .treasury-actions{grid-column:auto;gap:6px}
+ .treasury-action{width:39px;height:39px;font-size:20px}
+ .treasury-card-art{width:100%;height:auto;aspect-ratio:16/8.5;margin-top:12px;border-radius:12px}
+}
+@media(max-width:370px){
+ .treasury-actions{gap:4px}
+ .treasury-action{width:35px;height:37px;font-size:18px}
+ .treasury-card-head h2{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .treasury-search{animation:none}
+ .treasury-search-toggle{transition:none}
+}
