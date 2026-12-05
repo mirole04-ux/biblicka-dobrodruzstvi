@@ -1561,3 +1561,20 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
   background-size:cover;
  }
 }
+
+/* Knihovna – dobrodružná ilustrace dětí hledajících biblické stopy. */
+.library-intro-art{
+ background-image:url('assets/library-adventure-kids.webp'),url('assets/tile-detective.webp');
+ background-size:cover,cover;
+ background-position:center center,center center;
+ background-repeat:no-repeat;
+}
+@media(max-width:650px){
+ .library-intro-art{
+  height:180px;
+  min-height:180px;
+  background-image:url('assets/library-adventure-kids.webp'),url('assets/tile-detective.webp');
+  background-size:cover,cover;
+  background-position:center 45%,center 45%;
+ }
+}
