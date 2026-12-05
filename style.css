@@ -1099,3 +1099,28 @@
 .mini-diff-board{background-size:cover;background-position:center}
 .mini-diff-tile{background:#fffae5c4;text-shadow:0 1px 3px #fff}
 .mini-daily-hero{font-size:clamp(65px,12vw,110px);line-height:1;text-align:center;background:linear-gradient(120deg,#f7eac5,#e6f4df);border-radius:16px;padding:24px;margin:12px auto;max-width:330px}
+
+/* Přístupné, výrazně vyhodnocené páry v Komu to patří */
+.mini-match-option.done,.mini-match-option.done:disabled{background:var(--pair-match,#dcf1e4)!important;border-color:#27855a!important;border-width:3px;color:#164e3b!important;opacity:1!important;box-shadow:0 2px 6px #0001;font-weight:850;cursor:default}
+.mini-match-option.picked{outline:3px solid #e6ad3e;outline-offset:1px}
+.mini-match-columns .mini-match-option{transition:background .12s,border .12s}
+.mini-seek-prompt{background:#ffedc5;border-radius:15px;padding:17px 19px;font-size:1.16rem;font-weight:750;margin:12px 0}
+.mini-seek-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:15px 0}
+.mini-seek-actions span{font-weight:750;color:#5a6250}
+.mini-construction{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:min(100%,600px);padding:10px}
+.mini-construction-part{background:#fffffff0;border:3px dashed #9a9f91;display:flex;min-height:110px;align-items:center;justify-content:center;flex-direction:column;border-radius:15px;font-size:38px;color:#6e887d}
+.mini-construction-part.placed{background:#e2f5e1;border-style:solid;border-color:#4d9d70}
+.mini-construction-part small{font-size:.77rem;line-height:1.3;text-align:center;padding:2px 7px;font-weight:800;color:#2c6356}
+.mini-build-question{margin-top:15px;background:#fff3d4;padding:16px;border-radius:15px}
+.mini-build-question>span{display:inline-block;background:#e1eade;color:#275c4e;border-radius:999px;padding:6px 12px;font-weight:850}
+.mini-build-question p{font-size:1.12rem;font-weight:750}
+.mini-build-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mini-build-choices .mini-piece{display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;gap:6px;min-height:96px}
+.mini-build-choices .mini-piece span{font-size:36px}
+.mini-real-diff-pair{align-items:start}
+.mini-real-diff-image{position:relative;line-height:0;border:3px solid #bdcfae;border-radius:16px;overflow:hidden;background:#e8f4e3}
+.mini-real-diff-image img{display:block;width:100%;height:auto;object-fit:contain;user-select:none;pointer-events:none}
+.mini-diff-interactive{cursor:crosshair;touch-action:manipulation}
+.mini-diff-found{position:absolute;transform:translate(-50%,-50%);border:4px solid #f3ed98;box-shadow:0 0 0 3px #278b58,0 3px 12px #0008;border-radius:100%;height:clamp(28px,6vw,65px);width:clamp(28px,6vw,65px);display:grid;place-items:center;background:#2c9d6070;color:white;font-size:27px;font-weight:bold;pointer-events:none}
+.mini-real-diff-image.mini-missing-image:after{content:"Ještě je potřeba nahrát obrázky rozdílů do assets/";display:block;font-size:.95rem;line-height:1.5;padding:20px;text-align:center;color:#8c4c28}
+@media(max-width:650px){.mini-real-diff-pair{grid-template-columns:1fr;gap:15px}.mini-build-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.mini-build-choices .mini-piece{padding:10px 4px;font-size:.78rem}.mini-construction-part{min-height:83px}}
