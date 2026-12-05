@@ -987,3 +987,18 @@
 .memory-hide-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:14px auto 18px;text-align:center}
 .memory-hide-action p{margin:0;color:#31514b;font-weight:650}
 .memory-hide-action .btn{min-width:210px;min-height:48px;font-size:1.04rem;box-shadow:0 3px 8px #0001}
+
+/* Interaktivní mapy královských příběhů – hvězdičky umístěné nad obrázkem. */
+.royal-map-interactive{position:relative;width:100%;margin:12px 0 4px;line-height:0}
+.royal-map-interactive .royal-history-map{margin:0;width:100%;height:auto;display:block}
+.royal-map-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);width:clamp(28px,4.2vw,40px);height:clamp(28px,4.2vw,40px);border:2px solid #fff9db;border-radius:50%;background:#a83c19;color:#fff4bb;font-size:clamp(18px,2.4vw,25px);font-weight:850;box-shadow:0 2px 6px #0009;cursor:pointer;line-height:1;display:grid;place-items:center;touch-action:manipulation}
+.royal-map-pin:hover,.royal-map-pin:focus-visible,.royal-map-pin.selected{background:#145e57;color:white;outline:3px solid #f4c84b;outline-offset:1px}
+.royal-map-detail{border:2px solid #c9ab72;border-radius:15px;background:#fff8e9;padding:12px 15px;margin:9px 0 12px;color:#273e39;box-shadow:0 4px 12px #0001;line-height:1.55}
+.royal-map-detail[hidden]{display:none}
+.royal-map-detail-top{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:1.1rem}
+.royal-map-detail p{margin:6px 0 0}
+.royal-map-close{border:1px solid #c9ab72;border-radius:9px;background:#fff;color:#315b54;min-width:36px;min-height:36px;font-size:24px;cursor:pointer}
+.royal-map-hint{margin:8px 0 14px;font-size:.94rem;color:#39594e}
+.royal-map-no-image{min-height:90px;background:#f8eedb;border:1px dashed #bbac92;border-radius:13px}
+.royal-map-no-image .royal-map-pin{display:none}
+@media(max-width:500px){.royal-map-pin{width:29px;height:29px;font-size:19px;border-width:1px}.royal-map-detail{padding:10px 12px}}
