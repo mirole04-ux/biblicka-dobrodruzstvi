@@ -107,8 +107,23 @@ function miniFill(){
 function miniDaily(){
  if(miniDailyDate!==miniToday())miniDailyDate=miniToday();
  if(miniStep>=3){miniReward();return miniCompleteText();}
- const item=miniFillQuestions[(new Date().getDate()+miniStep*2)%miniFillQuestions.length];
- return '<div class="mini-progress">Dnešní výzva · úkol '+(miniStep+1)+' ze 3</div><h2>🌟 Krátký biblický úkol</h2><p class="mini-question">'+miniEsc(item.q)+'</p><div class="mini-fill-options">'+item.opts.map((v,i)=>'<button data-mini-daily="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'><span>'+v[0]+'</span>'+miniEsc(v[1])+'</button>').join('')+'</div>'+(miniFillAnswered?'<div class="mini-explanation"><p>'+miniEsc(item.why)+'</p><button class="btn" data-mini-advance>Pokračovat →</button></div>':'');
+ let title='',intro='',opts=[],correct=0,why='',visual='';
+ if(miniStep===0){
+  title='🔍 Poznej důležitý předmět';
+  intro='Kdo v jeruzalémském chrámu našel knihu Zákona?';
+  visual='<div class="mini-daily-hero">📜</div>';
+  opts=['Chilkijáš','Goliáš','Jonáš'];correct=0;
+  why='Velekněz Chilkijáš našel knihu Zákona (2Kr 22,8).';
+ }else if(miniStep===1){
+  const q=miniFillQuestions[(new Date().getDate()+1)%miniFillQuestions.length];
+  title='📜 Doplň biblický příběh';intro=q.q;
+  opts=q.opts.map(o=>o[0]+' '+o[1]);correct=q.correct;why=q.why;
+ }else{
+  const q=miniChoices[new Date().getDate()%miniChoices.length];
+  title='🤔 Co bys udělal ty?';intro=q.story;
+  opts=q.options;correct=q.correct;why=q.why;
+ }
+ return '<div class="mini-progress">Dnešní výzva · úkol '+(miniStep+1)+' ze 3</div><h2>'+miniEsc(title)+'</h2>'+visual+'<p class="mini-question">'+miniEsc(intro)+'</p><div class="mini-answer-grid">'+opts.map((text,i)=>'<button type="button" data-mini-daily="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'>'+miniEsc(text)+'</button>').join('')+'</div>'+(miniFillAnswered?'<div class="mini-explanation"><strong>'+(miniSelected===correct?'✅ Správně!':'💡 Tady je vysvětlení:')+'</strong><p>'+miniEsc(why)+'</p><button class="btn" type="button" data-mini-advance>Pokračovat →</button></div>':'');
 }
 function renderMiniGame(){
  if(!miniCatalog[current.id]){navigate('play-hub');return;}
