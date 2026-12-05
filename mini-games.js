@@ -61,7 +61,8 @@ function miniHeader(){
 function miniReward(){
  if(miniDone)return;
  miniDone=true;
- let key=miniType==='daily'?'mini:daily:'+miniDailyDate:'mini:'+miniType+':'+miniLevel;
+ const cycle={seek:miniSeekScenes.length,build:miniBuildSets.length,match:miniMatches.length,diff:miniDiffScenes.length};
+ let key=miniType==='daily'?'mini:daily:'+miniDailyDate:'mini:'+miniType+':'+(miniLevel%(cycle[miniType]||1));
  let amount=miniType==='daily'?3:miniType==='seek'?5:miniType==='build'?5:4;
  if(typeof grantStars==='function'){grantStars(key,amount);save();}
 }
