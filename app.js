@@ -608,8 +608,24 @@ function renderProfile(){
  const completed=stories.filter(st=>state.completed?.[st.id]!==undefined);
  const count=completed.length;
  const correct=completed.reduce((sum,st)=>sum+Number(state.completed[st.id]||0),0);
+ // Počítáme všechny dostupné otázky v příběhových kvízech, ne počet pokusů.
+ // Dřívější chyby při opakovaném kvízu se neukládají, pouze nejlepší výsledek.
+ const totalQuestions=stories.reduce((sum,st)=>sum+(st.questions?.length||0),0);
+ const totalStories=stories.length;
  const total=starsTotal();
- const milestones=[{n:1,label:'První příběh',icon:'🌱'},{n:5,label:'Pět dobrodružství',icon:'🗺️'},{n:10,label:'Deset příběhů',icon:'🏆'},{n:20,label:'Velký objevitel',icon:'🌟'}];
+ const milestones=[
+  {n:1,label:'První příběh',icon:'🌱'},
+  {n:5,label:'Pět dobrodružství',icon:'🗺️'},
+  {n:10,label:'Deset příběhů',icon:'🏆'},
+  {n:15,label:'Patnáct příběhů',icon:'🌿'},
+  {n:20,label:'Velký objevitel',icon:'🌟'},
+  {n:30,label:'Třicet dobrodružství',icon:'🧭'},
+  {n:50,label:'Padesát příběhů',icon:'🏅'},
+  {n:75,label:'Vytrvalý poutník',icon:'⛵'},
+  {n:100,label:'Sto příběhů',icon:'👑'},
+  {n:150,label:'Biblický badatel',icon:'📜'},
+  {n:200,label:'Mistr dobrodružství',icon:'🏆'}
+ ];
  const next=milestones.find(m=>count<m.n);
  const percent=next?Math.round(count/next.n*100):100;
  const escapeAttr=v=>escapeHtml(String(v));
@@ -622,9 +638,14 @@ function renderProfile(){
    '<span class="journey-story-info"><strong>'+escapeHtml(st.name)+'</strong><small>✅ '+Number(state.completed[st.id]||0)+' / '+full+' správných odpovědí</small></span>'+
    '<span class="journey-story-chevron" aria-hidden="true">›</span></button>';
  }).join('');
+ const previewMilestones=new Set([
+  milestones[0].n,
+  next?.n??milestones[milestones.length-1].n
+ ]);
  const milestonesHtml=milestones.map(m=>{
   const done=count>=m.n;
-  return '<div class="journey-milestone '+(done?'is-earned':'')+'">'+
+  const preview=previewMilestones.has(m.n);
+  return '<div class="journey-milestone '+(done?'is-earned':'')+'"'+(preview?'':' hidden')+' data-journey-milestone-extra="'+(preview?'false':'true')+'">'+
    '<span class="journey-milestone-icon">'+(done?m.icon:'🔒')+'</span>'+
    '<strong>'+escapeHtml(m.label)+'</strong>'+
    '<small>'+(done?'Splněno':'Splň '+m.n+' příběhů')+'</small></div>';
@@ -637,8 +658,8 @@ function renderProfile(){
    '<button class="journey-settings-button" id="journey-settings-button" type="button" aria-label="Nastavení přezdívky" title="Upravit přezdívku" aria-expanded="false" aria-controls="journey-settings">⚙️</button></div>'+
    '<div class="journey-stats">'+
     '<div class="journey-stat"><span aria-hidden="true">⭐</span><strong>'+total+'</strong><small>Hvězdiček</small></div>'+
-    '<div class="journey-stat"><span aria-hidden="true">📖</span><strong>'+count+'</strong><small>Příběhy</small></div>'+
-    '<div class="journey-stat"><span aria-hidden="true">✅</span><strong>'+correct+'</strong><small>Odpovědí</small></div>'+
+    '<div class="journey-stat"><span aria-hidden="true">📖</span><strong>'+count+' / '+totalStories+'</strong><small>Dokončeno / celkem</small></div>'+
+    '<div class="journey-stat"><span aria-hidden="true">✅</span><strong>'+correct+' / '+totalQuestions+'</strong><small>Správně / otázek</small></div>'+
    '</div>'+
    '<div class="journey-settings" id="journey-settings" hidden>'+
     '<label for="name-input">Moje přezdívka</label>'+
@@ -650,12 +671,22 @@ function renderProfile(){
    (next?'<div class="journey-next"><div class="journey-next-top"><span>Další milník: '+escapeHtml(next.label)+'</span><strong>'+count+' / '+next.n+'</strong></div><div class="journey-progress-track" role="progressbar" aria-valuenow="'+count+'" aria-valuemin="0" aria-valuemax="'+next.n+'" aria-label="Postup k dalšímu milníku"><span style="width:'+percent+'%"></span></div></div>':
     '<p class="journey-finished-milestones">🏆 Dosáhl(a) jsi všech připravených milníků!</p>')+
   '</section>'+
-  '<section class="journey-section"><h2>🏅 Moje milníky</h2><div class="journey-milestones">'+milestonesHtml+'</div></section>'+
+  '<section class="journey-section"><h2>🏅 Moje milníky</h2><div class="journey-milestones" id="journey-milestones">'+milestonesHtml+'</div>'+
+   '<button type="button" class="journey-milestones-toggle" id="journey-milestones-toggle" aria-expanded="false" aria-controls="journey-milestones">🏅 Zobrazit všechny milníky ('+milestones.length+')</button></section>'+
   '<section class="journey-section"><h2>🏆 Dokončená dobrodružství</h2><div class="journey-story-list">'+
    (cards||'<p class="journey-empty">Zatím žádná. Vydej se za svým prvním příběhem!</p>')+
   '</div></section>'+
   '<button class="journey-treasure" type="button" data-page="verses"><span>📜</span><strong>Moje pokladnice veršů</strong><span aria-hidden="true">›</span></button>'+
   '</section>';
+ const milestonesToggle=document.getElementById('journey-milestones-toggle');
+ milestonesToggle.addEventListener('click',()=>{
+  const expanded=milestonesToggle.getAttribute('aria-expanded')!=='true';
+  milestonesToggle.setAttribute('aria-expanded',String(expanded));
+  document.querySelectorAll('[data-journey-milestone-extra="true"]').forEach(el=>{
+   el.hidden=!expanded;
+  });
+  milestonesToggle.textContent=expanded?'🏅 Zobrazit jen nejbližší milníky':'🏅 Zobrazit všechny milníky ('+milestones.length+')';
+ });
  const button=document.getElementById('journey-settings-button');
  const settings=document.getElementById('journey-settings');
  button.addEventListener('click',()=>{
