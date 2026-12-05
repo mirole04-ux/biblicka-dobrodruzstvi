@@ -61,14 +61,14 @@ function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const app=document.getElementById('app');
 let activeVoiceButton=null;
-function resetVoiceButton(){if(activeVoiceButton&&activeVoiceButton.isConnected){activeVoiceButton.textContent='🔊 Přečíst';activeVoiceButton.setAttribute('aria-pressed','false');}activeVoiceButton=null;}
+function resetVoiceButton(){if(activeVoiceButton&&activeVoiceButton.isConnected){activeVoiceButton.textContent=activeVoiceButton.hasAttribute('data-verse-speak')?'🔊':'🔊 Přečíst';activeVoiceButton.setAttribute('aria-pressed','false');}activeVoiceButton=null;}
 function stopSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null;resetVoiceButton();}
 function speakCzech(text,button=null){
  if(!('speechSynthesis' in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
  if(button&&activeVoiceButton===button){stopSpeech();return;}
  stopSpeech();const msg=new SpeechSynthesisUtterance(String(text).trim());msg.lang='cs-CZ';msg.rate=.88;
  const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('cs'));if(voice)msg.voice=voice;
- if(button){activeVoiceButton=button;button.textContent='⏹ Zastavit';button.setAttribute('aria-pressed','true');}
+ if(button){activeVoiceButton=button;button.textContent=button.hasAttribute('data-verse-speak')?'⏹':'⏹ Zastavit';button.setAttribute('aria-pressed','true');}
  msg.onend=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
  msg.onerror=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
  speech=msg;window.speechSynthesis.speak(msg);
