@@ -86,7 +86,7 @@ const verseArt={
  elisa:'assets/elisha-chariots.webp',creation:'assets/creation-cover.webp',
  eden:'assets/eden-hero.webp',ehud:'assets/ehud-cover.webp',
  josias:'assets/royal-josias-chapter-1.webp',mefiboset:'assets/royal-mefiboset-chapter-1.webp',
- malomocni:'assets/malo-cover.webp',sekera:'assets/story-sekera.webp',
+ malomocni:'assets/malo-chapter-2.webp',sekera:'assets/story-sekera.webp',
  eutychos:'assets/story-eutychos.webp'
 };
 function verseNorm(x){
@@ -131,10 +131,41 @@ function verseResults(){
     '</div></div>'+
    '<div class="treasury-card-art">'+picture+'</div>'+
    '<blockquote class="treasury-text">„'+escapeHtml(st.verse.text)+'“</blockquote>'+
-   '<p class="treasury-ref">'+escapeHtml(st.verse.ref)+'</p></article>';
+   '<div class="treasury-ref-row"><p class="treasury-ref">'+escapeHtml(st.verse.ref)+'</p>'+
+   '<button type="button" class="treasury-exact-button" data-verse-exact="'+escapeHtml(st.id)+'" aria-label="Přesné znění verše" title="Přesné znění verše">📖 Přesné znění</button></div></article>';
  }).join(''):'<p class="empty-card">'+(unlocked.length?'Žádný verš tomuto hledání neodpovídá. Zkus jiné slovo nebo biblický odkaz.':'Zatím žádný odemčený verš. Dokonči první příběh a jeho kvíz.')+'</p>';
 }
 let verseSearchVisible=false;
+
+/* Přesně ověřené verše ze starého veřejně dostupného překladu.
+   ČSP je chráněný: pro něj otevíráme přímo autorizované Bible.com. */
+const verseExactVerified={
+ creation:'A viděl Bůh vše, což učinil, a aj, bylo velmi dobré. I byl večer a bylo jitro, den šestý.',
+ elisa:'Kterýž odpověděl: Neboj se, nebo mnohem více jich s námi jest, než s nimi.',
+ malomocni:'I řekli vespolek: Nedobře děláme. Den tento jest den dobrých novin, a my mlčíme. Budeme-li čekati až do svitání, postihne nás nepravost; protož nyní poďte, vejdouce, oznamme to domu královskému.'
+};
+const verseCspCodes={
+ creation:'GEN.1.31',elisa:'2KI.6.16',malomocni:'2KI.7.9',
+ eden:'GEN.2.15',josias:'PSA.119.105',mefiboset:'MIC.6.8',
+ ehud:'JOS.1.9'
+};
+function showVerseExact(id){
+ const st=stories.find(x=>x.id===id);
+ if(!st?.verse)return;
+ const dialog=document.getElementById('treasury-exact-dialog');
+ if(!dialog)return;
+ const content=document.getElementById('treasury-exact-content');
+ const exact=verseExactVerified[id];
+ const url='https://www.bible.com/cs/bible/509/'+(verseCspCodes[id]||'GEN.1')+'.CSP';
+ content.innerHTML='<p class="treasury-exact-ref">'+escapeHtml(st.verse.ref)+'</p>'+
+  (exact?'<p class="treasury-exact-quote">„'+escapeHtml(exact)+'“</p><p class="treasury-exact-source">Doslovné znění: Bible kralická (1613).</p>':
+  '<p>Doslovný text tohoto verše zatím nemáme ověřený pro zobrazení přímo v aplikaci.</p>')+
+  '<p>Pro moderní přesné znění otevři Český studijní překlad na Bible.com.</p>'+
+  '<a class="btn treasury-csp-link" href="'+url+'" target="_blank" rel="noopener noreferrer">📖 Otevřít ČSP →</a>';
+ if(typeof dialog.showModal==='function')dialog.showModal();
+ else dialog.setAttribute('open','');
+}
+
 function renderVerses(){
  app.innerHTML='<section class="treasury-screen">'+
  '<div class="treasury-kicker">POKLADNICE VERŠŮ</div>'+
@@ -150,7 +181,10 @@ function renderVerses(){
  '<label for="verse-search">🔎 Najít verš</label>'+
  '<input id="verse-search" type="search" autocomplete="off" placeholder="Název příběhu, slovo nebo biblický odkaz…" value="'+escapeHtml(verseSearchQuery)+'">'+
  '<small>Řazeno podle knih Bible, od Genesis dál · Nalezeno: <strong id="verse-count">0</strong></small></div>'+
- '<div id="verse-results" class="treasury-list"></div></section>';
+ '<div id="verse-results" class="treasury-list"></div>'+
+ '<dialog id="treasury-exact-dialog" class="treasury-exact-dialog" aria-labelledby="treasury-exact-title">'+
+ '<div class="treasury-exact-body"><div class="treasury-exact-heading"><h2 id="treasury-exact-title">Biblický verš</h2><button class="treasury-exact-close" type="button" aria-label="Zavřít" data-close-verse>✕</button></div>'+
+ '<div id="treasury-exact-content"></div></div></dialog></section>';
  const field=document.getElementById('verse-search');
  const panel=document.getElementById('verse-search-panel');
  const toggle=document.getElementById('verse-search-toggle');
@@ -166,6 +200,14 @@ function renderVerses(){
   verseSearchQuery=field.value;verseResults();
  });
  app.querySelector('.treasury-screen').addEventListener('click',e=>{
+  if(e.target.closest('[data-close-verse]')){
+   const dialog=document.getElementById('treasury-exact-dialog');
+   if(typeof dialog.close==='function')dialog.close();
+   else dialog.removeAttribute('open');
+   return;
+  }
+  const exactButton=e.target.closest('[data-verse-exact]');
+  if(exactButton){showVerseExact(exactButton.dataset.verseExact);return;}
   const button=e.target.closest('[data-verse-speak]');
   if(!button)return;
   const st=stories.find(x=>x.id===button.dataset.verseSpeak);
