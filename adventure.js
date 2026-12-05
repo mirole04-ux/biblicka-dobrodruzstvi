@@ -156,11 +156,11 @@ function showVerseExact(id){
  if(!dialog)return;
  const content=document.getElementById('treasury-exact-content');
  const exact=verseExactVerified[id];
- const url='https://www.bible.com/cs/bible/509/'+(verseCspCodes[id]||'GEN.1')+'.CSP';
+ const url=verseCspCodes[id]?'https://www.bible.com/cs/bible/509/'+verseCspCodes[id]+'.CSP':'https://www.bible.com/cs/versions/509-csp';
  content.innerHTML='<p class="treasury-exact-ref">'+escapeHtml(st.verse.ref)+'</p>'+
   (exact?'<p class="treasury-exact-quote">„'+escapeHtml(exact)+'“</p><p class="treasury-exact-source">Doslovné znění: Bible kralická (1613).</p>':
   '<p>Doslovný text tohoto verše zatím nemáme ověřený pro zobrazení přímo v aplikaci.</p>')+
-  '<p>Pro moderní přesné znění otevři Český studijní překlad na Bible.com.</p>'+
+  '<p>Pro moderní přesné znění otevři Český studijní překlad na Bible.com.'+(verseCspCodes[id]?'':' Najdi tam uvedený biblický odkaz.')+'</p>'+
   '<a class="btn treasury-csp-link" href="'+url+'" target="_blank" rel="noopener noreferrer">📖 Otevřít ČSP →</a>';
  if(typeof dialog.showModal==='function')dialog.showModal();
  else dialog.setAttribute('open','');
