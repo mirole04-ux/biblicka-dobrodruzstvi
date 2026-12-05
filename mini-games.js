@@ -61,7 +61,7 @@ function miniHeader(){
 function miniReward(){
  if(miniDone)return;
  miniDone=true;
- const cycle={seek:miniSeekScenes.length,build:miniBuildSets.length,match:miniMatches.length,diff:miniDiffScenes.length};
+ const cycle={seek:miniSeekScenes.length,build:miniBuildSets.length,match:miniMatches.length,diff:1};
  let key=miniType==='daily'?'mini:daily:'+miniDailyDate:'mini:'+miniType+':'+(miniLevel%(cycle[miniType]||1));
  let amount=miniType==='daily'?3:miniType==='seek'?5:miniType==='build'?5:4;
  if(typeof grantStars==='function'){grantStars(key,amount);save();}
@@ -80,12 +80,11 @@ function miniSeek(){
 function miniBuild(){
  const set=miniBuildSets[miniLevel%miniBuildSets.length],done=miniStep>=set.parts.length;
  if(done)miniReward();
- const hints=[
- 'Co musí být postavené jako první, aby stavba držela?',
- 'Co umožňuje lidem bezpečný vstup?',
- 'Co patří k vybavení nebo osvětlení?',
- 'Co chybí k dokončení celého díla?'
- ];
+ const hints=miniLevel%miniBuildSets.length===0?
+ ['Co musí nést celou archu?','Kudy mohli lidé vstupovat dovnitř?','Co sloužilo pro světlo a větrání?','Co chránilo archu před deštěm?']:
+ miniLevel%miniBuildSets.length===1?
+ ['Co tvořilo přenosnou svatyni?','Který předmět patřil do svatyně svatých?','Co ve svatyni svítilo?','Co připomínalo Boží péči o lid?']:
+ ['Čím byly postaveny pevné zdi?','Kudy se do chrámu vstupovalo?','Co patřilo k chrámovému vybavení?','Co bylo při opravách za Jošijáše nalezeno?'];
  const num=Math.min(miniStep,set.parts.length-1);
  const blocks=set.parts.map((p,i)=>'<div class="mini-construction-part '+(i<miniStep?'placed':'')+'">'+(i<miniStep?p[0]:'◻')+'<small>'+(i<miniStep?miniEsc(p[1]):'')+'</small></div>').join('');
  const options=[num,(num+1)%4,(num+2)%4].sort((a,b)=>(a*5+num*3)%7-(b*5+num*3)%7);
@@ -109,7 +108,7 @@ function miniMatch(){
 function miniDiff(){
  const done=miniFound.size===3;if(done)miniReward();
  const points=[[44,30],[31,44],[14,83]];
- const image=(side)=>'<div class="mini-real-diff-image"><img src="assets/mini-difference-eden-'+side+'.webp" alt="'+(side==='left'?'Zahrada Eden, původní obrázek':'Zahrada Eden, obrázek se třemi rozdíly')+'" draggable="false" onerror="this.closest(\' .mini-real-diff-image\')">'+(side==='right'?points.map((p,i)=>miniFound.has(i)?'<span class="mini-diff-found" style="left:'+p[0]+'%;top:'+p[1]+'%">✓</span>':'').join(''):'')+'</div>';
+ const image=(side)=>'<div class="mini-real-diff-image"><img src="assets/mini-difference-eden-'+side+'.webp" alt="'+(side==='left'?'Zahrada Eden, původní obrázek':'Zahrada Eden, obrázek se třemi rozdíly')+'" draggable="false" onerror="this.parentElement.classList.add(&quot;mini-missing-image&quot;)">'+(side==='right'?points.map((p,i)=>miniFound.has(i)?'<span class="mini-diff-found" style="left:'+p[0]+'%;top:'+p[1]+'%">✓</span>':'').join(''):'')+'</div>';
  return '<h2>🖼️ Zahrada Eden – najdi 3 rozdíly</h2><p>Prohlédni si <strong>dva téměř stejné obrázky</strong>. Na pravém klikni tam, kde se liší.</p><div class="mini-diff-pair mini-real-diff-pair"><div><h3>1. Původní obrázek</h3>'+image('left')+'</div><div><h3>2. Najdi změny</h3><div class="mini-diff-interactive" data-mini-diff-image>'+image('right')+'</div></div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Nalezeno '+miniFound.size+' ze 3 rozdílů.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
 }
 function miniFill(){
