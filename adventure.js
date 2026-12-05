@@ -80,4 +80,78 @@ function renderElisha(){const s=elishaAdventure,c=s.chapters[elishaChapter];app.
  document.addEventListener('keydown',function closeOnEscape(event){if(event.key==='Escape'&&!scenePopover.hidden)closeSceneFact()},{signal:(()=>{if(window.sceneEscapeController)window.sceneEscapeController.abort();window.sceneEscapeController=new AbortController();return window.sceneEscapeController.signal})()});
  document.querySelectorAll('[data-map]').forEach(el=>el.onclick=()=>{const a=elishaPlaces[el.dataset.map];document.getElementById('map-info').innerHTML=`<strong>📍 ${escapeHtml(a.name)} · ${escapeHtml(a.kind)}</strong><p>${escapeHtml(a.body)}</p>`;document.querySelectorAll('.map-pin').forEach(x=>x.classList.remove('on'));el.classList.add('on')});
 }
-function renderVerses(){const items=stories.filter(s=>s.verse&&state.completed?.[s.id]!==undefined);app.innerHTML=`<button class="back" data-page="home">← Na hlavní stránku</button><section class="paper"><span class="eyebrow" style="color:#287263">POKLADNICE</span><h1>📜 Moje verše</h1><p>Jakmile dokončíš příběh a jeho otázky, objeví se tu verš k zapamatování. V této verzi zůstávají uložené pouze na tomto zařízení.</p>${items.length?items.map(s=>`<div class="detail-box verse-box readable-block"><div class="readable-head"><h3>${escapeHtml(s.name)}</h3>${readerButton()}</div><div class="readable-content"><blockquote class="verse-text">„${escapeHtml(s.verse.text)}“</blockquote><strong>${escapeHtml(s.verse.ref)}</strong><p class="muted">${escapeHtml(s.verse.note||'')}</p></div></div>`).join(''):'<p class="notice">Zatím žádný verš. Začni příběhem o Elíšovi a vyzkoušej otázky.</p>'}</section>`}
+
+let verseSearchQuery='';
+const verseArt={
+ elisa:'assets/elisha-chariots.webp',creation:'assets/creation-cover.webp',
+ eden:'assets/eden-hero.webp',ehud:'assets/ehud-cover.webp',
+ josias:'assets/royal-josias-chapter-1.webp',mefiboset:'assets/royal-mefiboset-chapter-1.webp',
+ malomocni:'assets/malo-cover.webp',sekera:'assets/story-sekera.webp',
+ eutychos:'assets/story-eutychos.webp'
+};
+function verseNorm(x){
+ return String(x||'').toLocaleLowerCase('cs').normalize('NFD')
+ .replace(/[\u0300-\u036f]/g,'').replace(/[.,;:]/g,' ').replace(/\s+/g,' ').trim();
+}
+function verseOrder(ref){
+ const value=verseNorm(ref);
+ const index=bibleBooks.findIndex(b=>{
+  const n=verseNorm(b.name);
+  return value===n||value.startsWith(n+' ')||
+   (n==='zalmy'&&value.startsWith('zalm '));
+ });
+ return index<0?999:index;
+}
+function verseSorted(items){
+ return items.slice().sort((a,b)=>{
+  const book=verseOrder(a.verse.ref)-verseOrder(b.verse.ref);
+  if(book)return book;
+  const nums=v=>[...String(v).matchAll(/\d+/g)].map(x=>Number(x[0]));
+  const x=nums(a.verse.ref).slice(/^\d+\./.test(a.verse.ref)?1:0);
+  const y=nums(b.verse.ref).slice(/^\d+\./.test(b.verse.ref)?1:0);
+  return (x[0]||0)-(y[0]||0)||(x[1]||0)-(y[1]||0)||a.name.localeCompare(b.name,'cs');
+ });
+}
+function verseResults(){
+ const target=document.getElementById('verse-results');
+ if(!target)return;
+ const unlocked=stories.filter(st=>st.verse&&state.completed?.[st.id]!==undefined);
+ const found=verseSorted(unlocked).filter(st=>verseNorm(st.name+' '+st.verse.ref+' '+st.verse.text).includes(verseNorm(verseSearchQuery)));
+ const count=document.getElementById('verse-count');
+ if(count)count.textContent=String(found.length);
+ target.innerHTML=found.length?found.map(st=>{
+  const art=verseArt[st.id]||st.image||'';
+  const picture=art?'<img src="'+escapeHtml(art)+'" alt="" loading="lazy" onerror="this.hidden=true;this.parentElement.textContent='+String.fromCharCode(39)+'📜'+String.fromCharCode(39)+'">':'<span aria-hidden="true">'+escapeHtml(st.emoji||'📜')+'</span>';
+  return '<article class="treasury-card">'+
+   '<div class="treasury-card-head">'+
+    '<div class="treasury-card-art">'+picture+'</div>'+
+    '<h2>'+escapeHtml(st.name)+'</h2>'+
+    '<div class="treasury-actions">'+
+     '<button type="button" class="treasury-action" data-verse-speak="'+escapeHtml(st.id)+'" aria-label="Přečíst verš" title="Přečíst verš">🔊</button>'+
+     '<button type="button" class="treasury-action" data-page="'+(st.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(st.id)+'" aria-label="Přejít na příběh '+escapeHtml(st.name)+'" title="Otevřít příběh">📖</button>'+
+    '</div></div>'+
+   '<blockquote class="treasury-text">„'+escapeHtml(st.verse.text)+'“</blockquote>'+
+   '<p class="treasury-ref">'+escapeHtml(st.verse.ref)+'</p></article>';
+ }).join(''):'<p class="empty-card">Žádný verš tomuto hledání neodpovídá. Zkus jiné slovo nebo biblický odkaz.</p>';
+}
+function renderVerses(){
+ app.innerHTML='<section class="treasury-screen">'+
+ '<div class="treasury-kicker">POKLADNICE VERŠŮ</div>'+
+ '<div class="treasury-intro"><h1>📜 Moje verše</h1>'+
+ '<p>Jakmile dokončíš příběh a jeho kvíz, objeví se tu verš k zapamatování.</p>'+
+ '<p class="treasury-note">✨ Verše jsou převyprávěné vlastními slovy. Jejich význam vychází z Bible, ale nejsou to přesné citace.</p></div>'+
+ '<div class="treasury-search"><label for="verse-search">🔎 Najít verš</label>'+
+ '<input id="verse-search" type="search" autocomplete="off" placeholder="Název příběhu, slovo nebo biblický odkaz…" value="'+escapeHtml(verseSearchQuery)+'">'+
+ '<small>Řazeno podle knih Bible, od Genesis dál · Nalezeno: <strong id="verse-count">0</strong></small></div>'+
+ '<div id="verse-results" class="treasury-list"></div></section>';
+ document.getElementById('verse-search').addEventListener('input',e=>{
+  verseSearchQuery=e.target.value;verseResults();
+ });
+ app.querySelector('.treasury-screen').addEventListener('click',e=>{
+  const button=e.target.closest('[data-verse-speak]');
+  if(!button)return;
+  const st=stories.find(x=>x.id===button.dataset.verseSpeak);
+  if(st?.verse)speakCzech(st.name+'. '+st.verse.text+'. '+st.verse.ref,button);
+ });
+ verseResults();
+}
