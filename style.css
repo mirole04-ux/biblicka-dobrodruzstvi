@@ -1299,3 +1299,123 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .library-page-head+.library-toolbar{padding:13px 12px}
 }
 @media(max-width:360px){.library-page-head h1{font-size:13px;letter-spacing:-.6px}}
+
+/* Knihovna 2.2: samostatný titulek a jemně ilustrované pozvání do příběhů. */
+.library-heading{
+ padding:5px 3px 8px;
+ margin:0;
+}
+.library-heading .eyebrow.dark{
+ display:block;
+ color:#376f60;
+ font-size:clamp(12px,1.55vw,14px);
+ font-weight:800;
+ letter-spacing:1.55px;
+ line-height:1.4;
+}
+.library-intro-card{
+ position:relative;
+ isolation:isolate;
+ display:flex;
+ align-items:center;
+ overflow:hidden;
+ border:1px solid #d9c892;
+ border-radius:20px;
+ min-height:147px;
+ padding:clamp(20px,3vw,30px);
+ margin:3px 0 16px;
+ background:linear-gradient(90deg,rgba(255,251,238,.98) 0%,rgba(255,251,238,.95) 44%,rgba(255,251,238,.63) 66%,rgba(255,251,238,.04) 100%),url('assets/tile-stories.webp') right 42% / auto 195% no-repeat,#faf4e1;
+ box-shadow:0 6px 19px #25473117;
+}
+.library-intro-card:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;
+ box-shadow:inset 0 1px 0 #ffffffc9;
+ pointer-events:none;z-index:2;
+}
+.library-intro-copy{position:relative;z-index:1;max-width:min(83%,710px)}
+.library-intro-copy h1{
+ margin:0;color:#204b3f;
+ font:750 clamp(22px,3.8vw,33px)/1.16 Georgia,"Times New Roman",serif;
+ letter-spacing:-.4px;
+ text-wrap:balance;
+}
+.library-intro-copy p{
+ color:#3e6657;
+ font-size:clamp(12px,1.7vw,15px);
+ line-height:1.4;margin:11px 0 0;
+ max-width:460px;
+}
+.library-intro-card+.library-toolbar{
+ margin:0 0 18px;
+ padding:clamp(14px,2.4vw,20px);
+ border:1px solid #d6e3d8;
+ background:linear-gradient(135deg,#fff,#f8fbf6);
+ box-shadow:0 5px 18px #204a3520;
+}
+.library-intro-card+.library-toolbar label{font-size:clamp(15px,2vw,18px);color:#244e42}
+.library-intro-card+.library-toolbar input{
+ background:#fffefa;
+ min-height:50px;
+ transition:border-color .22s ease,box-shadow .22s ease;
+}
+.library-intro-card+.library-toolbar input:focus{
+ border-color:#489879;
+ box-shadow:0 0 0 3px rgba(62,145,111,.15);
+}
+.library-intro-card+.library-toolbar .filter-row{
+ gap:9px;padding:14px 0 3px;
+ scrollbar-width:none;
+}
+.library-intro-card+.library-toolbar .filter-row::-webkit-scrollbar{display:none}
+.library-intro-card+.library-toolbar .filter-chip{
+ border-radius:999px;
+ transition:background-color .2s ease,transform .15s ease,border-color .2s ease;
+}
+.library-intro-card+.library-toolbar .filter-chip:active{transform:scale(.97)}
+.library-intro-card~#catalog-results .section-title{
+ margin:23px 0 13px;
+ font-size:clamp(21px,2.65vw,27px);
+}
+.library-intro-card~#catalog-results .story-card{
+ border-radius:18px;border:1px solid #d7e3d8;
+ box-shadow:0 4px 16px rgba(28,66,48,.06);
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.library-intro-card~#catalog-results .story-card:hover{
+ transform:translateY(-2px);box-shadow:0 8px 19px rgba(28,66,48,.12);
+}
+.library-intro-card~#catalog-results .story-card .btn{
+ border-radius:13px;
+}
+@keyframes library-intro-arrive{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.library-heading,.library-intro-card{
+ animation:library-intro-arrive .32s ease-out both;
+}
+.library-intro-card{animation-delay:.06s}
+@media(max-width:650px){
+ .library-heading{padding:1px 2px 6px}
+ .library-heading .eyebrow.dark{font-size:clamp(11px,3.05vw,13px);letter-spacing:1.15px}
+ .library-intro-card{
+  margin:2px 0 13px;min-height:145px;
+  padding:18px 16px;
+  background:linear-gradient(90deg,rgba(255,251,238,.99) 0%,rgba(255,251,238,.95) 47%,rgba(255,251,238,.50) 82%,rgba(255,251,238,.08)),url('assets/tile-stories.webp') right center / auto 170% no-repeat,#faf4e1;
+ }
+ .library-intro-copy{max-width:92%}
+ .library-intro-copy h1{font-size:clamp(21px,5.75vw,26px);max-width:19ch}
+ .library-intro-copy p{font-size:12px;max-width:30ch;margin-top:8px}
+ .library-intro-card+.library-toolbar{padding:14px 12px}
+ .library-intro-card+.library-toolbar .filter-chip{padding:10px 13px}
+}
+@media(max-width:360px){
+ .library-intro-copy h1{font-size:21px}
+ .library-intro-copy p{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .library-heading,.library-intro-card{animation:none}
+ .library-intro-card~#catalog-results .story-card,
+ .library-intro-card+.library-toolbar .filter-chip,
+ .library-intro-card+.library-toolbar input{transition:none}
+}
