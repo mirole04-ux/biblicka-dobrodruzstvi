@@ -602,7 +602,75 @@ function openStoryGame(id,mode){
 }
 
 function renderFinish(id){const s=stories.find(x=>x.id===id);app.innerHTML=`<section class="paper" style="text-align:center"><div class="story-illustration">🎉</div><h1>Dobrodružství dokončeno!</h1><p class="muted">${escapeHtml(s.name)}</p><h2>Správných odpovědí: ${state.completed[id]} / ${s.questions.length}</h2><p class="star-reward">⭐ Za toto dobrodružství až ${20+2*s.questions.length} hvězdiček. Celkem máš ${starsTotal()}.</p><p>🔓 Odemkly se nové otázky v sekci Hry a výzvy!</p>${['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset'].includes(id)?storyUnlockedGames(id):''}<p>Úkol si můžeš kdykoliv zopakovat. ${s.verse?'📜 Verš z příběhu je nyní v tvé Pokladnici!':''}</p><div class="tools"><button class="btn" data-page="topic" data-id="${s.topic}">Další dobrodružství</button><button class="btn alt" data-page="verses">Pokladnice veršů</button></div></section>`}
-function renderProfile(){const name=escapeHtml(state.name||'Dobrodruh');app.innerHTML=`<button class="back" data-page="home">← Na hlavní stránku</button><section class="paper"><h1>👤 Můj profil</h1><p class="star-reward">⭐ ${starsTotal()} hvězdiček</p><p class="muted">Hvězdičky jsou jen pro zábavu v biblické aplikaci, nejsou propojené s Home Assistantem.</p><p class="muted">V této první verzi jde jen o přezdívku na tomto zařízení – nikoli o online účet.</p><label class="field">Moje přezdívka<input id="name-input" value="${name}" maxlength="30" autocomplete="nickname" placeholder="Např. Ester"></label><button class="btn" id="save-name">Uložit přezdívku</button><div class="profile-stats"><div class="stat">Splněné příběhy<strong>${completedCount()}</strong></div><div class="stat">Správné odpovědi (nejlepší výsledky)<strong>${Object.values(state.completed||{}).reduce((a,b)=>a+b,0)}</strong></div></div><button class="btn alt" data-page="verses">📜 Moje pokladnice veršů</button><h2>Moje dokončená dobrodružství</h2>${stories.filter(s=>state.completed?.[s.id]!==undefined).map(s=>`<p>✅ ${s.emoji} ${escapeHtml(s.name)} (${state.completed[s.id]}/${s.questions.length})</p>`).join('')||'<p class="muted">Zatím žádné. Vydej se na první dobrodružství!</p>'}<p class="notice"><strong>Pozor:</strong> Údaje zůstávají jen v tomto prohlížeči. Vymazáním jeho dat o ně můžeš přijít. Synchronizaci účtů teprve připravujeme.</p></section>`;document.getElementById('save-name').onclick=()=>{state.name=document.getElementById('name-input').value.trim().slice(0,30);save();render()}}
+
+function renderProfile(){
+ const name=escapeHtml(state.name||'Dobrodruh');
+ const completed=stories.filter(st=>state.completed?.[st.id]!==undefined);
+ const count=completed.length;
+ const correct=completed.reduce((sum,st)=>sum+Number(state.completed[st.id]||0),0);
+ const total=starsTotal();
+ const milestones=[{n:1,label:'První příběh',icon:'🌱'},{n:5,label:'Pět dobrodružství',icon:'🗺️'},{n:10,label:'Deset příběhů',icon:'🏆'},{n:20,label:'Velký objevitel',icon:'🌟'}];
+ const next=milestones.find(m=>count<m.n);
+ const percent=next?Math.round(count/next.n*100):100;
+ const escapeAttr=v=>escapeHtml(String(v));
+ const cards=completed.map(st=>{
+  const art=st.image || (st.id==='elisa'?'assets/elisha-chariots.webp':'');
+  const picture=art?'<img src="'+escapeAttr(art)+'" alt="" loading="lazy" onerror="this.hidden=true;this.parentElement.textContent=\'📖\'">':escapeHtml(st.emoji||'📖');
+  const full=st.questions?.length||0;
+  return '<button class="journey-story" type="button" data-page="'+(st.id==='elisa'?'elisha':'story')+'" data-id="'+escapeAttr(st.id)+'">'+
+   '<span class="journey-story-picture">'+picture+'</span>'+
+   '<span class="journey-story-info"><strong>'+escapeHtml(st.name)+'</strong><small>✅ '+Number(state.completed[st.id]||0)+' / '+full+' správných odpovědí</small></span>'+
+   '<span class="journey-story-chevron" aria-hidden="true">›</span></button>';
+ }).join('');
+ const milestonesHtml=milestones.map(m=>{
+  const done=count>=m.n;
+  return '<div class="journey-milestone '+(done?'is-earned':'')+'">'+
+   '<span class="journey-milestone-icon">'+(done?m.icon:'🔒')+'</span>'+
+   '<strong>'+escapeHtml(m.label)+'</strong>'+
+   '<small>'+(done?'Splněno':'Splň '+m.n+' příběhů')+'</small></div>';
+ }).join('');
+ app.innerHTML='<section class="journey-page">'+
+  '<div class="journey-kicker">MOJE DOBRODRUŽSTVÍ</div>'+
+  '<div class="journey-hero"><div class="journey-hero-top">'+
+   '<div class="journey-avatar" aria-hidden="true">🧭</div>'+
+   '<div class="journey-person"><h1>'+name+' – moje cesta</h1><p>Každý příběh je nové dobrodružství!</p></div>'+
+   '<button class="journey-settings-button" id="journey-settings-button" type="button" aria-label="Nastavení přezdívky" title="Upravit přezdívku" aria-expanded="false" aria-controls="journey-settings">⚙️</button></div>'+
+   '<div class="journey-stats">'+
+    '<div class="journey-stat"><span aria-hidden="true">⭐</span><strong>'+total+'</strong><small>Hvězdiček</small></div>'+
+    '<div class="journey-stat"><span aria-hidden="true">📖</span><strong>'+count+'</strong><small>Příběhy</small></div>'+
+    '<div class="journey-stat"><span aria-hidden="true">✅</span><strong>'+correct+'</strong><small>Odpovědí</small></div>'+
+   '</div>'+
+   '<div class="journey-settings" id="journey-settings" hidden>'+
+    '<label for="name-input">Moje přezdívka</label>'+
+    '<div class="journey-settings-controls"><input id="name-input" maxlength="30" autocomplete="nickname" value="'+name+'" placeholder="Např. Ester"><button class="btn" type="button" id="save-name">Uložit</button></div>'+
+    '<p>Pokrok se ukládá jen v tomto zařízení. Vymazáním dat prohlížeče o něj můžeš přijít.</p>'+
+   '</div></div>'+
+  '<section class="journey-trail-section"><h2>🗺️ Moje dobrodružná stezka</h2>'+
+   '<div class="journey-trail"><div class="journey-trail-overlay"><strong>'+count+' dokončené '+(count===1?'dobrodružství':'příběhy')+'</strong><span>Každý krok otevírá další objev.</span></div></div>'+
+   (next?'<div class="journey-next"><div class="journey-next-top"><span>Další milník: '+escapeHtml(next.label)+'</span><strong>'+count+' / '+next.n+'</strong></div><div class="journey-progress-track" role="progressbar" aria-valuenow="'+count+'" aria-valuemin="0" aria-valuemax="'+next.n+'" aria-label="Postup k dalšímu milníku"><span style="width:'+percent+'%"></span></div></div>':
+    '<p class="journey-finished-milestones">🏆 Dosáhl(a) jsi všech připravených milníků!</p>')+
+  '</section>'+
+  '<section class="journey-section"><h2>🏅 Moje milníky</h2><div class="journey-milestones">'+milestonesHtml+'</div></section>'+
+  '<section class="journey-section"><h2>🏆 Dokončená dobrodružství</h2><div class="journey-story-list">'+
+   (cards||'<p class="journey-empty">Zatím žádná. Vydej se za svým prvním příběhem!</p>')+
+  '</div></section>'+
+  '<button class="journey-treasure" type="button" data-page="verses"><span>📜</span><strong>Moje pokladnice veršů</strong><span aria-hidden="true">›</span></button>'+
+  '</section>';
+ const button=document.getElementById('journey-settings-button');
+ const settings=document.getElementById('journey-settings');
+ button.addEventListener('click',()=>{
+  settings.hidden=!settings.hidden;
+  button.setAttribute('aria-expanded',String(!settings.hidden));
+  if(!settings.hidden)document.getElementById('name-input').focus();
+ });
+ document.getElementById('save-name').addEventListener('click',()=>{
+  const newName=document.getElementById('name-input').value.trim().slice(0,30);
+  state.name=newName||'Dobrodruh';
+  save();
+  render();
+ });
+}
+
 app.addEventListener('click',e=>{
   const read=e.target.closest('[data-read-block]');if(read){const parent=read.closest('.readable-block,.lesson-card,.detail-box,.book-detail-body');const body=parent?.querySelector('.readable-content');const heading=parent?.querySelector('h2,h3');speakCzech((heading?.textContent||'')+'. '+(body?.innerText||body?.textContent||''),read);return;}
   const comicZoom=e.target.closest('[data-comic-zoom]');if(comicZoom){openComicZoom(comicZoom.dataset.comicZoom);return;}
