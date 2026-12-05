@@ -196,6 +196,7 @@ function showExitDialog(){if(!exitDialog.open){stopSpeech();exitDialog.showModal
 function hideExitDialog(){if(exitDialog.open)exitDialog.close();}
 document.getElementById('stay-app').addEventListener('click',hideExitDialog);
 document.getElementById('leave-app').addEventListener('click',()=>{
+  allowAppExit=true;
   hideExitDialog();
   // Webové aplikace nemohou na všech Androidech zavřít své okno.
   // Zkusíme návrat na předchozí web; pokud to nepůjde, je možné zavřít PWA gestem systému.
@@ -674,6 +675,7 @@ app.addEventListener('click',e=>{
 document.getElementById('home-btn').onclick=()=>{if(current.page!=='home')navigate('home')};
 document.getElementById('global-back').onclick=goBack;
 document.getElementById('profile-btn').onclick=()=>{if(!BIBLE_TRIAL_ONLY&&current.page!=='profile')navigate('profile')};
+let allowAppExit=false;
 const initialRoute=routeFromHash();
 const homeRoute={app:APP_ROUTE,page:'home',id:null,chapter:0,question:0,correct:0,depth:0};
 // Necháváme jediný základní krok a aktivní HOME nad ním. Systémové
@@ -687,6 +689,7 @@ if(initialRoute&&initialRoute.page!=='home'){
 window.addEventListener('popstate',event=>{
   const nativeRoute=event.state?.app===APP_ROUTE?event.state:null;
   if(nativeRoute?.exitBoundary){
+    if(allowAppExit){history.back();return;}
     // Nikdy nevytvářej druhé okno: při opakovaném stisknutí Zpět
     // se obnoví jen ochranná položka historie.
     history.pushState({...homeRoute,exitBoundary:false},'',routeUrl(homeRoute));
