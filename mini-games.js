@@ -70,10 +70,12 @@ function miniCompleteText(){
  return '<div class="mini-complete" role="status"><h2>🎉 Výborně!</h2><p>Úkol je splněný. Za první dokončení můžeš získat hvězdičky.</p><div class="mini-actions"><button type="button" class="btn" data-mini-next>Další výzva →</button><button type="button" class="btn alt" data-page="play-hub">Zpět do herny</button></div></div>';
 }
 function miniSeek(){
- const scene=miniSeekScenes[miniLevel%miniSeekScenes.length],targets=scene.targets,done=targets.every(x=>miniFound.has(x));
+ const scene=miniSeekScenes[miniLevel%miniSeekScenes.length],targets=scene.targets,done=miniStep>=targets.length;
  if(done)miniReward();
- const objects=scene.objects.map(([emoji,x,y],i)=>'<button type="button" class="mini-object '+(miniFound.has(emoji)?'found':'')+'" style="left:'+x+'%;top:'+y+'%" data-mini-object="'+i+'" aria-label="Předmět '+miniEsc(emoji)+'">'+miniEsc(emoji)+'</button>').join('');
- return '<h2>🔍 '+miniEsc(scene.title)+'</h2><p>Najdi tyto čtyři předměty. Ostatní jsou tam pro zábavu!</p><div class="mini-targets">'+targets.map(v=>'<span class="'+(miniFound.has(v)?'done':'')+'">'+v+' '+(miniFound.has(v)?'✓':'?')+'</span>').join('')+'</div><div class="mini-find-scene" style="background-image:linear-gradient(#fff4,#fff2),url(assets/'+scene.back+')">'+objects+'</div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Klepni přímo na předmět na obrázku.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
+ const names={'📜':'svitek','🏺':'džbán','🪔':'olejovou lampu','🧺':'košík','🍞':'chléb','🍇':'hrozny','🥣':'misku','🦋':'motýla','🐇':'králíka','🌸':'květinu','🐦':'ptáčka'};
+ const item=targets[Math.min(miniStep,targets.length-1)];
+ const objects=scene.objects.map(([emoji,x,y],i)=>'<button type="button" class="mini-object '+(miniFound.has(emoji)?'found':'')+'" style="left:'+x+'%;top:'+y+'%" data-mini-object="'+i+'" '+(miniFound.has(emoji)?'disabled':'')+' aria-label="Předmět na obrázku">'+miniEsc(emoji)+'</button>').join('');
+ return '<h2>🔍 '+miniEsc(scene.title)+'</h2><p>Hledej věci <strong>jednu po druhé</strong>. Nejdřív si přečti, co máš najít. U každého předmětu je více možností.</p><div class="mini-seek-prompt">'+(done?'✅ Všechno nalezeno!':'Úkol '+(miniStep+1)+' ze '+targets.length+': <strong>Najdi '+miniEsc(names[item]||item)+'</strong>')+'</div><div class="mini-find-scene" style="background-image:linear-gradient(#fff2,#fff1),url(assets/'+scene.back+')">'+objects+'</div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Klepni na právě hledaný předmět.')+'</p>'+(done?miniCompleteText():'<div class="mini-seek-actions"><span>Omylů: '+miniWrong+'</span><button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button></div>');
 }
 function miniBuild(){
  const set=miniBuildSets[miniLevel%miniBuildSets.length],done=miniStep>=set.parts.length;
@@ -166,15 +168,15 @@ function miniHandleClick(event){
   miniSpeech((miniCatalog[miniType]?.title||'')+'. '+(p?.innerText||p?.textContent||'').slice(0,600),control);return;
  }
  if(control.hasAttribute('data-mini-hint')){
-  if(miniType==='seek'){const scene=miniSeekScenes[miniLevel%miniSeekScenes.length];const t=scene.targets.find(x=>!miniFound.has(x));miniMessage='Hledej symbol '+t+' mezi předměty na obrázku.';}
+  if(miniType==='seek'){const scene=miniSeekScenes[miniLevel%miniSeekScenes.length];const t=scene.targets[miniStep],p=scene.objects.find(o=>o[0]===t);miniMessage='Hledej '+(p[2]<40?'nahoře':p[2]>65?'dole':'uprostřed')+' '+(p[1]<40?'vlevo':p[1]>65?'vpravo':'ve středu')+'.';}
   if(miniType==='diff'){const scene=miniDiffScenes[miniLevel%miniDiffScenes.length];const p=scene.different.find(x=>!miniFound.has(x));miniMessage='Zkus se podívat na '+(p<3?'horní':p<6?'prostřední':'spodní')+' řadu.';}
   renderMiniGame();return;
  }
  if(control.hasAttribute('data-mini-object')){
   const scene=miniSeekScenes[miniLevel%miniSeekScenes.length],o=scene.objects[Number(control.dataset.miniObject)];
   if(!o)return;
-  if(scene.targets.includes(o[0])){miniFound.add(o[0]);miniMessage='✅ Našel(a) jsi '+o[0]+'!';}
-  else miniMessage='Tohle je jen doplněk obrázku. Zkus najít hledané věci.';
+  if(o[0]===scene.targets[miniStep]){miniFound.add(o[0]);miniStep++;miniWrong=0;miniMessage='✅ Správně! Teď hledej další věc.';}
+  else{miniWrong++;miniMessage=miniWrong>1?'To není hledaná věc. Zkus nápovědu.':'Podívej se na zadání a hledej konkrétní předmět.';}
   renderMiniGame();return;
  }
  if(control.hasAttribute('data-mini-build-choice')){
