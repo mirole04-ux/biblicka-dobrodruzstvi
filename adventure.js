@@ -132,7 +132,7 @@ function verseResults(){
    '<div class="treasury-card-art">'+picture+'</div>'+
    '<blockquote class="treasury-text">„'+escapeHtml(st.verse.text)+'“</blockquote>'+
    '<div class="treasury-ref-row"><p class="treasury-ref">'+escapeHtml(st.verse.ref)+'</p>'+
-   '<button type="button" class="treasury-exact-button" data-verse-exact="'+escapeHtml(st.id)+'" aria-label="Přesné znění verše" title="Přesné znění verše">📖 Přesné znění</button></div></article>';
+   '<button type="button" class="treasury-exact-button" data-verse-exact="'+escapeHtml(st.id)+'" aria-label="Zobrazit přesné znění biblického verše" title="Přesné znění verše">📜</button></div></article>';
  }).join(''):'<p class="empty-card">'+(unlocked.length?'Žádný verš tomuto hledání neodpovídá. Zkus jiné slovo nebo biblický odkaz.':'Zatím žádný odemčený verš. Dokonči první příběh a jeho kvíz.')+'</p>';
 }
 let verseSearchVisible=false;
