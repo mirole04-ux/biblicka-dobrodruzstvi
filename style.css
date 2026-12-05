@@ -977,3 +977,8 @@
 .royal-scene-mefiboset-3{background:linear-gradient(140deg,#eed4ae,#f5edca,#bddac4)}
 
 .royal-chapter-image{display:block;width:100%;height:auto;object-fit:cover}.royal-chapter-image[hidden]{display:none}.royal-scene-art[hidden]{display:none}.royal-history-map{width:100%;height:auto;display:block;border-radius:16px;border:2px solid #d5c6a9;margin:12px 0 18px}.royal-history-map[hidden]{display:none}
+
+/* Hotové komiksové panely královských příběhů */
+.royal-comic-frame{width:100%;overflow:hidden;border-radius:12px}
+.royal-comic-frame>img{display:block;width:100%;height:auto;object-fit:contain}
+.royal-comic-frame>img[hidden],.royal-comic-placeholder[hidden]{display:none!important}
