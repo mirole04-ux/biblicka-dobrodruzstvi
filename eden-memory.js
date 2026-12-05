@@ -32,14 +32,17 @@ function edenMemoryFlip(i){
     edenMemoryMessage='🏆 Všechny dvojice nalezeny!';
    }
   }else{
-   edenMemoryBusy=true;edenMemoryMessage='Zapamatujte si obrázky – pak hraje další hráč.';
-   edenMemoryTimer=setTimeout(()=>{
-    edenMemoryOpen=[];edenMemoryBusy=false;edenMemoryTurn=(edenMemoryTurn+1)%edenMemoryPlayers;edenMemoryTimer=null;
-    if(current.page==='eden-memory')renderEdenMemory();
-   },1700);
+   edenMemoryBusy=true;edenMemoryMessage='Obě kartičky zůstanou otevřené. V klidu si je přečti a potom stiskni Schovat.';
   }
  }
  renderEdenMemory();
+}
+function edenMemoryHideMismatch(){
+ if(!edenMemoryBusy||edenMemoryOpen.length!==2)return;
+ edenMemoryOpen=[];edenMemoryBusy=false;
+ edenMemoryTurn=(edenMemoryTurn+1)%edenMemoryPlayers;
+ edenMemoryMessage='Teď hraje '+edenMemoryNames[edenMemoryTurn]+'.';
+ if(current.page==='eden-memory')renderEdenMemory();
 }
 function renderEdenMemory(){
  if(!edenMemoryDeck.length)edenMemorySetup();
@@ -58,7 +61,7 @@ function renderEdenMemory(){
  const best=Math.max(...edenMemoryScores);
  const winners=edenMemoryScores.map((v,i)=>v===best?edenMemoryNames[i]:null).filter(Boolean);
  const result=won?'<div class="game-success"><h2>🎉 Celé pexeso je hotové!</h2><p>'+(edenMemoryPlayers===1?'Nalezeno všech šest dvojic.':winners.length>1?'Remíza: '+escapeHtml(winners.join(' a ')):'Vyhrává '+escapeHtml(winners[0]))+'</p></div>':'<div class="memory-current">🎯 Na tahu: <strong>'+escapeHtml(edenMemoryNames[edenMemoryTurn])+'</strong></div>';
- app.innerHTML=setup+scores+result+'<div class="bg-pairs-board">'+cards+'</div><p class="bg-feedback">'+escapeHtml(edenMemoryMessage)+'</p><div class="game-buttons"><button class="btn alt" data-eden-memory-new>Nová hra ↻</button><button class="btn alt" data-eden-memory-config>⚙ Hráči</button></div></section>';
+ app.innerHTML=setup+scores+result+'<div class="bg-pairs-board">'+cards+'</div><p class="bg-feedback">'+escapeHtml(edenMemoryMessage)+'</p>'+(edenMemoryBusy?'<div class="memory-hide-action"><button class="btn" type="button" data-eden-memory-hide>🙈 Schovat karty →</button></div>':'')+'<div class="game-buttons"><button class="btn alt" data-eden-memory-new>Nová hra ↻</button><button class="btn alt" data-eden-memory-config>⚙ Hráči</button></div></section>';
 }
 document.addEventListener('click',event=>{
  if(current.page!=='eden-memory')return;
@@ -68,6 +71,7 @@ document.addEventListener('click',event=>{
   app.querySelectorAll('[data-eden-memory-name]').forEach(x=>edenMemoryNames[Number(x.dataset.edenMemoryName)]=String(x.value||'').trim().slice(0,22)||'Hráč '+(Number(x.dataset.edenMemoryName)+1));
   edenMemoryConfigured=true;edenMemorySetup();renderEdenMemory();return;
  }
+ if(event.target.closest('[data-eden-memory-hide]')){edenMemoryHideMismatch();return;}
  const flip=event.target.closest('[data-eden-memory-flip]');
  if(flip){edenMemoryFlip(Number(flip.dataset.edenMemoryFlip));return;}
  if(event.target.closest('[data-eden-memory-new]')){edenMemorySetup();renderEdenMemory();return;}
