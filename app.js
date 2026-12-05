@@ -111,7 +111,7 @@ function routeFromHash(){
     const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
     const [pagePart,query='']=raw.split('?');
     const page=decodeURIComponent(pagePart||'home');
-    if(!['home','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','play-quiz','detective','memory','puzzle','maze','timeline','jericho'].includes(page))return null;
+    if(!['home','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho'].includes(page))return null;
     const params=new URLSearchParams(query);
     if(!trialRouteAllowed(page,params.get('id')))return null;
     return {app:APP_ROUTE,page,id:params.get('id'),chapter:Math.max(0,Math.min(3,Number(params.get('chapter'))||0)),question:Math.max(0,Number(params.get('question'))||0),correct:0};
@@ -175,6 +175,7 @@ function fallbackPage(){
     case 'book-games':return {page:'books'};
     case 'play-quiz':case 'jericho':return {page:'play-hub'};
     case 'mini-game':return {page:'play-hub'};
+    case 'play-category':return {page:'play-hub'};
     case 'play-hub':return {page:'home'};
     case 'detective':case 'memory':case 'puzzle':case 'maze':case 'timeline':return {page:'play-hub'};
     case 'topic-section':return {page:'testament',id:Object.values(themeSections).flat().find(r=>r[2]===current.id)&&themeSections.SZ.some(r=>r[2]===current.id)?'SZ':'NZ'};
@@ -211,7 +212,7 @@ function updateBackButton(){
 // Vytvoříme nejprve HOME jako počáteční položku a až pak původní stránku.
 function completedCount(){return Object.keys(state.completed||{}).length}
 function render(){document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
-  if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='mini-game')renderMiniGame();if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-games')renderBookGames(current.id);if(current.page==='book-game')renderBookGame();if(current.page==='book-shelf')renderBookShelf();if(current.page==='book-extra'&&!BIBLE_TRIAL_ONLY)renderBookExtra();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='eden-comic'&&!BIBLE_TRIAL_ONLY)renderEdenComic();if(current.page==='eden-memory'&&!BIBLE_TRIAL_ONLY)renderEdenMemory();if(current.page==='royal-memory'&&!BIBLE_TRIAL_ONLY)renderRoyalMemory();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
+  if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='play-category')renderPlayCategory(current.id);if(current.page==='mini-game')renderMiniGame();if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-games')renderBookGames(current.id);if(current.page==='book-game')renderBookGame();if(current.page==='book-shelf')renderBookShelf();if(current.page==='book-extra'&&!BIBLE_TRIAL_ONLY)renderBookExtra();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='eden-comic'&&!BIBLE_TRIAL_ONLY)renderEdenComic();if(current.page==='eden-memory'&&!BIBLE_TRIAL_ONLY)renderEdenMemory();if(current.page==='royal-memory'&&!BIBLE_TRIAL_ONLY)renderRoyalMemory();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
   if(['play-hub','play-quiz','books','book-games','book-shelf','book-extra','book-list','book-detail','book-game','testament','topic-section','profile','verses','quiz','finish'].includes(current.page))app.insertAdjacentHTML('afterbegin',speakButtons());
   if(BIBLE_TRIAL_ONLY){
     app.querySelectorAll('[data-page]').forEach(el=>{
@@ -536,27 +537,88 @@ function startPlay(mode){
  playStep=0;playScore=0;playSelected=null;navigate('play-quiz',playMode);
 }
 function renderPlayHub(){
- const unlockedIds=stories.filter(st=>state.completed?.[st.id]!==undefined);
- const gameCards=Object.entries(miniCatalog).map(([id,c])=>
-  '<button class="mini-hub-card" type="button" data-mini-start="'+id+'"><img src="assets/'+c.art+'" loading="lazy" alt=""><span class="mini-hub-text"><span class="mini-hub-icon">'+c.icon+'</span><strong>'+escapeHtml(c.title)+'</strong><small>'+escapeHtml(c.intro)+'</small><b>Hrát →</b></span></button>').join('');
- const modeCards=playModes.map(([id,emoji,title,desc])=>{
-  const count=playScope==='all'?[...linkedPlayQuestions,...playQuestions].filter(q=>q.kind===id).length:linkedPlayQuestions.filter(q=>q.kind===id&&unlockedIds.some(st=>st.id===q.storyId)).length;
-  return '<button class="play-mode-card illustrated" data-play-mode="'+id+'" style="--tile-img:url(assets/'+(id==='riddle'?'tile-detective':id==='quiz'?'tile-quiz':id==='truefalse'?'tile-truefalse':'tile-find')+'.webp)" '+(count?'':'disabled')+'><span class="mode-emoji">'+emoji+'</span><strong>'+title+'</strong><small>'+desc+'</small><b>'+(count?count+' otázek · Hrát →':'🔒 Zatím zamčeno')+'</b></button>';
- }).join('');
- const oldGames=[
-  ['detective','🔎','Detektiv 2.0','Indicie z příběhů','tile-detective.webp'],
-  ['memory','🃏','Obrázkové pexeso','1 až 4 hráči','tile-memory.webp'],
-  ['puzzle','🧩','Obrázkové puzzle','3 obtížnosti','tile-puzzle.webp'],
-  ['maze','🐑','Bludiště','Hledej cestu','tile-maze.webp'],
-  ['timeline','🕰️','Časová osa','Seřaď události','tile-timeline.webp']
- ].map(([id,emoji,title,desc,art])=>'<button class="mini-small-card" data-extra-game="'+id+'"><img src="assets/'+art+'" alt="" loading="lazy"><span><strong>'+emoji+' '+title+'</strong><small>'+desc+'</small></span></button>').join('');
- const own=unlockedIds.length?unlockedIds.slice(0,12).map(st=>'<button class="mini-story-link" data-page="story" data-id="'+st.id+'">'+st.emoji+' '+escapeHtml(st.name)+' <span>Hry u příběhu →</span></button>').join(''):'<p>Zatím nemáš dokončený příběh. Po kvízu najdeš u příběhu vlastní hry.</p><button class="btn" data-page="library">📚 Vybrat příběh →</button>';
- app.innerHTML='<div class="page-head"><button class="back" data-page="home">← Na úvod</button><span class="eyebrow dark">BIBLICKÁ HERNA</span><h1>🎲 Vyber si dobrodružství</h1><p>Vyber si obrázek hry. Při hraní tě povedou krátké návody a tlačítka Zpět.</p></div>'+
- '<nav class="mini-hub-nav" aria-label="Části herny"><button type="button" data-mini-jump="mini-quick">🎨 Rychlé hry</button><button type="button" data-mini-jump="mini-stories">📚 Z příběhů</button><button type="button" data-mini-jump="mini-quiz">❓ Kvízy</button></nav>'+
- '<section class="mini-hub-section" id="mini-quick"><div class="mini-section-head"><h2>🎨 Rychlé hry</h2><p>Hraj kdykoliv, i bez dokončeného příběhu.</p></div><div class="mini-hub-grid">'+gameCards+'</div></section>'+
- '<section class="mini-hub-section" id="mini-stories"><div class="mini-section-head"><h2>📚 Hry k přečteným příběhům</h2><p>Tematické pexeso, puzzle a detektivky se odemykají po příběhovém kvízu.</p></div><div class="mini-story-links">'+own+'</div><details class="mini-hub-more"><summary>🎲 Další známé hry</summary><div class="mini-small-grid">'+oldGames+'<button class="mini-small-card" data-page="jericho"><img src="assets/tile-challenge.webp" alt="" loading="lazy"><span><strong>🏰 Cesta do Jericha</strong><small>Společná biblická výprava</small></span></button></div></details></section>'+
- '<section class="mini-hub-section" id="mini-quiz"><div class="mini-section-head"><h2>❓ Biblické kvízy</h2><p>Odpovědi a hádanky – ze známých příběhů nebo z celé Bible.</p></div><div class="play-scope"><button class="mode-card '+(playScope==='unlocked'?'active':'')+'" data-play-scope="unlocked">🔓 Co už znám</button><button class="mode-card '+(playScope==='all'?'active':'')+'" data-play-scope="all">🌍 Celá Bible</button></div><p>⭐ Máš <strong>'+starsTotal()+' hvězdiček</strong>. Za již odměněné úkoly nedostáváš stejné hvězdičky opakovaně.</p><div class="play-mode-grid illustrated">'+modeCards+'</div></section>'+
- '<details class="mini-hub-more"><summary>🏅 Moje rekordy</summary><div class="record-grid">'+playModes.map(([id,emoji,title])=>'<div><span>'+emoji+' '+title+'</span><strong>'+(state.playBest?.[id]??'Ještě nehráno')+'</strong></div>').join('')+'</div><p class="muted">Výsledky jsou uloženy jen v tomto zařízení.</p></details>';
+ const cards=[
+  ['quick','🎲','Rychlé hry','Krátké hry kdykoliv','tile-games.webp'],
+  ['stories','📖','Hry k příběhům','Odemčené hry a velká výprava','tile-stories.webp'],
+  ['quiz','❓','Biblické kvízy','Otázky, hádanky a hledání','tile-quiz.webp'],
+  ['records','🏆','Moje rekordy','Nejlepší výsledky','tile-challenge.webp']
+ ];
+ app.innerHTML='<section class="game-hub-new">'+
+  '<div class="game-hub-kicker">BIBLICKÁ HERNA</div>'+
+  '<div class="game-hub-intro"><h1>🎲 Vyber si dobrodružství</h1><p>Co si dnes zahrajeme?</p></div>'+
+  '<div class="game-hub-choices">'+cards.map(([id,emoji,title,desc,art])=>
+   '<button type="button" class="game-hub-choice" data-page="play-category" data-id="'+id+'">'+
+   '<img src="assets/'+art+'" alt="" loading="lazy">'+
+   '<span class="game-hub-choice-copy"><strong>'+emoji+' '+title+'</strong><small>'+desc+'</small></span></button>'
+  ).join('')+'</div></section>';
+}
+function renderPlayCategory(id){
+ const unlocked=stories.filter(st=>state.completed?.[st.id]!==undefined);
+ const labels={
+  quick:['🎲 Rychlé hry','Hraj kdykoliv. Vyber si oblíbenou hru.'],
+  stories:['📖 Hry k příběhům','Příběhové hry a naše velká cesta do Jericha.'],
+  quiz:['❓ Biblické kvízy','Hádanky, otázky a poznávání Bible.'],
+  records:['🏆 Moje rekordy','Nejlepší výsledky tvých dobrodružství.']
+ };
+ const selected=labels[id]||labels.quick;
+ let content='';
+ if(id==='quick'){
+  content='<div class="game-category-grid">'+Object.entries(miniCatalog).map(([key,c])=>
+   '<button class="game-mini-choice" type="button" data-mini-start="'+key+'">'+
+   '<img src="assets/'+c.art+'" alt="" loading="lazy">'+
+   '<span><strong>'+c.icon+' '+escapeHtml(c.title)+'</strong><small>'+escapeHtml(c.intro)+'</small></span></button>'
+  ).join('')+'</div>';
+ }
+ if(id==='stories'){
+  const oldGames=[
+   ['detective','🔎','Detektiv 2.0','Indicie z příběhů','tile-detective.webp'],
+   ['memory','🃏','Obrázkové pexeso','1 až 4 hráči','tile-memory.webp'],
+   ['puzzle','🧩','Obrázkové puzzle','3 obtížnosti','tile-puzzle.webp'],
+   ['maze','🐑','Bludiště','Hledej cestu','tile-maze.webp'],
+   ['timeline','🕰️','Časová osa','Seřaď události','tile-timeline.webp']
+  ];
+  content='<h2 class="game-category-section-title">🏰 Velká dobrodružství</h2>'+
+   '<button class="game-feature-choice" type="button" data-page="jericho">'+
+   '<img src="assets/jericho-land-4.webp" alt="" loading="lazy">'+
+   '<span><strong>Cesta do Jericha</strong><small>Společná biblická výprava pro 1–6 hráčů · otevřená pro všechny</small></span></button>'+
+   '<h2 class="game-category-section-title">🔓 Hry z dokončených příběhů</h2>'+
+   (unlocked.length?'<div class="game-story-choices">'+unlocked.map(st=>
+    '<button class="game-story-choice" type="button" data-page="'+(st.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(st.id)+'">'+
+    '<span>'+escapeHtml(st.emoji||'📖')+'</span><strong>'+escapeHtml(st.name)+'</strong><small>Otevřít hry →</small></button>'
+   ).join('')+'</div>':'<p class="game-category-empty">Zatím žádný dokončený příběh. Nejprve dokonči příběhový kvíz.</p><button class="btn" data-page="library">📖 Vybrat příběh</button>')+
+   '<h2 class="game-category-section-title">🧩 Další známé hry</h2>'+
+   '<div class="game-category-grid">'+oldGames.map(([key,emoji,title,desc,art])=>
+    '<button class="game-mini-choice" type="button" data-extra-game="'+key+'">'+
+    '<img src="assets/'+art+'" alt="" loading="lazy">'+
+    '<span><strong>'+emoji+' '+title+'</strong><small>'+desc+'</small></span></button>'
+   ).join('')+'</div>';
+ }
+ if(id==='quiz'){
+  const modeCards=playModes.map(([key,emoji,title,desc])=>{
+   const count=playScope==='all'?[...linkedPlayQuestions,...playQuestions].filter(q=>q.kind===key).length:
+    linkedPlayQuestions.filter(q=>q.kind===key&&unlocked.some(st=>st.id===q.storyId)).length;
+   const art=key==='riddle'?'tile-detective':key==='quiz'?'tile-quiz':key==='truefalse'?'tile-truefalse':'tile-find';
+   return '<button class="game-mini-choice game-quiz-choice" data-play-mode="'+key+'" type="button" '+(count?'':'disabled')+'>'+
+    '<img src="assets/'+art+'.webp" alt="" loading="lazy"><span><strong>'+emoji+' '+title+'</strong>'+
+    '<small>'+desc+'</small><small>'+(count?count+' otázek · Hrát':'🔒 Zatím zamčeno')+'</small></span></button>';
+  }).join('');
+  content='<div class="game-quiz-scope" role="group" aria-label="Rozsah otázek">'+
+   '<button type="button" class="'+(playScope==='unlocked'?'active':'')+'" data-play-scope="unlocked">🔓 Co už znám</button>'+
+   '<button type="button" class="'+(playScope==='all'?'active':'')+'" data-play-scope="all">🌍 Celá Bible</button></div>'+
+   '<div class="game-category-grid">'+modeCards+'</div>'+
+   '<p class="game-category-footnote">⭐ '+starsTotal()+' hvězdiček. Za už odměněné otázky nezískáš stejnou odměnu znovu.</p>';
+ }
+ if(id==='records'){
+  content='<div class="game-record-list">'+playModes.map(([key,emoji,title])=>
+   '<div class="game-record-row"><span>'+emoji+' '+title+'</span><strong>'+
+   (state.playBest?.[key]===undefined?'Ještě nehráno':state.playBest[key]+' bodů')+'</strong></div>'
+  ).join('')+'</div>'+
+  '<p class="game-category-footnote">Rekordy jsou uloženy jen na tomto zařízení.</p>';
+ }
+ app.innerHTML='<section class="game-category-page">'+
+  '<div class="game-hub-kicker">BIBLICKÁ HERNA</div>'+
+  '<div class="game-category-heading"><h1>'+selected[0]+'</h1><p>'+selected[1]+'</p></div>'+
+  content+'</section>';
 }
 
 function renderPlayQuiz(){
@@ -765,7 +827,7 @@ app.addEventListener('click',e=>{
   if(e.target.closest('#exit-home')){showExitDialog();return;}
   if(e.target.closest('[data-stop-read]')){stopSpeech();return;}
   if(e.target.closest('[data-read-area]')){const clone=app.cloneNode(true);clone.querySelectorAll('button,nav,.voice-tools,footer').forEach(n=>n.remove());speakCzech(clone.innerText||clone.textContent);return;}
-  const scope=e.target.closest('[data-play-scope]');if(scope){playScope=scope.dataset.playScope;renderPlayHub();return;}
+  const scope=e.target.closest('[data-play-scope]');if(scope){playScope=scope.dataset.playScope;renderPlayCategory('quiz');return;}
   const pm=e.target.closest('[data-play-mode]');if(pm){startPlay(pm.dataset.playMode);return;}
   if(e.target.closest('[data-read-question]')){const q=currentPlaySet()[playStep];if(q)speakCzech(q.q+'. '+q.a.map((a,i)=>(i+1)+'. '+a).join('. '),e.target.closest('[data-read-question]'));return;}
   const pa=e.target.closest('[data-play-answer]');if(pa&&playSelected===null){playSelected=Number(pa.dataset.playAnswer);const q=currentPlaySet()[playStep];const correct=playSelected===q.correct;if(correct){playScore++;grantStars('question:'+q.id,2);}state.questionHistory[q.id]={correct,at:Date.now()};save();renderPlayQuiz();return;}
