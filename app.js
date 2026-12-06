@@ -933,13 +933,24 @@ function renderProfile(){
  });
 }
 
-// Jediné otevřené rozbalovací okno: při otevření dalšího zavřeme předchozí.
+// Jediné otevřené okno Genesis. Po zavření předchozího se nové přesune
+// přímo pod přilepenou horní lištu, takže změna výšky stránky neztratí nadpis.
+let genesisAccordionScrollSeq=0;
 app.addEventListener('toggle',e=>{
  const opened=e.target;
  if(!opened.matches?.('.genesis-accordion') || !opened.open)return;
+ const seq=++genesisAccordionScrollSeq;
  app.querySelectorAll('.genesis-accordion[open]').forEach(other=>{
   if(other!==opened)other.open=false;
  });
+ // Dva snímky ponechají prohlížeči čas na změnu rozložení a scroll anchoring.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(seq!==genesisAccordionScrollSeq || !opened.isConnected || !opened.open)return;
+  const header=document.querySelector('.topbar');
+  const topInset=(header?.getBoundingClientRect().height||0)+12;
+  const y=Math.max(0,window.scrollY+opened.getBoundingClientRect().top-topInset);
+  window.scrollTo({top:y,behavior:'instant'});
+ }));
 },true);
 app.addEventListener('click',e=>{
   const place=e.target.closest('[data-genesis-place]');if(place){
