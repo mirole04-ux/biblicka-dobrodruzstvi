@@ -243,6 +243,7 @@ function renderHome(){
  <section class="home-progress" aria-label="Můj postup"><span class="home-progress-stat">⭐ <strong>${starsTotal()}</strong> hvězdiček</span><span class="home-progress-separator" aria-hidden="true"></span><span class="home-progress-stat">📖 <strong>${completedCount()}</strong> dokončených příběhů</span></section>
  <div class="home-journey-menu" role="group" aria-label="Hlavní nabídka">
   <button class="home-journey-link home-bible-link" type="button" data-page="books">
+   <span class="home-bible-motto">Otevři · Objevuj · Přemýšlej</span>
    <span class="home-bible-copy"><strong>Bible</strong><small>Knihy, příběhy a hry</small></span><span class="home-entry-arrow" aria-hidden="true">→</span>
   </button>
   <button class="home-journey-link home-search-link" type="button" style="--home-art:url(assets/tile-find.webp)" data-page="library" data-story-search="focus">
@@ -378,14 +379,22 @@ function resetGame(){bookPicked=[];bookFeedback='';gameAnswered=false;gameMistak
 function renderBooks(){
  const illustrations={SZ:'card-old-storybook.webp',NZ:'card-new-storybook.webp',ALL:'card-all-storybook.webp'};
  const oldIllustrations={SZ:'card-old-testament.svg',NZ:'card-new-testament.svg',ALL:'card-whole-bible.svg'};
- app.innerHTML=`<div class="page-head book-library-head"><h1>${BIBLE_TRIAL_ONLY?'📚 Poznej knihy Bible':'Bible'}</h1></div>
+ const themes={
+  SZ:'Stvoření, patriarchové, exodus, soudci, králové a proroci',
+  NZ:'Ježíšův život, podobenství, apoštolové a zaslíbení'
+ };
+ app.innerHTML=`<div class="page-head book-library-head"><h1>${BIBLE_TRIAL_ONLY?'📚 Poznej knihy Bible':'Bible'}</h1>
+  ${BIBLE_TRIAL_ONLY?'':'<p class="book-library-introduction">Prozkoumej příběhy od stvoření až po první křesťany. Každý příběh má své místo a každá otázka otevírá další objev.</p>'}
+ </div>
  <div class="book-world-grid book-world-grid-art">${bookTestaments.map(t=>{
   const all=t.id==='ALL';
   const storiesButton=all
    ? '<button class="btn alt" data-page="library" data-story-search="all">📚 Všechny příběhy</button>'
    : `<button class="btn alt" data-page="testament" data-id="${t.id}">📚 Prozkoumat příběhy</button>`;
   return `<article class="book-world book-world-art book-world-${t.id.toLowerCase()}">
-   <div class="book-world-picture" style="background-image:url('assets/${illustrations[t.id]}'),url('assets/${oldIllustrations[t.id]}')" aria-hidden="true"></div>
+   <div class="book-world-picture" style="background-image:url('assets/${illustrations[t.id]}'),url('assets/${oldIllustrations[t.id]}')">
+    ${!all&&!BIBLE_TRIAL_ONLY?`<p class="book-world-themes">${themes[t.id]}</p>`:''}
+   </div>
    <div class="book-world-body"><h2>${t.title}</h2><p>${t.desc}</p>
     <div class="book-world-actions">
      ${all&&BIBLE_TRIAL_ONLY?'':`<button class="btn" data-page="book-list" data-id="${t.id}">📖 ${all?'Všech 66 knih':'Prozkoumat knihy'}</button>`}
