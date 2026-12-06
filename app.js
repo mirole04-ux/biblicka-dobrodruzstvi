@@ -563,7 +563,8 @@ function genesisEnrichment(){
  ).join('');
  return '<section class="genesis-enrichment"><div class="genesis-section-heading"><h2>✨ Objevuj Genesis do hloubky</h2><p>Otevři jen to, co tě zajímá.</p></div>'+
   chaptersAccordion+panels.slice(0,3).map(accordion).join('')+mapAcc+panels.slice(3).map(accordion).join('')+
-  '<div class="genesis-related"><h2>📖 Příběhy z této knihy</h2><p>Přejdi rovnou do příběhů, které už v aplikaci máme.</p><div>'+links+'</div></div></section>';
+  '<details class="genesis-accordion genesis-related-accordion" name="genesis-guide"><summary><span class="genesis-accordion-icon" aria-hidden="true">📖</span><span class="genesis-accordion-titles"><strong>Příběhy z této knihy</strong><small>Přejdi rovnou do příběhů, které už v aplikaci máme.</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary>'+
+  '<div class="genesis-accordion-content genesis-related-content"><div class="genesis-read-tools">'+readerButton()+'</div><div class="genesis-speak-content"><div class="genesis-related-items">'+links+'</div></div></div></details></section>';
 }
 
 function renderBookDetail(id){
