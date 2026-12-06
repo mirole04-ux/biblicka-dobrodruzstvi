@@ -66,7 +66,7 @@ const pentateuchGuides = {
    points: [
     {name:'Sinaj', x:26, y:80, text:'U Sinaje má každý kmen své místo kolem stanu. Po zvednutí oblaku se připravený tábor vydává na cestu.',
      passages:[['NUM.2','Uspořádání tábora · Numeri 2'],['NUM.10.11-13','Odchod od Sinaje · Numeri 10,11–13']]},
-    {name:'Poušť Paran', x:36, y:59, text:'Odtud vyrazí zvědové do Kanaánu. Přinesou hrozny, fíky a granátová jablka i zprávu o opevněných městech.',
+    {name:'Poušť Paran', x:31, y:59, text:'Odtud vyrazí zvědové do Kanaánu. Přinesou hrozny, fíky a granátová jablka i zprávu o opevněných městech.',
      passages:[['NUM.13','Dvanáct zvědů · Numeri 13']]},
     {name:'Kádeš', x:48, y:40, text:'Kádeš je spojený s návratem zvědů i s pozdějším nedostatkem vody. Kniha tu zaznamenává také smrt Miriam.',
      passages:[['NUM.13.25-33','Návrat zvědů · Numeri 13,25–33'],['NUM.20.1-13','Voda ze skály · Numeri 20,1–13']]},
