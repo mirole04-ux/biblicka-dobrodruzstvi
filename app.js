@@ -454,6 +454,83 @@ const moreAboutBook=(b)=>{
  return `${b.summary} ${intro[b.group]||'Každá biblická kniha má své místo v celém příběhu Bible.'} Zkus si při čtení všimnout, co text říká o Bohu, jaké otázky řeší jeho postavy či adresáti a co by si z něj mohl člověk odnést dnes. ${b.fact}`;
 };
 const bookBookArt={Pentateuch:'🌄',Historické:'🏺','Poezie a moudrost':'🎼',Proroci:'🔥',Evangelia:'🌿','Dějiny církve':'🕊️',Dopisy:'✉️',Proroctví:'🌅'};
+
+/* Genesis: rozšiřující dětská encyklopedie. Původní texty a obrázky zůstávají. */
+function genesisEnrichment(){
+ const cards=(items)=>items.map(([name,ref,description])=>
+  '<div class="genesis-person"><strong>'+escapeHtml(name)+'</strong><span>'+escapeHtml(ref)+'</span><p>'+escapeHtml(description)+'</p></div>'
+ ).join('');
+ const main=[
+  ['Adam a Eva','Genesis 2–3','První lidé v příběhu Genesis. Učíme se o svobodě rozhodování a odpovědnosti.'],
+  ['Noe','Genesis 6–9','Staví archu a důvěřuje Bohu v těžké době.'],
+  ['Abraham a Sára','Genesis 12–23','Opouštějí známý domov a učí se důvěřovat Božím slibům.'],
+  ['Izák a Rebeka','Genesis 24–27','Jejich rodina pokračuje v příběhu Božího zaslíbení.'],
+  ['Jákob','Genesis 25–35','Prochází konflikty, útěkem i usmířením; dostává jméno Izrael.'],
+  ['Josef','Genesis 37–50','Projde otroctvím a vězením až k významné úloze v Egyptě; odpouští svým bratrům.']
+ ];
+ const secondary=[
+  ['Kain a Ábel','Genesis 4','Dva bratři, jejichž příběh ukazuje, kam může vést závist.'],
+  ['Hagar a Izmael','Genesis 16; 21','Také jejich osudu se Bůh podle vyprávění věnuje.'],
+  ['Lot','Genesis 13–19','Abrahamův příbuzný, který žije v oblasti Sodomy.'],
+  ['Ezau','Genesis 25–33','Jákobův bratr; jejich příběh je také o usmíření.'],
+  ['Lában a Ráchel','Genesis 29–31','Osoby z doby Jákobova pobytu v Cháranu.'],
+  ['Juda','Genesis 38; 44','Josefův bratr, jehož rozhodnutí mají význam pro rodinný příběh.']
+ ];
+ const panels=[
+  ['👥','Hlavní postavy','Kdo prochází nejdůležitějšími příběhy?', '<div class="genesis-people">'+cards(main)+'</div>'],
+  ['🧑‍🤝‍🧑','Vedlejší postavy','Další lidé, bez kterých by příběh nebyl úplný.', '<div class="genesis-people">'+cards(secondary)+'</div>'],
+  ['🏺','Kdy a jak lidé žili?','Dobové prostředí a co o něm víme.',
+    '<p><strong>Genesis pokrývá různé doby.</strong> U stvoření a potopy nemáme spolehlivě ověřitelné kalendářní datování. U vyprávění o Abrahamovi, Izákovi a Jákobovi poznáváme prostředí starověkého Předního východu; jejich přesné datování zůstává mezi badateli diskutované.</p>'+
+    '<p>Rodiny se staraly o stáda, putovaly mezi pastvinami, stavěly stany a obchodovaly s obyvateli měst. V Egyptě se odehrává závěr Josefova příběhu. Naše ilustrace jsou představou, ne fotografiemi dávné minulosti.</p>'],
+  ['⏳','Časová osa Genesis','Jak jdou hlavní příběhy za sebou?',
+    '<ol class="genesis-timeline"><li>Stvoření a první lidé <small>Genesis 1–3</small></li><li>Kain, Ábel a další pokolení <small>Genesis 4–5</small></li><li>Noe a potopa <small>Genesis 6–9</small></li><li>Abraham a Sára <small>Genesis 11–25</small></li><li>Izák, Rebeka, Jákob a Ezau <small>Genesis 24–36</small></li><li>Josef a jeho rodina v Egyptě <small>Genesis 37–50</small></li></ol>'+
+    '<p class="genesis-muted">Pořadí vychází z vyprávění Bible, nejde o osu s přesnými letopočty.</p>'],
+  ['🌿','Zajímavosti z dobového života','Stany, stáda, studny a cesty.',
+    '<div class="genesis-people">'+cards([
+      ['Putování se stády','Genesis 13; 26','Pastýři vyhledávali vodu a pastviny; přeprava trvala dlouho.'],
+      ['Studny a prameny','Genesis 21; 26','V suchých oblastech byla voda velmi vzácná a někdy vedla ke sporům.'],
+      ['Hosté a pohostinnost','Genesis 18','Přijetí poutníků u stanu bylo důležitou součástí života.'],
+      ['Obchodní karavany','Genesis 37','Lidé cestovali a obchodovali mezi Kanaánem a Egyptem.']
+    ])+'</div>'],
+  ['❤️','Co nám kniha připomíná?','Náměty k přemýšlení a rozhovoru.',
+    '<p>Genesis mluví o počátcích, důvěře, lidských chybách a odpuštění. Můžeš si položit otázky:</p><ul><li>Proč bylo pro Abrahama těžké odejít z domova?</li><li>Co mohlo Josefovi pomoci odpustit bratrům?</li><li>Jak bych se zachoval já, kdybych měl napravit svou chybu?</li></ul>'],
+  ['📚','Ellen G. Whiteová – další souvislosti','Doplňující adventistický pohled, nikoli biblický text.',
+    '<p>V knize <em>Patriarchové a proroci</em> Ellen G. Whiteová rozvíjí témata počátků, důvěry v Boha a rozhodování biblických postav. Například v kapitolách o Abrahamově povolání zdůrazňuje víru, se kterou opustil známé prostředí.</p>'+
+    '<p>Jde o <strong>komentář a duchovní výklad</strong>, ne o doslovné znění knihy Genesis. Biblické vyprávění čti vždy jako hlavní zdroj.</p>'+
+    '<a href="https://m.egwwritings.org/en/book/84.488" target="_blank" rel="noopener noreferrer">📖 Patriarchové a proroci – Abrahamovo povolání (originál) ↗</a>']
+ ];
+ const accordion=([emoji,title,description,content])=>
+  '<details class="genesis-accordion"><summary><span class="genesis-accordion-icon" aria-hidden="true">'+emoji+'</span><span class="genesis-accordion-titles"><strong>'+title+'</strong><small>'+description+'</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary><div class="genesis-accordion-content">'+content+'</div></details>';
+ const mapPlaces=[
+  ['ur','Ur','Genesis 11,28–31','Místo spojované s počátkem Abrahamovy rodiny. Jeho přesná identifikace je předmětem historické diskuse.',76,74],
+  ['haran','Cháran','Genesis 11,31–12,4','Rodina zde pobývala před Abrahamovou cestou do Kanaánu.',58,17],
+  ['sichem','Šekem','Genesis 12,6–7','Jedna z prvních zastávek v Kanaánu. Abraham tu podle Bible vystavěl oltář.',39,43],
+  ['betel','Bét-el','Genesis 12,8','Abraham rozložil stan mezi Bét-elem a Ajem a vzýval Hospodina.',38,59],
+  ['hebron','Hebron','Genesis 13,18','Oblast Mamre, kde Abraham pobýval a postavil oltář.',34,77],
+  ['egypt','Egypt','Genesis 12,10–20','Kvůli hladu Abraham sestoupil do Egypta. Později tam končí i Josefův příběh.',12,86]
+ ];
+ const markerMarkup=mapPlaces.map(([key,title,ref,detail,x,y])=>
+  '<button class="genesis-map-point" type="button" data-genesis-place="'+key+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+title+' – otevřít detail" aria-pressed="false"><span class="genesis-map-dot"></span><span>'+title+'</span></button>'
+ ).join('');
+ const map='<div class="genesis-map" role="group" aria-label="Orientační mapa Abrahamovy cesty">'+
+  '<div class="genesis-map-water" aria-hidden="true">STŘEDOZEMNÍ MOŘE</div><div class="genesis-map-region region-canaan" aria-hidden="true">KANAÁN</div><div class="genesis-map-region region-east" aria-hidden="true">MEZOPOTÁMIE</div>'+
+  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M76 74 Q73 30 58 17 Q44 22 39 43 L38 59 L34 77 Q24 77 12 86" fill="none" stroke="#996739" stroke-width="1.3" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
+  markerMarkup+'</div>'+
+  '<div class="genesis-map-info" id="genesis-map-info" aria-live="polite"><strong>👆 Klepni na město</strong><p>Otevře se informace, co se zde podle knihy Genesis odehrálo.</p></div>'+
+  '<p class="genesis-muted">Mapa je <strong>schematická a přibližná</strong>, nikoli v geografickém měřítku. Trasa slouží k vysvětlení vyprávění, ne k určení přesných starověkých cest.</p>';
+ const mapAcc=accordion(['🗺️','Biblická mapa – Abrahamova cesta','Klepni na města a zjisti jejich příběhy.',map]);
+ const links=[
+  ['🌍','Stvoření nebe a země','Genesis 1–2','creation'],
+  ['🌿','Zahrada Eden a první lidé','Genesis 2–3','eden'],
+  ['🛶','Noe a veliká archa','Genesis 6–9','noe']
+ ].map(([emoji,label,ref,id])=>
+  '<button type="button" class="genesis-related-story" data-page="story" data-id="'+id+'"><span>'+emoji+'</span><strong>'+label+'</strong><small>'+ref+'</small><span aria-hidden="true">›</span></button>'
+ ).join('');
+ return '<section class="genesis-enrichment"><div class="genesis-section-heading"><h2>✨ Objevuj Genesis do hloubky</h2><p>Otevři jen to, co tě zajímá.</p></div>'+
+  accordion.slice(0,3).map(accordion).join('')+mapAcc+accordion.slice(3).map(accordion).join('')+
+  '<div class="genesis-related"><h2>📖 Příběhy z této knihy</h2><p>Přejdi rovnou do příběhů, které už v aplikaci máme.</p><div>'+links+'</div></div></section>';
+}
+
 function renderBookDetail(id){
  const idx=Number(id),b=bibleBooks[idx];if(!b)return navigate('books');bookTestament=b.testament;
  const prev=idx>0&&bibleBooks[idx-1].testament===b.testament?idx-1:null,next=idx+1<bibleBooks.length&&bibleBooks[idx+1].testament===b.testament?idx+1:null;
@@ -461,7 +538,7 @@ function renderBookDetail(id){
  const pos=idx+1,allOfSame=bibleBooks.filter(x=>x.testament===b.testament),position=allOfSame.indexOf(b)+1;
  app.innerHTML=`<div class="page-head"><button class="back" data-page="book-list" data-id="${b.testament}">← Seznam knih</button><span class="eyebrow dark">OBJEVUJ BIBLICKOU KNIHOVNU</span></div><article class="book-detail-card new-cover">
   <div class="illustrated-book illustrated-${artType} art-${b.testament.toLowerCase()}" style="background-image:linear-gradient(0deg,rgba(16,35,30,.86),rgba(16,35,30,.05) 72%),url(assets/${bookArtFile(b)})"><div class="cover-rays"></div><div class="cover-land cover-land-back"></div><div class="cover-land cover-land-front"></div><span class="cover-emblem" aria-hidden="true">${art}</span><strong class="cover-title">${escapeHtml(b.name)}</strong><span class="cover-counter">${position}. z ${allOfSame.length} knih ${b.testament==='SZ'?'Starého':'Nového'} zákona</span><span class="cover-tag">${escapeHtml(b.group)}</span></div>
-  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1><div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div><div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
+  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1><div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
 }
 
 function setupBookGame(testament,mode='order',level=0){bookTestament=testament;bookMode=testament==='ALL'&&mode==='order'?'classify':mode;bookOrderVariant='consecutive';bookNeighborVariant=testament==='ALL'?'random':'consecutive';bookLevel=Math.max(0,Math.min(bookGameLevelCount()-1,(mode==='order'&&testament!=='ALL'?Number(state.bookLastOrderLevel?.[testament]??level):level)));resetGame();navigate('book-game');}
@@ -822,6 +899,23 @@ function renderProfile(){
 }
 
 app.addEventListener('click',e=>{
+  const place=e.target.closest('[data-genesis-place]');if(place){
+   const places={
+    ur:['Ur','Genesis 11,28–31','Začátek rodinného putování. Umístění biblického Uru není mezi badateli zcela jednoznačné.'],
+    haran:['Cháran','Genesis 11,31–12,4','Abraham zde pobýval s rodinou, než se vydal směrem do Kanaánu.'],
+    sichem:['Šekem','Genesis 12,6–7','Bůh podle příběhu Abrahamovi zaslíbil zemi a Abraham postavil oltář.'],
+    betel:['Bét-el','Genesis 12,8','Abraham si rozložil stan mezi Bét-elem a Ajem a vystavěl oltář.'],
+    hebron:['Hebron','Genesis 13,18','V oblasti Mamre Abraham pobýval a postavil oltář.'],
+    egypt:['Egypt','Genesis 12,10–20','Abraham sem odešel kvůli hladu v Kanaánu.']
+   };
+   const value=places[place.dataset.genesisPlace];
+   const info=document.getElementById('genesis-map-info');
+   if(value&&info){
+    info.innerHTML='<strong>📍 '+escapeHtml(value[0])+' · '+escapeHtml(value[1])+'</strong><p>'+escapeHtml(value[2])+'</p>';
+    app.querySelectorAll('[data-genesis-place]').forEach(p=>p.setAttribute('aria-pressed',String(p===place)));
+   }
+   return;
+  }
   const read=e.target.closest('[data-read-block]');if(read){const parent=read.closest('.readable-block,.lesson-card,.detail-box,.book-detail-body');const body=parent?.querySelector('.readable-content');const heading=parent?.querySelector('h2,h3');speakCzech((heading?.textContent||'')+'. '+(body?.innerText||body?.textContent||''),read);return;}
   const comicZoom=e.target.closest('[data-comic-zoom]');if(comicZoom){openComicZoom(comicZoom.dataset.comicZoom);return;}
   const comicButton=e.target.closest('[data-comic-chapter]');if(comicButton){const to=Number(comicButton.dataset.comicChapter);if(to>=0&&to<4&&to!==elishaChapter){stopSpeech();elishaChapter=to;rememberScreen();renderComic();window.scrollTo(0,0);}return;}
