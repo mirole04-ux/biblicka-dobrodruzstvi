@@ -48,7 +48,7 @@ const historicalBookGuides = {
    ['Pinchas a vyslanci', 'JOS.22', 'Jozue 22', 'Jdou se zeptat na důvod stavby oltáře. Rozhovor pomůže odvrátit střet mezi kmeny.']
   ],
   interactive: {
-   icon:'🗺️', title:'Mapa Jozuova příběhu', caption:'Pět míst od Jordánu k Šechemu.',
+   icon:'🗺️', title:'Mapa Jozuova příběhu', waterLabel:'Jordán', caption:'Pět míst od Jordánu k Šechemu.',
    distance:['Od tradičního místa přechodu Jordánu ke starému Jerichu je asi 10 km. Od Šíla k Šechemu je přibližně 18 km. Jde o údaje vzdušnou čarou. Pěší úseky mohly být delší.', 'https://www.deadsea.co.il/attractions/baptismal-site-qasr-al-yahud/?lang=en', 'Tradiční místo přechodu ↗'],
    points:[
     {name:'Jordán',x:81,y:84,text:'Lid přechází Jordán a vybírá dvanáct kamenů, aby mohli rodiče jednou vyprávět dětem, co se stalo.',passages:[['JOS.3','Přechod Jordánu · Jozue 3'],['JOS.4','Dvanáct kamenů · Jozue 4']]},
@@ -170,7 +170,7 @@ const historicalBookGuides = {
    ['Obéd','RUT.4.13-22','Rút 4,13–22','Syn Rút a Boáze. Později se stane dědečkem krále Davida.']
   ],
   interactive:{
-   icon:'🗺️',title:'Z Moábu do Betléma',caption:'Cesta Rút a Noemi ve čtyřech zastaveních.',
+   icon:'🗺️',title:'Z Moábu do Betléma', showRoute:false, caption:'Cesta Rút a Noemi ve čtyřech zastaveních.',
    distance:['Rút a Noemi mohly z Moábu do Betléma ujít asi 65–80 km podle jednoho odhadu. Bible jejich výchozí vesnici ani přesnou trasu neuvádí.', 'https://www.thegospelcoalition.org/commentary/ruth/', 'Odhad v komentáři ke knize Rút ↗'],
    points:[
     {name:'Moáb',x:79,y:77,text:'Rodina kdysi odešla do Moábu kvůli hladu. Odtud se Noemi s Rút rozhodnou vydat do Betléma.',passages:[['RUT.1.1-18','Rozhodnutí vydat se na cestu · Rút 1,1–18']]},
@@ -253,7 +253,7 @@ const historicalBookGuides = {
    ['Goliáš','1SA.17','1. Samuelova 17','Filištínský bojovník z Gatu svými výzvami zastrašuje Izraelce. Jeho setkání s Davidem mění průběh příběhu.']
   ],
   interactive:{
-   icon:'🗺️',title:'Mapa Samuelova a Davidova příběhu',caption:'Pět míst od Šíla po horu Gilboa.', showRoute:false, illustrated:true, waterLabel:'Mrtvé moře',
+   icon:'🗺️',title:'Mapa Samuelova a Davidova příběhu',caption:'Pět míst od Šíla po horu Gilboa.', showRoute:false, waterLabel:'Mrtvé moře',
    distance:['Z Betléma k údolí Ela, kam David nesl zásoby bratrům, je přibližně 20–25 km vzdušnou čarou. Záleží na tom, kterou část údolí měříme. Pěší cesta mohla být delší.', 'https://www.mannafest.faith/place/valley-of-elah', 'Poloha údolí a vzdálenost od Betléma ↗'],
    points:[
     {name:'Šílo',x:60,y:30,text:'Hana tu přivedla Samuela ke knězi Elímu. Zde se Samuel naučil naslouchat Božímu volání.',passages:[['1SA.1','Hana přichází do Šíla · 1. Samuelova 1'],['1SA.3','Samuelovo volání · 1. Samuelova 3']]},
@@ -334,7 +334,7 @@ const historicalBookGuides = {
    ['Barzilaj','2SA.19','2. Samuelova 17,27–29; 19','Pomáhá zásobami, když David a jeho lidé prchají. Později krále doprovodí k Jordánu.']
   ],
   interactive:{
-   icon:'🗺️',title:'Mapa Davidova království',caption:'Pět míst od Hebronu po návrat přes Jordán.', showRoute:false, illustrated:true, waterLabel:'Jordán',
+   icon:'🗺️',title:'Mapa Davidova království',caption:'Pět míst od Hebronu po návrat přes Jordán.', showRoute:false, waterLabel:'Jordán',
    distance:['Hebron, kde David nejprve kraloval, je asi 30 km vzdušnou čarou od Jeruzaléma. Betlém je od Jeruzaléma přibližně 7 km stejným způsobem měření. Pěší trasy mohly být delší.', 'https://www.geodatos.net/en/distances/from-hebron-to-jerusalem', 'Srovnání vzdálenosti Hebron–Jeruzalém ↗'],
    points:[
     {name:'Hebron',x:31,y:84,text:'Juda tu nejprve pomaže Davida za krále. Později se tu k němu připojí starší celého Izraele.',passages:[['2SA.2','David kraluje v Hebronu · 2. Samuelova 2'],['2SA.5','Starší přijmou Davida za krále · 2. Samuelova 5']]},

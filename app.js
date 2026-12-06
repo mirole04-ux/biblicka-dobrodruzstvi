@@ -515,7 +515,7 @@ function genesisEnrichment(){
  const accordion=([emoji,title,description,content])=>
   '<details class="genesis-accordion" name="genesis-guide"><summary><span class="genesis-accordion-icon" aria-hidden="true">'+emoji+'</span><span class="genesis-accordion-titles"><strong>'+title+'</strong><small>'+description+'</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary><div class="genesis-accordion-content"><div class="genesis-read-tools">'+readerButton()+'</div><div class="genesis-speak-content">'+content+'</div></div></details>';
  const mapPlaces=[
-  ['ur','Ur','Genesis 11,28–31','Místo spojované s počátkem Abrahamovy rodiny. Jeho přesná identifikace je předmětem historické diskuse.',76,74],
+  ['ur','Ur','Genesis 11,28–31','Místo spojované s počátkem Abrahamovy rodiny. Jeho přesná identifikace je předmětem historické diskuse.',85,78],
   ['haran','Cháran','Genesis 11,31–12,4','Rodina zde pobývala před Abrahamovou cestou do Kanaánu.',58,17],
   ['sichem','Šekem','Genesis 12,6–7','Jedna z prvních zastávek v Kanaánu. Abraham tu podle Bible vystavěl oltář.',39,43],
   ['betel','Bét-el','Genesis 12,8','Abraham rozložil stan mezi Bét-elem a Ajem a vzýval Hospodina.',38,59],
@@ -525,9 +525,9 @@ function genesisEnrichment(){
  const markerMarkup=mapPlaces.map(([key,title,ref,detail,x,y])=>
   '<button class="genesis-map-point" type="button" data-genesis-place="'+key+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+title+' – otevřít detail" aria-pressed="false"><span class="genesis-map-dot"></span><span>'+title+'</span></button>'
  ).join('');
- const map='<div class="genesis-map" role="group" aria-label="Orientační mapa Abrahamovy cesty">'+
-  '<div class="genesis-map-water" aria-hidden="true">STŘEDOZEMNÍ MOŘE</div><div class="genesis-map-region region-canaan" aria-hidden="true">KANAÁN</div><div class="genesis-map-region region-east" aria-hidden="true">MEZOPOTÁMIE</div>'+
-  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M76 74 Q73 30 58 17 Q44 22 39 43 L38 59 L34 77 Q24 77 12 86" fill="none" stroke="#996739" stroke-width="1.3" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
+ const map='<div class="genesis-map illustrated-journey-map" data-journey-book="GEN" role="group" aria-label="Orientační mapa Abrahamovy cesty">'+
+  '<span class="journey-north" role="img" aria-label="Sever">↑ S</span><span class="historical-map-label genesis-sea-label" aria-hidden="true">Středozemní moře</span>'+
+  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M85 78 Q82 36 58 17 Q44 22 39 43 L38 59 L34 77 Q24 77 12 86" fill="none" stroke="#996739" stroke-width="1.3" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
   markerMarkup+'</div>'+
   bookMapDistance('Od Šekemu k místu spojovanému s Bét-elem je zhruba 30 km a odtud do Hebronu asi 45 km vzdušnou čarou. Pěší cesta mohla být delší.', 'https://scriptoria.digital/en/atlas/maps/patriarcas', 'Biblický atlas ↗')+
   '<div class="genesis-map-info" id="genesis-map-info" aria-live="polite"><strong>👆 Klepni na město</strong><p>Otevře se informace, co se zde podle knihy Genesis odehrálo.</p></div>'+
@@ -672,17 +672,17 @@ function exodusEnrichment(){
    '</div><p class="genesis-muted">Některé odkazy vedou přímo na kapitolu, jiné do obsahu knihy, kde je možné kapitolu zvolit.</p>']
  ];
  const mapPoints=[
-  ['gosen','Gošen','Exodus 8,22; 9,26','Oblast v Egyptě spojovaná s pobytem Izraelitů.',15,34],
-  ['rameses','Rameses','Exodus 12,37','Biblické výchozí místo při odchodu z Egypta.',29,47],
-  ['sukot','Sukót','Exodus 12,37; 13,20','Jedna z prvních uvedených zastávek.',42,61],
-  ['more','Přechod moře','Exodus 14','Přesné místo přechodu není známo; umístění na obrázku je ilustrativní.',49,81],
-  ['mara','Mara','Exodus 15,23–25','Místo s hořkou vodou. Přesná poloha je nejistá.',63,58],
-  ['elim','Elím','Exodus 15,27','Podle Bible dvanáct pramenů a sedmdesát palem.',70,76],
-  ['sinaj','Sinaj','Exodus 19–20','Hora přijetí Desatera; její přesná identifikace je sporná.',83,30]
+  ['gosen','Gošen','Exodus 8,22; 9,26','Oblast v Egyptě spojovaná s pobytem Izraelitů.',17,26],
+  ['rameses','Rameses','Exodus 12,37','Biblické výchozí místo při odchodu z Egypta.',24,42],
+  ['sukot','Sukót','Exodus 12,37; 13,20','Jedna z prvních uvedených zastávek.',32,58],
+  ['more','Přechod moře','Exodus 14','Přesné místo přechodu není známo; umístění na obrázku je ilustrativní.',41,79],
+  ['mara','Mara','Exodus 15,23–25','Místo s hořkou vodou. Přesná poloha je nejistá.',66,54],
+  ['elim','Elím','Exodus 15,27','Podle Bible dvanáct pramenů a sedmdesát palem.',73,73],
+  ['sinaj','Sinaj','Exodus 19–20','Hora přijetí Desatera; její přesná identifikace je sporná.',79,30]
  ];
- const map='<div class="genesis-map exodus-map" role="group" aria-label="Schématická mapa exodu">'+
-  '<div class="exodus-map-label egypt">EGYPT</div><div class="exodus-map-label sinaip">SINAJSKÁ OBLAST</div><div class="exodus-map-sea" aria-hidden="true">MOŘE</div>'+
-  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M15 34 L29 47 L42 61 Q47 68 49 81 L63 58 L70 76 L83 30" fill="none" stroke="#996739" stroke-width="1.25" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
+ const map='<div class="genesis-map exodus-map illustrated-journey-map" data-journey-book="EXO" role="group" aria-label="Schématická mapa exodu">'+
+  '<span class="journey-north" role="img" aria-label="Sever">↑ S</span><span class="historical-map-label exodus-sea-label" aria-hidden="true">Rudé moře</span>'+
+  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 26 L24 42 L32 58 Q47 68 41 79 L66 54 L73 73 L79 30" fill="none" stroke="#996739" stroke-width="1.25" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
   mapPoints.map(([id,name,ref,desc,x,y])=>
    '<button class="genesis-map-point exodus-map-point" data-exodus-place="'+id+'" type="button" aria-pressed="false" style="left:'+x+'%;top:'+y+'%" aria-label="'+htmlEscape(name)+' – otevřít detail"><span class="genesis-map-dot"></span><span>'+htmlEscape(name)+'</span></button>'
   ).join('')+'</div>'+
