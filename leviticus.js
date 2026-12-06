@@ -49,6 +49,18 @@ const leviticusSanctuary = [
  ['Truhla smlouvy', 'Exodus 25,10–22 · Leviticus 16,2', 'EXO.25 LEV.16', 'Ve svatyni svatých stála pozlacená truhla s deskami svědectví. Na jejím víku byli dva cherubové. Nad víkem Bůh slíbil setkávat se s Mojžíšem.']
 ];
 
+// Center and size of each touch target in percent of the illustration.
+const leviticusSanctuaryMarkers = [
+ [4, 51, 7, 29],    // Entrance
+ [19, 50, 14, 22],  // Bronze altar
+ [33, 50, 8, 13],   // Basin
+ [54, 53, 10, 15],  // Lampstand
+ [56, 38, 12, 12],  // Table
+ [67.7, 48, 6, 12], // Incense altar
+ [74.6, 43, 6, 29], // Veil
+ [86, 46, 14, 15]   // Ark
+];
+
 function leviticusBibleLink(passage, label, ariaLabel = label) {
  return `<a href="https://www.bible.com/cs/bible/15/${passage}.B21" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(ariaLabel)}">${escapeHtml(label)}</a>`;
 }
@@ -66,7 +78,7 @@ function leviticusShowSanctuaryPoint(button) {
  const detail = plan.querySelector('.leviticus-point-detail');
  if (detail.querySelector('[data-read-block][aria-pressed="true"]')) stopSpeech();
  plan.querySelectorAll('[data-leviticus-point]').forEach(point => {
-  point.setAttribute('aria-pressed', String(point === button));
+  point.setAttribute('aria-pressed', String(point.dataset.leviticusPoint === button.dataset.leviticusPoint));
  });
  const sourceLabels = references.split(' · ');
  const sourceLinks = passages.split(' ').map((passage, index) => leviticusBibleLink(passage, sourceLabels[index])).join(' · ');
@@ -75,7 +87,9 @@ function leviticusShowSanctuaryPoint(button) {
   <div class="readable-content"><p>${escapeHtml(description)}</p></div>
   <div>${sourceLinks}</div>
  `;
- if (detail.getBoundingClientRect().bottom > window.innerHeight) {
+ const bounds = detail.getBoundingClientRect();
+ const headerBottom = document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
+ if (bounds.top < headerBottom || bounds.bottom > window.innerHeight) {
   detail.scrollIntoView({block: 'nearest', behavior: 'instant'});
  }
 }
@@ -113,37 +127,30 @@ function leviticusEnrichment() {
    }).join('')}
   </div>`).join('');
 
- const point = index => `<button type="button" class="leviticus-point" data-leviticus-point="${index}" aria-controls="leviticus-point-detail" aria-pressed="false">${escapeHtml(leviticusSanctuary[index][0])}</button>`;
  const sanctuary = `
-  <p>Bůh dal Izraelitům pokyny ke stavbě přenosného stanu setkávání. Stál uvnitř ohrazeného nádvoří. Vyber místo a zjisti, k čemu sloužilo.</p>
+  <p>Stan setkávání stál uvnitř ohrazeného nádvoří. Na obrázku je část stěn a střechy odkrytá, abys viděl dovnitř. Klepni na předmět nebo jeho číslo a zjisti, k čemu sloužil.</p>
   <div class="leviticus-sanctuary">
-   <div class="leviticus-plan" role="group" aria-label="Půdorys svatyně od východního vstupu k západní části stanu">
-    <h3>Nádvoří</h3>
-    <div class="leviticus-plan-layout">
-     <div class="leviticus-courtyard">
-      <small>Východ</small>
-      ${point(0)}${point(1)}${point(2)}
-     </div>
-     <div class="leviticus-tent">
-      <div class="leviticus-holy">
-       <h4>Svatyně</h4>
-       ${point(4)}${point(5)}${point(3)}
-      </div>
-      <div class="leviticus-veil">${point(6)}</div>
-      <div class="leviticus-inner">
-       <h4>Svatyně svatých</h4>
-       ${point(7)}
-       <small>Západ</small>
-      </div>
-     </div>
+   <p class="leviticus-pan-hint genesis-muted">Po obrázku můžeš přejet prstem do stran.</p>
+   <div class="leviticus-scene-scroll" role="group" aria-label="Ilustrovaný řez stanem setkávání">
+    <div class="leviticus-scene">
+     <img src="assets/leviticus-sanctuary.webp" alt="Nádvoří a otevřený stan se svatyní a svatyní svatých." width="1440" height="960" loading="lazy">
+     ${leviticusSanctuaryMarkers.map(([x, y, width, height], index) => {
+      const title = escapeHtml(leviticusSanctuary[index][0]);
+      return `<button type="button" class="leviticus-marker" data-leviticus-point="${index}" style="left:${x}%;top:${y}%;width:${width}%;height:${height}%"
+       aria-label="${title}" title="${title}" aria-controls="leviticus-point-detail" aria-pressed="false"><span aria-hidden="true">${index + 1}</span></button>`;
+     }).join('')}
     </div>
    </div>
    <div class="genesis-map-info genesis-person leviticus-point-detail" id="leviticus-point-detail" aria-live="polite">
-    <strong>Vyber místo ve svatyni</strong>
-    <p>Pod schématem se zobrazí jeho vysvětlení.</p>
+    <strong>Vyber předmět nebo místo</strong>
+    <p>Tady se zobrazí jeho vysvětlení.</p>
+   </div>
+   <div class="leviticus-legend" role="group" aria-label="Předměty a místa na obrázku">
+    ${leviticusSanctuary.map(([name], index) => `<button type="button" class="leviticus-point" data-leviticus-point="${index}"
+      aria-controls="leviticus-point-detail" aria-pressed="false"><span aria-hidden="true">${index + 1}</span>${escapeHtml(name)}</button>`).join('')}
    </div>
   </div>
-  <p class="genesis-muted">Orientační půdorys bez měřítka. ${leviticusBibleLink('EXO.26', 'Exodus 26')} · ${leviticusBibleLink('EXO.40', 'Exodus 40')}</p>`;
+  <p class="genesis-muted">Orientační rekonstrukce podle biblického popisu. ${leviticusBibleLink('EXO.26', 'Exodus 26')} · ${leviticusBibleLink('EXO.40', 'Exodus 40')}</p>`;
 
  return `<section class="genesis-enrichment leviticus-enrichment">
   <div class="genesis-section-heading"><h2>✨ Objevuj Leviticus do hloubky</h2><p>3. Mojžíšova kniha</p></div>
@@ -159,7 +166,7 @@ function leviticusEnrichment() {
    ['Mišael a Elcafan', 'Leviticus 10,4–5', 'Synové Áronova strýce Uziela, kteří na Mojžíšův pokyn vynesli těla Nádaba a Abihua ven z tábora.'],
    ['Šelomit a její syn', 'Leviticus 24,10–23', 'Šelomit pocházela z kmene Dan. Její nejmenovaný syn se při sporu provinil zneuctěním Božího jména.']
   ]))}
-  ${accordion('⛺', 'Interaktivní schéma svatyně', 'Prozkoumej nádvoří, svatyni a svatyni svatých.', sanctuary)}
+  ${accordion('⛺', 'Interaktivní schéma svatyně', 'Prohlédni si stan a klepni na jeho vybavení.', sanctuary)}
   ${accordion('🕯️', 'Co dělali kněží?', 'Každodenní služba, učení a úloha velekněze.', `
    <p>Áron a jeho synové byli k této službě uvedeni před celým společenstvím. Kněží přinášeli oběti, udržovali oheň na oltáři, pečovali o lampy a učili lid rozlišovat, co je svaté a co je běžné. Posuzovali také obřadní čistotu a podle pravidel pomáhali lidem vrátit se do tábora.</p>
    <p>Velekněz o Dni smíření vstupoval za vnitřní oponu. List Židům nazývá Ježíše naším veleknězem: přimlouvá se za nás, a tak můžeme k Bohu přicházet s důvěrou.</p>

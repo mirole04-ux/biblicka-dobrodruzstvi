@@ -2430,54 +2430,73 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 /* Leviticus – přenosný stan a nádvoří */
 .leviticus-enrichment .genesis-chapter-label strong{white-space:normal}
 .leviticus-enrichment .genesis-speak-content>.genesis-people+p{margin-top:12px}
-.leviticus-plan{
- padding:12px;
+.leviticus-scene-scroll{
+ overflow-x:auto;
  border:2px solid #d3bb81;
  border-radius:16px;
  background:#f7ecd5;
 }
-.leviticus-plan h3,.leviticus-plan h4{margin:0;color:#285d49;font-family:Georgia,serif}
-.leviticus-plan h3{text-align:center;margin-bottom:10px}
-.leviticus-plan h4{grid-column:1/-1;text-align:center}
-.leviticus-plan-layout{display:grid;grid-template-columns:1fr 2fr;gap:8px;align-items:stretch}
-.leviticus-tent{
+.leviticus-pan-hint{display:none}
+.leviticus-scene{position:relative;min-width:560px}
+.leviticus-scene img{display:block;width:100%;height:auto}
+.leviticus-marker{
+ position:absolute;
+ transform:translate(-50%,-50%);
  display:grid;
- grid-template-columns:3fr 1fr 2fr;
- padding:5px;
- gap:5px;
- background:#e4d7b6;
- border:2px solid #a68c62;
+ place-items:center;
+ min-width:44px;
+ min-height:44px;
+ padding:0;
+ background:transparent;
+ border:0;
  border-radius:10px;
+ color:#fffaf0;
+ cursor:pointer;
 }
-.leviticus-courtyard,.leviticus-holy,.leviticus-inner{
+.leviticus-marker span,.leviticus-point span{
  display:grid;
- gap:5px;
- align-content:center;
+ place-items:center;
+ min-width:25px;
+ height:25px;
+ border:2px solid #fffaf0;
+ border-radius:50%;
+ background:#245747;
+ color:#fffaf0;
+ font:750 13px/1 system-ui,sans-serif;
 }
-.leviticus-courtyard small,.leviticus-inner small{text-align:center;color:#67502f}
-.leviticus-holy,.leviticus-inner{padding:5px;background:#faf5e5;border-radius:6px}
-.leviticus-holy{grid-template-columns:1fr 1fr}
-.leviticus-holy [data-leviticus-point="4"],.leviticus-holy [data-leviticus-point="3"]{grid-column:1}
-.leviticus-holy [data-leviticus-point="5"]{grid-column:2;grid-row:2/4}
-.leviticus-veil{display:grid;align-content:center;padding:3px;background:#74588b;border-radius:6px}
+.leviticus-marker span{
+ box-shadow:0 2px 6px #3020109c;
+ opacity:.94;
+}
+.leviticus-marker:hover span,.leviticus-marker[aria-pressed=true] span,.leviticus-point[aria-pressed=true] span{
+ background:#f8cb63;
+ color:#332812;
+ border-color:#553e20;
+}
+.leviticus-legend{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+ gap:6px;
+ margin-top:10px;
+}
 .leviticus-point{
- display:block;
+ display:flex;
+ align-items:center;
+ gap:6px;
  min-width:0;
  min-height:44px;
  padding:5px;
  border:1px solid #b39d6f;
- border-radius:7px;
+ border-radius:8px;
  background:#fffaf0;
  color:#254f40;
  font:700 13px/1.2 system-ui,sans-serif;
- overflow-wrap:anywhere;
+ text-align:left;
  cursor:pointer;
 }
 .leviticus-point:hover{background:#edf5e6}
-.leviticus-point[aria-pressed=true]{background:#f8cb63;border-color:#805a23}
-.leviticus-point:focus-visible{outline:2px solid #245e43;outline-offset:1px}
-@media(max-width:650px){
- .leviticus-plan-layout,.leviticus-tent{grid-template-columns:1fr}
- .leviticus-courtyard{grid-template-columns:1fr 1fr}
- .leviticus-courtyard small,.leviticus-courtyard [data-leviticus-point="2"]{grid-column:1/-1}
-}
+.leviticus-point[aria-pressed=true]{background:#faebbc;border-color:#805a23}
+.leviticus-marker:focus-visible,.leviticus-point:focus-visible{outline:2px solid #245e43;outline-offset:1px}
+.leviticus-point-detail{scroll-margin-top:85px}
+.leviticus-sanctuary+p{margin-top:12px}
+@media(max-width:650px){.leviticus-pan-hint{display:block}}
