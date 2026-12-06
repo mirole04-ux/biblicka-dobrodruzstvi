@@ -2371,3 +2371,24 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .genesis-story-resources{display:flex;flex-wrap:wrap;gap:9px 16px;padding:0 12px 12px 52px;font-size:12px;line-height:1.4}
 .genesis-accordion[open] summary{background:#f3f5e9}
 @media(max-width:650px){.genesis-story-resources{padding-left:12px}.genesis-egw-list>div{padding:11px}}
+
+/* Genesis: zdroje knihy pod titulkem, skládací obsah 50 kapitol a čtení nahlas. */
+.genesis-book-sources{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+.genesis-book-sources a{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d5c594;background:#f9f4e3;border-radius:12px;padding:10px 13px;color:#245747;text-decoration:none;font-size:clamp(12px,1.8vw,15px);font-weight:750;line-height:1.35}
+.genesis-book-sources a:hover{background:#ffedc1;border-color:#c59f4f}
+.genesis-read-tools{display:flex;justify-content:flex-end;margin-bottom:12px}
+.genesis-person-top{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.genesis-person-top .read-chip{font-size:12px;padding:6px 8px;flex-shrink:0}
+.genesis-accordion-content .read-chip{margin:0}
+.genesis-chapter-intro{font-size:clamp(13px,1.8vw,15px);line-height:1.5;margin:2px 0 15px}
+.genesis-chapter-group{margin:0 0 17px}
+.genesis-chapter-group h3{font:750 clamp(17px,2.4vw,20px)/1.3 Georgia,serif;color:#285d49;margin:9px 0;border-bottom:1px solid #dae4d4;padding-bottom:7px}
+.genesis-chapter-group h3 small{font:600 12px system-ui,sans-serif;color:#667d71}
+.genesis-chapter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 8px;border-bottom:1px solid #e4e9e0;font-size:13px}
+.genesis-chapter-row:nth-child(even){background:#f2f7ed}
+.genesis-chapter-label{display:flex;gap:6px 12px;flex:1;align-items:baseline;flex-wrap:wrap}
+.genesis-chapter-label strong{color:#2c604d;white-space:nowrap}
+.genesis-chapter-label span{color:#354e42}
+.genesis-chapter-row a{flex-shrink:0;padding:7px 9px;border-radius:8px;background:#e4eedf;color:#28644e;font-size:12px;font-weight:750;text-decoration:none}
+.genesis-chapter-row a:hover{background:#d3e4cb}
+@media(max-width:650px){.genesis-book-sources{flex-direction:column}.genesis-book-sources a{width:100%}.genesis-chapter-row{padding:9px 4px}.genesis-chapter-label{display:flex;flex-direction:column;gap:1px}.genesis-chapter-row a{padding:7px}}
