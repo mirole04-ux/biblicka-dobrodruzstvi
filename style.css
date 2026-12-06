@@ -2398,3 +2398,31 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .genesis-related-accordion .genesis-accordion-titles small{line-height:1.55}
 .genesis-related-accordion .genesis-accordion-content{background:#f9f8ee}
 .genesis-related-items{display:flex;flex-direction:column;gap:10px}
+
+/* Exodus: jednotný vzhled jako Genesis, mírně odlišná barevnost mapy. */
+.exodus-enrichment .genesis-accordion-icon{background:#edf5ee}
+.exodus-map{background:
+ radial-gradient(ellipse at 86% 32%,#ded7b9 0 10%,transparent 42%),
+ linear-gradient(130deg,#d9e3c2 0%,#e9d8ae 36%,#e3cf9f 68%,#c9b991 100%)}
+.exodus-map-sea{
+ position:absolute;z-index:0;left:40%;top:0;width:17%;height:100%;
+ background:linear-gradient(90deg,#74b7c8aa,#b8e3ddbd,#72b2c29c);
+ border-radius:33% 48% 42% 60%;transform:rotate(-12deg);
+ display:flex;align-items:center;justify-content:center;
+ color:#256b81;font-weight:800;font-size:12px;writing-mode:vertical-rl;letter-spacing:1px;
+}
+.exodus-map-label{position:absolute;z-index:1;pointer-events:none;color:#75613e;font:750 clamp(11px,1.8vw,15px)/1.2 Georgia,serif;letter-spacing:1px}
+.exodus-map-label.egypt{left:10%;top:9%}
+.exodus-map-label.sinaip{right:4%;bottom:9%}
+.exodus-map-point{max-width:95px;white-space:normal;text-align:center;line-height:1.1;overflow-wrap:normal}
+.exodus-story-note{background:#f2f6ec;padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.5}
+.exodus-event-title{display:flex;flex-wrap:wrap;gap:7px 10px;align-items:center;padding:12px;color:#245245}
+.exodus-event-title>span{font-size:23px}
+.exodus-event-title strong{font:750 clamp(15px,2.2vw,19px)/1.25 Georgia,serif;flex:1}
+.exodus-event-title small{color:#668073;font-size:12px;white-space:nowrap}
+.exodus-enrichment .genesis-story-resources{padding:0 12px 12px}
+@media(max-width:650px){
+ .exodus-map{height:305px}
+ .exodus-map-point{font-size:10px;max-width:74px;padding:4px 5px}
+ .exodus-event-title small{width:100%;margin-left:34px}
+}
