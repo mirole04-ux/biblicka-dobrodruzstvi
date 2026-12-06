@@ -528,13 +528,13 @@ function genesisEnrichment(){
   '<p class="genesis-muted">Mapa je <strong>schematická a přibližná</strong>, nikoli v geografickém měřítku. Trasa slouží k vysvětlení vyprávění, ne k určení přesných starověkých cest.</p>';
  const mapAcc=accordion(['🗺️','Biblická mapa – Abrahamova cesta','Klepni na města a zjisti jejich příběhy.',map]);
  const links=[
-  ['🌍','Stvoření nebe a země','Genesis 1–2','creation',1,2],
-  ['🌿','Zahrada Eden a první lidé','Genesis 2–3','eden',2,3],
-  ['🛶','Noe a veliká archa','Genesis 6–9','noe',6,7]
- ].map(([emoji,label,ref,id,chapter,egwChapter])=>
+  ['🌍','Stvoření nebe a země','Genesis 1–2','creation',1,2,'https://m.egwwritings.org/cs/book/11254.103'],
+  ['🌿','Zahrada Eden a první lidé','Genesis 2–3','eden',2,3,'https://m.egwwritings.org/cs/book/11254.139'],
+  ['🛶','Noe a veliká archa','Genesis 6–9','noe',6,7,'https://m.egwwritings.org/cs/book/11254.312']
+ ].map(([emoji,label,ref,id,chapter,egwChapter,egwUrl])=>
   '<div class="genesis-story-item"><button type="button" class="genesis-related-story" data-page="story" data-id="'+id+'"><span>'+emoji+'</span><strong>'+label+'</strong><small>'+ref+'</small><span aria-hidden="true">›</span></button>'+
   '<div class="genesis-story-resources"><a href="https://www.bible.com/cs/bible/15/GEN.'+chapter+'.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst v Bibli online</a>'+
-  '<a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: kapitola '+egwChapter+' v Patriarchové a proroci</a></div></div>'
+  '<a href="'+egwUrl+'" target="_blank" rel="noopener noreferrer">📚 EGW: kapitola '+egwChapter+' v Patriarchové a proroci</a></div></div>'
  ).join('');
  return '<section class="genesis-enrichment"><div class="genesis-section-heading"><h2>✨ Objevuj Genesis do hloubky</h2><p>Otevři jen to, co tě zajímá.</p></div>'+
   panels.slice(0,3).map(accordion).join('')+mapAcc+panels.slice(3).map(accordion).join('')+
