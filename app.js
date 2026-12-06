@@ -539,7 +539,7 @@ function startPlay(mode){
 function renderPlayHub(){
  const cards=[
   ['quick','🎲','Rychlé hry','Krátké hry kdykoliv','tile-games.webp'],
-  ['stories','📖','Hry k příběhům','Odemčené hry a velká výprava','tile-stories.webp'],
+  ['stories','📖','Hry k příběhům','Odemčené hry a velká výprava','tile-stories-new.webp'],
   ['quiz','❓','Biblické kvízy','Otázky, hádanky a hledání','tile-quiz.webp'],
   ['records','🏆','Moje rekordy','Nejlepší výsledky','tile-challenge.webp']
  ];
