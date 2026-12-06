@@ -567,6 +567,144 @@ function genesisEnrichment(){
   '<div class="genesis-accordion-content genesis-related-content"><div class="genesis-read-tools">'+readerButton()+'</div><div class="genesis-speak-content"><div class="genesis-related-items">'+links+'</div></div></div></details></section>';
 }
 
+
+/* Exodus: vzorová encyklopedie podle Genesis; všechna rozbalení využívají
+ * jednotný mechanismus jeden otevřený panel + stabilizovaný posun. */
+function exodusEnrichment(){
+ const htmlEscape=escapeHtml;
+ const chapter=(n)=>'https://www.bible.com/cs/bible/15/EXO.'+n+'.BIBLE21';
+ const egwRoot='https://m.egwwritings.org/cs/book/11254/toc';
+ const egwChapters=[
+  [22,'Mojžíš','https://m.egwwritings.org/cs/book/11254.976'],
+  [23,'Rány egyptské','https://m.egwwritings.org/cs/book/11254.1040'],
+  [24,'„Jití Hospodinovo“',egwRoot],
+  [25,'Odchod',egwRoot],
+  [26,'Od Rudého moře k Sinaji','https://m.egwwritings.org/cs/book/11254.1190'],
+  [27,'Izraeli dán zákon','https://m.egwwritings.org/cs/book/11254.1242'],
+  [28,'Modloslužebnictví u Sinaje','https://m.egwwritings.org/cs/book/11254.1314'],
+  [30,'Stánek úmluvy a služba v něm',egwRoot]
+ ];
+ const listCards=(items)=>'<div class="genesis-people">'+items.map(([name,reference,description])=>
+  '<div class="genesis-person"><div class="genesis-person-top"><strong>'+htmlEscape(name)+'</strong>'+readerButton()+'</div><span>'+htmlEscape(reference)+'</span><p>'+htmlEscape(description)+'</p></div>').join('')+'</div>';
+ const accordion=([emoji,title,desc,content])=>
+  '<details class="genesis-accordion" name="genesis-guide"><summary><span class="genesis-accordion-icon" aria-hidden="true">'+emoji+'</span><span class="genesis-accordion-titles"><strong>'+htmlEscape(title)+'</strong><small>'+htmlEscape(desc)+'</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary><div class="genesis-accordion-content"><div class="genesis-read-tools">'+readerButton()+'</div><div class="genesis-speak-content">'+content+'</div></div></details>';
+ const titles=[
+  'Izraelité pod egyptským útlakem','Narození Mojžíše a útěk do Midjánu','Hořící keř a Mojžíšovo povolání','Áron pomáhá Mojžíšovi','První setkání s faraonem','Boží zaslíbení a Mojžíšův rod','Hospodin před faraonem','Další egyptské rány','Rána na dobytek, vředy a krupobití','Kobylky a tma',
+  'Ohlášení poslední rány','Pesach a odchod z Egypta','Zasvěcení prvorozených a cesta','Přechod přes moře','Píseň Mojžíše a Miriam','Mana a křepelky','Voda ze skály a Amálek','Jitro radí Mojžíšovi','Izrael pod horou Sinaj','Desatero',
+  'Další pravidla pro život','Právo a spravedlnost','Smlouva a zaslíbená země','Potvrzení smlouvy','Pokyny pro svatyni a schránu','Stavba svatostánku','Oltář a nádvoří','Roucha kněží','Uvedení kněží do služby','Kadidlový oltář a další pokyny',
+  'Řemeslníci a sobota','Zlaté tele','Mojžíš prosí za lid','Obnovení smlouvy','Lidé přinášejí dary na svatyni','Stavba svatostánku pokračuje','Výroba schrány a zařízení','Oltář a nádvoří jsou dokončeny','Kněžská roucha a hotové dílo','Svatostánek je postaven'
+ ];
+ const sections=[
+  ['V Egyptě',1,12],['Z Egypta k hoře Sinaj',13,18],['Smlouva a pokyny pro svatyni',19,31],['Zlaté tele a dokončení svatyně',32,40]
+ ];
+ const chapterHtml='<p class="genesis-chapter-intro">Všech 40 kapitol Exodu. U každé najdeš krátký název a odkaz na odpovídající kapitolu Bible21.</p>'+
+  sections.map(([title,start,end])=>'<div class="genesis-chapter-group"><h3>'+htmlEscape(title)+' <small>('+start+'–'+end+')</small></h3>'+
+   Array.from({length:end-start+1},(_,i)=>start+i).map(n=>
+    '<div class="genesis-chapter-row"><div class="genesis-chapter-label"><strong>'+n+'. kapitola</strong><span>'+htmlEscape(titles[n-1])+'</span></div>'+
+    '<a href="'+chapter(n)+'" target="_blank" rel="noopener noreferrer" aria-label="Číst Exodus '+n+' v Bibli21">📖 Číst</a></div>').join('')+'</div>').join('');
+ const panels=[
+  ['👥','Hlavní postavy','Kdo vystupuje v nejdůležitějších událostech knihy?',
+   listCards([
+    ['Mojžíš','Exodus 2–40','Zachráněný chlapec se stává vůdcem Izraelitů a prostředníkem smlouvy na Sinaji.'],
+    ['Áron','Exodus 4–40','Mojžíšův bratr mluví jeho jménem před faraonem a později slouží jako velekněz.'],
+    ['Miriam','Exodus 2; 15','Mojžíšova sestra jej hlídá jako dítě a po přechodu moře vede ženy ve zpěvu.'],
+    ['Faraon','Exodus 1–14','Egyptský panovník, který odmítá propustit Izraelity. Bible neuvádí jeho osobní jméno.'],
+    ['Izraelský lid','Exodus 1–40','Celý národ prochází z otroctví ke svobodě a učí se žít podle Boží smlouvy.']
+   ])],
+  ['🧑‍🤝‍🧑','Vedlejší postavy','Také jejich rozhodnutí mají velký význam.',
+   listCards([
+    ['Jókebed','Exodus 2,1–10','Mojžíšova matka ho ukrývá a později se o něj znovu stará.'],
+    ['Šifra a Pua','Exodus 1,15–21','Odvážné porodní báby, které odmítnou krutý příkaz.'],
+    ['Faraonova dcera','Exodus 2,5–10','Nachází dítě v košíku na Nilu a přijímá ho za syna.'],
+    ['Cipora','Exodus 2; 4; 18','Mojžíšova manželka, dcera midjánského kněze Jitra.'],
+    ['Jitro','Exodus 3; 18','Mojžíšův tchán, který mu poradí rozdělit odpovědnost mezi další lidi.'],
+    ['Jozue a Chúr','Exodus 17; 24; 33','Pomáhají Mojžíšovi při vedení lidu.'],
+    ['Besaleel a Oholíab','Exodus 31; 35–38','Zruční řemeslníci pověření pracemi na svatyni.']
+   ])],
+  ['🏺','Kdy se to odehrává?','Co víme o starověkém Egyptě a datování exodu?',
+   '<p>Vyprávění začíná v <strong>egyptském prostředí</strong>, kde se Izraelité podle Bible stali nucenými pracovníky. Egypt měl města, chrámové komplexy, správu, zemědělství podél Nilu a mocného panovníka.</p>'+
+   '<p><strong>Přesné datum exodu není historicky jisté.</strong> V odborné literatuře najdeš různé návrhy, například 15. nebo 13. století př. n. l. Není bezpečné vydávat jeden konkrétní letopočet, jméno faraona či trasu za prokázaný fakt.</p>'+
+   '<p>Po odchodu z Egypta vyprávění pokračuje v pouštních oblastech a pod horou Sinaj. Zbytek čtyřicetiletého putování patří zejména do Numeri a Deuteronomia.</p>'],
+  ['🌾','Jak vypadal každodenní život?','Cihly, poušť, voda a táborový život.',
+   listCards([
+    ['Práce z hlíny a slámy','Exodus 1; 5','Egypťané používali nepálené cihly; kniha líčí náročnou nucenou práci Izraelitů.'],
+    ['Nil a zavlažování','Exodus 2; 7','Velká řeka byla pro egyptský život a zemědělství zásadní.'],
+    ['Život v poušti','Exodus 15–17','Putující lidé potřebovali vodu, potravu, ochranu a místo k odpočinku.'],
+    ['Pesach a rodina','Exodus 12–13','Rodiny si měly připomínat vysvobození a vyprávět o něm dětem.'],
+    ['Stan setkávání','Exodus 25–40','Přenosná svatyně měla být místem bohoslužby a znamením Boží přítomnosti.']
+   ])],
+  ['⏳','Časová osa Exodu','Od útlaku ke svatyni.',
+   '<ol class="genesis-timeline">'+[
+    ['Útlak v Egyptě','Exodus 1'],
+    ['Mojžíšovo narození a povolání','Exodus 2–4'],
+    ['Setkání s faraonem a egyptské rány','Exodus 5–11'],
+    ['Pesach a odchod','Exodus 12–13'],
+    ['Přechod přes moře','Exodus 14–15'],
+    ['Mana, voda a cesta k Sinaji','Exodus 16–18'],
+    ['Smlouva a Desatero','Exodus 19–24'],
+    ['Pokyny pro svatyni a zlaté tele','Exodus 25–34'],
+    ['Dokončení svatyně','Exodus 35–40']
+   ].map(([label,ref])=>'<li>'+htmlEscape(label)+' <small>'+ref+'</small></li>').join('')+
+   '</ol><p class="genesis-muted">Jde o pořadí vyprávění, ne o přesné letopočty.</p>'],
+  ['❤️','Co si z Exodu odnést?','Otázky pro děti i dospělé.',
+   '<p>Exodus propojuje vysvobození, odvahu, odpovědnost, důvěru a společný život podle pravidel.</p>'+
+   '<ul><li>Proč se Šifra a Pua nebály postavit nespravedlivému rozkazu?</li><li>Co by bylo nejtěžší na dlouhé cestě pouští?</li><li>Proč má svobodný člověk také odpovědnost za ostatní?</li><li>Jak nám dnes může připomínání důležitých událostí pomáhat?</li></ul>'],
+  ['📚','Ellen G. Whiteová – další souvislosti','Doplňující adventistický výklad napříč celou knihou Exodus.',
+   '<p>V knize <em>Patriarchové a proroci</em> Ellen G. Whiteová rozebírá Mojžíšův život, egyptské rány, cestu z otroctví, Desatero i svatyni. Níže je krátké shrnutí jejích hlavních důrazů; <strong>nejde o doslovné biblické výroky</strong>.</p>'+
+   '<div class="genesis-egw-list">'+[
+    ['🧺 Mojžíšovo dětství a povolání','Vyzdvihuje vliv rodinné výchovy, odvahu Mojžíšovy matky a dlouhou přípravu budoucího vůdce.',egwChapters[0]],
+    ['⚡ Faraon a egyptské rány','Všímá si zatvrzelosti faraona, důležitosti osobní odpovědnosti a postupných varování.',egwChapters[1]],
+    ['🌊 Vysvobození a cesta pouští','Upozorňuje na střídání odvahy a nedůvěry, ale také na péči o žíznivé a hladové poutníky.',egwChapters[4]],
+    ['📜 Desatero a smlouva','Představuje Boží zákon jako rámec věrnosti Bohu a spravedlivého jednání mezi lidmi.',egwChapters[5]],
+    ['🐂 Zlaté tele','Ukazuje, jak rychle může lid opustit své sliby, a zdůrazňuje Mojžíšovu přímluvu.',egwChapters[6]],
+    ['⛺ Svatyně','Vysvětluje symboliku svatyně, její vybavení a poučení o Boží blízkosti a záchraně.',egwChapters[7]]
+   ].map(([name,description,item])=>
+    '<div><strong>'+htmlEscape(name)+'</strong><p>'+htmlEscape(description)+'</p><a href="'+item[2]+'" target="_blank" rel="noopener noreferrer">📚 EGW: '+item[0]+'. kapitola – '+htmlEscape(item[1])+' ↗</a></div>'
+   ).join('')+
+   '</div><p class="genesis-muted">Některé odkazy vedou přímo na kapitolu, jiné do obsahu knihy, kde je možné kapitolu zvolit.</p>']
+ ];
+ const mapPoints=[
+  ['gosen','Gošen','Exodus 8,22; 9,26','Oblast v Egyptě spojovaná s pobytem Izraelitů.',15,34],
+  ['rameses','Rameses','Exodus 12,37','Biblické výchozí místo při odchodu z Egypta.',29,47],
+  ['sukot','Sukót','Exodus 12,37; 13,20','Jedna z prvních uvedených zastávek.',42,61],
+  ['more','Přechod moře','Exodus 14','Přesné místo přechodu není známo; umístění na obrázku je ilustrativní.',49,81],
+  ['mara','Mara','Exodus 15,23–25','Místo s hořkou vodou. Přesná poloha je nejistá.',63,58],
+  ['elim','Elím','Exodus 15,27','Podle Bible dvanáct pramenů a sedmdesát palem.',70,76],
+  ['sinaj','Sinaj','Exodus 19–20','Hora přijetí Desatera; její přesná identifikace je sporná.',83,30]
+ ];
+ const map='<div class="genesis-map exodus-map" role="group" aria-label="Schématická mapa exodu">'+
+  '<div class="exodus-map-label egypt">EGYPT</div><div class="exodus-map-label sinaip">SINAJSKÁ OBLAST</div><div class="exodus-map-sea" aria-hidden="true">MOŘE</div>'+
+  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M15 34 L29 47 L42 61 Q47 68 49 81 L63 58 L70 76 L83 30" fill="none" stroke="#996739" stroke-width="1.25" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
+  mapPoints.map(([id,name,ref,desc,x,y])=>
+   '<button class="genesis-map-point exodus-map-point" data-exodus-place="'+id+'" type="button" aria-pressed="false" style="left:'+x+'%;top:'+y+'%" aria-label="'+htmlEscape(name)+' – otevřít detail"><span class="genesis-map-dot"></span><span>'+htmlEscape(name)+'</span></button>'
+  ).join('')+'</div>'+
+  '<div class="genesis-map-info" id="exodus-map-info" aria-live="polite"><strong>👆 Klepni na místo na mapě</strong><p>Dozvíš se, co se zde podle knihy Exodus stalo.</p></div>'+
+  '<p class="genesis-muted"><strong>Pozor:</strong> jde o názorné schéma, nikoli geografickou nebo archeologicky potvrzenou trasu. Umístění zastávek a přechodu přes moře není spolehlivě prokázáno.</p>';
+ const mapAccordion=accordion(['🗺️','Biblická mapa – cesta z Egypta','Sedm klikacích míst a vysvětlení.',map]);
+ const events=[
+  ['🧺','Mojžíš v košíku','Exodus 2',2,egwChapters[0]],
+  ['🔥','Hořící keř','Exodus 3',3,egwChapters[0]],
+  ['⚡','Egyptské rány','Exodus 7–11',7,egwChapters[1]],
+  ['🍞','Pesach a vysvobození','Exodus 12–13',12,egwChapters[2]],
+  ['🌊','Přechod přes moře','Exodus 14–15',14,egwChapters[3]],
+  ['🏕️','Mana a voda na poušti','Exodus 16–17',16,egwChapters[4]],
+  ['📜','Desatero na Sinaji','Exodus 19–20',20,egwChapters[5]],
+  ['🐂','Zlaté tele a odpuštění','Exodus 32–34',32,egwChapters[6]],
+  ['⛺','Stavba svatyně','Exodus 35–40',35,egwChapters[7]]
+ ];
+ const storyItems=events.map(([emoji,title,ref,chapterNo,egw])=>
+  '<div class="genesis-story-item"><div class="exodus-event-title"><span>'+emoji+'</span><strong>'+htmlEscape(title)+'</strong><small>'+htmlEscape(ref)+'</small></div>'+
+  '<div class="genesis-story-resources"><a href="'+chapter(chapterNo)+'" target="_blank" rel="noopener noreferrer">📖 Číst v Bibli21</a>'+
+  '<a href="'+egw[2]+'" target="_blank" rel="noopener noreferrer">📚 EGW: '+egw[0]+'. kapitola</a></div></div>'
+ ).join('');
+ const storiesAccordion=accordion(['📖','Hlavní příběhy z této knihy','Devět důležitých událostí s odkazy na Bibli a EGW.',
+  '<p class="exodus-story-note">Samostatné interaktivní příběhy o Mojžíšovi v naší aplikaci ještě nejsou hotové. Tady můžeš přímo číst biblické kapitoly a související komentáře.</p><div class="genesis-related-items">'+storyItems+'</div>']);
+ return '<section class="genesis-enrichment exodus-enrichment"><div class="genesis-section-heading"><h2>✨ Objevuj Exodus do hloubky</h2><p>Rozklikni si jen to, co tě zajímá.</p></div>'+
+  accordion(['📑','Obsah knihy Exodus','Všech 40 kapitol přehledně po tématech.',chapterHtml])+
+  panels.slice(0,3).map(accordion).join('')+mapAccordion+panels.slice(3).map(accordion).join('')+
+  storiesAccordion+'</section>';
+}
+
 function renderBookDetail(id){
  const idx=Number(id),b=bibleBooks[idx];if(!b)return navigate('books');bookTestament=b.testament;
  const prev=idx>0&&bibleBooks[idx-1].testament===b.testament?idx-1:null,next=idx+1<bibleBooks.length&&bibleBooks[idx+1].testament===b.testament?idx+1:null;
@@ -574,7 +712,7 @@ function renderBookDetail(id){
  const pos=idx+1,allOfSame=bibleBooks.filter(x=>x.testament===b.testament),position=allOfSame.indexOf(b)+1;
  app.innerHTML=`<div class="page-head"><button class="back" data-page="book-list" data-id="${b.testament}">← Seznam knih</button><span class="eyebrow dark">OBJEVUJ BIBLICKOU KNIHOVNU</span></div><article class="book-detail-card new-cover">
   <div class="illustrated-book illustrated-${artType} art-${b.testament.toLowerCase()}" style="background-image:linear-gradient(0deg,rgba(16,35,30,.86),rgba(16,35,30,.05) 72%),url(assets/${bookArtFile(b)})"><div class="cover-rays"></div><div class="cover-land cover-land-back"></div><div class="cover-land cover-land-front"></div><span class="cover-emblem" aria-hidden="true">${art}</span><strong class="cover-title">${escapeHtml(b.name)}</strong><span class="cover-counter">${position}. z ${allOfSame.length} knih ${b.testament==='SZ'?'Starého':'Nového'} zákona</span><span class="cover-tag">${escapeHtml(b.group)}</span></div>
-  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1>${idx===0?'<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje"><a href="https://www.bible.com/cs/bible/15/GEN.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Genesis od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':''}<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
+  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1>${idx===0?'<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje"><a href="https://www.bible.com/cs/bible/15/GEN.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Genesis od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':idx===1?'<nav class="genesis-book-sources" aria-label="Otevřít zdroje k Exodu"><a href="https://www.bible.com/cs/bible/15/EXO.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Exodus od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':''}<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():idx===1?exodusEnrichment():''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
 }
 
 function setupBookGame(testament,mode='order',level=0){bookTestament=testament;bookMode=testament==='ALL'&&mode==='order'?'classify':mode;bookOrderVariant='consecutive';bookNeighborVariant=testament==='ALL'?'random':'consecutive';bookLevel=Math.max(0,Math.min(bookGameLevelCount()-1,(mode==='order'&&testament!=='ALL'?Number(state.bookLastOrderLevel?.[testament]??level):level)));resetGame();navigate('book-game');}
@@ -954,6 +1092,24 @@ app.addEventListener('toggle',e=>{
  }));
 },true);
 app.addEventListener('click',e=>{
+  const exPlace=e.target.closest('[data-exodus-place]');if(exPlace){
+   const places={
+    gosen:['Gošen','Exodus 8,22; 9,26','Oblast v Egyptě spojená s pobytem Izraelitů.'],
+    rameses:['Rameses','Exodus 12,37','Biblické výchozí místo při odchodu z Egypta.'],
+    sukot:['Sukót','Exodus 12,37; 13,20','Jedna z prvních zastávek na cestě.'],
+    more:['Přechod přes moře','Exodus 14','Přesná lokalita není známa; obrázek je pouze orientační.'],
+    mara:['Mara','Exodus 15,23–25','Voda zde byla hořká; poloha je historicky nejistá.'],
+    elim:['Elím','Exodus 15,27','Bible zmiňuje dvanáct pramenů a sedmdesát palem.'],
+    sinaj:['Sinaj','Exodus 19–20','Místo smlouvy a přijetí Desatera; jeho přesná identifikace je sporná.']
+   };
+   const value=places[exPlace.dataset.exodusPlace];
+   const box=document.getElementById('exodus-map-info');
+   if(value&&box){
+    box.innerHTML='<strong>📍 '+escapeHtml(value[0])+' · '+escapeHtml(value[1])+'</strong><p>'+escapeHtml(value[2])+'</p>';
+    app.querySelectorAll('[data-exodus-place]').forEach(p=>p.setAttribute('aria-pressed',String(p===exPlace)));
+   }
+   return;
+  }
   const place=e.target.closest('[data-genesis-place]');if(place){
    const places={
     ur:['Ur','Genesis 11,28–31','Začátek rodinného putování. Umístění biblického Uru není mezi badateli zcela jednoznačné.'],
