@@ -2636,3 +2636,75 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  vector-effect:non-scaling-stroke;
  filter:drop-shadow(0 1px 1px #41301c);
 }
+
+.home-redesign .home-bible-link{
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:end;
+ min-height:clamp(175px,35vw,264px);
+ padding:clamp(18px,4vw,36px);
+ border-color:#a88b53;
+ background:
+  linear-gradient(90deg,#10322cf5 0%,#173b31b8 36%,#21453827 73%),
+  linear-gradient(0deg,#122d27b0,transparent 58%),
+  url("assets/card-all-storybook.webp") center 50% / cover no-repeat;
+ color:#fff9e8;
+}
+.home-bible-copy{display:grid;gap:6px}
+.home-bible-copy strong{font:750 clamp(38px,9vw,66px)/1 Georgia,serif}
+.home-bible-copy small{font-size:clamp(14px,3.8vw,20px);line-height:1.35}
+.home-entry-arrow{
+ display:grid;
+ place-items:center;
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ background:#f3cc75;
+ color:#183d34;
+ font-size:23px;
+ line-height:1;
+}
+.home-redesign .home-search-link{
+ grid-template-columns:52px minmax(0,1fr) auto;
+ min-height:88px;
+ background:#edf5eb;
+ border-color:#adc5b1;
+}
+.home-search-icon{
+ display:grid;
+ place-items:center;
+ width:50px;
+ height:50px;
+ border-radius:14px;
+ background:#d8e9dc;
+ color:#245849;
+}
+.home-search-icon span{
+ position:relative;
+ width:23px;
+ height:23px;
+ margin:0 6px 6px 0;
+ border:3px solid currentColor;
+ border-radius:50%;
+}
+.home-search-icon span::after{
+ content:"";
+ position:absolute;
+ width:13px;
+ height:3px;
+ top:15px;
+ left:15px;
+ border-radius:2px;
+ background:currentColor;
+ transform:rotate(45deg);
+ transform-origin:left center;
+}
+.home-redesign .home-search-link .home-menu-copy{max-width:none}
+.home-search-link .home-entry-arrow{
+ width:32px;
+ height:32px;
+ background:#d8e9dc;
+}
+@media (prefers-reduced-motion:reduce){
+ .home-redesign .home-journey-link{transition:none}
+ .home-redesign .home-journey-link:hover{transform:none}
+}
