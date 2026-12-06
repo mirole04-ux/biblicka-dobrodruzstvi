@@ -2728,23 +2728,30 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 .home-bible-motto{
  position:absolute;
- top:clamp(12px,3vw,24px);
- left:clamp(18px,4vw,36px);
- padding:5px 9px;
- border:1px solid #f3cc7560;
- border-radius:7px;
- background:#102f29e8;
- color:#f9d991;
- font:750 clamp(10px,2.7vw,13px)/1.2 system-ui,sans-serif;
- letter-spacing:.09em;
+ inset:0 0 auto;
+ display:flex;
+ justify-content:space-evenly;
+ align-items:center;
+ gap:5px;
+ padding:5px 12px 6px;
+ border-bottom:1px solid #f3cc7557;
+ background:linear-gradient(90deg,#153831ed,#244638d9 55%,#3e4c40c9);
+ color:#fff1c8;
+ font:600 clamp(11px,3vw,16px)/1.2 Georgia,serif;
+ letter-spacing:.1em;
  text-transform:uppercase;
 }
-.book-library-head .book-library-introduction{
- max-width:59ch;
- margin:7px 0 0;
- color:#3e6154;
- font-size:clamp(14px,2.4vw,17px);
- line-height:1.5;
+.home-bible-motto [aria-hidden=true]{color:#e5bc70}
+.home-bible-introduction{
+ margin:0;
+ padding:10px clamp(13px,3vw,24px);
+ border:1px solid #ddcc9d;
+ border-left:3px solid #c8a05a;
+ border-radius:12px;
+ background:#fff9e9;
+ color:#365548;
+ font:500 clamp(13px,3.55vw,16px)/1.42 Georgia,serif;
+ text-wrap:pretty;
 }
 .book-world-art .book-world-picture{position:relative}
 .book-world-art .book-world-themes{
