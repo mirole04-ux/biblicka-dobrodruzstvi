@@ -2356,3 +2356,18 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .genesis-related-story small{order:3;width:100%;padding-left:34px}
 }
 @media(prefers-reduced-motion:reduce){.genesis-accordion-chevron{transition:none}}
+
+/* Genesis: navazující online Bible a jednotlivé ověřené kapitoly Ellen G. Whiteové. */
+.genesis-egw-list{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.genesis-egw-list>div{background:#f4f7ed;border:1px solid #d5e0cb;border-radius:13px;padding:13px}
+.genesis-egw-list strong{display:block;color:#2d5b48;font:750 clamp(16px,2.1vw,20px)/1.3 Georgia,serif}
+.genesis-egw-list p{font-size:clamp(13px,1.8vw,15px);line-height:1.55;margin:7px 0 8px}
+.genesis-egw-list a,.genesis-online-link a,.genesis-story-resources a{
+ color:#246753;font-weight:700;text-decoration:underline;text-underline-offset:3px;
+}
+.genesis-online-link{margin:16px 0 0!important;padding-top:12px;border-top:1px solid #dfe6dc;font-size:13px}
+.genesis-story-item{border:1px solid #c8d8c8;border-radius:13px;background:#fff;overflow:hidden}
+.genesis-story-item .genesis-related-story{border:0;border-radius:0}
+.genesis-story-resources{display:flex;flex-wrap:wrap;gap:9px 16px;padding:0 12px 12px 52px;font-size:12px;line-height:1.4}
+.genesis-accordion[open] summary{background:#f3f5e9}
+@media(max-width:650px){.genesis-story-resources{padding-left:12px}.genesis-egw-list>div{padding:11px}}
