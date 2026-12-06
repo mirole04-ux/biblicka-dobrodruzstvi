@@ -2636,3 +2636,13 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  pointer-events:none;
 }
 [data-journey-book="RUT"] .historical-map-label{right:7%;top:33%}
+
+.genesis-accordion-content .book-map-distance{
+ margin:10px 0;
+ padding:10px 12px;
+ border:1px solid #d5c596;
+ border-radius:10px;
+ background:#fff8e6;
+ font-size:14px;
+}
+.book-map-distance strong{color:#254f40}

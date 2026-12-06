@@ -457,6 +457,11 @@ const moreAboutBook=(b,guide)=>{
 };
 const bookBookArt={Pentateuch:'🌄',Historické:'🏺','Poezie a moudrost':'🎼',Proroci:'🔥',Evangelia:'🌿','Dějiny církve':'🕊️',Dopisy:'✉️',Proroctví:'🌅'};
 
+function bookMapDistance(text, url, label) {
+ return `<p class="book-map-distance"><strong>Jak daleko?</strong> ${escapeHtml(text)}
+  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></p>`;
+}
+
 /* Genesis: rozšiřující dětská encyklopedie. Původní texty a obrázky zůstávají. */
 function genesisEnrichment(){
  const cards=(items)=>items.map(([name,ref,description])=>
@@ -524,6 +529,7 @@ function genesisEnrichment(){
   '<div class="genesis-map-water" aria-hidden="true">STŘEDOZEMNÍ MOŘE</div><div class="genesis-map-region region-canaan" aria-hidden="true">KANAÁN</div><div class="genesis-map-region region-east" aria-hidden="true">MEZOPOTÁMIE</div>'+
   '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M76 74 Q73 30 58 17 Q44 22 39 43 L38 59 L34 77 Q24 77 12 86" fill="none" stroke="#996739" stroke-width="1.3" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
   markerMarkup+'</div>'+
+  bookMapDistance('Od Šekemu k místu spojovanému s Bét-elem je zhruba 30 km a odtud do Hebronu asi 45 km vzdušnou čarou. Pěší cesta mohla být delší.', 'https://scriptoria.digital/en/atlas/maps/patriarcas', 'Biblický atlas ↗')+
   '<div class="genesis-map-info" id="genesis-map-info" aria-live="polite"><strong>👆 Klepni na město</strong><p>Otevře se informace, co se zde podle knihy Genesis odehrálo.</p></div>'+
   '<p class="genesis-muted">Mapa je <strong>schematická a přibližná</strong>, nikoli v geografickém měřítku. Trasa slouží k vysvětlení vyprávění, ne k určení přesných starověkých cest.</p>';
  const mapAcc=accordion(['🗺️','Biblická mapa – Abrahamova cesta','Klepni na města a zjisti jejich příběhy.',map]);
@@ -680,6 +686,7 @@ function exodusEnrichment(){
   mapPoints.map(([id,name,ref,desc,x,y])=>
    '<button class="genesis-map-point exodus-map-point" data-exodus-place="'+id+'" type="button" aria-pressed="false" style="left:'+x+'%;top:'+y+'%" aria-label="'+htmlEscape(name)+' – otevřít detail"><span class="genesis-map-dot"></span><span>'+htmlEscape(name)+'</span></button>'
   ).join('')+'</div>'+
+  bookMapDistance('Od moře k Maře šli podle Exodu tři dny pouští. Kvůli nejisté poloze obou míst lze délku tohoto úseku vyjádřit spíš v dnech než v kilometrech.', 'https://www.bible.com/cs/bible/15/EXO.15.22-23.B21', 'Exodus 15,22–23 ↗')+
   '<div class="genesis-map-info" id="exodus-map-info" aria-live="polite"><strong>👆 Klepni na místo na mapě</strong><p>Dozvíš se, co se zde podle knihy Exodus stalo.</p></div>'+
   '<p class="genesis-muted"><strong>Pozor:</strong> jde o názorné schéma, nikoli geografickou nebo archeologicky potvrzenou trasu. Umístění zastávek a přechodu přes moře není spolehlivě prokázáno.</p>';
  const mapAccordion=accordion(['🗺️','Biblická mapa – cesta z Egypta','Sedm klikacích míst a vysvětlení.',map]);

@@ -49,6 +49,7 @@ const historicalBookGuides = {
   ],
   interactive: {
    icon:'🗺️', title:'Mapa Jozuova příběhu', caption:'Pět míst od Jordánu k Šechemu.',
+   distance:['Od tradičního místa přechodu Jordánu ke starému Jerichu je asi 10 km. Od Šíla k Šechemu je přibližně 18 km. Jde o údaje vzdušnou čarou. Pěší úseky mohly být delší.', 'https://www.deadsea.co.il/attractions/baptismal-site-qasr-al-yahud/?lang=en', 'Tradiční místo přechodu ↗'],
    points:[
     {name:'Jordán',x:81,y:84,text:'Lid přechází Jordán a vybírá dvanáct kamenů, aby mohli rodiče jednou vyprávět dětem, co se stalo.',passages:[['JOS.3','Přechod Jordánu · Jozue 3'],['JOS.4','Dvanáct kamenů · Jozue 4']]},
     {name:'Jericho',x:58,y:66,text:'Tady Rachab pomáhá zvědům. Když město padne, Izraelité dodrží slib a její rodinu vyvedou do bezpečí.',passages:[['JOS.2','Rachab a zvědové · Jozue 2'],['JOS.6','Rachab je zachráněna · Jozue 6']]},
@@ -170,6 +171,7 @@ const historicalBookGuides = {
   ],
   interactive:{
    icon:'🗺️',title:'Z Moábu do Betléma',caption:'Cesta Rút a Noemi ve čtyřech zastaveních.',
+   distance:['Rút a Noemi mohly z Moábu do Betléma ujít asi 65–80 km podle jednoho odhadu. Bible jejich výchozí vesnici ani přesnou trasu neuvádí.', 'https://www.thegospelcoalition.org/commentary/ruth/', 'Odhad v komentáři ke knize Rút ↗'],
    points:[
     {name:'Moáb',x:79,y:77,text:'Rodina kdysi odešla do Moábu kvůli hladu. Odtud se Noemi s Rút rozhodnou vydat do Betléma.',passages:[['RUT.1.1-18','Rozhodnutí vydat se na cestu · Rút 1,1–18']]},
     {name:'Betlém',x:32,y:69,text:'Rút a Noemi přicházejí do města na začátku sklizně ječmene. Rozhovor s místními ukazuje, jak těžký návrat pro Noemi byl.',passages:[['RUT.1.19-22','Návrat do Betléma · Rút 1,19–22']]},

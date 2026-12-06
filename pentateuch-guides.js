@@ -63,6 +63,7 @@ const pentateuchGuides = {
   ],
   interactive: {
    icon: '🗺️', title: 'Mapa putování', caption: 'Šest zastávek od Sinaje k Jordánu.',
+   distance: ['Mezi tradičním místem hory Sinaj a lokalitou spojovanou s Kádeš-barneou je asi 240 km vzdušnou čarou. Bible uvádí jedenáct dní cesty přes pohoří Seír. Přesná délka pěší trasy zůstává nejistá.', 'https://www.bible.com/cs/bible/15/DEU.1.2.B21', 'Deuteronomium 1,2 ↗'],
    points: [
     {name:'Sinaj', x:26, y:80, text:'U Sinaje má každý kmen své místo kolem stanu. Po zvednutí oblaku se připravený tábor vydává na cestu.',
      passages:[['NUM.2','Uspořádání tábora · Numeri 2'],['NUM.10.11-13','Odchod od Sinaje · Numeri 10,11–13']]},
@@ -229,6 +230,7 @@ function bookJourneyMap(guide) {
   <div class="genesis-map-info genesis-person" id="numeri-place-detail" aria-live="polite">
    <strong>Vyber zastávku na mapě</strong>
   </div>
+  ${bookMapDistance(...guide.interactive.distance)}
   <p class="numeri-map-note genesis-muted">${guide.code === 'RUT' ? 'Mapa ukazuje směr cesty. Zastavení v Betlémě a jeho okolí jsou pro čitelnost rozmístěna schematicky.' : 'Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.'}</p>`;
 }
 
