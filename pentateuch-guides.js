@@ -62,15 +62,20 @@ const pentateuchGuides = {
    ['Balák a Balám', 'NUM.22', 'Numeri 22–24', 'Král Balák si přeje proklít Izrael. Balám nakonec vyřkne požehnání a jeho vlastní oslice mu na cestě pomůže zahlédnout nebezpečí.']
   ],
   interactive: {
-   icon: '🥾', title: 'Po stopách putování', caption: 'Šest zastávek od Sinaje k Jordánu.',
-   intro: 'Vyber zastávku a zjisti, co se tam Izraelité učili. Zastávky řadíme podle biblického vyprávění. Přesná poloha některých míst zůstává nejistá.',
-   items: [
-    ['Sinaj', 'NUM.10', 'Numeri 1–10', 'U Sinaje má každý kmen své místo kolem stanu. Po zvednutí oblaku se připravený tábor vydává na cestu.'],
-    ['Poušť Paran', 'NUM.13', 'Numeri 13', 'Odtud vyrazí zvědové do Kanaánu. Přinesou hrozny, fíky a granátová jablka i zprávu o opevněných městech.'],
-    ['Kádeš', 'NUM.20', 'Numeri 13–14; 20', 'Kádeš je spojený s návratem zvědů i s pozdějším nedostatkem vody. Kniha tu zaznamenává také smrt Miriam.'],
-    ['Hora Hor', 'NUM.20', 'Numeri 20,22–29', 'Mojžíš předává Áronovo kněžské roucho Eleazarovi. Tábor se s Áronem loučí třicet dní.'],
-    ['Směr k Moábu', 'NUM.21', 'Numeri 21', 'Při obcházení Edomu přichází krize s hady. Příběh pak sleduje další zastávky a cestu směrem k Jordánu.'],
-    ['Moábské pláně', 'NUM.27', 'Numeri 22; 26–27', 'Před Jerichem na druhé straně Jordánu roste nová generace. Probíhá nové sčítání, sestry žádají dědictví a Jozue dostává pověření.']
+   icon: '🗺️', title: 'Mapa putování', caption: 'Šest zastávek od Sinaje k Jordánu.',
+   points: [
+    {name:'Sinaj', x:26, y:80, text:'U Sinaje má každý kmen své místo kolem stanu. Po zvednutí oblaku se připravený tábor vydává na cestu.',
+     passages:[['NUM.2','Uspořádání tábora · Numeri 2'],['NUM.10.11-13','Odchod od Sinaje · Numeri 10,11–13']]},
+    {name:'Poušť Paran', x:36, y:59, text:'Odtud vyrazí zvědové do Kanaánu. Přinesou hrozny, fíky a granátová jablka i zprávu o opevněných městech.',
+     passages:[['NUM.13','Dvanáct zvědů · Numeri 13']]},
+    {name:'Kádeš', x:48, y:40, text:'Kádeš je spojený s návratem zvědů i s pozdějším nedostatkem vody. Kniha tu zaznamenává také smrt Miriam.',
+     passages:[['NUM.13.25-33','Návrat zvědů · Numeri 13,25–33'],['NUM.20.1-13','Voda ze skály · Numeri 20,1–13']]},
+    {name:'Hora Hor', x:65, y:75, text:'Mojžíš předává Áronovo kněžské roucho Eleazarovi. Tábor se s Áronem loučí třicet dní.',
+     passages:[['NUM.20.22-29','Rozloučení s Áronem · Numeri 20,22–29']]},
+    {name:'Cesta k Moábu', x:77, y:55, text:'Při obcházení Edomu přichází krize s hady. Příběh pak sleduje další zastávky a cestu směrem k Jordánu.',
+     passages:[['NUM.21.4-9','Bronzový had · Numeri 21,4–9'],['NUM.21.10-20','Další zastávky · Numeri 21,10–20']]},
+    {name:'Moábské pláně', x:77, y:16, text:'Na druhé straně Jordánu naproti Jerichu probíhá nové sčítání, sestry žádají dědictví a Jozue dostává pověření.',
+     passages:[['NUM.26','Druhé sčítání · Numeri 26'],['NUM.27','Celofchadovy dcery a Jozue · Numeri 27']]}
    ]
   },
   themes: [
@@ -200,6 +205,48 @@ function pentateuchBookSources(bookName, guide) {
  </nav>`;
 }
 
+function numeriJourneyMap(points) {
+ const route = points.map(({x,y}) => `${x},${y}`).join(' ');
+ return `<p>Klepni na zastávku a otevři její příběh v Bibli21.</p>
+  <div class="genesis-map numeri-map" role="group" aria-label="Orientační mapa putování od Sinaje do Moábu">
+   <div class="numeri-map-seas" aria-hidden="true"></div>
+   <div class="numeri-map-dead-sea" aria-hidden="true"></div>
+   <span class="numeri-map-label mediterranean" aria-hidden="true">Středozemní moře</span>
+   <span class="numeri-map-label red-sea" aria-hidden="true">Rudé moře</span>
+   <span class="numeri-map-label dead-sea" aria-hidden="true">Mrtvé moře</span>
+   <svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="${route}" fill="none" stroke="#875730" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+   </svg>
+   ${points.map(({name,x,y}, index) => `<button class="genesis-map-point numeri-map-point" type="button" data-numeri-place="${index}"
+      style="left:${x}%;top:${y}%" aria-controls="numeri-place-detail" aria-pressed="false">
+     <span class="numeri-map-number" aria-hidden="true">${index+1}</span><span>${escapeHtml(name)}</span>
+    </button>`).join('')}
+  </div>
+  <div class="genesis-map-info genesis-person" id="numeri-place-detail" aria-live="polite">
+   <strong>Vyber zastávku na mapě</strong>
+  </div>
+  <p class="numeri-map-note genesis-muted">Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.</p>`;
+}
+
+function showNumeriJourneyStop(button) {
+ const stop = pentateuchGuides.Numeri.interactive.points[Number(button.dataset.numeriPlace)];
+ const map = button.closest('.numeri-map');
+ const detail = map.nextElementSibling;
+ if(detail.querySelector('[data-read-block][aria-pressed="true"]')) stopSpeech();
+ map.querySelectorAll('[data-numeri-place]').forEach(point => {
+  point.setAttribute('aria-pressed', String(point === button));
+ });
+ detail.innerHTML = `
+  <div class="genesis-person-top"><strong>${escapeHtml(stop.name)}</strong>${readerButton()}</div>
+  <div class="readable-content"><p>${escapeHtml(stop.text)}</p></div>
+  <ul class="numeri-map-links">${stop.passages.map(([passage, label]) => `<li>${pentateuchBibleLink(passage,label)}</li>`).join('')}</ul>`;
+ const headerBottom = document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
+ const bounds = detail.getBoundingClientRect();
+ if(bounds.top < headerBottom || bounds.bottom > window.innerHeight) {
+  detail.scrollIntoView({block:'nearest',behavior:'instant'});
+ }
+}
+
 function pentateuchEnrichment(bookName, guide) {
  const accordion = (icon, title, caption, body) => `
   <details class="genesis-accordion" name="genesis-guide">
@@ -235,7 +282,7 @@ function pentateuchEnrichment(bookName, guide) {
   </div>`).join('');
 
  const interactive = guide.interactive;
- const interactiveItems = `<p>${escapeHtml(interactive.intro)}</p>
+ const interactiveItems = interactive.points ? numeriJourneyMap(interactive.points) : `<p>${escapeHtml(interactive.intro)}</p>
   <div class="pentateuch-interactive" role="group" aria-label="${escapeHtml(interactive.title)}">
    ${interactive.items.map(([title, passage, reference, description], index) => `
     <details class="pentateuch-step" name="pentateuch-${guide.code}">

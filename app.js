@@ -1097,6 +1097,8 @@ app.addEventListener('toggle',e=>{
 app.addEventListener('click',e=>{
   const sanctuaryPoint=e.target.closest('[data-leviticus-point]');
   if(sanctuaryPoint){leviticusShowSanctuaryPoint(sanctuaryPoint);return;}
+  const numeriPlace=e.target.closest('[data-numeri-place]');
+  if(numeriPlace){showNumeriJourneyStop(numeriPlace);return;}
   const exPlace=e.target.closest('[data-exodus-place]');if(exPlace){
    const places={
     gosen:['Gošen','Exodus 8,22; 9,26','Oblast v Egyptě spojená s pobytem Izraelitů.'],

@@ -2531,3 +2531,77 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 .pentateuch-step[open] summary{background:#f8edcc}
 .pentateuch-step .genesis-person{margin-top:5px}
+
+.numeri-map{
+ height:clamp(310px,55vw,395px);
+ background:
+  radial-gradient(ellipse at 63% 70%,#d1a26d 0,transparent 52%),
+  radial-gradient(ellipse at 66% 6%,#b4c08a 0,transparent 55%),
+  linear-gradient(130deg,#eee0b3,#ead2a0 60%,#e0c58e);
+}
+.numeri-map::before{
+ background:repeating-linear-gradient(157deg,transparent 0 15px,#a67d5133 17px 18px,transparent 20px 34px);
+}
+.numeri-map-seas,.numeri-map-dead-sea,.numeri-map-label{
+ position:absolute;
+ pointer-events:none;
+}
+.numeri-map-seas{inset:0}
+.numeri-map-seas::before,.numeri-map-seas::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(140deg,#91bdc3,#bad8ce);
+}
+.numeri-map-seas::before{
+ clip-path:polygon(0 0,56% 0,50% 9%,46% 19%,41% 28%,35% 33%,27% 35%,22% 39%,15% 36%,9% 40%,0 40%);
+}
+.numeri-map-seas::after{
+ clip-path:polygon(0 100%,0 55%,9% 66%,12% 74%,17% 83%,24% 93%,33% 97%,40% 88%,48% 76%,44% 88%,41% 94%,40% 100%);
+}
+.numeri-map-dead-sea{
+ left:61%;
+ top:24%;
+ width:5%;
+ height:18%;
+ transform:rotate(15deg);
+ border-radius:54% 46% 64% 36%;
+ background:#95c2c2;
+}
+.numeri-map-label{
+ font:italic 700 clamp(10px,1.8vw,15px)/1.2 Georgia,serif;
+ color:#345e61;
+}
+.numeri-map-label.mediterranean{left:5%;top:12%;max-width:38%}
+.numeri-map-label.red-sea{left:3%;bottom:3%}
+.numeri-map-label.dead-sea{left:67%;top:30%}
+.numeri-map-point{
+ flex-direction:row;
+ min-height:44px;
+ gap:4px;
+ max-width:110px;
+ padding:4px 6px;
+ white-space:normal;
+ text-align:left;
+ font:750 clamp(11px,1.6vw,14px)/1.15 system-ui,sans-serif;
+}
+.numeri-map-number{
+ display:grid;
+ flex:0 0 17px;
+ height:17px;
+ place-items:center;
+ border-radius:50%;
+ background:#245747;
+ color:#fffaf0;
+ font-size:11px;
+}
+.numeri-map-links{
+ display:flex;
+ flex-wrap:wrap;
+ column-gap:16px;
+ row-gap:4px;
+ margin:4px 0 0;
+ padding-left:1.15em;
+}
+#numeri-place-detail{min-height:0;scroll-margin-top:85px}
+.genesis-accordion-content .numeri-map-note{margin-top:10px}
