@@ -390,11 +390,36 @@ function renderBookGames(id){
  const art={SZ:'card-old-testament.svg',NZ:'card-new-testament.svg',ALL:'card-whole-bible.svg'}[bookTestament];
  app.innerHTML=`<div class="page-head book-games-head compact-book-heading" style="--book-head-image:url('assets/${art}')"><h1>${scope.emoji} ${scope.title} <small>Hry s knihami</small></h1></div><div class="book-games-selection">${modes.map(m=>`<button class="book-mode-choice" data-book-start="${bookTestament}" data-book-mode="${m.id}"><span class="book-mode-choice-icon">${m.icon}</span><span class="book-mode-choice-copy"><strong>${m.title}</strong><small>${m.desc}</small></span><span class="book-mode-choice-arrow">→</span></button>`).join('')}</div>`;
 }
-function renderBookList(id){
- bookTestament=id==='NZ'?'NZ':'SZ';const books=bibleBooks.filter(b=>b.testament===bookTestament), title=bookTestament==='SZ'?'Starý zákon':'Nový zákon';
+let selectedBookGroup='all';
+function renderBookList(id,group='all'){
+ bookTestament=id==='NZ'?'NZ':'SZ';
+ const books=bibleBooks.filter(b=>b.testament===bookTestament);
+ const title=bookTestament==='SZ'?'Starý zákon':'Nový zákon';
  const groups=[...new Set(books.map(b=>b.group))];
- app.innerHTML=`<div class="page-head"><button class="back" data-page="books">← Poznej knihy Bible</button><span class="eyebrow dark">BIBLICKÁ ENCYKLOPEDIE</span><h1>${bookTestament==='SZ'?'🌿':'🕊️'} ${title}</h1><p>Klikni na libovolnou knihu a zjisti, o čem je a co je na ní zajímavé.</p></div><div class="book-groups">${groups.map(g=>`<section class="book-group"><h2>${escapeHtml(g)}</h2><div class="book-grid">${books.filter(b=>b.group===g).map(b=>`<button class="book-entry" data-page="book-detail" data-id="${bibleBooks.indexOf(b)}"><span class="book-entry-num">${bibleBooks.indexOf(b)+1}.</span><span class="book-entry-art"><img src="assets/${bookArtFile(b)}" alt="" loading="lazy"></span><strong>${escapeHtml(b.name)}</strong><span>→</span></button>`).join('')}</div></section>`).join('')}</div><button class="btn" data-book-testament="${bookTestament}">Vyzkoušet hry →</button>`;
+ selectedBookGroup=groups.includes(group)?group:'all';
+ const shown=selectedBookGroup==='all'?books:books.filter(b=>b.group===selectedBookGroup);
+ const iconForGroup={'Pentateuch':'📖','Historické':'🏛️','Poezie a moudrost':'🎼','Proroci':'📜','Evangelia':'🐟','Dějiny církve':'⛵','Dopisy':'✉️','Proroctví':'🌟'};
+ const chips=[['all','📚','Všechny'],...groups.map(g=>[g,iconForGroup[g]||'📖',g])].map(([value,emoji,label])=>
+  '<button class="book-filter-chip'+(selectedBookGroup===value?' is-active':'')+'" type="button" data-book-group="'+escapeHtml(value)+'" aria-pressed="'+(selectedBookGroup===value)+'">'+emoji+' '+escapeHtml(label)+'</button>'
+ ).join('');
+ const entries=shown.map(b=>{
+  const idx=bibleBooks.indexOf(b);
+  return '<button class="book-list-row" type="button" data-page="book-detail" data-id="'+idx+'">'+
+   '<span class="book-list-art"><img src="assets/'+bookArtFile(b)+'" alt="" loading="lazy"></span>'+
+   '<span class="book-list-info"><strong>'+escapeHtml(b.name)+'</strong>'+
+   '<small>'+(idx+1)+'. kniha Bible · '+escapeHtml(b.group)+'</small>'+
+   '<span class="book-list-summary">'+escapeHtml(b.summary)+'</span></span>'+
+   '<span class="book-list-chevron" aria-hidden="true">›</span></button>';
+ }).join('');
+ app.innerHTML='<section class="book-library-list">'+
+  '<div class="book-library-kicker">OBJEVUJ BIBLICKOU KNIHOVNU</div>'+
+  '<div class="book-library-list-intro"><h1>'+title+'</h1><p>'+(bookTestament==='SZ'?'39 knih · od Genesis po Malachiáše':'27 knih · od Matouše po Zjevení')+'</p></div>'+
+  '<div class="book-filter-chips" role="group" aria-label="Skupiny knih '+title+'">'+chips+'</div>'+
+  '<div class="book-list-counter">'+(selectedBookGroup==='all'?'Všechny knihy':escapeHtml(selectedBookGroup))+' <span>'+shown.length+' knih</span></div>'+
+  '<div class="book-list-rows">'+entries+'</div>'+
+  '<button class="btn alt" type="button" data-book-testament="'+bookTestament+'">🎲 Vyzkoušet hry s knihami</button></section>';
 }
+
 const bookArtFile=(b)=>{
  const specialArt={'Genesis':'memory-17.webp','Exodus':'memory-06.webp','Leviticus':'book-exodus.webp','Numeri':'book-exodus.webp','Deuteronomium':'book-exodus.webp','Jozue':'memory-16.webp','Soudců':'memory-10.webp','Rút':'memory-04.webp','1. Samuelova':'memory-08.webp','2. Samuelova':'memory-08.webp','1. Královská':'memory-03.webp','2. Královská':'memory-03.webp','1. Paralipomenon':'memory-08.webp','2. Paralipomenon':'memory-08.webp','Ester':'memory-09.webp','Ezdráš':'book-exodus.webp','Nehemjáš':'book-exodus.webp','Jób':'book-wisdom.webp','Žalmy':'book-wisdom.webp','Přísloví':'book-wisdom.webp','Kazatel':'book-wisdom.webp','Píseň písní':'book-wisdom.webp','Izajáš':'book-wisdom.webp','Jeremjáš':'book-wisdom.webp','Daniel':'memory-02.webp','Jonáš':'memory-07.webp','Matouš':'memory-18.webp','Marek':'memory-12.webp','Lukáš':'memory-13.webp','Jan':'memory-15.webp','Skutky apoštolů':'memory-14.webp','Římanům':'book-apostles.webp','1. Korintským':'book-apostles.webp','2. Korintským':'book-apostles.webp','Galatským':'book-apostles.webp','Efezským':'book-apostles.webp','Filipským':'book-apostles.webp','Koloským':'book-apostles.webp','1. Tesalonickým':'book-apostles.webp','2. Tesalonickým':'book-apostles.webp','Zjevení Janovo':'book-jesus.webp'};
  if(specialArt[b.name])return specialArt[b.name];
@@ -842,6 +867,7 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-shelf-next]')){setupBookShelf();renderBookShelf();return;}
   if(e.target.closest('[data-shelf-new]')){setupBookShelf();renderBookShelf();return;}
   if(!BIBLE_TRIAL_ONLY&&current.page==='book-extra'&&bgRouteClick(e))return;
+  const groupBtn=e.target.closest('[data-book-group]');if(groupBtn){renderBookList(bookTestament,groupBtn.dataset.bookGroup);return;}
   const btest=e.target.closest('[data-book-testament]');if(btest){setupBookGame(btest.dataset.bookTestament);return;}
   if(e.target.closest('[data-read-book-question]')){const instr=app.querySelector('.game-instruction')?.textContent||'';const answers=[...app.querySelectorAll('.book-options button')].map(x=>x.textContent).join(', ');speakCzech(instr+'. Možnosti: '+answers,e.target.closest('[data-read-book-question]'));return;}
   const bp=e.target.closest('[data-book-pick]');if(bp){pickBook(bp.dataset.bookPick);return;}
