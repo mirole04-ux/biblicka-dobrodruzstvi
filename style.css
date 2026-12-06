@@ -2392,3 +2392,9 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .genesis-chapter-row a{flex-shrink:0;padding:7px 9px;border-radius:8px;background:#e4eedf;color:#28644e;font-size:12px;font-weight:750;text-decoration:none}
 .genesis-chapter-row a:hover{background:#d3e4cb}
 @media(max-width:650px){.genesis-book-sources{flex-direction:column}.genesis-book-sources a{width:100%}.genesis-chapter-row{padding:9px 4px}.genesis-chapter-label{display:flex;flex-direction:column;gap:1px}.genesis-chapter-row a{padding:7px}}
+
+/* Přidružené příběhy Genesis jsou nyní sbalené jako ostatní výukové detaily. */
+.genesis-related-accordion{margin-top:7px;border-color:#d7ceab;background:#f9f8ee}
+.genesis-related-accordion .genesis-accordion-titles small{line-height:1.55}
+.genesis-related-accordion .genesis-accordion-content{background:#f9f8ee}
+.genesis-related-items{display:flex;flex-direction:column;gap:10px}
