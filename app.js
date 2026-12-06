@@ -405,7 +405,7 @@ function renderBookList(id,group='all'){
  const entries=shown.map(b=>{
   const idx=bibleBooks.indexOf(b);
   return '<button class="book-list-row" type="button" data-page="book-detail" data-id="'+idx+'">'+
-   '<span class="book-list-art"><img src="assets/'+bookArtFile(b)+'" alt="" loading="lazy"></span>'+
+   '<span class="book-list-art"'+(['Jozue','Soudců','Rút'].includes(b.name)?' data-art-focus="'+(b.name==='Jozue'?'procession':'face')+'"':'')+'><img src="assets/'+bookArtFile(b)+'" alt="" loading="lazy"></span>'+
    '<span class="book-list-info"><strong>'+escapeHtml(b.name)+'</strong>'+
    '<small>'+(idx+1)+'. kniha Bible · '+escapeHtml(b.group)+'</small>'+
    '<span class="book-list-summary">'+escapeHtml(b.summary)+'</span></span>'+
@@ -456,6 +456,11 @@ const moreAboutBook=(b,guide)=>{
  return `${b.summary} ${intro[b.group]||'Každá biblická kniha má své místo v celém příběhu Bible.'} Zkus si při čtení všimnout, co text říká o Bohu, jaké otázky řeší jeho postavy či adresáti a co by si z něj mohl člověk odnést dnes. ${b.fact}`;
 };
 const bookBookArt={Pentateuch:'🌄',Historické:'🏺','Poezie a moudrost':'🎼',Proroci:'🔥',Evangelia:'🌿','Dějiny církve':'🕊️',Dopisy:'✉️',Proroctví:'🌅'};
+
+function bookMapDistance(text, url, label) {
+ return `<p class="book-map-distance"><strong>Jak daleko?</strong> ${escapeHtml(text)}
+  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></p>`;
+}
 
 /* Genesis: rozšiřující dětská encyklopedie. Původní texty a obrázky zůstávají. */
 function genesisEnrichment(){
@@ -524,6 +529,7 @@ function genesisEnrichment(){
   '<div class="genesis-map-water" aria-hidden="true">STŘEDOZEMNÍ MOŘE</div><div class="genesis-map-region region-canaan" aria-hidden="true">KANAÁN</div><div class="genesis-map-region region-east" aria-hidden="true">MEZOPOTÁMIE</div>'+
   '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M76 74 Q73 30 58 17 Q44 22 39 43 L38 59 L34 77 Q24 77 12 86" fill="none" stroke="#996739" stroke-width="1.3" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
   markerMarkup+'</div>'+
+  bookMapDistance('Od Šekemu k místu spojovanému s Bét-elem je zhruba 30 km a odtud do Hebronu asi 45 km vzdušnou čarou. Pěší cesta mohla být delší.', 'https://scriptoria.digital/en/atlas/maps/patriarcas', 'Biblický atlas ↗')+
   '<div class="genesis-map-info" id="genesis-map-info" aria-live="polite"><strong>👆 Klepni na město</strong><p>Otevře se informace, co se zde podle knihy Genesis odehrálo.</p></div>'+
   '<p class="genesis-muted">Mapa je <strong>schematická a přibližná</strong>, nikoli v geografickém měřítku. Trasa slouží k vysvětlení vyprávění, ne k určení přesných starověkých cest.</p>';
  const mapAcc=accordion(['🗺️','Biblická mapa – Abrahamova cesta','Klepni na města a zjisti jejich příběhy.',map]);
@@ -680,6 +686,7 @@ function exodusEnrichment(){
   mapPoints.map(([id,name,ref,desc,x,y])=>
    '<button class="genesis-map-point exodus-map-point" data-exodus-place="'+id+'" type="button" aria-pressed="false" style="left:'+x+'%;top:'+y+'%" aria-label="'+htmlEscape(name)+' – otevřít detail"><span class="genesis-map-dot"></span><span>'+htmlEscape(name)+'</span></button>'
   ).join('')+'</div>'+
+  bookMapDistance('Od moře k Maře šli podle Exodu tři dny pouští. Kvůli nejisté poloze obou míst lze délku tohoto úseku vyjádřit spíš v dnech než v kilometrech.', 'https://www.bible.com/cs/bible/15/EXO.15.22-23.B21', 'Exodus 15,22–23 ↗')+
   '<div class="genesis-map-info" id="exodus-map-info" aria-live="polite"><strong>👆 Klepni na místo na mapě</strong><p>Dozvíš se, co se zde podle knihy Exodus stalo.</p></div>'+
   '<p class="genesis-muted"><strong>Pozor:</strong> jde o názorné schéma, nikoli geografickou nebo archeologicky potvrzenou trasu. Umístění zastávek a přechodu přes moře není spolehlivě prokázáno.</p>';
  const mapAccordion=accordion(['🗺️','Biblická mapa – cesta z Egypta','Sedm klikacích míst a vysvětlení.',map]);
@@ -709,13 +716,14 @@ function exodusEnrichment(){
 
 function renderBookDetail(id){
  const idx=Number(id),b=bibleBooks[idx];if(!b)return navigate('books');bookTestament=b.testament;
- const pentateuchGuide=typeof pentateuchGuides==='undefined'?undefined:pentateuchGuides[b.name];
+ const bookGuide=(typeof pentateuchGuides==='undefined'?undefined:pentateuchGuides[b.name])
+  || (typeof historicalBookGuides==='undefined'?undefined:historicalBookGuides[b.name]);
  const prev=idx>0&&bibleBooks[idx-1].testament===b.testament?idx-1:null,next=idx+1<bibleBooks.length&&bibleBooks[idx+1].testament===b.testament?idx+1:null;
  const art=bookBookArt[b.group]||'📖';const artType={'Pentateuch':'desert','Historické':'city','Proroci':'stars','Evangelia':'hills','Poezie a moudrost':'stars','Dopisy':'scroll','Dějiny církve':'sea','Proroctví':'stars'}[b.group]||'hills';
  const pos=idx+1,allOfSame=bibleBooks.filter(x=>x.testament===b.testament),position=allOfSame.indexOf(b)+1;
  app.innerHTML=`<div class="page-head"><button class="back" data-page="book-list" data-id="${b.testament}">← Seznam knih</button><span class="eyebrow dark">OBJEVUJ BIBLICKOU KNIHOVNU</span></div><article class="book-detail-card new-cover">
   <div class="illustrated-book illustrated-${artType} art-${b.testament.toLowerCase()}" style="background-image:linear-gradient(0deg,rgba(16,35,30,.86),rgba(16,35,30,.05) 72%),url(assets/${bookArtFile(b)})"><div class="cover-rays"></div><div class="cover-land cover-land-back"></div><div class="cover-land cover-land-front"></div><span class="cover-emblem" aria-hidden="true">${art}</span><strong class="cover-title">${escapeHtml(b.name)}</strong><span class="cover-counter">${position}. z ${allOfSame.length} knih ${b.testament==='SZ'?'Starého':'Nového'} zákona</span><span class="cover-tag">${escapeHtml(b.group)}</span></div>
-  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1>${idx===0?'<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje"><a href="https://www.bible.com/cs/bible/15/GEN.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Genesis od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':idx===1?'<nav class="genesis-book-sources" aria-label="Otevřít zdroje k Exodu"><a href="https://www.bible.com/cs/bible/15/EXO.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Exodus od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':b.name==='Leviticus'?leviticusBookSources():pentateuchGuide?pentateuchBookSources(b.name,pentateuchGuide):''}<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b,pentateuchGuide))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():idx===1?exodusEnrichment():b.name==='Leviticus'?leviticusEnrichment():pentateuchGuide?pentateuchEnrichment(b.name,pentateuchGuide):''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
+  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1>${idx===0?'<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje"><a href="https://www.bible.com/cs/bible/15/GEN.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Genesis od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':idx===1?'<nav class="genesis-book-sources" aria-label="Otevřít zdroje k Exodu"><a href="https://www.bible.com/cs/bible/15/EXO.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Exodus od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':b.name==='Leviticus'?leviticusBookSources():bookGuide?pentateuchBookSources(b.name,bookGuide):''}<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b,bookGuide))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():idx===1?exodusEnrichment():b.name==='Leviticus'?leviticusEnrichment():bookGuide?pentateuchEnrichment(b.name,bookGuide):''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
 }
 
 function setupBookGame(testament,mode='order',level=0){bookTestament=testament;bookMode=testament==='ALL'&&mode==='order'?'classify':mode;bookOrderVariant='consecutive';bookNeighborVariant=testament==='ALL'?'random':'consecutive';bookLevel=Math.max(0,Math.min(bookGameLevelCount()-1,(mode==='order'&&testament!=='ALL'?Number(state.bookLastOrderLevel?.[testament]??level):level)));resetGame();navigate('book-game');}
@@ -1097,8 +1105,8 @@ app.addEventListener('toggle',e=>{
 app.addEventListener('click',e=>{
   const sanctuaryPoint=e.target.closest('[data-leviticus-point]');
   if(sanctuaryPoint){leviticusShowSanctuaryPoint(sanctuaryPoint);return;}
-  const numeriPlace=e.target.closest('[data-numeri-place]');
-  if(numeriPlace){showNumeriJourneyStop(numeriPlace);return;}
+  const journeyPlace=e.target.closest('[data-numeri-place]');
+  if(journeyPlace){showBookJourneyStop(journeyPlace);return;}
   const exPlace=e.target.closest('[data-exodus-place]');if(exPlace){
    const places={
     gosen:['Gošen','Exodus 8,22; 9,26','Oblast v Egyptě spojená s pobytem Izraelitů.'],

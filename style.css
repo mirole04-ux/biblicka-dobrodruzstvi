@@ -2605,3 +2605,44 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 #numeri-place-detail{min-height:0;scroll-margin-top:85px}
 .genesis-accordion-content .numeri-map-note{margin-top:10px}
+
+.book-list-art[data-art-focus="face"] img{object-position:center top}
+.book-list-art[data-art-focus="procession"] img{object-position:center 73%}
+
+.historical-journey-map{
+ background:
+  radial-gradient(ellipse at 32% 38%,#b4be87 0,transparent 58%),
+  radial-gradient(ellipse at 68% 60%,#dec08a 0,transparent 68%),
+  linear-gradient(130deg,#dce1ac,#efd5a2);
+}
+.historical-map-water{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:#96c1c4;
+}
+[data-journey-book="JOS"] .historical-map-water{
+ clip-path:polygon(75% 0,77% 0,78% 12%,76% 21%,79% 31%,77% 45%,79% 56%,76% 72%,80% 82%,84% 90%,88% 100%,77% 100%,75% 92%,75% 82%,74% 73%,76% 56%,74% 45%,76% 31%,74% 21%,76% 13%);
+}
+[data-journey-book="RUT"] .historical-map-water{
+ clip-path:polygon(61% 16%,65% 24%,64% 38%,62% 53%,59% 68%,55% 78%,52% 72%,54% 60%,55% 46%,59% 33%,58% 22%);
+}
+.historical-map-label{
+ position:absolute;
+ right:8%;
+ top:10%;
+ color:#345e61;
+ font:italic 700 clamp(11px,1.8vw,15px)/1.2 Georgia,serif;
+ pointer-events:none;
+}
+[data-journey-book="RUT"] .historical-map-label{right:7%;top:33%}
+
+.genesis-accordion-content .book-map-distance{
+ margin:10px 0;
+ padding:10px 12px;
+ border:1px solid #d5c596;
+ border-radius:10px;
+ background:#fff8e6;
+ font-size:14px;
+}
+.book-map-distance strong{color:#254f40}

@@ -63,6 +63,7 @@ const pentateuchGuides = {
   ],
   interactive: {
    icon: '🗺️', title: 'Mapa putování', caption: 'Šest zastávek od Sinaje k Jordánu.',
+   distance: ['Mezi tradičním místem hory Sinaj a lokalitou spojovanou s Kádeš-barneou je asi 240 km vzdušnou čarou. Bible uvádí jedenáct dní cesty přes pohoří Seír. Přesná délka pěší trasy zůstává nejistá.', 'https://www.bible.com/cs/bible/15/DEU.1.2.B21', 'Deuteronomium 1,2 ↗'],
    points: [
     {name:'Sinaj', x:26, y:80, text:'U Sinaje má každý kmen své místo kolem stanu. Po zvednutí oblaku se připravený tábor vydává na cestu.',
      passages:[['NUM.2','Uspořádání tábora · Numeri 2'],['NUM.10.11-13','Odchod od Sinaje · Numeri 10,11–13']]},
@@ -205,15 +206,19 @@ function pentateuchBookSources(bookName, guide) {
  </nav>`;
 }
 
-function numeriJourneyMap(points) {
+function bookJourneyMap(guide) {
+ const {points, title} = guide.interactive;
+ const isNumeri = guide.code === 'NUM';
  const route = points.map(({x,y}) => `${x},${y}`).join(' ');
  return `<p>Klepni na zastávku a otevři její příběh v Bibli21.</p>
-  <div class="genesis-map numeri-map" role="group" aria-label="Orientační mapa putování od Sinaje do Moábu">
-   <div class="numeri-map-seas" aria-hidden="true"></div>
+  <div class="genesis-map numeri-map ${isNumeri ? '' : 'historical-journey-map'}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
+   ${isNumeri ? `<div class="numeri-map-seas" aria-hidden="true"></div>
    <div class="numeri-map-dead-sea" aria-hidden="true"></div>
    <span class="numeri-map-label mediterranean" aria-hidden="true">Středozemní moře</span>
    <span class="numeri-map-label red-sea" aria-hidden="true">Rudé moře</span>
-   <span class="numeri-map-label dead-sea" aria-hidden="true">Mrtvé moře</span>
+   <span class="numeri-map-label dead-sea" aria-hidden="true">Mrtvé moře</span>` : `
+   <div class="historical-map-water" aria-hidden="true"></div>
+   <span class="historical-map-label" aria-hidden="true">${guide.code === 'JOS' ? 'Jordán' : 'Mrtvé moře'}</span>`}
    <svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <polyline points="${route}" fill="none" stroke="#875730" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
    </svg>
@@ -225,12 +230,15 @@ function numeriJourneyMap(points) {
   <div class="genesis-map-info genesis-person" id="numeri-place-detail" aria-live="polite">
    <strong>Vyber zastávku na mapě</strong>
   </div>
-  <p class="numeri-map-note genesis-muted">Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.</p>`;
+  ${bookMapDistance(...guide.interactive.distance)}
+  <p class="numeri-map-note genesis-muted">${guide.code === 'RUT' ? 'Mapa ukazuje směr cesty. Zastavení v Betlémě a jeho okolí jsou pro čitelnost rozmístěna schematicky.' : 'Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.'}</p>`;
 }
 
-function showNumeriJourneyStop(button) {
- const stop = pentateuchGuides.Numeri.interactive.points[Number(button.dataset.numeriPlace)];
+function showBookJourneyStop(button) {
  const map = button.closest('.numeri-map');
+ const guide = map.dataset.journeyBook === 'NUM' ? pentateuchGuides.Numeri :
+  Object.values(historicalBookGuides).find(book => book.code === map.dataset.journeyBook);
+ const stop = guide.interactive.points[Number(button.dataset.numeriPlace)];
  const detail = map.nextElementSibling;
  if(detail.querySelector('[data-read-block][aria-pressed="true"]')) stopSpeech();
  map.querySelectorAll('[data-numeri-place]').forEach(point => {
@@ -282,7 +290,7 @@ function pentateuchEnrichment(bookName, guide) {
   </div>`).join('');
 
  const interactive = guide.interactive;
- const interactiveItems = interactive.points ? numeriJourneyMap(interactive.points) : `<p>${escapeHtml(interactive.intro)}</p>
+ const interactiveItems = interactive.points ? bookJourneyMap(guide) : `<p>${escapeHtml(interactive.intro)}</p>
   <div class="pentateuch-interactive" role="group" aria-label="${escapeHtml(interactive.title)}">
    ${interactive.items.map(([title, passage, reference, description], index) => `
     <details class="pentateuch-step" name="pentateuch-${guide.code}">
@@ -295,25 +303,25 @@ function pentateuchEnrichment(bookName, guide) {
     </details>`).join('')}
   </div>`;
 
- const commentary = `<p>Doplňující čtení v knize <em>Patriarchové a proroci</em>. Začni příběhem v Bibli a pak si všimni, co zdůrazňuje Ellen G. Whiteová.</p>
+ const commentary = `<p>Doplňující čtení v knize <em>${guide.commentary ? 'Na úsvitu dějin' : 'Patriarchové a proroci'}</em>. Začni příběhem v Bibli a pak si všimni, co zdůrazňuje Ellen G. Whiteová.</p>
   <div class="genesis-egw-list">
-   ${pentateuchCommentary[guide.code].map(([title, sectionId, passage, reference, description]) => `
+   ${(guide.commentary || pentateuchCommentary[guide.code]).map(([title, sectionId, passage, reference, description]) => `
     <div>
      <div class="genesis-person-top"><strong>${escapeHtml(title)}</strong>${readerButton()}</div>
      <div class="readable-content"><p>${escapeHtml(description)}</p></div>
      ${pentateuchBibleLink(passage, reference)} ·
-     <a href="https://text.egwwritings.org/read/11254.${sectionId}" target="_blank" rel="noopener noreferrer">Český text EGW ↗</a>
+     <a href="https://text.egwwritings.org/read/${guide.commentary ? sectionId : '11254.' + sectionId}" target="_blank" rel="noopener noreferrer">Český text EGW ↗</a>
     </div>`).join('')}
   </div>`;
 
  return `<section class="genesis-enrichment pentateuch-enrichment">
   <div class="genesis-section-heading"><h2>✨ Objevuj ${escapeHtml(bookName)} do hloubky</h2><p>${escapeHtml(guide.subtitle)}</p></div>
-  ${accordion('📑', 'Obsah knihy ' + bookName, 'Všech ' + chapterCount + ' kapitol s odkazy na Bibli21.', chapters)}
+  ${accordion('📑', 'Obsah knihy ' + bookName, chapterCount + (chapterCount === 4 ? ' kapitoly' : ' kapitol') + ' s odkazy na Bibli21.', chapters)}
   ${accordion('👥', 'Hlavní postavy', 'Kdo stojí v popředí vyprávění?', cards(guide.main))}
   ${accordion('🧑‍🤝‍🧑', 'Další postavy', 'Koho ještě v knize potkáš?', cards(guide.supporting))}
   ${accordion(interactive.icon, interactive.title, interactive.caption, interactiveItems)}
   ${accordion('📖', 'Hlavní témata', 'Příběhy a myšlenky, které můžeš zkoumat dál.', cards(guide.themes))}
-  ${accordion('🏺', 'Doba, zvyky a zajímavosti', 'Život putujícího lidu a jeho paměť.', cards(guide.context))}
+  ${accordion('🏺', 'Doba, zvyky a zajímavosti', 'Jak lidé v příbězích žili.', cards(guide.context))}
   ${accordion('❤️', 'K rozhovoru', 'Otázky domů nebo do sobotní školy.', '<ul>' + guide.reflection.map(question => '<li>' + escapeHtml(question) + '</li>').join('') + '</ul>')}
   ${accordion('📚', 'Ellen G. Whiteová – další souvislosti', 'České texty k biblickému studiu.', commentary)}
  </section>`;
