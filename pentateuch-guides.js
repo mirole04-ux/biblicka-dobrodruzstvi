@@ -207,21 +207,15 @@ function pentateuchBookSources(bookName, guide) {
 }
 
 function bookJourneyMap(guide) {
- const {points, title} = guide.interactive;
- const isNumeri = guide.code === 'NUM';
+ const {points, title, showRoute = true, waterLabel = 'Mrtvé moře'} = guide.interactive;
  const route = points.map(({x,y}) => `${x},${y}`).join(' ');
  return `<p>Klepni na zastávku a otevři její příběh v Bibli21.</p>
-  <div class="genesis-map numeri-map ${isNumeri ? '' : 'historical-journey-map'}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
-   ${isNumeri ? `<div class="numeri-map-seas" aria-hidden="true"></div>
-   <div class="numeri-map-dead-sea" aria-hidden="true"></div>
-   <span class="numeri-map-label mediterranean" aria-hidden="true">Středozemní moře</span>
-   <span class="numeri-map-label red-sea" aria-hidden="true">Rudé moře</span>
-   <span class="numeri-map-label dead-sea" aria-hidden="true">Mrtvé moře</span>` : `
-   <div class="historical-map-water" aria-hidden="true"></div>
-   <span class="historical-map-label" aria-hidden="true">${guide.code === 'JOS' ? 'Jordán' : 'Mrtvé moře'}</span>`}
-   <svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <div class="genesis-map numeri-map illustrated-journey-map" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
+   <span class="journey-north" role="img" aria-label="Sever">↑ S</span>
+   <span class="historical-map-label" aria-hidden="true">${escapeHtml(waterLabel)}</span>
+   ${showRoute ? `<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <polyline points="${route}" fill="none" stroke="#875730" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-   </svg>
+   </svg>` : ''}
    ${points.map(({name,x,y}, index) => `<button class="genesis-map-point numeri-map-point" type="button" data-numeri-place="${index}"
       style="left:${x}%;top:${y}%" aria-controls="numeri-place-detail" aria-pressed="false">
      <span class="numeri-map-number" aria-hidden="true">${index+1}</span><span>${escapeHtml(name)}</span>
@@ -231,7 +225,7 @@ function bookJourneyMap(guide) {
    <strong>Vyber zastávku na mapě</strong>
   </div>
   ${bookMapDistance(...guide.interactive.distance)}
-  <p class="numeri-map-note genesis-muted">${guide.code === 'RUT' ? 'Mapa ukazuje směr cesty. Zastavení v Betlémě a jeho okolí jsou pro čitelnost rozmístěna schematicky.' : 'Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.'}</p>`;
+  <p class="numeri-map-note genesis-muted">${guide.code === 'RUT' ? 'Zastavení v Betlémě a jeho okolí jsou rozmístěna orientačně. Skutečná trasa z Moábu zůstává nejistá.' : !showRoute ? 'Vybraná místa příběhu jsou rozmístěna orientačně. Údaje v kilometrech vycházejí ze zeměpisných poloh.' : 'Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.'}</p>`;
 }
 
 function showBookJourneyStop(button) {

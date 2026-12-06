@@ -2324,10 +2324,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  content:"";position:absolute;inset:0;opacity:.34;pointer-events:none;
  background:repeating-linear-gradient(160deg,transparent 0 17px,#8d9d7140 18px 20px,transparent 21px 38px);
 }
-.genesis-map-water{position:absolute;left:2%;top:12%;width:27%;height:65%;border-radius:48% 56% 65% 40%;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;transform:rotate(-9deg);color:#316c7a;font-size:clamp(9px,1.6vw,13px);font-weight:750;letter-spacing:1px;background:linear-gradient(145deg,#8fc8d1,#c8e6e2);opacity:.85}
-.genesis-map-region{position:absolute;font:750 clamp(11px,1.7vw,15px)/1.2 Georgia,serif;letter-spacing:1px;color:#6a6849;pointer-events:none}
-.region-canaan{left:31%;top:33%}
-.region-east{right:7%;top:32%}
 .genesis-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .genesis-map-point{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;transform:translate(-50%,-50%);border:0;background:#fff7dcf2;border-radius:10px;padding:4px 7px;box-shadow:0 2px 6px #53482d3d;color:#324f3c;font:750 clamp(10px,1.7vw,14px)/1.2 Georgia,serif;cursor:pointer;white-space:nowrap}
 .genesis-map-dot{height:9px;width:9px;border-radius:50%;border:2px solid #fff;background:#a67a3a;box-shadow:0 0 0 1px #8a6128}
@@ -2401,19 +2397,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 /* Exodus: jednotný vzhled jako Genesis, mírně odlišná barevnost mapy. */
 .exodus-enrichment .genesis-accordion-icon{background:#edf5ee}
-.exodus-map{background:
- radial-gradient(ellipse at 86% 32%,#ded7b9 0 10%,transparent 42%),
- linear-gradient(130deg,#d9e3c2 0%,#e9d8ae 36%,#e3cf9f 68%,#c9b991 100%)}
-.exodus-map-sea{
- position:absolute;z-index:0;left:40%;top:0;width:17%;height:100%;
- background:linear-gradient(90deg,#74b7c8aa,#b8e3ddbd,#72b2c29c);
- border-radius:33% 48% 42% 60%;transform:rotate(-12deg);
- display:flex;align-items:center;justify-content:center;
- color:#256b81;font-weight:800;font-size:12px;writing-mode:vertical-rl;letter-spacing:1px;
-}
-.exodus-map-label{position:absolute;z-index:1;pointer-events:none;color:#75613e;font:750 clamp(11px,1.8vw,15px)/1.2 Georgia,serif;letter-spacing:1px}
-.exodus-map-label.egypt{left:10%;top:9%}
-.exodus-map-label.sinaip{right:4%;bottom:9%}
 .exodus-map-point{max-width:95px;white-space:normal;text-align:center;line-height:1.1;overflow-wrap:normal}
 .exodus-story-note{background:#f2f6ec;padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.5}
 .exodus-event-title{display:flex;flex-wrap:wrap;gap:7px 10px;align-items:center;padding:12px;color:#245245}
@@ -2422,7 +2405,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .exodus-event-title small{color:#668073;font-size:12px;white-space:nowrap}
 .exodus-enrichment .genesis-story-resources{padding:0 12px 12px}
 @media(max-width:650px){
- .exodus-map{height:305px}
  .exodus-map-point{font-size:10px;max-width:74px;padding:4px 5px}
  .exodus-event-title small{width:100%;margin-left:34px}
 }
@@ -2532,49 +2514,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .pentateuch-step[open] summary{background:#f8edcc}
 .pentateuch-step .genesis-person{margin-top:5px}
 
-.numeri-map{
- height:clamp(310px,55vw,395px);
- background:
-  radial-gradient(ellipse at 63% 70%,#d1a26d 0,transparent 52%),
-  radial-gradient(ellipse at 66% 6%,#b4c08a 0,transparent 55%),
-  linear-gradient(130deg,#eee0b3,#ead2a0 60%,#e0c58e);
-}
-.numeri-map::before{
- background:repeating-linear-gradient(157deg,transparent 0 15px,#a67d5133 17px 18px,transparent 20px 34px);
-}
-.numeri-map-seas,.numeri-map-dead-sea,.numeri-map-label{
- position:absolute;
- pointer-events:none;
-}
-.numeri-map-seas{inset:0}
-.numeri-map-seas::before,.numeri-map-seas::after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(140deg,#91bdc3,#bad8ce);
-}
-.numeri-map-seas::before{
- clip-path:polygon(0 0,56% 0,50% 9%,46% 19%,41% 28%,35% 33%,27% 35%,22% 39%,15% 36%,9% 40%,0 40%);
-}
-.numeri-map-seas::after{
- clip-path:polygon(0 100%,0 55%,9% 66%,12% 74%,17% 83%,24% 93%,33% 97%,40% 88%,48% 76%,44% 88%,41% 94%,40% 100%);
-}
-.numeri-map-dead-sea{
- left:61%;
- top:24%;
- width:5%;
- height:18%;
- transform:rotate(15deg);
- border-radius:54% 46% 64% 36%;
- background:#95c2c2;
-}
-.numeri-map-label{
- font:italic 700 clamp(10px,1.8vw,15px)/1.2 Georgia,serif;
- color:#345e61;
-}
-.numeri-map-label.mediterranean{left:5%;top:12%;max-width:38%}
-.numeri-map-label.red-sea{left:3%;bottom:3%}
-.numeri-map-label.dead-sea{left:67%;top:30%}
+.numeri-map{height:clamp(310px,55vw,395px)}
 .numeri-map-point{
  flex-direction:row;
  min-height:44px;
@@ -2609,24 +2549,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .book-list-art[data-art-focus="face"] img{object-position:center top}
 .book-list-art[data-art-focus="procession"] img{object-position:center 73%}
 
-.historical-journey-map{
- background:
-  radial-gradient(ellipse at 32% 38%,#b4be87 0,transparent 58%),
-  radial-gradient(ellipse at 68% 60%,#dec08a 0,transparent 68%),
-  linear-gradient(130deg,#dce1ac,#efd5a2);
-}
-.historical-map-water{
- position:absolute;
- inset:0;
- pointer-events:none;
- background:#96c1c4;
-}
-[data-journey-book="JOS"] .historical-map-water{
- clip-path:polygon(75% 0,77% 0,78% 12%,76% 21%,79% 31%,77% 45%,79% 56%,76% 72%,80% 82%,84% 90%,88% 100%,77% 100%,75% 92%,75% 82%,74% 73%,76% 56%,74% 45%,76% 31%,74% 21%,76% 13%);
-}
-[data-journey-book="RUT"] .historical-map-water{
- clip-path:polygon(61% 16%,65% 24%,64% 38%,62% 53%,59% 68%,55% 78%,52% 72%,54% 60%,55% 46%,59% 33%,58% 22%);
-}
 .historical-map-label{
  position:absolute;
  right:8%;
@@ -2635,7 +2557,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  font:italic 700 clamp(11px,1.8vw,15px)/1.2 Georgia,serif;
  pointer-events:none;
 }
-[data-journey-book="RUT"] .historical-map-label{right:7%;top:33%}
+[data-journey-book="RUT"] .historical-map-label{left:52%;right:auto;top:33%}
 
 .genesis-accordion-content .book-map-distance{
  margin:10px 0;
@@ -2646,3 +2568,71 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  font-size:14px;
 }
 .book-map-distance strong{color:#254f40}
+
+.illustrated-journey-map{
+ background-color:#ded5ac;
+ background-image:var(--journey-art);
+ background-position:center;
+ background-size:100% 100%;
+ border-color:#a78453;
+}
+.illustrated-journey-map::before{
+ opacity:1;
+ background:linear-gradient(180deg,#40332314,transparent 35%,#40332319);
+}
+[data-journey-book="GEN"]{--journey-art:url("assets/map-genesis.webp")}
+[data-journey-book="EXO"]{--journey-art:url("assets/map-exodus.webp")}
+[data-journey-book="NUM"]{--journey-art:url("assets/map-numeri.webp")}
+[data-journey-book="JOS"]{--journey-art:url("assets/map-jozue.webp")}
+[data-journey-book="RUT"]{--journey-art:url("assets/map-rut.webp")}
+[data-journey-book="1SA"].illustrated-journey-map{--journey-art:url("assets/map-first-samuel.webp")}
+[data-journey-book="2SA"].illustrated-journey-map{--journey-art:url("assets/map-second-samuel.webp")}
+.illustrated-journey-map .historical-map-label,.journey-north{
+ position:absolute;
+ z-index:1;
+ border-radius:6px;
+ padding:3px 6px;
+ color:#184140;
+ background:#fff6def0;
+ pointer-events:none;
+}
+[data-journey-book="1SA"] .historical-map-label{right:4%;top:91%}
+[data-journey-book="2SA"] .historical-map-label{right:12%;top:56%}
+.journey-north{
+ top:11px;
+ left:11px;
+ font:750 11px/1.2 system-ui,sans-serif;
+ letter-spacing:.08em;
+}
+.illustrated-journey-map .genesis-map-point{
+ min-height:44px;
+ box-shadow:0 2px 6px #30291bb0;
+}
+.illustrated-journey-map .genesis-map-point[aria-pressed=true]{
+ z-index:3;
+}
+@media (prefers-reduced-motion:no-preference){
+ .illustrated-journey-map .genesis-map-point{
+  transition:background-color .2s,box-shadow .2s;
+ }
+ .illustrated-journey-map .genesis-map-point[aria-pressed=true]{
+  animation:journey-pin-select .42s ease-out;
+ }
+}
+@keyframes journey-pin-select{
+ 0%,100%{transform:translate(-50%,-50%)}
+ 45%{transform:translate(-50%,-57%) scale(1.05);box-shadow:0 0 0 5px #ffe297b0,0 5px 12px #30291b94}
+}
+
+[data-journey-book="GEN"].illustrated-journey-map,
+[data-journey-book="EXO"].illustrated-journey-map{height:clamp(355px,55vw,395px)}
+[data-journey-book="GEN"] .genesis-sea-label{left:7%;right:auto;top:24%;max-width:28%}
+[data-journey-book="EXO"] .exodus-sea-label{left:39%;right:auto;top:90%}
+[data-journey-book="NUM"] .historical-map-label{left:60%;right:auto;top:31%}
+.illustrated-journey-map .genesis-route>*{
+ stroke:#fff1b7;
+ stroke-width:2.5;
+ stroke-dasharray:4 5;
+ vector-effect:non-scaling-stroke;
+ filter:drop-shadow(0 1px 1px #41301c);
+}
