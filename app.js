@@ -949,7 +949,7 @@ app.addEventListener('toggle',e=>{
   const header=document.querySelector('.topbar');
   const topInset=(header?.getBoundingClientRect().height||0)+12;
   const y=Math.max(0,window.scrollY+opened.getBoundingClientRect().top-topInset);
-  window.scrollTo({top:y,behavior:'instant'});
+  window.scrollTo({top:y,behavior:'auto'});
  }));
 },true);
 app.addEventListener('click',e=>{
