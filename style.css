@@ -2476,7 +2476,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .leviticus-point:hover{background:#edf5e6}
 .leviticus-point[aria-pressed=true]{background:#f8cb63;border-color:#805a23}
 .leviticus-point:focus-visible{outline:2px solid #245e43;outline-offset:1px}
-.leviticus-point-detail a{align-self:flex-start}
 @media(max-width:650px){
  .leviticus-plan-layout,.leviticus-tent{grid-template-columns:1fr}
  .leviticus-courtyard{grid-template-columns:1fr 1fr}

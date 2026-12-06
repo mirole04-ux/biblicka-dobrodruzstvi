@@ -1,6 +1,5 @@
 const CACHE='biblicka-dobrodruzstvi-v113';
 const FILES=[
- './',
  './assets/book-leviticus.webp',
  './style.css?v=101',
  './adventure.js?v=47',

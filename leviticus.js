@@ -40,13 +40,13 @@ const leviticusChapterGroups = [
 
 const leviticusSanctuary = [
  ['Vstup', 'Exodus 27,16–19', 'EXO.27', 'Vyšívaný závěs označoval vstup do nádvoří od východu. Uvnitř stál oltář a před stanem bylo umyvadlo.'],
- ['Bronzový oltář', 'Exodus 27,1–8 · Leviticus 6', 'EXO.27', 'Na tomto oltáři kněží přinášeli oběti. Dohlíželi také, aby oheň na oltáři nevyhasl.'],
+ ['Bronzový oltář', 'Exodus 27,1–8 · Leviticus 6', 'EXO.27 LEV.6', 'Na tomto oltáři kněží přinášeli oběti. Dohlíželi také, aby oheň na oltáři nevyhasl.'],
  ['Bronzové umyvadlo', 'Exodus 30,17–21', 'EXO.30', 'Kněží si zde myli ruce a nohy, než přistoupili k oltáři nebo vstoupili do stanu.'],
- ['Zlatý svícen', 'Exodus 25,31–40 · Leviticus 24,1–4', 'LEV.24', 'Sedm lamp se plnilo čistým olivovým olejem. Áron dbal na to, aby svítily od večera do rána.'],
- ['Stůl s chleby', 'Exodus 25,23–30 · Leviticus 24,5–9', 'LEV.24', 'Každou sobotu kněží položili na stůl dvanáct chlebů ve dvou řadách. Vyměněné chleby jedli kněží na svatém místě.'],
+ ['Zlatý svícen', 'Exodus 25,31–40 · Leviticus 24,1–4', 'EXO.25 LEV.24', 'Sedm lamp se plnilo čistým olivovým olejem. Áron dbal na to, aby svítily od večera do rána.'],
+ ['Stůl s chleby', 'Exodus 25,23–30 · Leviticus 24,5–9', 'EXO.25 LEV.24', 'Každou sobotu kněží položili na stůl dvanáct chlebů ve dvou řadách. Vyměněné chleby jedli kněží na svatém místě.'],
  ['Kadidlový oltář', 'Exodus 30,1–10', 'EXO.30', 'Před oponou stál zlatý oltář. Každé ráno a večer na něm Áron pálil vonné kadidlo.'],
  ['Opona', 'Exodus 26,31–34', 'EXO.26', 'Barevná opona s vyšitou výzdobou oddělovala svatyni od svatyně svatých.'],
- ['Truhla smlouvy', 'Exodus 25,10–22 · Leviticus 16,2', 'EXO.25', 'Ve svatyni svatých stála pozlacená truhla s deskami svědectví. Na jejím víku byli dva cherubové. Nad víkem Bůh slíbil setkávat se s Mojžíšem.']
+ ['Truhla smlouvy', 'Exodus 25,10–22 · Leviticus 16,2', 'EXO.25 LEV.16', 'Ve svatyni svatých stála pozlacená truhla s deskami svědectví. Na jejím víku byli dva cherubové. Nad víkem Bůh slíbil setkávat se s Mojžíšem.']
 ];
 
 function leviticusBibleLink(passage, label, ariaLabel = label) {
@@ -61,17 +61,19 @@ function leviticusBookSources() {
 }
 
 function leviticusShowSanctuaryPoint(button) {
- const [title, reference, passage, description] = leviticusSanctuary[Number(button.dataset.leviticusPoint)];
+ const [title, references, passages, description] = leviticusSanctuary[Number(button.dataset.leviticusPoint)];
  const plan = button.closest('.leviticus-sanctuary');
  const detail = plan.querySelector('.leviticus-point-detail');
  if (detail.querySelector('[data-read-block][aria-pressed="true"]')) stopSpeech();
  plan.querySelectorAll('[data-leviticus-point]').forEach(point => {
   point.setAttribute('aria-pressed', String(point === button));
  });
+ const sourceLabels = references.split(' · ');
+ const sourceLinks = passages.split(' ').map((passage, index) => leviticusBibleLink(passage, sourceLabels[index])).join(' · ');
  detail.innerHTML = `
   <div class="genesis-person-top"><strong>${escapeHtml(title)}</strong>${readerButton()}</div>
   <div class="readable-content"><p>${escapeHtml(description)}</p></div>
-  ${leviticusBibleLink(passage, reference)}
+  <div>${sourceLinks}</div>
  `;
  if (detail.getBoundingClientRect().bottom > window.innerHeight) {
   detail.scrollIntoView({block: 'nearest', behavior: 'instant'});
