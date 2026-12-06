@@ -255,7 +255,6 @@ function renderHome(){
   <button class="home-journey-link" style="--home-art:url(assets/tile-journey.webp)" data-page="profile"><span class="home-menu-art" aria-hidden="true">🧭</span><span class="home-menu-copy"><strong>Moje cesta</strong><small>${completedCount()} dokončených příběhů · ${starsTotal()} hvězdiček</small></span></button>
  </div>
  <div class="home-end-scene" aria-hidden="true"></div>
- <div class="home-bottom"><button class="home-exit-link" id="exit-home" type="button">⏻ Opustit aplikaci</button><span>Pokrok se ukládá pouze na tomto zařízení.</span></div>
  </div>`;
 }
 function renderTestament(id){
@@ -1210,7 +1209,6 @@ app.addEventListener('click',e=>{
   const tl=e.target.closest('[data-timeline-item]');if(tl){pickTimeline(Number(tl.dataset.timelineItem));return;}
   if(e.target.closest('[data-timeline-reset]')){setupTimeline();renderTimeline();return;}
 
-  if(e.target.closest('#exit-home')){showExitDialog();return;}
   if(e.target.closest('[data-stop-read]')){stopSpeech();return;}
   if(e.target.closest('[data-read-area]')){const clone=app.cloneNode(true);clone.querySelectorAll('button,nav,.voice-tools,footer').forEach(n=>n.remove());speakCzech(clone.innerText||clone.textContent);return;}
   const scope=e.target.closest('[data-play-scope]');if(scope){playScope=scope.dataset.playScope;renderPlayCategory('quiz');return;}

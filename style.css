@@ -1155,8 +1155,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .home-menu-copy small{color:#415c53;line-height:1.35;font-size:clamp(12px,1.65vw,15px)}
 .home-menu-arrow{border-radius:50%;display:grid;place-items:center;width:30px;height:30px;background:#edc26b;color:#19443b;box-shadow:0 2px 7px #0002;font-size:27px;font-weight:900;position:relative;z-index:1}
 .home-end-scene{height:50px;border-radius:0 0 24px 24px;opacity:.8;background:linear-gradient(0deg,#17493a,transparent 95%),url('assets/book-creation.webp') center 79%/cover}
-.home-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#64736c;padding:0 8px 8px}
-.home-exit-link{background:none;border:none;color:#52685f;padding:9px 3px;font-weight:650}
 @media(max-width:650px){
  .home-redesign{gap:11px}
  .home-redesign .home-testaments{grid-template-columns:1fr;gap:10px}
