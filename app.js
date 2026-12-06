@@ -242,11 +242,18 @@ function renderHome(){
  app.innerHTML=`<div class="home-redesign">
  <section class="home-progress" aria-label="Můj postup"><span class="home-progress-stat">⭐ <strong>${starsTotal()}</strong> hvězdiček</span><span class="home-progress-separator" aria-hidden="true"></span><span class="home-progress-stat">📖 <strong>${completedCount()}</strong> dokončených příběhů</span></section>
  <div class="home-journey-menu" role="group" aria-label="Hlavní nabídka">
-  <button class="home-journey-link home-bible-link" type="button" data-page="books">
-   <span class="home-bible-motto"><span>Otevři</span> <span aria-hidden="true">·</span> <span>Objevuj</span> <span aria-hidden="true">·</span> <span>Přemýšlej</span></span>
-   <span class="home-bible-copy"><strong>Bible</strong><small>Knihy, příběhy a hry</small></span><span class="home-entry-arrow" aria-hidden="true">→</span>
-  </button>
-  <p class="home-bible-introduction">Prozkoumej příběhy od stvoření až po první křesťany. Každý příběh má své místo a každá otázka otevírá další objev.</p>
+  <div class="home-bible-feature">
+   <button class="home-journey-link home-bible-link" type="button" data-page="books">
+    <span class="home-bible-motto"><span>Otevři</span> <span aria-hidden="true">·</span> <span>Objevuj</span> <span aria-hidden="true">·</span> <span>Přemýšlej</span></span>
+    <span class="home-bible-copy"><strong>Bible</strong></span>
+    <span class="home-entry-arrow" aria-hidden="true">→</span>
+    <span class="home-bible-caption">Knihy, příběhy a hry</span>
+   </button>
+   <details class="home-bible-about">
+    <summary><span class="home-about-icon" aria-hidden="true">i</span><span>O aplikaci</span><span class="home-about-chevron" aria-hidden="true">⌄</span></summary>
+    <p class="home-bible-introduction">Prozkoumej příběhy od stvoření až po první křesťany. Každý příběh má své místo a každá otázka otevírá další objev.</p>
+   </details>
+  </div>
   <button class="home-journey-link home-search-link" type="button" style="--home-art:url(assets/tile-find.webp)" data-page="library" data-story-search="focus">
    <span class="home-search-icon" aria-hidden="true"><span></span></span><span class="home-menu-copy"><strong>Hledat příběh</strong><small>Podle názvu nebo biblického odkazu</small></span>
   </button>
