@@ -1155,8 +1155,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .home-menu-copy small{color:#415c53;line-height:1.35;font-size:clamp(12px,1.65vw,15px)}
 .home-menu-arrow{border-radius:50%;display:grid;place-items:center;width:30px;height:30px;background:#edc26b;color:#19443b;box-shadow:0 2px 7px #0002;font-size:27px;font-weight:900;position:relative;z-index:1}
 .home-end-scene{height:50px;border-radius:0 0 24px 24px;opacity:.8;background:linear-gradient(0deg,#17493a,transparent 95%),url('assets/book-creation.webp') center 79%/cover}
-.home-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#64736c;padding:0 8px 8px}
-.home-exit-link{background:none;border:none;color:#52685f;padding:9px 3px;font-weight:650}
 @media(max-width:650px){
  .home-redesign{gap:11px}
  .home-redesign .home-testaments{grid-template-columns:1fr;gap:10px}
@@ -2248,9 +2246,29 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 /* Knihovna 66 knih – rozcestí SZ/NZ zůstává, uvnitř jsou záložky kategorií. */
 .book-library-list{display:flex;flex-direction:column;gap:15px}
-.book-library-kicker{font-size:clamp(12px,1.6vw,14px);font-weight:850;letter-spacing:1.75px;color:#427d69}
-.book-library-list-intro h1{font:750 clamp(28px,4.6vw,41px)/1.15 Georgia,serif;color:#204e42;margin:0 0 5px}
-.book-library-list-intro p{margin:0;color:#658073;font-size:clamp(14px,2vw,17px)}
+.book-library-list-intro{
+ display:flex;
+ flex-direction:column;
+ justify-content:flex-end;
+ min-height:clamp(170px,42vw,292px);
+ padding:clamp(16px,4vw,36px);
+ border:1px solid #c2a15f;
+ border-radius:20px;
+ background:
+  linear-gradient(0deg,#112f29f5 0%,#15372dbb 22%,#15372d26 61%,transparent 78%),
+  #665030 url("assets/tile-books.webp") center 48% / cover no-repeat;
+ color:#fff9e8;
+}
+.book-library-list-intro h1{
+ margin:0 0 5px;
+ font:750 clamp(28px,6.3vw,48px)/1.12 Georgia,serif;
+}
+.book-library-list-intro p{
+ margin:0;
+ color:#fff4d8;
+ font-size:clamp(13px,3.35vw,17px);
+ line-height:1.35;
+}
 .book-filter-chips{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px 11px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .book-filter-chip{flex:none;scroll-snap-align:start;white-space:nowrap;border:1px solid #c9dcd0;border-radius:99px;background:#eff6ed;color:#315d4e;padding:10px 14px;font-family:inherit;font-weight:700;font-size:14px;line-height:1.3;cursor:pointer}
 .book-filter-chip.is-active{background:#ffdf91;border-color:#e1bd62;color:#254d40;box-shadow:0 2px 7px #b998473b}
@@ -2635,4 +2653,118 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  stroke-dasharray:4 5;
  vector-effect:non-scaling-stroke;
  filter:drop-shadow(0 1px 1px #41301c);
+}
+
+.home-redesign .home-bible-link{
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:end;
+ min-height:clamp(175px,35vw,264px);
+ padding:clamp(18px,4vw,36px);
+ border-color:#a88b53;
+ background:
+  linear-gradient(90deg,#10322cf5 0%,#173b31b8 36%,#21453827 73%),
+  linear-gradient(0deg,#122d27b0,transparent 58%),
+  url("assets/card-all-storybook.webp") center 50% / cover no-repeat;
+ color:#fff9e8;
+}
+.home-bible-copy{display:grid;gap:6px}
+.home-bible-copy strong{font:750 clamp(38px,9vw,66px)/1 Georgia,serif}
+.home-bible-copy small{font-size:clamp(14px,3.8vw,20px);line-height:1.35}
+.home-entry-arrow{
+ display:grid;
+ place-items:center;
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ background:#f3cc75;
+ color:#183d34;
+ font-size:23px;
+ line-height:1;
+}
+.home-redesign .home-search-link{
+ grid-template-columns:52px minmax(0,1fr);
+ background-position:center,right -54px center;
+}
+.home-search-icon{
+ display:grid;
+ place-items:center;
+ width:50px;
+ height:50px;
+ border-radius:14px;
+ background:#d8e9dc;
+ color:#245849;
+}
+.home-search-icon span{
+ position:relative;
+ width:23px;
+ height:23px;
+ margin:0 6px 6px 0;
+ border:3px solid currentColor;
+ border-radius:50%;
+}
+.home-search-icon span::after{
+ content:"";
+ position:absolute;
+ width:13px;
+ height:3px;
+ top:15px;
+ left:15px;
+ border-radius:2px;
+ background:currentColor;
+ transform:rotate(45deg);
+ transform-origin:left center;
+}
+@media(max-width:650px){
+ .home-redesign .home-search-link{grid-template-columns:42px minmax(0,1fr)}
+ .home-search-icon{width:42px;height:42px}
+ .home-redesign .home-search-link .home-menu-copy{max-width:65%}
+}
+@media (prefers-reduced-motion:reduce){
+ .home-redesign .home-journey-link{transition:none}
+ .home-redesign .home-journey-link:hover{transform:none}
+}
+
+.home-bible-motto{
+ position:absolute;
+ inset:0 0 auto;
+ display:flex;
+ justify-content:space-evenly;
+ align-items:center;
+ gap:5px;
+ padding:5px 12px 6px;
+ border-bottom:1px solid #f3cc7557;
+ background:linear-gradient(90deg,#153831ed,#244638d9 55%,#3e4c40c9);
+ color:#fff1c8;
+ font:600 clamp(11px,3vw,16px)/1.2 Georgia,serif;
+ letter-spacing:.1em;
+ text-transform:uppercase;
+}
+.home-bible-motto [aria-hidden=true]{color:#e5bc70}
+.home-bible-introduction{
+ display:flex;
+ align-items:center;
+ min-height:clamp(88px,18vw,112px);
+ margin:0;
+ padding:12px clamp(63px,23%,245px) 12px clamp(14px,4vw,36px);
+ border:1px solid #d5c596;
+ border-radius:17px;
+ background:
+  linear-gradient(90deg,#fff8e9 0%,#fff8e9f7 44%,#fff8e9ed 62%,#fff8e949 83%,#fff8e900 100%),
+  #fff8e9 url("assets/elisha-chariots.webp") right 27% / cover no-repeat;
+ box-shadow:0 4px 12px #273a3015;
+ color:#25483d;
+ font:500 clamp(13px,3.55vw,17px)/1.44 Georgia,serif;
+ text-wrap:pretty;
+}
+.book-world-art .book-world-picture{position:relative}
+.book-world-art .book-world-themes{
+ position:absolute;
+ inset:auto 0 0;
+ z-index:1;
+ margin:0;
+ padding:7px 14px;
+ background:#163b35f2;
+ color:#fff6e2;
+ font:650 clamp(11px,2.8vw,14px)/1.35 system-ui,sans-serif;
+ text-wrap:pretty;
 }
