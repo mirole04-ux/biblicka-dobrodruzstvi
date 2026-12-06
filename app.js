@@ -458,7 +458,7 @@ const bookBookArt={Pentateuch:'🌄',Historické:'🏺','Poezie a moudrost':'�
 /* Genesis: rozšiřující dětská encyklopedie. Původní texty a obrázky zůstávají. */
 function genesisEnrichment(){
  const cards=(items)=>items.map(([name,ref,description])=>
-  '<div class="genesis-person"><strong>'+escapeHtml(name)+'</strong><span>'+escapeHtml(ref)+'</span><p>'+escapeHtml(description)+'</p></div>'
+  '<div class="genesis-person"><div class="genesis-person-top"><strong>'+escapeHtml(name)+'</strong>'+readerButton()+'</div><span>'+escapeHtml(ref)+'</span><p>'+escapeHtml(description)+'</p></div>'
  ).join('');
  const main=[
   ['Adam a Eva','Genesis 2–3','První lidé v příběhu Genesis. Učíme se o svobodě rozhodování a odpovědnosti.'],
@@ -505,10 +505,8 @@ function genesisEnrichment(){
      '<div><strong>🌾 Josef a odpuštění</strong><p>Josefův příběh propojuje věrnost v těžkých podmínkách, odpovědnou službu v Egyptě a odpuštění bratrům. Úspěch není jen moc, ale také způsob, jak s ní člověk naloží.</p><a href="https://m.egwwritings.org/cs/book/11254.839" target="_blank" rel="noopener noreferrer">Číst: 20. kapitola – Josef v Egyptě ↗</a> · <a href="https://m.egwwritings.org/cs/book/11254.881" target="_blank" rel="noopener noreferrer">21. kapitola – Josef a jeho bratři ↗</a></div>'+
     '</div><p class="genesis-muted">Bible zůstává základním zdrojem; text Ellen G. Whiteové je samostatný adventistický komentář.</p>']
  ];
- const genesisBibleChapter={'Hlavní postavy':1,'Vedlejší postavy':4,'Kdy a jak lidé žili?':12,'Časová osa Genesis':1,'Zajímavosti z dobového života':18,'Co nám kniha připomíná?':37,'Ellen G. Whiteová – další souvislosti':1,'Biblická mapa – Abrahamova cesta':12};
  const accordion=([emoji,title,description,content])=>
-  '<details class="genesis-accordion" name="genesis-guide"><summary><span class="genesis-accordion-icon" aria-hidden="true">'+emoji+'</span><span class="genesis-accordion-titles"><strong>'+title+'</strong><small>'+description+'</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary><div class="genesis-accordion-content">'+content+
-  '<p class="genesis-online-link"><a href="https://www.bible.com/cs/bible/15/GEN.'+(genesisBibleChapter[title]||1)+'.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Otevřít související kapitolu Bible21 online ↗</a></p></div></details>';
+  '<details class="genesis-accordion" name="genesis-guide"><summary><span class="genesis-accordion-icon" aria-hidden="true">'+emoji+'</span><span class="genesis-accordion-titles"><strong>'+title+'</strong><small>'+description+'</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary><div class="genesis-accordion-content"><div class="genesis-read-tools">'+readerButton()+'</div><div class="genesis-speak-content">'+content+'</div></div></details>';
  const mapPlaces=[
   ['ur','Ur','Genesis 11,28–31','Místo spojované s počátkem Abrahamovy rodiny. Jeho přesná identifikace je předmětem historické diskuse.',76,74],
   ['haran','Cháran','Genesis 11,31–12,4','Rodina zde pobývala před Abrahamovou cestou do Kanaánu.',58,17],
@@ -527,6 +525,33 @@ function genesisEnrichment(){
   '<div class="genesis-map-info" id="genesis-map-info" aria-live="polite"><strong>👆 Klepni na město</strong><p>Otevře se informace, co se zde podle knihy Genesis odehrálo.</p></div>'+
   '<p class="genesis-muted">Mapa je <strong>schematická a přibližná</strong>, nikoli v geografickém měřítku. Trasa slouží k vysvětlení vyprávění, ne k určení přesných starověkých cest.</p>';
  const mapAcc=accordion(['🗺️','Biblická mapa – Abrahamova cesta','Klepni na města a zjisti jejich příběhy.',map]);
+ const genesisChapterTitles=[
+  'Stvoření světa','Sedmý den a zahrada Eden','Pokušení a pád člověka','Kain a Ábel','Adamovo potomstvo',
+  'Lidská zkaženost a Noe','Začátek potopy','Vody potopy','Smlouva s Noem','Noemovi potomci',
+  'Bábel a Abramova rodina','Abrahamovo povolání','Abraham a Lot','Záchrana Lota','Boží smlouva s Abrahamem',
+  'Hagar a Izmael','Znamení smlouvy','Hosté u Abrahama','Sodoma a Gomora','Abraham a Abímelek',
+  'Narození Izáka','Abrahamova zkouška','Sářina smrt','Izák a Rebeka','Abrahamovi potomci',
+  'Izák a studny','Jákob získává požehnání','Jákobův sen','Jákob u Lábana','Jákobova rodina',
+  'Jákobův návrat','Jákobův zápas','Setkání s Ezauem','Dina a Šekem','Jákob v Bét-elu',
+  'Ezauovi potomci','Josef a jeho sny','Juda a Támar','Josef v Potífarově domě','Josef ve vězení',
+  'Faraonovy sny','Josefovi bratři v Egyptě','Druhá cesta do Egypta','Juda prosí za Benjamína','Josef se dává poznat',
+  'Jákob přichází do Egypta','Rodina v Gošenu','Jákob žehná Josefovým synům','Jákobovo požehnání synům','Josef odpouští bratrům'
+ ];
+ const chapterGroups=[
+  ['Počátky světa a lidstva',1,11],
+  ['Abraham, Sára a Izák',12,25],
+  ['Jákob a jeho rodina',26,36],
+  ['Josef a Egypt',37,50]
+ ];
+ const genesisChapters='<div class="genesis-chapter-intro">Padesát kapitol Genesis, rozdělených podle hlavních příběhů. Klepnutím na kapitolu otevřeš její text v Bibli21.</div>'+
+  chapterGroups.map(([group,start,end])=>
+   '<div class="genesis-chapter-group"><h3>'+escapeHtml(group)+' <small>('+start+'–'+end+')</small></h3>'+
+   Array.from({length:end-start+1},(_,i)=>start+i).map(n=>
+    '<div class="genesis-chapter-row"><div class="genesis-chapter-label"><strong>'+n+'. kapitola</strong><span>'+escapeHtml(genesisChapterTitles[n-1])+'</span></div>'+
+    '<a href="https://www.bible.com/cs/bible/15/GEN.'+n+'.BIBLE21" target="_blank" rel="noopener noreferrer" aria-label="Číst Genesis '+n+' v Bibli21">📖 Číst</a></div>'
+   ).join('')+'</div>'
+  ).join('');
+ const chaptersAccordion=accordion(['📑','Obsah knihy Genesis','Všech 50 kapitol přehledně po skupinách.',genesisChapters]);
  const links=[
   ['🌍','Stvoření nebe a země','Genesis 1–2','creation',1,2,'https://m.egwwritings.org/cs/book/11254.103'],
   ['🌿','Zahrada Eden a první lidé','Genesis 2–3','eden',2,3,'https://m.egwwritings.org/cs/book/11254.139'],
@@ -537,7 +562,7 @@ function genesisEnrichment(){
   '<a href="'+egwUrl+'" target="_blank" rel="noopener noreferrer">📚 EGW: kapitola '+egwChapter+' v Patriarchové a proroci</a></div></div>'
  ).join('');
  return '<section class="genesis-enrichment"><div class="genesis-section-heading"><h2>✨ Objevuj Genesis do hloubky</h2><p>Otevři jen to, co tě zajímá.</p></div>'+
-  panels.slice(0,3).map(accordion).join('')+mapAcc+panels.slice(3).map(accordion).join('')+
+  chaptersAccordion+panels.slice(0,3).map(accordion).join('')+mapAcc+panels.slice(3).map(accordion).join('')+
   '<div class="genesis-related"><h2>📖 Příběhy z této knihy</h2><p>Přejdi rovnou do příběhů, které už v aplikaci máme.</p><div>'+links+'</div></div></section>';
 }
 
@@ -548,7 +573,7 @@ function renderBookDetail(id){
  const pos=idx+1,allOfSame=bibleBooks.filter(x=>x.testament===b.testament),position=allOfSame.indexOf(b)+1;
  app.innerHTML=`<div class="page-head"><button class="back" data-page="book-list" data-id="${b.testament}">← Seznam knih</button><span class="eyebrow dark">OBJEVUJ BIBLICKOU KNIHOVNU</span></div><article class="book-detail-card new-cover">
   <div class="illustrated-book illustrated-${artType} art-${b.testament.toLowerCase()}" style="background-image:linear-gradient(0deg,rgba(16,35,30,.86),rgba(16,35,30,.05) 72%),url(assets/${bookArtFile(b)})"><div class="cover-rays"></div><div class="cover-land cover-land-back"></div><div class="cover-land cover-land-front"></div><span class="cover-emblem" aria-hidden="true">${art}</span><strong class="cover-title">${escapeHtml(b.name)}</strong><span class="cover-counter">${position}. z ${allOfSame.length} knih ${b.testament==='SZ'?'Starého':'Nového'} zákona</span><span class="cover-tag">${escapeHtml(b.group)}</span></div>
-  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1><div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
+  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1>${idx===0?'<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje"><a href="https://www.bible.com/cs/bible/15/GEN.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Genesis od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':''}<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
 }
 
 function setupBookGame(testament,mode='order',level=0){bookTestament=testament;bookMode=testament==='ALL'&&mode==='order'?'classify':mode;bookOrderVariant='consecutive';bookNeighborVariant=testament==='ALL'?'random':'consecutive';bookLevel=Math.max(0,Math.min(bookGameLevelCount()-1,(mode==='order'&&testament!=='ALL'?Number(state.bookLastOrderLevel?.[testament]??level):level)));resetGame();navigate('book-game');}
@@ -934,7 +959,15 @@ app.addEventListener('click',e=>{
    }
    return;
   }
-  const read=e.target.closest('[data-read-block]');if(read){const parent=read.closest('.readable-block,.lesson-card,.detail-box,.book-detail-body');const body=parent?.querySelector('.readable-content');const heading=parent?.querySelector('h2,h3');speakCzech((heading?.textContent||'')+'. '+(body?.innerText||body?.textContent||''),read);return;}
+  const read=e.target.closest('[data-read-block]');if(read){
+   const parent=read.closest('.genesis-person,.genesis-accordion,.genesis-egw-list > div,.readable-block,.lesson-card,.detail-box,.book-detail-body');
+   const body=parent?.querySelector('.genesis-speak-content,.readable-content')||parent;
+   const heading=parent?.querySelector('h2,h3,.genesis-accordion-titles strong,.genesis-person-top strong');
+   let spoken='';
+   if(body){const copy=body.cloneNode(true);copy.querySelectorAll('a,button,.genesis-read-tools').forEach(x=>x.remove());spoken=copy.textContent||'';}
+   speakCzech((heading?.textContent||'')+'. '+spoken,read);
+   return;
+  }
   const comicZoom=e.target.closest('[data-comic-zoom]');if(comicZoom){openComicZoom(comicZoom.dataset.comicZoom);return;}
   const comicButton=e.target.closest('[data-comic-chapter]');if(comicButton){const to=Number(comicButton.dataset.comicChapter);if(to>=0&&to<4&&to!==elishaChapter){stopSpeech();elishaChapter=to;rememberScreen();renderComic();window.scrollTo(0,0);}return;}
   const sg=e.target.closest('[data-story-game]');if(sg){openStoryGame(sg.dataset.storyId,sg.dataset.storyGame);return;}
