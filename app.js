@@ -245,8 +245,8 @@ function renderHome(){
   <button class="home-journey-link home-bible-link" type="button" data-page="books">
    <span class="home-bible-copy"><strong>Bible</strong><small>Knihy, příběhy a hry</small></span><span class="home-entry-arrow" aria-hidden="true">→</span>
   </button>
-  <button class="home-journey-link home-search-link" type="button" data-page="library" data-story-search>
-   <span class="home-search-icon" aria-hidden="true"><span></span></span><span class="home-menu-copy"><strong>Hledat příběh</strong><small>Podle názvu nebo biblického odkazu</small></span><span class="home-entry-arrow" aria-hidden="true">→</span>
+  <button class="home-journey-link home-search-link" type="button" style="--home-art:url(assets/tile-find.webp)" data-page="library" data-story-search="focus">
+   <span class="home-search-icon" aria-hidden="true"><span></span></span><span class="home-menu-copy"><strong>Hledat příběh</strong><small>Podle názvu nebo biblického odkazu</small></span>
   </button>
   <button class="home-journey-link" style="--home-art:url(assets/tile-games.webp)" data-page="play-hub"><span class="home-menu-art" aria-hidden="true">🎲</span><span class="home-menu-copy"><strong>Hry a výzvy</strong><small>Detektivky, pexeso, puzzle, bludiště a kvízy</small></span></button>
   <button class="home-journey-link" style="--home-art:url(assets/tile-challenge.webp)" data-page="verses"><span class="home-menu-art" aria-hidden="true">📜</span><span class="home-menu-copy"><strong>Pokladnice veršů</strong><small>Verše z dokončených dobrodružství</small></span></button>
@@ -379,7 +379,22 @@ function renderBooks(){
  const illustrations={SZ:'card-old-storybook.webp',NZ:'card-new-storybook.webp',ALL:'card-all-storybook.webp'};
  const oldIllustrations={SZ:'card-old-testament.svg',NZ:'card-new-testament.svg',ALL:'card-whole-bible.svg'};
  app.innerHTML=`<div class="page-head book-library-head"><h1>${BIBLE_TRIAL_ONLY?'📚 Poznej knihy Bible':'Bible'}</h1></div>
- <div class="book-world-grid book-world-grid-art">${bookTestaments.map(t=>`<article class="book-world book-world-art book-world-${t.id.toLowerCase()}"><div class="book-world-picture" style="background-image:url('assets/${illustrations[t.id]}'),url('assets/${oldIllustrations[t.id]}')" aria-hidden="true"></div><div class="book-world-body"><h2>${t.title}</h2><p>${t.desc}</p><div class="book-world-actions">${t.id==='ALL'?'':`<button class="btn" data-page="book-list" data-id="${t.id}">📖 Prozkoumat knihy</button>${BIBLE_TRIAL_ONLY?'':`<button class="btn alt" data-page="testament" data-id="${t.id}">📚 Prozkoumat příběhy</button>`}`}<button class="btn alt" data-page="book-games" data-id="${t.id}">🎲 Hry s knihami Bible</button></div></div></article>`).join('')}</div>`;
+ <div class="book-world-grid book-world-grid-art">${bookTestaments.map(t=>{
+  const all=t.id==='ALL';
+  const storiesButton=all
+   ? '<button class="btn alt" data-page="library" data-story-search="all">📚 Všechny příběhy</button>'
+   : `<button class="btn alt" data-page="testament" data-id="${t.id}">📚 Prozkoumat příběhy</button>`;
+  return `<article class="book-world book-world-art book-world-${t.id.toLowerCase()}">
+   <div class="book-world-picture" style="background-image:url('assets/${illustrations[t.id]}'),url('assets/${oldIllustrations[t.id]}')" aria-hidden="true"></div>
+   <div class="book-world-body"><h2>${t.title}</h2><p>${t.desc}</p>
+    <div class="book-world-actions">
+     ${all&&BIBLE_TRIAL_ONLY?'':`<button class="btn" data-page="book-list" data-id="${t.id}">📖 ${all?'Všech 66 knih':'Prozkoumat knihy'}</button>`}
+     ${BIBLE_TRIAL_ONLY?'':storiesButton}
+     <button class="btn alt" data-page="book-games" data-id="${t.id}">🎲 Hry s knihami Bible</button>
+    </div>
+   </div>
+  </article>`;
+ }).join('')}</div>`;
 }
 function renderBookGames(id){
  bookTestament=id==='NZ'?'NZ':id==='ALL'?'ALL':'SZ';
@@ -399,9 +414,10 @@ function renderBookGames(id){
 }
 let selectedBookGroup='all';
 function renderBookList(id,group='all'){
- bookTestament=id==='NZ'?'NZ':'SZ';
- const books=bibleBooks.filter(b=>b.testament===bookTestament);
- const title=bookTestament==='SZ'?'Starý zákon':'Nový zákon';
+ const scope=bookTestaments.find(t=>t.id===id)||bookTestaments[0];
+ bookTestament=scope.id;
+ const books=scope.id==='ALL'?bibleBooks:bibleBooks.filter(b=>b.testament===scope.id);
+ const title=scope.title;
  const groups=[...new Set(books.map(b=>b.group))];
  selectedBookGroup=groups.includes(group)?group:'all';
  const shown=selectedBookGroup==='all'?books:books.filter(b=>b.group===selectedBookGroup);
@@ -420,7 +436,7 @@ function renderBookList(id,group='all'){
  }).join('');
  app.innerHTML='<section class="book-library-list">'+
   '<div class="book-library-kicker">OBJEVUJ BIBLICKOU KNIHOVNU</div>'+
-  '<div class="book-library-list-intro"><h1>'+title+'</h1><p>'+(bookTestament==='SZ'?'39 knih · od Genesis po Malachiáše':'27 knih · od Matouše po Zjevení')+'</p></div>'+
+  '<div class="book-library-list-intro"><h1>'+title+'</h1><p>'+scope.desc+'</p></div>'+
   '<div class="book-filter-chips" role="group" aria-label="Skupiny knih '+title+'">'+chips+'</div>'+
   '<div class="book-list-counter">'+(selectedBookGroup==='all'?'Všechny knihy':escapeHtml(selectedBookGroup))+' <span>'+shown.length+' knih</span></div>'+
   '<div class="book-list-rows">'+entries+'</div>'+
@@ -722,15 +738,17 @@ function exodusEnrichment(){
 }
 
 function renderBookDetail(id){
- const idx=Number(id),b=bibleBooks[idx];if(!b)return navigate('books');bookTestament=b.testament;
+ const idx=Number(id),b=bibleBooks[idx];if(!b)return navigate('books');
+ const all=bookTestament==='ALL';
+ if(!all)bookTestament=b.testament;
  const bookGuide=(typeof pentateuchGuides==='undefined'?undefined:pentateuchGuides[b.name])
   || (typeof historicalBookGuides==='undefined'?undefined:historicalBookGuides[b.name]);
- const prev=idx>0&&bibleBooks[idx-1].testament===b.testament?idx-1:null,next=idx+1<bibleBooks.length&&bibleBooks[idx+1].testament===b.testament?idx+1:null;
+ const prev=idx>0&&(all||bibleBooks[idx-1].testament===b.testament)?idx-1:null,next=idx+1<bibleBooks.length&&(all||bibleBooks[idx+1].testament===b.testament)?idx+1:null;
  const art=bookBookArt[b.group]||'📖';const artType={'Pentateuch':'desert','Historické':'city','Proroci':'stars','Evangelia':'hills','Poezie a moudrost':'stars','Dopisy':'scroll','Dějiny církve':'sea','Proroctví':'stars'}[b.group]||'hills';
  const pos=idx+1,allOfSame=bibleBooks.filter(x=>x.testament===b.testament),position=allOfSame.indexOf(b)+1;
- app.innerHTML=`<div class="page-head"><button class="back" data-page="book-list" data-id="${b.testament}">← Seznam knih</button><span class="eyebrow dark">OBJEVUJ BIBLICKOU KNIHOVNU</span></div><article class="book-detail-card new-cover">
+ app.innerHTML=`<div class="page-head"><button class="back" data-page="book-list" data-id="${bookTestament}">← Seznam knih</button><span class="eyebrow dark">OBJEVUJ BIBLICKOU KNIHOVNU</span></div><article class="book-detail-card new-cover">
   <div class="illustrated-book illustrated-${artType} art-${b.testament.toLowerCase()}" style="background-image:linear-gradient(0deg,rgba(16,35,30,.86),rgba(16,35,30,.05) 72%),url(assets/${bookArtFile(b)})"><div class="cover-rays"></div><div class="cover-land cover-land-back"></div><div class="cover-land cover-land-front"></div><span class="cover-emblem" aria-hidden="true">${art}</span><strong class="cover-title">${escapeHtml(b.name)}</strong><span class="cover-counter">${position}. z ${allOfSame.length} knih ${b.testament==='SZ'?'Starého':'Nového'} zákona</span><span class="cover-tag">${escapeHtml(b.group)}</span></div>
-  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1>${idx===0?'<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje"><a href="https://www.bible.com/cs/bible/15/GEN.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Genesis od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':idx===1?'<nav class="genesis-book-sources" aria-label="Otevřít zdroje k Exodu"><a href="https://www.bible.com/cs/bible/15/EXO.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Exodus od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':b.name==='Leviticus'?leviticusBookSources():bookGuide?pentateuchBookSources(b.name,bookGuide):''}<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b,bookGuide))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():idx===1?exodusEnrichment():b.name==='Leviticus'?leviticusEnrichment():bookGuide?pentateuchEnrichment(b.name,bookGuide):''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${b.testament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
+  <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1>${idx===0?'<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje"><a href="https://www.bible.com/cs/bible/15/GEN.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Genesis od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':idx===1?'<nav class="genesis-book-sources" aria-label="Otevřít zdroje k Exodu"><a href="https://www.bible.com/cs/bible/15/EXO.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Exodus od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':b.name==='Leviticus'?leviticusBookSources():bookGuide?pentateuchBookSources(b.name,bookGuide):''}<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b,bookGuide))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():idx===1?exodusEnrichment():b.name==='Leviticus'?leviticusEnrichment():bookGuide?pentateuchEnrichment(b.name,bookGuide):''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${bookTestament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
 }
 
 function setupBookGame(testament,mode='order',level=0){bookTestament=testament;bookMode=testament==='ALL'&&mode==='order'?'classify':mode;bookOrderVariant='consecutive';bookNeighborVariant=testament==='ALL'?'random':'consecutive';bookLevel=Math.max(0,Math.min(bookGameLevelCount()-1,(mode==='order'&&testament!=='ALL'?Number(state.bookLastOrderLevel?.[testament]??level):level)));resetGame();navigate('book-game');}
@@ -1227,7 +1245,7 @@ app.addEventListener('click',e=>{
    libraryFilter='Vše';
    librarySearch='';
    navigate('library');
-   document.getElementById('story-search')?.focus({preventScroll:true});
+   if(nav.dataset.storySearch==='focus')document.getElementById('story-search')?.focus({preventScroll:true});
    return;
   }
   navigate(p,nav.dataset.id);
