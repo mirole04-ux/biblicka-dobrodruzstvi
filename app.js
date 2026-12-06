@@ -494,13 +494,21 @@ function genesisEnrichment(){
     ])+'</div>'],
   ['❤️','Co nám kniha připomíná?','Náměty k přemýšlení a rozhovoru.',
     '<p>Genesis mluví o počátcích, důvěře, lidských chybách a odpuštění. Můžeš si položit otázky:</p><ul><li>Proč bylo pro Abrahama těžké odejít z domova?</li><li>Co mohlo Josefovi pomoci odpustit bratrům?</li><li>Jak bych se zachoval já, kdybych měl napravit svou chybu?</li></ul>'],
-  ['📚','Ellen G. Whiteová – další souvislosti','Doplňující adventistický pohled, nikoli biblický text.',
-    '<p>V knize <em>Patriarchové a proroci</em> Ellen G. Whiteová rozvíjí témata počátků, důvěry v Boha a rozhodování biblických postav. Například v kapitolách o Abrahamově povolání zdůrazňuje víru, se kterou opustil známé prostředí.</p>'+
-    '<p>Jde o <strong>komentář a duchovní výklad</strong>, ne o doslovné znění knihy Genesis. Biblické vyprávění čti vždy jako hlavní zdroj.</p>'+
-    '<a href="https://m.egwwritings.org/en/book/84.488" target="_blank" rel="noopener noreferrer">📖 Patriarchové a proroci – Abrahamovo povolání (originál) ↗</a>']
+  ['📚','Ellen G. Whiteová – další souvislosti','Doplňující adventistický pohled napříč knihou Genesis.',
+    '<p>V knize <em>Patriarchové a proroci</em> Ellen G. Whiteová podrobněji rozvíjí některá témata Genesis. Následující poznámky jsou <strong>shrnutím jejího výkladu</strong>, nikoli dalšími biblickými verši.</p>'+
+    '<div class="genesis-egw-list">'+
+     '<div><strong>🌍 Stvoření a dar odpočinku</strong><p>V kapitolách o stvoření zdůrazňuje, že svět je Božím darem, člověk dostal odpovědnost o něj pečovat a sedmý den je připomínkou Stvořitele.</p><a href="https://m.egwwritings.org/cs/book/11254.103" target="_blank" rel="noopener noreferrer">Číst: 2. kapitola – Stvoření ↗</a></div>'+
+     '<div><strong>🌿 Svoboda a důsledky rozhodnutí</strong><p>U Adama a Evy rozebírá otázku důvěry, pokušení a následků neposlušnosti. Připomíná také naději, kterou biblické vyprávění po pádu člověka otevírá.</p><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">Najít: 3. a 4. kapitola ↗</a></div>'+
+     '<div><strong>🛶 Noe a vytrvalá víra</strong><p>Noe podle jejího výkladu nejen stavěl archu, ale také dlouho varoval lidi před nebezpečím. Důležité je, že svou víru projevoval jednáním.</p><a href="https://m.egwwritings.org/cs/book/11254.312" target="_blank" rel="noopener noreferrer">Číst: 7. kapitola – Potopa ↗</a></div>'+
+     '<div><strong>🏕️ Abrahamův odchod a důvěra</strong><p>Abrahamovo povolání popisuje jako rozhodnutí vykročit do neznáma. Víra se podle ní neukazuje jen slovy, ale ochotou následovat Boží vedení.</p><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">Najít: 11.–13. kapitola o Abrahamovi ↗</a></div>'+
+     '<div><strong>🤝 Jákob a smíření</strong><p>V Jákobově příběhu věnuje pozornost rodinným sporům, proměně charakteru a zápasu, při němž Jákob přijímá nové jméno Izrael.</p><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">Najít: 16.–19. kapitola ↗</a></div>'+
+     '<div><strong>🌾 Josef a odpuštění</strong><p>Josefův příběh propojuje věrnost v těžkých podmínkách, odpovědnou službu v Egyptě a odpuštění bratrům. Úspěch není jen moc, ale také způsob, jak s ní člověk naloží.</p><a href="https://m.egwwritings.org/cs/book/11254.839" target="_blank" rel="noopener noreferrer">Číst: 20. kapitola – Josef v Egyptě ↗</a> · <a href="https://m.egwwritings.org/cs/book/11254.881" target="_blank" rel="noopener noreferrer">21. kapitola – Josef a jeho bratři ↗</a></div>'+
+    '</div><p class="genesis-muted">Bible zůstává základním zdrojem; text Ellen G. Whiteové je samostatný adventistický komentář.</p>']
  ];
+ const genesisBibleChapter={'Hlavní postavy':1,'Vedlejší postavy':4,'Kdy a jak lidé žili?':12,'Časová osa Genesis':1,'Zajímavosti z dobového života':18,'Co nám kniha připomíná?':37,'Ellen G. Whiteová – další souvislosti':1,'Biblická mapa – Abrahamova cesta':12};
  const accordion=([emoji,title,description,content])=>
-  '<details class="genesis-accordion"><summary><span class="genesis-accordion-icon" aria-hidden="true">'+emoji+'</span><span class="genesis-accordion-titles"><strong>'+title+'</strong><small>'+description+'</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary><div class="genesis-accordion-content">'+content+'</div></details>';
+  '<details class="genesis-accordion" name="genesis-guide"><summary><span class="genesis-accordion-icon" aria-hidden="true">'+emoji+'</span><span class="genesis-accordion-titles"><strong>'+title+'</strong><small>'+description+'</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary><div class="genesis-accordion-content">'+content+
+  '<p class="genesis-online-link"><a href="https://www.bible.com/cs/bible/15/GEN.'+(genesisBibleChapter[title]||1)+'.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Otevřít související kapitolu Bible21 online ↗</a></p></div></details>';
  const mapPlaces=[
   ['ur','Ur','Genesis 11,28–31','Místo spojované s počátkem Abrahamovy rodiny. Jeho přesná identifikace je předmětem historické diskuse.',76,74],
   ['haran','Cháran','Genesis 11,31–12,4','Rodina zde pobývala před Abrahamovou cestou do Kanaánu.',58,17],
@@ -520,11 +528,13 @@ function genesisEnrichment(){
   '<p class="genesis-muted">Mapa je <strong>schematická a přibližná</strong>, nikoli v geografickém měřítku. Trasa slouží k vysvětlení vyprávění, ne k určení přesných starověkých cest.</p>';
  const mapAcc=accordion(['🗺️','Biblická mapa – Abrahamova cesta','Klepni na města a zjisti jejich příběhy.',map]);
  const links=[
-  ['🌍','Stvoření nebe a země','Genesis 1–2','creation'],
-  ['🌿','Zahrada Eden a první lidé','Genesis 2–3','eden'],
-  ['🛶','Noe a veliká archa','Genesis 6–9','noe']
- ].map(([emoji,label,ref,id])=>
-  '<button type="button" class="genesis-related-story" data-page="story" data-id="'+id+'"><span>'+emoji+'</span><strong>'+label+'</strong><small>'+ref+'</small><span aria-hidden="true">›</span></button>'
+  ['🌍','Stvoření nebe a země','Genesis 1–2','creation',1,2],
+  ['🌿','Zahrada Eden a první lidé','Genesis 2–3','eden',2,3],
+  ['🛶','Noe a veliká archa','Genesis 6–9','noe',6,7]
+ ].map(([emoji,label,ref,id,chapter,egwChapter])=>
+  '<div class="genesis-story-item"><button type="button" class="genesis-related-story" data-page="story" data-id="'+id+'"><span>'+emoji+'</span><strong>'+label+'</strong><small>'+ref+'</small><span aria-hidden="true">›</span></button>'+
+  '<div class="genesis-story-resources"><a href="https://www.bible.com/cs/bible/15/GEN.'+chapter+'.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst v Bibli online</a>'+
+  '<a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: kapitola '+egwChapter+' v Patriarchové a proroci</a></div></div>'
  ).join('');
  return '<section class="genesis-enrichment"><div class="genesis-section-heading"><h2>✨ Objevuj Genesis do hloubky</h2><p>Otevři jen to, co tě zajímá.</p></div>'+
   panels.slice(0,3).map(accordion).join('')+mapAcc+panels.slice(3).map(accordion).join('')+
@@ -898,6 +908,14 @@ function renderProfile(){
  });
 }
 
+// Jediné otevřené rozbalovací okno: při otevření dalšího zavřeme předchozí.
+app.addEventListener('toggle',e=>{
+ const opened=e.target;
+ if(!opened.matches?.('.genesis-accordion') || !opened.open)return;
+ app.querySelectorAll('.genesis-accordion[open]').forEach(other=>{
+  if(other!==opened)other.open=false;
+ });
+},true);
 app.addEventListener('click',e=>{
   const place=e.target.closest('[data-genesis-place]');if(place){
    const places={
