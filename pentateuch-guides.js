@@ -207,17 +207,17 @@ function pentateuchBookSources(bookName, guide) {
 }
 
 function bookJourneyMap(guide) {
- const {points, title, showRoute = true, waterLabel} = guide.interactive;
+ const {points, title, showRoute = true, waterLabel, illustrated} = guide.interactive;
  const isNumeri = guide.code === 'NUM';
  const route = points.map(({x,y}) => `${x},${y}`).join(' ');
  return `<p>Klepni na zastávku a otevři její příběh v Bibli21.</p>
-  <div class="genesis-map numeri-map ${isNumeri ? '' : 'historical-journey-map'}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
+  <div class="genesis-map numeri-map ${isNumeri ? '' : 'historical-journey-map'}${illustrated ? ' illustrated-journey-map' : ''}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
    ${isNumeri ? `<div class="numeri-map-seas" aria-hidden="true"></div>
    <div class="numeri-map-dead-sea" aria-hidden="true"></div>
    <span class="numeri-map-label mediterranean" aria-hidden="true">Středozemní moře</span>
    <span class="numeri-map-label red-sea" aria-hidden="true">Rudé moře</span>
    <span class="numeri-map-label dead-sea" aria-hidden="true">Mrtvé moře</span>` : `
-   <div class="historical-map-water" aria-hidden="true"></div>
+   ${illustrated ? '<span class="journey-north" role="img" aria-label="Sever">↑ S</span>' : '<div class="historical-map-water" aria-hidden="true"></div>'}
    <span class="historical-map-label" aria-hidden="true">${waterLabel || (guide.code === 'JOS' ? 'Jordán' : 'Mrtvé moře')}</span>`}
    ${showRoute ? `<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <polyline points="${route}" fill="none" stroke="#875730" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>

@@ -2647,11 +2647,50 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 .book-map-distance strong{color:#254f40}
 
-[data-journey-book="1SA"] .historical-map-water{
- clip-path:polygon(92% 61%,100% 59%,100% 100%,90% 100%,86% 91%,88% 81%,89% 72%);
+.illustrated-journey-map{
+ background-image:var(--journey-art);
+ background-position:center;
+ background-size:100% 100%;
+ border-color:#a78453;
 }
-[data-journey-book="1SA"] .historical-map-label{right:4%;top:61%;max-width:23%}
-[data-journey-book="2SA"] .historical-map-water{
- clip-path:polygon(61% 0,63% 0,65% 11%,62% 24%,64% 35%,62% 48%,67% 63%,65% 77%,71% 86%,78% 100%,70% 100%,62% 88%,62% 78%,64% 63%,60% 48%,62% 34%,59% 24%,62% 11%);
+.illustrated-journey-map::before{
+ opacity:1;
+ background:linear-gradient(180deg,#40332314,transparent 35%,#40332319);
 }
-[data-journey-book="2SA"] .historical-map-label{right:12%;top:55%}
+[data-journey-book="1SA"].illustrated-journey-map{--journey-art:url("assets/map-first-samuel.webp")}
+[data-journey-book="2SA"].illustrated-journey-map{--journey-art:url("assets/map-second-samuel.webp")}
+.illustrated-journey-map .historical-map-label,.journey-north{
+ position:absolute;
+ z-index:1;
+ border-radius:6px;
+ padding:3px 6px;
+ color:#184140;
+ background:#fff6def0;
+ pointer-events:none;
+}
+[data-journey-book="1SA"] .historical-map-label{right:4%;top:91%}
+[data-journey-book="2SA"] .historical-map-label{right:12%;top:56%}
+.journey-north{
+ top:11px;
+ left:11px;
+ font:750 11px/1.2 system-ui,sans-serif;
+ letter-spacing:.08em;
+}
+.illustrated-journey-map .numeri-map-point{
+ box-shadow:0 2px 6px #30291bb0;
+}
+.illustrated-journey-map .numeri-map-point[aria-pressed=true]{
+ z-index:3;
+}
+@media (prefers-reduced-motion:no-preference){
+ .illustrated-journey-map .numeri-map-point{
+  transition:background-color .2s,box-shadow .2s;
+ }
+ .illustrated-journey-map .numeri-map-point[aria-pressed=true]{
+  animation:journey-pin-select .42s ease-out;
+ }
+}
+@keyframes journey-pin-select{
+ 0%,100%{transform:translate(-50%,-50%)}
+ 45%{transform:translate(-50%,-57%) scale(1.05);box-shadow:0 0 0 5px #ffe297b0,0 5px 12px #30291b94}
+}

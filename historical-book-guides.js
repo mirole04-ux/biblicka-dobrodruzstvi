@@ -253,7 +253,7 @@ const historicalBookGuides = {
    ['Goliáš','1SA.17','1. Samuelova 17','Filištínský bojovník z Gatu svými výzvami zastrašuje Izraelce. Jeho setkání s Davidem mění průběh příběhu.']
   ],
   interactive:{
-   icon:'🗺️',title:'Mapa Samuelova a Davidova příběhu',caption:'Pět míst od Šíla po horu Gilboa.', showRoute:false, waterLabel:'Mrtvé moře',
+   icon:'🗺️',title:'Mapa Samuelova a Davidova příběhu',caption:'Pět míst od Šíla po horu Gilboa.', showRoute:false, illustrated:true, waterLabel:'Mrtvé moře',
    distance:['Z Betléma k údolí Ela, kam David nesl zásoby bratrům, je přibližně 20–25 km vzdušnou čarou. Záleží na tom, kterou část údolí měříme. Pěší cesta mohla být delší.', 'https://www.mannafest.faith/place/valley-of-elah', 'Poloha údolí a vzdálenost od Betléma ↗'],
    points:[
     {name:'Šílo',x:60,y:30,text:'Hana tu přivedla Samuela ke knězi Elímu. Zde se Samuel naučil naslouchat Božímu volání.',passages:[['1SA.1','Hana přichází do Šíla · 1. Samuelova 1'],['1SA.3','Samuelovo volání · 1. Samuelova 3']]},
@@ -334,14 +334,14 @@ const historicalBookGuides = {
    ['Barzilaj','2SA.19','2. Samuelova 17,27–29; 19','Pomáhá zásobami, když David a jeho lidé prchají. Později krále doprovodí k Jordánu.']
   ],
   interactive:{
-   icon:'🗺️',title:'Mapa Davidova království',caption:'Pět míst od Hebronu po návrat přes Jordán.', showRoute:false, waterLabel:'Jordán',
+   icon:'🗺️',title:'Mapa Davidova království',caption:'Pět míst od Hebronu po návrat přes Jordán.', showRoute:false, illustrated:true, waterLabel:'Jordán',
    distance:['Hebron, kde David nejprve kraloval, je asi 30 km vzdušnou čarou od Jeruzaléma. Betlém je od Jeruzaléma přibližně 7 km stejným způsobem měření. Pěší trasy mohly být delší.', 'https://www.geodatos.net/en/distances/from-hebron-to-jerusalem', 'Srovnání vzdálenosti Hebron–Jeruzalém ↗'],
    points:[
-    {name:'Hebron',x:41,y:84,text:'Juda tu nejprve pomaže Davida za krále. Později se tu k němu připojí starší celého Izraele.',passages:[['2SA.2','David kraluje v Hebronu · 2. Samuelova 2'],['2SA.5','Starší přijmou Davida za krále · 2. Samuelova 5']]},
-    {name:'Betlém',x:35,y:66,text:'Příběh Davidových mužů vypráví o vodě z betlémské studny a Davidově úctě k jejich životům.',passages:[['2SA.23','Voda z betlémské studny · 2. Samuelova 23']]},
-    {name:'Jeruzalém',x:43,y:48,text:'David se usadí v Jeruzalémě. Do města později přinese schránu smlouvy.',passages:[['2SA.5','Jeruzalém se stává Davidovým městem · 2. Samuelova 5'],['2SA.6','Schrána smlouvy · 2. Samuelova 6']]},
+    {name:'Hebron',x:31,y:84,text:'Juda tu nejprve pomaže Davida za krále. Později se tu k němu připojí starší celého Izraele.',passages:[['2SA.2','David kraluje v Hebronu · 2. Samuelova 2'],['2SA.5','Starší přijmou Davida za krále · 2. Samuelova 5']]},
+    {name:'Betlém',x:26,y:66,text:'Příběh Davidových mužů vypráví o vodě z betlémské studny a Davidově úctě k jejich životům.',passages:[['2SA.23','Voda z betlémské studny · 2. Samuelova 23']]},
+    {name:'Jeruzalém',x:37,y:48,text:'David se usadí v Jeruzalémě. Do města později přinese schránu smlouvy.',passages:[['2SA.5','Jeruzalém se stává Davidovým městem · 2. Samuelova 5'],['2SA.6','Schrána smlouvy · 2. Samuelova 6']]},
     {name:'Machanajim',x:74,y:12,text:'Na útěku před Abšalomem najde David útočiště v Machanajimu. Několik lidí mu přijde na pomoc se zásobami.',passages:[['2SA.17','Útočiště za Jordánem · 2. Samuelova 17']]},
-    {name:'Jordán',x:65,y:30,text:'U Jordánu vítají lidé Davida při návratu. Stařičký Barzilaj s ním jde část cesty.',passages:[['2SA.19','Návrat přes Jordán · 2. Samuelova 19']]}
+    {name:'Jordán',x:75,y:30,text:'U Jordánu vítají lidé Davida při návratu. Stařičký Barzilaj s ním jde část cesty.',passages:[['2SA.19','Návrat přes Jordán · 2. Samuelova 19']]}
    ]
   },
   themes:[
