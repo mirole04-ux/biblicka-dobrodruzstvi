@@ -435,8 +435,7 @@ function renderBookList(id,group='all'){
    '<span class="book-list-chevron" aria-hidden="true">›</span></button>';
  }).join('');
  app.innerHTML='<section class="book-library-list">'+
-  '<div class="book-library-kicker">OBJEVUJ BIBLICKOU KNIHOVNU</div>'+
-  '<div class="book-library-list-intro"><h1>'+title+'</h1><p>'+scope.desc+'</p></div>'+
+  '<header class="book-library-list-intro"><h1>'+title+'</h1><p>'+scope.desc+'</p></header>'+
   '<div class="book-filter-chips" role="group" aria-label="Skupiny knih '+title+'">'+chips+'</div>'+
   '<div class="book-list-counter">'+(selectedBookGroup==='all'?'Všechny knihy':escapeHtml(selectedBookGroup))+' <span>'+shown.length+' knih</span></div>'+
   '<div class="book-list-rows">'+entries+'</div>'+
