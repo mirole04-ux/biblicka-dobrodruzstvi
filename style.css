@@ -2426,3 +2426,77 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .exodus-map-point{font-size:10px;max-width:74px;padding:4px 5px}
  .exodus-event-title small{width:100%;margin-left:34px}
 }
+
+/* Leviticus – přenosný stan a nádvoří */
+.leviticus-enrichment .genesis-chapter-label strong{white-space:normal}
+.leviticus-enrichment .genesis-speak-content>.genesis-people+p{margin-top:12px}
+.leviticus-scene-scroll{
+ overflow-x:auto;
+ border:2px solid #d3bb81;
+ border-radius:16px;
+ background:#f7ecd5;
+}
+.leviticus-pan-hint{display:none}
+.leviticus-scene{position:relative;min-width:560px}
+.leviticus-scene img{display:block;width:100%;height:auto}
+.leviticus-marker{
+ position:absolute;
+ transform:translate(-50%,-50%);
+ display:grid;
+ place-items:center;
+ min-width:44px;
+ min-height:44px;
+ padding:0;
+ background:transparent;
+ border:0;
+ border-radius:10px;
+ color:#fffaf0;
+ cursor:pointer;
+}
+.leviticus-marker span,.leviticus-point span{
+ display:grid;
+ place-items:center;
+ min-width:25px;
+ height:25px;
+ border:2px solid #fffaf0;
+ border-radius:50%;
+ background:#245747;
+ color:#fffaf0;
+ font:750 13px/1 system-ui,sans-serif;
+}
+.leviticus-marker span{
+ box-shadow:0 2px 6px #3020109c;
+ opacity:.94;
+}
+.leviticus-marker:hover span,.leviticus-marker[aria-pressed=true] span,.leviticus-point[aria-pressed=true] span{
+ background:#f8cb63;
+ color:#332812;
+ border-color:#553e20;
+}
+.leviticus-legend{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+ gap:6px;
+ margin-top:10px;
+}
+.leviticus-point{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ min-width:0;
+ min-height:44px;
+ padding:5px;
+ border:1px solid #b39d6f;
+ border-radius:8px;
+ background:#fffaf0;
+ color:#254f40;
+ font:700 13px/1.2 system-ui,sans-serif;
+ text-align:left;
+ cursor:pointer;
+}
+.leviticus-point:hover{background:#edf5e6}
+.leviticus-point[aria-pressed=true]{background:#faebbc;border-color:#805a23}
+.leviticus-marker:focus-visible,.leviticus-point:focus-visible{outline:2px solid #245e43;outline-offset:1px}
+.leviticus-point-detail{scroll-margin-top:85px}
+.leviticus-sanctuary+p{margin-top:12px}
+@media(max-width:650px){.leviticus-pan-hint{display:block}}
