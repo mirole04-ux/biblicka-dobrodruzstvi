@@ -527,7 +527,7 @@ function genesisEnrichment(){
   '<button type="button" class="genesis-related-story" data-page="story" data-id="'+id+'"><span>'+emoji+'</span><strong>'+label+'</strong><small>'+ref+'</small><span aria-hidden="true">›</span></button>'
  ).join('');
  return '<section class="genesis-enrichment"><div class="genesis-section-heading"><h2>✨ Objevuj Genesis do hloubky</h2><p>Otevři jen to, co tě zajímá.</p></div>'+
-  accordion.slice(0,3).map(accordion).join('')+mapAcc+accordion.slice(3).map(accordion).join('')+
+  panels.slice(0,3).map(accordion).join('')+mapAcc+panels.slice(3).map(accordion).join('')+
   '<div class="genesis-related"><h2>📖 Příběhy z této knihy</h2><p>Přejdi rovnou do příběhů, které už v aplikaci máme.</p><div>'+links+'</div></div></section>';
 }
 
