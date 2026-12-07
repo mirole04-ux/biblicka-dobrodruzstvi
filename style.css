@@ -675,17 +675,11 @@
 .book-world-grid.book-world-grid-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0 18px}
 .book-world-art{display:flex;flex-direction:column;min-height:0;padding:0!important;overflow:hidden;border:1px solid #dcd9c9;border-radius:20px;box-shadow:0 6px 20px #173a2c12;cursor:default;background:#fffdf9!important}
 .book-world-art:nth-child(2){background:#fffdf9!important}
-.book-world-art.book-world-all{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,39%) 1fr}
-.book-world-picture{height:172px;min-height:172px;background-position:center;background-size:cover;background-repeat:no-repeat;position:relative}
-.book-world-picture:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#1d34271c,transparent 58%)}
-.book-world-all .book-world-picture{height:100%;min-height:195px}
+.book-world-art.book-world-all{grid-column:1/-1}
 .book-world-body{padding:18px 20px 20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1}
-.book-world-body h2{margin:0 0 7px;font:700 clamp(23px,2.4vw,28px)/1.18 Georgia,serif;color:#1b493c}
-.book-world-body p{margin:0 0 16px;line-height:1.35;color:#62776b}
 .book-world-body .book-world-actions{display:flex;flex-wrap:wrap;gap:9px}
 .book-world-actions .btn{font-size:.91rem;white-space:normal;min-height:43px}
 .book-world-all .book-world-body{padding:18px 25px}
-.book-games-head{margin-bottom:20px}
 .book-games-selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 22px}
 .book-mode-choice{border:1px solid #dcd8c5;border-radius:19px;background:linear-gradient(140deg,#fff9e9,#eef7ee);display:flex;flex-direction:column;text-align:left;gap:10px;padding:20px 18px;min-height:185px;color:#234d3e;cursor:pointer;box-shadow:0 5px 16px #163c2812;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .book-mode-choice:nth-child(2){background:linear-gradient(140deg,#eaf5f1,#fffdf0)}
@@ -696,25 +690,14 @@
 .book-mode-choice-copy strong{font:700 1.22rem Georgia,serif}
 .book-mode-choice-copy small{color:#5d7168;font-size:.88rem;line-height:1.4}
 .book-mode-choice-arrow{align-self:flex-end;font-size:23px;font-weight:800}
-@media(max-width:760px){.book-stat-strip.book-stat-compact{gap:7px}.book-stat-item{padding:11px 9px;flex-direction:column;gap:5px;text-align:center}.book-stat-item span{font-size:.74rem}.book-world-grid.book-world-grid-art{gap:11px}.book-world-body{padding:14px 14px 17px}.book-world-picture{height:125px;min-height:125px}.book-world-all .book-world-picture{min-height:155px}.book-games-selection{grid-template-columns:1fr;gap:11px}.book-mode-choice{min-height:0;flex-direction:row;align-items:center;gap:14px;padding:15px}.book-mode-choice-copy{gap:4px}.book-mode-choice-icon{font-size:28px}.book-mode-choice-arrow{margin-left:auto}}
-@media(max-width:590px){.book-world-grid.book-world-grid-art{grid-template-columns:1fr}.book-world-art.book-world-all{grid-column:auto;display:flex}.book-world-all .book-world-picture{height:145px;min-height:145px}.book-world-all .book-world-body{padding:14px 14px 17px}.book-world-picture{height:148px;min-height:148px}.book-world-actions .btn{flex:1 1 auto}.book-stat-item strong{font-size:25px}}
-
-/* v0.51 – každá ilustrace je navržena pro svoji kartu; hlavní motivy se neořezávají */
-.book-world-art .book-world-picture{height:205px;min-height:205px;background-size:contain;background-position:center center;background-color:#b9d6cb}
-.book-world-art .book-world-picture:after{background:none}
-.book-world-art.book-world-sz .book-world-picture{background-color:#b9d3d5}
-.book-world-art.book-world-nz .book-world-picture{background-color:#a9d8d6}
-.book-world-art.book-world-all .book-world-picture{height:100%;min-height:215px;background-color:#b3d2c8}
-@media(max-width:760px){.book-world-art .book-world-picture{height:165px;min-height:165px}.book-world-art.book-world-all .book-world-picture{min-height:165px}}
-@media(max-width:590px){.book-world-art .book-world-picture,.book-world-art.book-world-all .book-world-picture{height:auto;min-height:0;aspect-ratio:1200/520;background-size:100% 100%}}
+@media(max-width:760px){.book-stat-strip.book-stat-compact{gap:7px}.book-stat-item{padding:11px 9px;flex-direction:column;gap:5px;text-align:center}.book-stat-item span{font-size:.74rem}.book-world-grid.book-world-grid-art{gap:11px}.book-world-body{padding:14px 14px 17px}.book-games-selection{grid-template-columns:1fr;gap:11px}.book-mode-choice{min-height:0;flex-direction:row;align-items:center;gap:14px;padding:15px}.book-mode-choice-copy{gap:4px}.book-mode-choice-icon{font-size:28px}.book-mode-choice-arrow{margin-left:auto}}
+@media(max-width:590px){.book-world-grid.book-world-grid-art{grid-template-columns:1fr}.book-world-art.book-world-all{grid-column:auto}.book-world-all .book-world-body{padding:14px 14px 17px}.book-world-actions .btn{flex:1 1 auto}.book-stat-item strong{font-size:25px}}
 
 /* v0.52 – štíhlejší nadpisy her s knihami, ilustrace jen jako jemný doprovod */
 .compact-book-heading{position:relative;display:flex;align-items:center;min-height:94px;padding:12px 142px 12px 0;margin:6px 0 15px;overflow:hidden}
 .compact-book-heading:after{content:'';position:absolute;right:2px;top:3px;width:134px;height:85px;background-image:var(--book-head-image);background-repeat:no-repeat;background-size:contain;background-position:center;border-radius:13px;opacity:.92;pointer-events:none}
 .compact-book-heading h1{font-size:clamp(23px,3.8vw,33px);line-height:1.19;margin:0;color:#19483d}
 .compact-book-heading h1 small{display:inline-block;font-size:.57em;line-height:1.25;color:#5a7769;font-family:inherit;font-weight:600;white-space:nowrap;margin-left:.28em}
-.book-games-head.compact-book-heading{margin-bottom:13px}
-.book-games-head + .book-games-selection{margin-top:0}
 .active-book-heading{min-height:78px;margin-bottom:8px}
 .active-book-heading:after{height:75px}
 .game-paper>.book-order-score{margin:18px 0 2px;background:#fff8e6;border-color:#e4d7b2}
@@ -1128,10 +1111,6 @@
 /* Home v2 — přehledné ilustrativní menu. Stávající obrázky a routy zůstávají. */
 main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .home-redesign{--home-gold:#e5b85b;--home-deep:#173e38;display:flex;flex-direction:column;gap:14px}
-.home-progress{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(10px,2.4vw,25px);padding:11px 20px;border-radius:16px;background:linear-gradient(90deg,#fff1bf,#fffbed 50%,#fff0b4);border:1px solid #d5bc7b;box-shadow:0 3px 11px #725b261a;color:#28443b}
-.home-progress-stat{display:flex;align-items:center;gap:7px;font-size:clamp(12px,1.8vw,15px);font-weight:550;white-space:nowrap}
-.home-progress-stat strong{font-weight:850;font-variant-numeric:tabular-nums}
-.home-progress-separator{height:20px;border-left:1px solid #cab78e}
 .home-redesign .home-welcome{min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:13px;border:1px solid #acbf8a;border-radius:21px;padding:clamp(21px,4vw,37px);background:linear-gradient(90deg,rgba(13,56,52,.96) 0%,rgba(19,72,61,.87) 40%,rgba(28,78,60,.14) 100%),url('assets/elisha-chariots.webp') center 53%/cover;color:#fff;box-shadow:0 9px 22px #133e3625}
 .home-welcome .eyebrow{font-size:clamp(10px,1.5vw,12px);letter-spacing:1.75px;color:#f6d886}
 .home-welcome p{font-size:clamp(15px,2.15vw,20px);line-height:1.5;max-width:560px;margin:0;color:#f8f6e8;text-shadow:0 2px 6px #082a23a0}
@@ -1160,9 +1139,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .home-redesign .home-testaments{grid-template-columns:1fr;gap:10px}
  .home-redesign .home-testaments .testament-card{min-height:205px}
  .home-redesign .home-welcome{min-height:175px;background-position:58% center}
- .home-progress{padding:10px 7px;gap:8px}
- .home-progress-stat{font-size:12px}
- .home-progress-separator{height:18px}
  .home-journey-link{min-height:100px;grid-template-columns:43px minmax(0,1fr) 25px;gap:11px;padding:12px 10px;background:linear-gradient(90deg,#fff9e9 0%,#fff9e9 39%,rgba(255,249,233,.89) 68%,rgba(255,249,233,.28) 100%),var(--home-art) right center/auto 160%}
  .home-menu-art{width:42px;min-height:43px;font-size:24px}
  .home-menu-copy strong{font-size:20px}
@@ -1187,16 +1163,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .topbar .brand-icon{vertical-align:middle}
 .topbar .profile-pill{flex:0 0 auto}
 .topbar .global-back{flex:0 0 auto}
-.home-redesign .home-progress{
- align-self:center;width:fit-content;max-width:100%;
- padding:9px clamp(13px,2.6vw,23px);
- border-radius:999px;
- background:linear-gradient(115deg,#fff1bc,#fffbed 53%,#ffedaa);
- border-color:#d8b86c;
- box-shadow:inset 0 1px 0 #fff9,0 4px 12px #856a2520;
-}
-.home-redesign .home-progress-stat{font-weight:650}
-.home-redesign .home-progress-stat strong{font-weight:850}
 .home-redesign .home-welcome{
  min-height:156px;
  background-position:center,center 21%;
@@ -1218,8 +1184,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .topbar .brand-icon{height:30px;width:30px;margin-right:5px}
  .topbar .profile-pill{padding:8px 10px;font-size:12px}
  .topbar .global-back{font-size:12px;padding:8px 7px}
- .home-redesign .home-progress{padding:9px 13px;gap:8px}
- .home-redesign .home-progress-stat{font-size:clamp(11px,3.05vw,13px)}
  .home-redesign .home-welcome{
   min-height:148px;padding:20px 22px 18px;
   background-position:center,center 18%;
@@ -1239,64 +1203,33 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .topbar .brand{font-size:14px;margin-left:4px}
  .topbar .profile-pill{padding:7px 8px}
  .topbar:has(.global-back:not([hidden])) .brand{font-size:13px}
- .home-redesign .home-progress{gap:5px;padding:8px}
- .home-redesign .home-progress-stat{font-size:10.5px}
 }
 
 /* Knihovna v2: jedna horní navigace, kompaktní nadpis a čitelný katalog. */
 .topbar:has(.global-back:not([hidden]))~main .back,
 .topbar:has(.global-back:not([hidden]))~main button.back{display:none!important}
-.library-page-head{
- margin:6px 0 15px;
- padding:15px 17px 12px;
- border:1px solid #e1d6b8;
- border-radius:17px;
- background:linear-gradient(112deg,#fffaf0 0%,#f6f7ed 100%);
- box-shadow:0 4px 15px rgba(32,59,46,.045);
-}
-.library-page-head .eyebrow.dark{
- margin:0 0 8px;
- display:block;
- color:#376f60;
- font-size:clamp(10px,1.3vw,12px);
- letter-spacing:1.55px;
-}
-.library-page-head h1{
- margin:0;
- color:#20483f;
- font-family:Georgia,"Times New Roman",serif;
- font-size:clamp(18px,2.4vw,27px);
- font-weight:750;
- line-height:1.15;
- letter-spacing:-.4px;
- white-space:nowrap;
-}
-.library-page-head+.library-toolbar{
+.bible-section-banner + .library-toolbar{
  margin:0 0 19px;
  padding:clamp(13px,2.3vw,19px);
  background:linear-gradient(140deg,#fff 40%,#f7faf4 100%);
  border:1px solid #d6e3d8;
  box-shadow:0 5px 16px #163c2a0a;
 }
-.library-page-head+.library-toolbar label{font-size:clamp(13px,1.75vw,16px);color:#284e45}
-.library-page-head+.library-toolbar input{
+.bible-section-banner + .library-toolbar label{font-size:clamp(13px,1.75vw,16px);color:#284e45}
+.bible-section-banner + .library-toolbar input{
  border-color:#c5d8ce;
  background:#fffefa;
  min-height:46px;
 }
-.library-page-head~#catalog-results .section-title{font-size:clamp(19px,2.6vw,25px);margin:23px 0 12px}
-.library-page-head~#catalog-results .story-card{
+.bible-section-banner ~ #catalog-results .section-title{font-size:clamp(19px,2.6vw,25px);margin:23px 0 12px}
+.bible-section-banner ~ #catalog-results .story-card{
  border-color:#dbe5d9;
  border-radius:17px;
  box-shadow:0 3px 10px #22473409;
 }
 @media(max-width:650px){
- .library-page-head{padding:13px 10px;margin:2px 0 12px}
- .library-page-head .eyebrow.dark{font-size:clamp(9px,2.35vw,11px);letter-spacing:1.05px}
- .library-page-head h1{font-size:clamp(14px,3.8vw,20px);letter-spacing:-.65px}
- .library-page-head+.library-toolbar{padding:13px 12px}
+ .bible-section-banner + .library-toolbar{padding:13px 12px}
 }
-@media(max-width:360px){.library-page-head h1{font-size:13px;letter-spacing:-.6px}}
 
 /* Knihovna 2.2: samostatný titulek a jemně ilustrované pozvání do příběhů. */
 .library-heading{
@@ -1611,9 +1544,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  box-shadow:0 4px 0 rgba(108,167,143,.12),0 8px 25px rgba(37,71,49,.11)!important;
 }
 .book-world-art:nth-child(3){border-color:#d6bd82!important}
-.book-world-art .book-world-picture{border-bottom:1px solid #eadcbd}
 .book-world-art .book-world-body{background:linear-gradient(180deg,#fffefa,#fffdf5)}
-.book-world-art .book-world-body h2{color:#204f43}
 .book-world-art .book-world-actions .btn{border-radius:14px}
 @media(hover:hover) and (pointer:fine){
  .book-world-art:hover{
@@ -2247,27 +2178,13 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 /* Knihovna 66 knih – rozcestí SZ/NZ zůstává, uvnitř jsou záložky kategorií. */
 .book-library-list{display:flex;flex-direction:column;gap:15px}
 .book-library-list-intro{
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- min-height:clamp(170px,42vw,292px);
- padding:clamp(16px,4vw,36px);
+ overflow:hidden;
  border:1px solid #c2a15f;
  border-radius:20px;
- background:
-  linear-gradient(0deg,#112f29f5 0%,#15372dbb 22%,#15372d26 61%,transparent 78%),
-  #665030 url("assets/tile-books.webp") center 48% / cover no-repeat;
- color:#fff9e8;
 }
-.book-library-list-intro h1{
- margin:0 0 5px;
- font:750 clamp(28px,6.3vw,48px)/1.12 Georgia,serif;
-}
-.book-library-list-intro p{
- margin:0;
- color:#fff4d8;
- font-size:clamp(13px,3.35vw,17px);
- line-height:1.35;
+.book-library-list-picture{
+ aspect-ratio:3 / 1;
+ background:#665030 url("assets/tile-books.webp") center 43% / cover no-repeat;
 }
 .book-filter-chips{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px 11px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .book-filter-chip{flex:none;scroll-snap-align:start;white-space:nowrap;border:1px solid #c9dcd0;border-radius:99px;background:#eff6ed;color:#315d4e;padding:10px 14px;font-family:inherit;font-weight:700;font-size:14px;line-height:1.3;cursor:pointer}
@@ -2811,15 +2728,94 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  font:500 clamp(17px,4.35vw,23px)/1.43 Georgia,serif;
  text-wrap:pretty;
 }
-.book-world-art .book-world-picture{position:relative}
-.book-world-art .book-world-themes{
- position:absolute;
- inset:auto 0 0;
- z-index:1;
+.book-world-art .book-world-banner .book-world-picture{
+ height:auto;
+ min-height:0;
+ aspect-ratio:3 / 1;
+ background-position:center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ border:0;
+}
+.book-world-banner .book-banner-title,
+.book-library-list-intro .book-banner-title{
  margin:0;
- padding:7px 14px;
- background:#163b35f2;
+ padding:8px 12px 9px;
+ background:linear-gradient(90deg,#153831,#244638 55%,#3e4c40);
+ border-bottom:1px solid #f3cc7557;
+ color:#fff9e8;
+ font:500 clamp(23px,5.8vw,33px)/1.15 Baskerville,"Palatino Linotype",Palatino,Georgia,serif;
+ letter-spacing:.04em;
+ text-align:center;
+}
+.book-banner-footer{
+ padding:8px 12px 9px;
+ border-top:1px solid #f3cc7557;
+ background:#163b35;
+ text-align:center;
+}
+.book-world .book-banner-description,
+.book-library-list-intro .book-banner-description{
+ margin:0;
+ color:#fff1c8;
+ font:600 clamp(14px,3.8vw,18px)/1.25 Baskerville,"Palatino Linotype",Palatino,Georgia,serif;
+ text-wrap:balance;
+}
+.book-world .book-world-themes{
+ margin:4px 0 0;
  color:#fff6e2;
- font:650 clamp(11px,2.8vw,14px)/1.35 system-ui,sans-serif;
- text-wrap:pretty;
+ font:500 clamp(11px,3vw,14px)/1.35 system-ui,sans-serif;
+ text-wrap:balance;
+}
+.book-world-art .book-world-actions{margin-top:0}
+
+.bible-section-picture{
+ position:relative;
+ overflow:hidden;
+ background:#244638;
+}
+.bible-section-picture img{
+ display:block;
+ width:100%;
+ aspect-ratio:3 / 1;
+ object-fit:cover;
+}
+.bible-section-picture.bible-story-collage{
+ background:#f2e3b1;
+}
+.bible-story-collage img{
+ width:min(100%,560px);
+ height:auto;
+ aspect-ratio:auto;
+ margin-inline:auto;
+}
+.bible-story-scene img{
+ aspect-ratio:12 / 5;
+}
+@media(prefers-reduced-motion:no-preference){
+ .bible-story-scene::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 30%,#fff5b352 50%,transparent 70%) no-repeat;
+  background-size:75% 100%;
+  animation:bible-story-light 4s ease-in-out both;
+ }
+}
+@keyframes bible-story-light{
+ 0%{background-position:-190% 0;opacity:0}
+ 30%{opacity:1}
+ 85%,100%{background-position:310% 0;opacity:0}
+}
+.bible-section-banner + .library-toolbar,
+.bible-section-banner + .testament-story-intro{
+ margin-top:15px;
+}
+.testament-story-intro{
+ margin-bottom:0;
+}
+.bible-section-banner:has(+ .book-games-selection) .bible-section-picture img{
+ aspect-ratio:2 / 1;
+ object-position:center 38%;
 }
