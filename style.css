@@ -2677,13 +2677,16 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 .home-bible-heading strong{
  color:#fff9e8;
- font:700 clamp(26px,6.6vw,41px)/1 Georgia,serif;
+ font:500 clamp(26px,6.6vw,41px)/1 Baskerville,"Palatino Linotype",Palatino,Georgia,serif;
+ letter-spacing:.12em;
+ text-indent:.12em;
 }
 .home-bible-art{
  display:grid;
  align-items:center;
  justify-items:end;
- aspect-ratio:1200 / 520;
+ /* The illustration occupies the central 1200 × 400 pixels of the asset. */
+ aspect-ratio:3 / 1;
  padding-inline:clamp(12px,4vw,36px);
  background:url("assets/card-all-storybook.webp") center / cover no-repeat;
 }
