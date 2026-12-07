@@ -244,9 +244,11 @@ function renderHome(){
  <div class="home-journey-menu" role="group" aria-label="Hlavní nabídka">
   <div class="home-bible-feature">
    <button class="home-journey-link home-bible-link" type="button" data-page="books">
-    <span class="home-bible-motto"><span>Otevři</span> <span aria-hidden="true">·</span> <span>Objevuj</span> <span aria-hidden="true">·</span> <span>Přemýšlej</span></span>
-    <span class="home-bible-copy"><strong>Bible</strong></span>
-    <span class="home-entry-arrow" aria-hidden="true">→</span>
+    <span class="home-bible-heading">
+     <strong>Bible</strong>
+     <span class="home-bible-motto"><span>Otevři</span> <span aria-hidden="true">·</span> <span>Objevuj</span> <span aria-hidden="true">·</span> <span>Přemýšlej</span></span>
+    </span>
+    <span class="home-bible-art" aria-hidden="true"><span class="home-entry-arrow">→</span></span>
     <span class="home-bible-caption"><span>KNIHY</span> <span>PŘÍBĚHY</span> <span>HRY</span></span>
    </button>
    <details class="home-bible-about">

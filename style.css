@@ -2656,36 +2656,38 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 
 .home-redesign .home-bible-link{
- grid-template-columns:minmax(0,1fr) auto;
- align-items:center;
- min-height:clamp(175px,35vw,264px);
- padding:clamp(18px,4vw,36px);
+ grid-template-columns:minmax(0,1fr);
+ gap:0;
+ min-height:0;
+ padding:0;
+ overflow:hidden;
  border-color:#a88b53;
- background:
-  linear-gradient(90deg,#10322cf5 0%,#173b31b8 36%,#21453827 73%),
-  linear-gradient(0deg,#122d27b0,transparent 58%),
-  url("assets/card-all-storybook.webp") center 50% / cover no-repeat;
+ background:#153831;
  color:#fff9e8;
 }
 .home-bible-feature{position:relative}
-.home-bible-copy{
- position:absolute;
- top:calc(1.2 * clamp(11px,3vw,16px) + 15px);
- left:50%;
- transform:translateX(-50%);
- color:#fff1c8;
+.home-bible-heading{
+ display:grid;
+ justify-items:center;
+ gap:3px;
+ padding:7px 48px 8px;
+ border-bottom:1px solid #f3cc7557;
+ background:linear-gradient(90deg,#153831,#244638 55%,#3e4c40);
+ text-align:center;
 }
-.home-bible-copy strong{
- font:italic 700 clamp(54px,13.8vw,88px)/1 Palatino,"Book Antiqua",Georgia,serif;
+.home-bible-heading strong{
+ color:#fff9e8;
+ font:700 clamp(26px,6.6vw,41px)/1 Georgia,serif;
 }
-@supports (-webkit-text-stroke:1px currentColor){
- .home-bible-copy strong{
-  -webkit-text-stroke:clamp(1px,.28vw,1.8px) currentColor;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 1px 2px #102e28b3);
- }
+.home-bible-art{
+ display:grid;
+ align-items:center;
+ justify-items:end;
+ aspect-ratio:1200 / 520;
+ padding-inline:clamp(12px,4vw,36px);
+ background:url("assets/card-all-storybook.webp") center / cover no-repeat;
 }
-.home-bible-link .home-entry-arrow{grid-column:2}
+.home-entry-arrow{grid-column:2}
 .home-entry-arrow{
  display:grid;
  place-items:center;
@@ -2741,24 +2743,17 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 
 .home-bible-motto{
- position:absolute;
- inset:0 0 auto;
  display:flex;
- justify-content:space-evenly;
+ justify-content:center;
  align-items:center;
- gap:5px;
- padding:5px 12px 6px;
- border-bottom:1px solid #f3cc7557;
- background:linear-gradient(90deg,#153831ed,#244638d9 55%,#3e4c40c9);
+ gap:clamp(4px,1.8vw,14px);
  color:#fff1c8;
- font:600 clamp(11px,3vw,16px)/1.2 Georgia,serif;
- letter-spacing:.1em;
+ font:600 clamp(9px,2.55vw,14px)/1.2 Georgia,serif;
+ letter-spacing:.09em;
  text-transform:uppercase;
 }
 .home-bible-motto [aria-hidden=true]{color:#e5bc70}
 .home-bible-caption{
- position:absolute;
- inset:auto 0 0;
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
  padding:7px 0 8px;
@@ -2773,7 +2768,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .home-bible-about summary{
  position:absolute;
  z-index:2;
- top:clamp(28px,5vw,36px);
+ top:7px;
  left:clamp(8px,2.4vw,27px);
  display:grid;
  place-items:center;
