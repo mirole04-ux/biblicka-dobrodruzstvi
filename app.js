@@ -297,7 +297,7 @@ function renderLibrary(resultsOnly=false){
   renderLibrary(true);
  });
 }
-const bookTestaments=[{id:'SZ',title:'Starý zákon',desc:'39 knih – od Genesis po Malachiáše',emoji:'🌿'},{id:'NZ',title:'Nový zákon',desc:'27 knih – od Matouše po Zjevení',emoji:'🕊️'},{id:'ALL',title:'Celá Bible',desc:'Všech 66 knih – poznávej oba zákony',emoji:'🌍'}];
+const bookTestaments=[{id:'SZ',title:'Starý zákon',desc:'39 knih – od stvoření po Malachiáše',emoji:'🌿'},{id:'NZ',title:'Nový zákon',desc:'27 knih – od Matouše po Zjevení',emoji:'🕊️'},{id:'ALL',title:'Celá Bible',desc:'Všech 66 knih – poznávej oba zákony',emoji:'🌍'}];
 let bookMode='order',bookTestament='SZ',bookLevel=0,bookPicked=[],bookFeedback='',gameAnswered=false,gameMistakes=0;
 let bookOrderVariant='consecutive',bookOrderRandomIds=[],bookOrderChoices=[],bookEarned=0;
 let bookNeighborVariant='consecutive',bookNeighborQuestions=[],bookClassifyQuestions=[],bookWrongAnswers=new Set();
@@ -399,10 +399,15 @@ function renderBooks(){
    ? '<button class="btn alt" data-page="library" data-story-search="all">📚 Všechny příběhy</button>'
    : `<button class="btn alt" data-page="testament" data-id="${t.id}">📚 Prozkoumat příběhy</button>`;
   return `<article class="book-world book-world-art book-world-${t.id.toLowerCase()}">
-   <div class="book-world-picture" style="background-image:url('assets/${illustrations[t.id]}'),url('assets/${oldIllustrations[t.id]}')">
-    ${!all&&!BIBLE_TRIAL_ONLY?`<p class="book-world-themes">${themes[t.id]}</p>`:''}
-   </div>
-   <div class="book-world-body"><h2>${t.title}</h2><p>${t.desc}</p>
+   <header class="book-world-banner">
+    <h2 class="book-banner-title">${t.title}</h2>
+    <div class="book-world-picture" aria-hidden="true" style="background-image:url('assets/${illustrations[t.id]}'),url('assets/${oldIllustrations[t.id]}')"></div>
+    <div class="book-banner-footer">
+     <p class="book-banner-description">${t.desc}</p>
+     ${!all&&!BIBLE_TRIAL_ONLY?`<p class="book-world-themes">${themes[t.id]}</p>`:''}
+    </div>
+   </header>
+   <div class="book-world-body">
     <div class="book-world-actions">
      ${all&&BIBLE_TRIAL_ONLY?'':`<button class="btn" data-page="book-list" data-id="${t.id}">📖 ${all?'Všech 66 knih':'Prozkoumat knihy'}</button>`}
      ${BIBLE_TRIAL_ONLY?'':storiesButton}
@@ -451,7 +456,9 @@ function renderBookList(id,group='all'){
    '<span class="book-list-chevron" aria-hidden="true">›</span></button>';
  }).join('');
  app.innerHTML='<section class="book-library-list">'+
-  '<header class="book-library-list-intro"><h1>'+title+'</h1><p>'+scope.desc+'</p></header>'+
+  '<header class="book-library-list-intro"><h1 class="book-banner-title">'+title+'</h1>'+
+  '<div class="book-library-list-picture" aria-hidden="true"></div>'+
+  '<div class="book-banner-footer"><p class="book-banner-description">'+scope.desc+'</p></div></header>'+
   '<div class="book-filter-chips" role="group" aria-label="Skupiny knih '+title+'">'+chips+'</div>'+
   '<div class="book-list-counter">'+(selectedBookGroup==='all'?'Všechny knihy':escapeHtml(selectedBookGroup))+' <span>'+shown.length+' knih</span></div>'+
   '<div class="book-list-rows">'+entries+'</div>'+
