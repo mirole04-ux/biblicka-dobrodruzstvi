@@ -247,10 +247,10 @@ function renderHome(){
     <span class="home-bible-motto"><span>Otevři</span> <span aria-hidden="true">·</span> <span>Objevuj</span> <span aria-hidden="true">·</span> <span>Přemýšlej</span></span>
     <span class="home-bible-copy"><strong>Bible</strong></span>
     <span class="home-entry-arrow" aria-hidden="true">→</span>
-    <span class="home-bible-caption">Knihy, příběhy a hry</span>
+    <span class="home-bible-caption"><span>Knihy</span> <span>Příběhy</span> <span>Hry</span></span>
    </button>
    <details class="home-bible-about">
-    <summary><span class="home-about-icon" aria-hidden="true">i</span><span>O aplikaci</span><span class="home-about-chevron" aria-hidden="true">⌄</span></summary>
+    <summary aria-label="O aplikaci" title="O aplikaci"><span class="home-about-icon" aria-hidden="true">i</span></summary>
     <p class="home-bible-introduction">Prozkoumej příběhy od stvoření až po první křesťany. Každý příběh má své místo a každá otázka otevírá další objev.</p>
    </details>
   </div>

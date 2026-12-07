@@ -2668,8 +2668,18 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  color:#fff9e8;
 }
 .home-bible-feature{position:relative}
-.home-bible-copy{transform:translateY(12px)}
-.home-bible-copy strong{font:750 clamp(38px,9vw,66px)/1 Georgia,serif}
+.home-bible-copy{
+ position:absolute;
+ top:29%;
+ left:50%;
+ transform:translateX(-50%);
+ color:#fff9e8d9;
+ text-shadow:0 2px 9px #102e2899;
+}
+.home-bible-copy strong{
+ font:italic 700 clamp(54px,13.8vw,88px)/1 Palatino,"Book Antiqua",Georgia,serif;
+}
+.home-bible-link .home-entry-arrow{grid-column:2}
 .home-entry-arrow{
  display:grid;
  place-items:center;
@@ -2743,45 +2753,43 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .home-bible-caption{
  position:absolute;
  inset:auto 0 0;
- padding:6px 12px 7px;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ padding:7px 0 8px;
  border-top:1px solid #f3cc7557;
  background:linear-gradient(90deg,#153831ed,#244638d9 55%,#3e4c40c9);
  color:#fff1c8;
- font:600 clamp(12px,3.3vw,16px)/1.2 Georgia,serif;
- letter-spacing:.045em;
+ font:700 clamp(15px,4.35vw,23px)/1.2 Georgia,serif;
  text-align:center;
 }
+.home-bible-caption span+span{border-left:1px solid #f3cc7557}
 .home-bible-about summary{
  position:absolute;
  z-index:2;
- top:clamp(30px,5vw,36px);
- left:clamp(15px,4vw,36px);
- display:flex;
- align-items:center;
- gap:6px;
- min-height:44px;
- padding:0 10px;
+ top:clamp(28px,5vw,36px);
+ left:clamp(8px,2.4vw,27px);
+ display:grid;
+ place-items:center;
+ width:44px;
+ height:44px;
  list-style:none;
- border-radius:10px;
- background:#102f29e8;
+ border-radius:50%;
  color:#fff2c9;
- font-weight:700;
- font-size:clamp(12px,2.7vw,15px);
  cursor:pointer;
 }
 .home-bible-about summary::-webkit-details-marker{display:none}
-.home-bible-about summary:focus-visible{outline:2px solid #f3cc75;outline-offset:2px}
+.home-bible-about summary:focus-visible{outline:2px solid #f3cc75;outline-offset:1px}
 .home-about-icon{
  display:grid;
  place-items:center;
- width:17px;
- height:17px;
+ width:27px;
+ height:27px;
  border:1px solid currentColor;
  border-radius:50%;
- font:italic 700 12px/1 Georgia,serif;
+ background:#102f29e8;
+ font:italic 700 16px/1 Georgia,serif;
 }
-.home-about-chevron{font-size:15px;line-height:1}
-.home-bible-about[open] .home-about-chevron{transform:rotate(180deg)}
+.home-bible-about[open] .home-about-icon{background:#f3cc75;color:#183d34}
 .home-bible-introduction{
  display:flex;
  align-items:center;
