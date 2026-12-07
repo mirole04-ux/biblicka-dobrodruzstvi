@@ -2770,8 +2770,43 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .book-world-art .book-world-actions{margin-top:0}
 
 .bible-section-picture{
+ position:relative;
+ overflow:hidden;
+ background:#244638;
+}
+.bible-section-picture img{
+ display:block;
+ width:100%;
  aspect-ratio:3 / 1;
- background:#244638 var(--bible-section-art) center / cover no-repeat;
+ object-fit:cover;
+}
+.bible-section-picture.bible-story-collage{
+ background:#f2e3b1;
+}
+.bible-story-collage img{
+ width:min(100%,560px);
+ height:auto;
+ aspect-ratio:auto;
+ margin-inline:auto;
+}
+.bible-story-scene img{
+ aspect-ratio:12 / 5;
+}
+@media(prefers-reduced-motion:no-preference){
+ .bible-story-scene::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 30%,#fff5b352 50%,transparent 70%) no-repeat;
+  background-size:75% 100%;
+  animation:bible-story-light 4s ease-in-out both;
+ }
+}
+@keyframes bible-story-light{
+ 0%{background-position:-190% 0;opacity:0}
+ 30%{opacity:1}
+ 85%,100%{background-position:310% 0;opacity:0}
 }
 .bible-section-banner + .library-toolbar,
 .bible-section-banner + .testament-story-intro{
@@ -2780,7 +2815,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .testament-story-intro{
  margin-bottom:0;
 }
-.bible-section-banner:has(+ .book-games-selection) .bible-section-picture{
+.bible-section-banner:has(+ .book-games-selection) .bible-section-picture img{
  aspect-ratio:2 / 1;
- background-position:center 38%;
+ object-position:center 38%;
 }
