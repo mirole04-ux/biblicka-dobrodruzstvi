@@ -240,7 +240,6 @@ function renderHome(){
   return;
  }
  app.innerHTML=`<div class="home-redesign">
- <section class="home-progress" aria-label="Můj postup"><span class="home-progress-stat">⭐ <strong>${starsTotal()}</strong> hvězdiček</span><span class="home-progress-separator" aria-hidden="true"></span><span class="home-progress-stat">📖 <strong>${completedCount()}</strong> dokončených příběhů</span></section>
  <div class="home-journey-menu" role="group" aria-label="Hlavní nabídka">
   <div class="home-bible-feature">
    <button class="home-journey-link home-bible-link" type="button" data-page="books">

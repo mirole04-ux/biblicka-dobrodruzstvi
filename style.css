@@ -1128,10 +1128,6 @@
 /* Home v2 — přehledné ilustrativní menu. Stávající obrázky a routy zůstávají. */
 main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .home-redesign{--home-gold:#e5b85b;--home-deep:#173e38;display:flex;flex-direction:column;gap:14px}
-.home-progress{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(10px,2.4vw,25px);padding:11px 20px;border-radius:16px;background:linear-gradient(90deg,#fff1bf,#fffbed 50%,#fff0b4);border:1px solid #d5bc7b;box-shadow:0 3px 11px #725b261a;color:#28443b}
-.home-progress-stat{display:flex;align-items:center;gap:7px;font-size:clamp(12px,1.8vw,15px);font-weight:550;white-space:nowrap}
-.home-progress-stat strong{font-weight:850;font-variant-numeric:tabular-nums}
-.home-progress-separator{height:20px;border-left:1px solid #cab78e}
 .home-redesign .home-welcome{min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:13px;border:1px solid #acbf8a;border-radius:21px;padding:clamp(21px,4vw,37px);background:linear-gradient(90deg,rgba(13,56,52,.96) 0%,rgba(19,72,61,.87) 40%,rgba(28,78,60,.14) 100%),url('assets/elisha-chariots.webp') center 53%/cover;color:#fff;box-shadow:0 9px 22px #133e3625}
 .home-welcome .eyebrow{font-size:clamp(10px,1.5vw,12px);letter-spacing:1.75px;color:#f6d886}
 .home-welcome p{font-size:clamp(15px,2.15vw,20px);line-height:1.5;max-width:560px;margin:0;color:#f8f6e8;text-shadow:0 2px 6px #082a23a0}
@@ -1160,9 +1156,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .home-redesign .home-testaments{grid-template-columns:1fr;gap:10px}
  .home-redesign .home-testaments .testament-card{min-height:205px}
  .home-redesign .home-welcome{min-height:175px;background-position:58% center}
- .home-progress{padding:10px 7px;gap:8px}
- .home-progress-stat{font-size:12px}
- .home-progress-separator{height:18px}
  .home-journey-link{min-height:100px;grid-template-columns:43px minmax(0,1fr) 25px;gap:11px;padding:12px 10px;background:linear-gradient(90deg,#fff9e9 0%,#fff9e9 39%,rgba(255,249,233,.89) 68%,rgba(255,249,233,.28) 100%),var(--home-art) right center/auto 160%}
  .home-menu-art{width:42px;min-height:43px;font-size:24px}
  .home-menu-copy strong{font-size:20px}
@@ -1187,16 +1180,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .topbar .brand-icon{vertical-align:middle}
 .topbar .profile-pill{flex:0 0 auto}
 .topbar .global-back{flex:0 0 auto}
-.home-redesign .home-progress{
- align-self:center;width:fit-content;max-width:100%;
- padding:9px clamp(13px,2.6vw,23px);
- border-radius:999px;
- background:linear-gradient(115deg,#fff1bc,#fffbed 53%,#ffedaa);
- border-color:#d8b86c;
- box-shadow:inset 0 1px 0 #fff9,0 4px 12px #856a2520;
-}
-.home-redesign .home-progress-stat{font-weight:650}
-.home-redesign .home-progress-stat strong{font-weight:850}
 .home-redesign .home-welcome{
  min-height:156px;
  background-position:center,center 21%;
@@ -1218,8 +1201,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .topbar .brand-icon{height:30px;width:30px;margin-right:5px}
  .topbar .profile-pill{padding:8px 10px;font-size:12px}
  .topbar .global-back{font-size:12px;padding:8px 7px}
- .home-redesign .home-progress{padding:9px 13px;gap:8px}
- .home-redesign .home-progress-stat{font-size:clamp(11px,3.05vw,13px)}
  .home-redesign .home-welcome{
   min-height:148px;padding:20px 22px 18px;
   background-position:center,center 18%;
@@ -1239,8 +1220,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .topbar .brand{font-size:14px;margin-left:4px}
  .topbar .profile-pill{padding:7px 8px}
  .topbar:has(.global-back:not([hidden])) .brand{font-size:13px}
- .home-redesign .home-progress{gap:5px;padding:8px}
- .home-redesign .home-progress-stat{font-size:10.5px}
 }
 
 /* Knihovna v2: jedna horní navigace, kompaktní nadpis a čitelný katalog. */
