@@ -680,7 +680,6 @@
 .book-world-body .book-world-actions{display:flex;flex-wrap:wrap;gap:9px}
 .book-world-actions .btn{font-size:.91rem;white-space:normal;min-height:43px}
 .book-world-all .book-world-body{padding:18px 25px}
-.book-games-head{margin-bottom:20px}
 .book-games-selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 22px}
 .book-mode-choice{border:1px solid #dcd8c5;border-radius:19px;background:linear-gradient(140deg,#fff9e9,#eef7ee);display:flex;flex-direction:column;text-align:left;gap:10px;padding:20px 18px;min-height:185px;color:#234d3e;cursor:pointer;box-shadow:0 5px 16px #163c2812;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .book-mode-choice:nth-child(2){background:linear-gradient(140deg,#eaf5f1,#fffdf0)}
@@ -699,8 +698,6 @@
 .compact-book-heading:after{content:'';position:absolute;right:2px;top:3px;width:134px;height:85px;background-image:var(--book-head-image);background-repeat:no-repeat;background-size:contain;background-position:center;border-radius:13px;opacity:.92;pointer-events:none}
 .compact-book-heading h1{font-size:clamp(23px,3.8vw,33px);line-height:1.19;margin:0;color:#19483d}
 .compact-book-heading h1 small{display:inline-block;font-size:.57em;line-height:1.25;color:#5a7769;font-family:inherit;font-weight:600;white-space:nowrap;margin-left:.28em}
-.book-games-head.compact-book-heading{margin-bottom:13px}
-.book-games-head + .book-games-selection{margin-top:0}
 .active-book-heading{min-height:78px;margin-bottom:8px}
 .active-book-heading:after{height:75px}
 .game-paper>.book-order-score{margin:18px 0 2px;background:#fff8e6;border-color:#e4d7b2}
@@ -1211,57 +1208,28 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 /* Knihovna v2: jedna horní navigace, kompaktní nadpis a čitelný katalog. */
 .topbar:has(.global-back:not([hidden]))~main .back,
 .topbar:has(.global-back:not([hidden]))~main button.back{display:none!important}
-.library-page-head{
- margin:6px 0 15px;
- padding:15px 17px 12px;
- border:1px solid #e1d6b8;
- border-radius:17px;
- background:linear-gradient(112deg,#fffaf0 0%,#f6f7ed 100%);
- box-shadow:0 4px 15px rgba(32,59,46,.045);
-}
-.library-page-head .eyebrow.dark{
- margin:0 0 8px;
- display:block;
- color:#376f60;
- font-size:clamp(10px,1.3vw,12px);
- letter-spacing:1.55px;
-}
-.library-page-head h1{
- margin:0;
- color:#20483f;
- font-family:Georgia,"Times New Roman",serif;
- font-size:clamp(18px,2.4vw,27px);
- font-weight:750;
- line-height:1.15;
- letter-spacing:-.4px;
- white-space:nowrap;
-}
-.library-page-head+.library-toolbar{
+.bible-section-banner + .library-toolbar{
  margin:0 0 19px;
  padding:clamp(13px,2.3vw,19px);
  background:linear-gradient(140deg,#fff 40%,#f7faf4 100%);
  border:1px solid #d6e3d8;
  box-shadow:0 5px 16px #163c2a0a;
 }
-.library-page-head+.library-toolbar label{font-size:clamp(13px,1.75vw,16px);color:#284e45}
-.library-page-head+.library-toolbar input{
+.bible-section-banner + .library-toolbar label{font-size:clamp(13px,1.75vw,16px);color:#284e45}
+.bible-section-banner + .library-toolbar input{
  border-color:#c5d8ce;
  background:#fffefa;
  min-height:46px;
 }
-.library-page-head~#catalog-results .section-title{font-size:clamp(19px,2.6vw,25px);margin:23px 0 12px}
-.library-page-head~#catalog-results .story-card{
+.bible-section-banner ~ #catalog-results .section-title{font-size:clamp(19px,2.6vw,25px);margin:23px 0 12px}
+.bible-section-banner ~ #catalog-results .story-card{
  border-color:#dbe5d9;
  border-radius:17px;
  box-shadow:0 3px 10px #22473409;
 }
 @media(max-width:650px){
- .library-page-head{padding:13px 10px;margin:2px 0 12px}
- .library-page-head .eyebrow.dark{font-size:clamp(9px,2.35vw,11px);letter-spacing:1.05px}
- .library-page-head h1{font-size:clamp(14px,3.8vw,20px);letter-spacing:-.65px}
- .library-page-head+.library-toolbar{padding:13px 12px}
+ .bible-section-banner + .library-toolbar{padding:13px 12px}
 }
-@media(max-width:360px){.library-page-head h1{font-size:13px;letter-spacing:-.6px}}
 
 /* Knihovna 2.2: samostatný titulek a jemně ilustrované pozvání do příběhů. */
 .library-heading{
@@ -2800,3 +2768,19 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  text-wrap:balance;
 }
 .book-world-art .book-world-actions{margin-top:0}
+
+.bible-section-picture{
+ aspect-ratio:3 / 1;
+ background:#244638 var(--bible-section-art) center / cover no-repeat;
+}
+.bible-section-banner + .library-toolbar,
+.bible-section-banner + .testament-story-intro{
+ margin-top:15px;
+}
+.testament-story-intro{
+ margin-bottom:0;
+}
+.bible-section-banner:has(+ .book-games-selection) .bible-section-picture{
+ aspect-ratio:2 / 1;
+ background-position:center 38%;
+}

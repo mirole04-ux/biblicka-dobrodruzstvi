@@ -265,9 +265,19 @@ function renderHome(){
  <div class="home-end-scene" aria-hidden="true"></div>
  </div>`;
 }
+function renderBibleBanner(title, art, caption='', back=''){
+ return `<header class="book-library-list-intro bible-section-banner">
+  ${back}
+  <h1 class="book-banner-title">${title}</h1>
+  <div class="bible-section-picture" aria-hidden="true" style="--bible-section-art:url('assets/${art}')"></div>
+  ${caption?`<div class="book-banner-footer"><p class="book-banner-description">${caption}</p></div>`:''}
+ </header>`;
+}
 function renderTestament(id){
  const title=id==='SZ'?'Starý zákon':'Nový zákon', rows=themeSections[id]||[];
- app.innerHTML=`<div class="page-head"><button class="back" data-page="books">← Zpět k Bibli</button><span class="eyebrow dark">BIBLICKÁ KNIHOVNA</span><h1>${id==='SZ'?'🌿':'🕊️'} ${title}</h1><p>Vyber si okruh a objev příběhy. Části označené jako připravované se budou postupně plnit.</p></div><div class="section-world-grid">${rows.map(([emoji,name,key,storyIds])=>`<button class="section-world" data-page="topic-section" data-id="${key}"><span class="section-emoji">${emoji}</span><span class="section-name">${name}</span><small>${storyIds.length?storyIds.length+' dostupné dobrodružství'+(storyIds.length===1?'':'í'):'Připravujeme'}</small><span class="section-arrow">→</span></button>`).join('')}</div><div class="booklist-teaser"><div><h2>📚 Knihy ${title.toLowerCase()}</h2><p>Prohlédni si názvy knih, zjisti, o čem jsou, a objev zajímavosti.</p></div><button class="btn" data-page="book-list" data-id="${id}">Seznam knih →</button></div>`;
+ const art=id==='SZ'?'card-old-storybook.webp':'card-new-storybook.webp';
+ const back='<button class="back" data-page="books">← Zpět k Bibli</button>';
+ app.innerHTML=`${renderBibleBanner(title,art,'Příběhy',back)}<p class="testament-story-intro">Vyber si okruh a objev příběhy. Části označené jako připravované se budou postupně plnit.</p><div class="section-world-grid">${rows.map(([emoji,name,key,storyIds])=>`<button class="section-world" data-page="topic-section" data-id="${key}"><span class="section-emoji">${emoji}</span><span class="section-name">${name}</span><small>${storyIds.length?storyIds.length+' dostupné dobrodružství'+(storyIds.length===1?'':'í'):'Připravujeme'}</small><span class="section-arrow">→</span></button>`).join('')}</div><div class="booklist-teaser"><div><h2>📚 Knihy ${title.toLowerCase()}</h2><p>Prohlédni si názvy knih, zjisti, o čem jsou, a objev zajímavosti.</p></div><button class="btn" data-page="book-list" data-id="${id}">Seznam knih →</button></div>`;
 }
 function renderTopicSection(id){
  const found=Object.values(themeSections).flat().find(r=>r[2]===id);if(!found)return navigate('home');
@@ -290,7 +300,7 @@ function renderLibrary(resultsOnly=false){
   document.getElementById('catalog-results').innerHTML=results;
   return;
  }
- app.innerHTML=`<div class="page-head library-page-head"><h1>Hledat příběh</h1></div><div class="library-toolbar"><label for="story-search">Najít příběh nebo biblický odkaz</label><input id="story-search" type="search" placeholder="Např. Elíša, Daniel, Ehud…" value="${escapeHtml(librarySearch)}" autocomplete="off"/><div class="filter-row" role="group" aria-label="Filtr příběhů">${filters.map(f=>`<button class="filter-chip ${f===libraryFilter?'active':''}" data-filter="${escapeHtml(f)}" aria-pressed="${f===libraryFilter}">${f}</button>`).join('')}</div></div><div id="catalog-results">${results}</div>`;
+ app.innerHTML=`${renderBibleBanner('Hledat příběh','tile-stories.webp')}<div class="library-toolbar"><label for="story-search">Najít příběh nebo biblický odkaz</label><input id="story-search" type="search" placeholder="Např. Elíša, Daniel, Ehud…" value="${escapeHtml(librarySearch)}" autocomplete="off"/><div class="filter-row" role="group" aria-label="Filtr příběhů">${filters.map(f=>`<button class="filter-chip ${f===libraryFilter?'active':''}" data-filter="${escapeHtml(f)}" aria-pressed="${f===libraryFilter}">${f}</button>`).join('')}</div></div><div id="catalog-results">${results}</div>`;
  const search=document.getElementById('story-search');
  search.addEventListener('input',()=>{
   librarySearch=search.value;
@@ -430,8 +440,7 @@ function renderBookGames(id){
   {id:'pairs',icon:'🃏',title:'Biblické pexeso knih',desc:'Spojuj názvy knih s jejich příběhy a tématy.'},
   {id:'intruder',icon:'🔎',title:'Vetřelec mezi knihami',desc:'Najdi knihu, která do skupiny nepatří.'}
  );
- const art={SZ:'card-old-testament.svg',NZ:'card-new-testament.svg',ALL:'card-whole-bible.svg'}[bookTestament];
- app.innerHTML=`<div class="page-head book-games-head compact-book-heading" style="--book-head-image:url('assets/${art}')"><h1>${scope.emoji} ${scope.title} <small>Hry s knihami</small></h1></div><div class="book-games-selection">${modes.map(m=>`<button class="book-mode-choice" data-book-start="${bookTestament}" data-book-mode="${m.id}"><span class="book-mode-choice-icon">${m.icon}</span><span class="book-mode-choice-copy"><strong>${m.title}</strong><small>${m.desc}</small></span><span class="book-mode-choice-arrow">→</span></button>`).join('')}</div>`;
+ app.innerHTML=`${renderBibleBanner(scope.title,'tile-games.webp','Hry s knihami Bible')}<div class="book-games-selection">${modes.map(m=>`<button class="book-mode-choice" data-book-start="${bookTestament}" data-book-mode="${m.id}"><span class="book-mode-choice-icon">${m.icon}</span><span class="book-mode-choice-copy"><strong>${m.title}</strong><small>${m.desc}</small></span><span class="book-mode-choice-arrow">→</span></button>`).join('')}</div>`;
 }
 let selectedBookGroup='all';
 function renderBookList(id,group='all'){
