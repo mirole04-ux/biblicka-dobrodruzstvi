@@ -64,7 +64,7 @@ function memoryBoard(){
  const compact=active.length<=6;
  const visible=compact?active:memoryDeck.map((c,i)=>({c,i}));
  const gridCols=compact?(active.length===6?3:2):cols;
- return `<div class="memory-grid ${compact?'memory-grid-compact':''}" style="--memory-cols:${gridCols};--remaining:${active.length}" aria-label="Pexeso: zbývá ${active.length} karet">${visible.map(({c,i})=>memoryTile(c,i,false)).join('')}</div>`;
+ return `<div class="memory-grid ${compact?'memory-grid-compact':''}" style="--memory-cols:${gridCols};--memory-rows:${compact?Math.ceil(visible.length/gridCols):rows};--remaining:${active.length}" aria-label="Pexeso: zbývá ${active.length} karet">${visible.map(({c,i})=>memoryTile(c,i,false)).join('')}</div>`;
 }
 function renderMemory(){
  const won=memoryFound.length===memoryPairsNeeded();
