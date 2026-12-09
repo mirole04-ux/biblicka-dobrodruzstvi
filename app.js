@@ -77,15 +77,15 @@ const app=document.getElementById('app');
 let activeVoiceButton=null;
 function resetVoiceButton(){if(activeVoiceButton&&activeVoiceButton.isConnected){activeVoiceButton.textContent=activeVoiceButton.matches('[data-verse-speak],[data-detail-speak]')?'🔊':'🔊 Přečíst';activeVoiceButton.setAttribute('aria-pressed','false');}activeVoiceButton=null;}
 let readingSequence=0,readingInternal=false,readingResumePrompt=null;
-function stopSpeech(){if(typeof readingInternal!=='undefined'&&readingInternal)return;if(typeof readingSequence!=='undefined')readingSequence++;document.querySelectorAll('.reading-now').forEach(el=>el.classList.remove('reading-now'));const hadSpeech=!!speech;speech=null;if('speechSynthesis' in window&&(hadSpeech||window.speechSynthesis.speaking||window.speechSynthesis.pending))window.speechSynthesis.cancel();resetVoiceButton();}
-function speakCzech(text,button=null){
+function stopSpeech(){if(typeof readingInternal!=='undefined'&&readingInternal)return;if(typeof readingSequence!=='undefined')readingSequence++;document.querySelectorAll('.reading-now').forEach(el=>el.classList.remove('reading-now'));if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null;resetVoiceButton();}
+function speakCzech(text,button=null,onDone=null,onError=null){
  if(!('speechSynthesis' in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
  if(button&&activeVoiceButton===button){stopSpeech();return;}
- stopSpeech();const msg=new SpeechSynthesisUtterance(String(text).trim());msg.lang='cs-CZ';msg.rate=Number(state.readingRate)||.88;
- const voice=window.speechSynthesis.getVoices().find(v=>/^cs(?:[-_]|$)/i.test(v.lang));
+ if(!onDone)stopSpeech();const msg=new SpeechSynthesisUtterance(String(text).trim());msg.lang='cs-CZ';msg.rate=Number(state.readingRate)||.88;
+ const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('cs'));if(voice)msg.voice=voice;
  if(button){activeVoiceButton=button;button.textContent=button.matches('[data-verse-speak],[data-detail-speak]')?'⏹':'⏹ Zastavit';button.setAttribute('aria-pressed','true');}
- msg.onend=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
- msg.onerror=e=>{if(speech!==msg)return;if(voice&&['synthesis-failed','voice-unavailable','language-unavailable'].includes(e.error)){const retry=new SpeechSynthesisUtterance(msg.text);retry.lang='cs-CZ';retry.rate=msg.rate;retry.voice=voice;retry.onend=retry.onerror=()=>{if(speech===retry){speech=null;resetVoiceButton();}};speech=retry;window.speechSynthesis.speak(retry);}else{speech=null;resetVoiceButton();}};
+ msg.onend=()=>{if(speech===msg){speech=null;if(onDone)onDone();else resetVoiceButton();}};
+ msg.onerror=e=>{if(speech===msg){speech=null;resetVoiceButton();if(onError)onError(e);}};
  speech=msg;window.speechSynthesis.speak(msg);
 }
 function readerButton(text=''){return `<button type="button" class="read-chip" data-read-block aria-label="Přečíst tento blok" aria-pressed="false">🔊 Přečíst</button>`;}
@@ -1381,28 +1381,15 @@ function readingParts(){
 function readingExtras(){const article=app.querySelector('article.long-read,article.eden-reading');if(!article)return [];return [...app.querySelectorAll('.readable-block')].filter(el=>!article.contains(el)&&!el.closest('.story-unlocks')&&(article.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)).map(el=>({el,text:readingText(el.querySelector('.readable-content')||el)})).filter(p=>p.text);}
 function readingSpeakPart(part,token,done){
  if(token!==readingSequence)return;
- const text=String(part.text||'').trim();if(!text){done();return;}
- const synth=window.speechSynthesis;
- part.el?.classList.add('reading-now');part.el?.scrollIntoView({block:'nearest',behavior:'smooth'});
- const voices=synth.getVoices().filter(v=>/^cs(?:[-_]|$)/i.test(v.lang));
- const candidates=[null,...voices];let attempt=0;
- function play(){
-  if(token!==readingSequence)return;
-  const msg=new SpeechSynthesisUtterance(text);msg.lang='cs-CZ';msg.rate=Number(state.readingRate)||.88;
-  const voice=candidates[attempt];if(voice)msg.voice=voice;
-  msg.onend=()=>{if(token!==readingSequence||speech!==msg)return;part.el?.classList.remove('reading-now');speech=null;done();};
-  msg.onerror=event=>{
-   if(token!==readingSequence||speech!==msg)return;
-   speech=null;
-   if(['synthesis-failed','voice-unavailable','language-unavailable','network','synthesis-unavailable'].includes(event.error)&&++attempt<candidates.length){setTimeout(play,150);return;}
-   part.el?.classList.remove('reading-now');stopSpeech();
-   const button=app.querySelector(readingButtonSelector);let note=app.querySelector('[data-reading-error]');
-   if(!note&&button){note=document.createElement('p');note.dataset.readingError='';note.className='reading-error';button.parentElement.after(note);}
-   if(note)note.textContent='Český hlas se nepodařilo spustit ('+(event.error||'chyba hlasu')+'). Vyzkoušej reproduktor u jiné vysvětlivky nebo ukázku převodu textu na řeč v nastavení Androidu.';
-  };
-  speech=msg;if(synth.paused)synth.resume();synth.speak(msg);
- }
- play();
+ part.el?.classList.add('reading-now');
+ part.el?.scrollIntoView({block:'nearest',behavior:'smooth'});
+ // Use exactly the same speech path as the original chapter reader.
+ speakCzech(part.text,null,()=>{part.el?.classList.remove('reading-now');if(token===readingSequence)done();},event=>{
+ if(token!==readingSequence)return;part.el?.classList.remove('reading-now');stopSpeech();
+ const button=app.querySelector(readingButtonSelector);let note=app.querySelector('[data-reading-error]');
+ if(!note&&button){note=document.createElement('p');note.dataset.readingError='';note.className='reading-error';button.parentElement.after(note);}
+ if(note)note.textContent='Předčítání selhalo ('+(event.error||'chyba hlasu')+'). Zkus otevřít aplikaci přímo v Chrome a porovnat přehrávání.';
+ });
 }
 function startContinuousReading(chapter,part=0){
  if(!('speechSynthesis'in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
@@ -1510,7 +1497,7 @@ function decorateAdventure(){
  const group=storyOrder.filter(x=>stories.some(s=>s.id===x)&&trialRouteAllowed('story',x));const ix=group.indexOf(id);
  if(ix>=0&&!app.querySelector('[data-related-stories]')){const nav=document.createElement('section');nav.dataset.relatedStories='';nav.className='detail-box related-stories';nav.innerHTML='<h2>📖 Další biblická dobrodružství</h2>'+[group[ix-1],group[ix+1]].map((k,i)=>{const s=stories.find(x=>x.id===k);return s?'<button class="btn alt" data-page="'+(k==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(k)+'">'+(i?'Další: ':'Předchozí: ')+escapeHtml(s.name)+'</button>':'';}).join('');app.append(nav);}
  }
- if(current.page==='profile'&&!app.querySelector('#reading-rate')){const settings=app.querySelector('#journey-settings');if(settings){const div=document.createElement('div');div.innerHTML='<label for="reading-rate">🔊 Rychlost předčítání</label><select id="reading-rate"><option value="0.70">Pomalu</option><option value="0.88">Normálně</option><option value="1.10">Rychleji</option></select>';settings.append(div);div.querySelector('select').value=(Number(state.readingRate)||.88).toFixed(2);div.querySelector('select').onchange=e=>{state.readingRate=Number(e.target.value);save();};}}
+ if(current.page==='profile'&&!app.querySelector('#reading-rate')){const settings=app.querySelector('#journey-settings');if(settings){const div=document.createElement('div');div.innerHTML='<label for="reading-rate">🔊 Rychlost předčítání</label><select id="reading-rate"><option value="0.70">Pomalu</option><option value="0.88">Normálně</option><option value="1.10">Rychleji</option></select>';settings.append(div);const test=document.createElement('button');test.type='button';test.className='btn ghost';test.textContent='🔊 Zkouška českého hlasu';test.onclick=()=>speakCzech('Ahoj! Vítej v Biblických dobrodružstvích.',test,null,e=>alert('Chyba hlasu: '+e.error));settings.append(test);div.querySelector('select').value=(Number(state.readingRate)||.88).toFixed(2);div.querySelector('select').onchange=e=>{state.readingRate=Number(e.target.value);save();};}}
  const comicId=comicStoryIds[current.page]||(app.querySelector('.royal-comic-frame')?current.id:null);
  if(comicId&&!app.querySelector('[data-comic-viewer]')){const header=app.querySelector('.comic-long-header');if(header){const btn=document.createElement('button');btn.className='btn';btn.dataset.comicViewer='';btn.textContent='⛶ Komiks přes celou obrazovku';header.after(btn);const done=document.createElement('button');done.className='btn ghost';done.dataset.markComicRead=comicId;done.textContent='✓ Komiks prohlédnut';app.append(done);}}
 }
