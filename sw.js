@@ -1,5 +1,10 @@
-const CACHE='biblicka-dobrodruzstvi-v174';
+const CACHE='biblicka-dobrodruzstvi-v175';
 const FILES=[
+ "./assets/elisha-map.svg",
+ "./assets/malo-map.svg",
+ "./assets/ehud-map.svg",
+ "./assets/eutych-map.svg",
+ "./assets/sekera-map.svg",
  './assets/book-leviticus.webp',
  './assets/book-second-samuel.webp',
  './assets/map-first-samuel.webp',
