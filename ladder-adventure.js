@@ -327,7 +327,7 @@ function ladderImage(src,alt,cls='scene-img'){
 }
 function ladderSetupImages(){
  app.querySelectorAll('img[hidden]').forEach(img=>{
-  const ready=()=>{img.hidden=false;img.style.removeProperty('display');const note=img.parentElement.querySelector('[data-ladder-image-note]');if(note)note.hidden=true;const wrap=img.parentElement;if(wrap.hasAttribute('data-ladder-scene')){wrap.querySelectorAll('[data-ladder-point]').forEach((b,i)=>{const p=ladderData.chapters[ladderChapter].points[i];b.className='scene-hotspot';b.style.cssText='left:'+p.x+'%;top:'+p.y+'%';b.textContent='✦';});}};
+  const ready=()=>{img.hidden=false;img.style.removeProperty('display');const note=img.parentElement.querySelector('[data-ladder-image-note]');if(note)note.hidden=true;const wrap=img.parentElement;if(wrap.hasAttribute('data-ladder-scene')){const tip=wrap.querySelector('#ladder-tip');if(tip){tip.className='scene-popover';tip.style.cssText='';}wrap.querySelectorAll('[data-ladder-point]').forEach((b,i)=>{const p=ladderData.chapters[ladderChapter].points[i];b.className='scene-hotspot';b.style.cssText='left:'+p.x+'%;top:'+p.y+'%';b.textContent='✦';});}};
   img.addEventListener('load',ready,{once:true});
   if(img.complete&&img.naturalWidth)ready();
  });

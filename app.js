@@ -170,7 +170,7 @@ function switchChapter(next){
 function fallbackPage(){
   switch(current.page){
     case 'quiz':return {page:current.id==='elisa'?'elisha':'story',id:current.id};
-    case 'story':return {page:'topic',id:stories.find(s=>s.id===current.id)?.topic||'hrdinove'};
+    case 'story':return {page:current.id==='ladder'?'topic-section':'topic',id:stories.find(s=>s.id===current.id)?.topic||'hrdinove'};
     case 'elisha':return {page:'library'};
     case 'comic':return {page:'elisha'};
     case 'malo-comic':return {page:'story',id:'malomocni'};
@@ -1061,7 +1061,7 @@ function openStoryGame(id,mode){
  }
 }
 
-function renderFinish(id){const s=stories.find(x=>x.id===id);app.innerHTML=`<section class="paper" style="text-align:center"><div class="story-illustration">🎉</div><h1>Dobrodružství dokončeno!</h1><p class="muted">${escapeHtml(s.name)}</p><h2>Správných odpovědí: ${state.completed[id]} / ${s.questions.length}</h2><p class="star-reward">⭐ Za toto dobrodružství až ${20+2*s.questions.length} hvězdiček. Celkem máš ${starsTotal()}.</p><p>🔓 Odemkly se nové otázky v sekci Hry a výzvy!</p>${['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset',...(!BIBLE_TRIAL_ONLY?['fall','ladder']:[])].includes(id)?storyUnlockedGames(id):''}<p>Úkol si můžeš kdykoliv zopakovat. ${s.verse?'📜 Verš z příběhu je nyní v tvé Pokladnici!':''}</p><div class="tools"><button class="btn" data-page="topic" data-id="${s.topic}">Další dobrodružství</button><button class="btn alt" data-page="verses">Pokladnice veršů</button></div></section>`}
+function renderFinish(id){const s=stories.find(x=>x.id===id);app.innerHTML=`<section class="paper" style="text-align:center"><div class="story-illustration">🎉</div><h1>Dobrodružství dokončeno!</h1><p class="muted">${escapeHtml(s.name)}</p><h2>Správných odpovědí: ${state.completed[id]} / ${s.questions.length}</h2><p class="star-reward">⭐ Za toto dobrodružství až ${20+2*s.questions.length} hvězdiček. Celkem máš ${starsTotal()}.</p><p>🔓 Odemkly se nové otázky v sekci Hry a výzvy!</p>${['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset',...(!BIBLE_TRIAL_ONLY?['fall','ladder']:[])].includes(id)?storyUnlockedGames(id):''}<p>Úkol si můžeš kdykoliv zopakovat. ${s.verse?'📜 Verš z příběhu je nyní v tvé Pokladnici!':''}</p><div class="tools"><button class="btn" data-page="${id==='ladder'?'topic-section':'topic'}" data-id="${s.topic}">Další dobrodružství</button><button class="btn alt" data-page="verses">Pokladnice veršů</button></div></section>`}
 
 function renderProfile(){
  const name=escapeHtml(state.name||'Dobrodruh');
