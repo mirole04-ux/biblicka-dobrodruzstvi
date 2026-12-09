@@ -1536,17 +1536,17 @@ function openImageViewer(images,start=0,comicId=null){
  d.addEventListener('close',()=>resize.disconnect(),{once:true});
  function draw(){
   stage.classList.remove('zoomed');stage.scrollTop=0;stage.scrollLeft=0;
-  const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);
+  const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);d.classList.toggle('map-viewer',!!item.map);
   caption.querySelector('strong').textContent=item.title||'';caption.querySelector('p').textContent=item.text||'';
   layer.hidden=true;layer.replaceChildren();
-  for(const [i,p] of (item.points||[]).entries()){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const btn=document.createElement('button');btn.type='button';btn.className='scene-hotspot viewer-hotspot';btn.dataset.viewPoint=i;btn.style.left=p.x+'%';btn.style.top=p.y+'%';btn.textContent='✦';btn.setAttribute('aria-label','Vysvětlivka: '+p.title);btn.setAttribute('aria-expanded','false');layer.append(btn);}
+  for(const [i,p] of (item.points||[]).entries()){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const btn=document.createElement('button');btn.type='button';btn.className='scene-hotspot viewer-hotspot'+(item.map?' viewer-map-pin':'');btn.dataset.viewPoint=i;btn.style.left=p.x+'%';btn.style.top=p.y+'%';btn.textContent='✦';btn.setAttribute('aria-label','Vysvětlivka: '+p.title);btn.setAttribute('aria-expanded','false');layer.append(btn);}
   img.src=item.src;img.alt=item.alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;
   requestAnimationFrame(positionPoints);
  }
  function move(n){if(viewerPointOpen||viewerPointClosing)return;const next=Math.max(0,Math.min(index+n,images.length-1));if(next!==index){index=next;draw();}}
  function showPoint(btn){
   const point=images[index].points?.[Number(btn.dataset.viewPoint)];if(!point||viewerPointClosing)return;
-  stopSpeech();panel.querySelector('strong').textContent='⭐ '+point.title;panel.querySelector('p').textContent=point.text;const source=panel.querySelector('[data-view-point-source]');source.replaceChildren();
+  stopSpeech();panel.querySelector('strong').textContent=(images[index].map?'📍 ':'⭐ ')+point.title;panel.querySelector('p').textContent=point.text;const source=panel.querySelector('[data-view-point-source]');source.replaceChildren();
   if(point.source){const link=document.createElement('a');link.textContent=point.source;try{const u=new URL(point.sourceUrl);if(['https:','http:'].includes(u.protocol)){link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';}}catch{}source.append(link);}
   panel.querySelector('[data-view-point-speak]').textContent='🔊';panel.hidden=false;layer.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b===btn)));
   if(!viewerPointOpen){history.pushState({...screenSnapshot(),imageViewer:true,imageViewerPoint:true},'',location.href);viewerPointOpen=true;}
@@ -1567,6 +1567,14 @@ function openImageViewer(images,start=0,comicId=null){
  draw();d.showModal();requestAnimationFrame(positionPoints);history.pushState({...screenSnapshot(),imageViewer:true},'',location.href);imageDialogHistory=true;
 }
 function comicImages(){return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&(i.naturalWidth>0||!i.complete)).map((i,n)=>{const root=i.closest('article')||i.closest('.comic-flow-panel,.malo-comic-panel,.royal-comic-frame');const heading=root?.querySelector('h3')?.textContent?.trim()||i.alt||'';const title=heading.replace(/^Scéna\s+\d+\s*[·:–.-]\s*/i,'').replace(/^\d+\s*[.)·:–-]\s*/,'');return {src:i.currentSrc||i.src,alt:i.alt,title:(n+1)+'. '+title,text:root?.querySelector('.readable-content')?.textContent.trim()||''};});}
+// Use the original map buttons as the source of coordinates and explanations.
+function enlargedMapItem(target){
+ const wrap=target.closest('.royal-map-interactive')||target.parentElement;
+ const points=[...wrap.querySelectorAll('[data-viewer-map-title][data-viewer-map-text]')]
+  .filter(btn=>!btn.hidden&&!btn.hasAttribute('data-schematic-pin')&&btn.style.left.endsWith('%')&&btn.style.top.endsWith('%'))
+  .map(btn=>({x:parseFloat(btn.style.left),y:parseFloat(btn.style.top),title:btn.dataset.viewerMapTitle,text:btn.dataset.viewerMapText}));
+ return {src:target.currentSrc||target.src,alt:target.alt||'Orientační biblická mapa',title:'Mapa příběhu',text:points.length?'Klepni na hvězdičky a objev podrobnosti.':'',points,map:true};
+}
 function chapterGallery(target){
  const id=readingStoryId(),n=readingTabs().length;if(!id||!n)return [];
  const chapters={creation:()=>creationChapters,eden:()=>edenStoryChapters,fall:()=>fallData.chapters,ladder:()=>ladderData.chapters,jabbok:()=>jabbokData.chapters,reunion:()=>reunionData.chapters,elisa:()=>elishaAdventure.chapters,malomocni:()=>maloChapters,sekera:()=>sekeraChapters,ehud:()=>ehudChapters,eutychos:()=>eutychChapters,josias:()=>royalData.josias.chapters,mefiboset:()=>royalData.mefiboset.chapters};
@@ -1585,7 +1593,7 @@ document.addEventListener('click',e=>{
  if(target.closest('[data-mark-story-read]')){markAdventure(readingStoryId(),'read');app.querySelector('[data-adventure-progress]')?.remove();decorateAdventure();return;}
  const mark=target.closest('[data-mark-comic-read]');if(mark){markAdventure(mark.dataset.markComicRead,'comic');mark.textContent='✅ Komiks prohlédnut';return;}
  if(target.closest('[data-comic-viewer]')){openImageViewer(comicImages());return;}
- if(target.matches('img.scene-img,img.royal-history-map,img.story-map,img.comic-long-image,.malo-comic-panel img,.royal-comic-frame img')){if(!target.naturalWidth)return;const chapters=target.matches('img.scene-img')?chapterGallery(target):[];const images=chapters.length?chapters:comicImages();e.preventDefault();e.stopImmediatePropagation();openImageViewer(images.length?images:[{src:target.currentSrc||target.src,alt:target.alt}],chapters.length?readingChapterIndex():images.findIndex(x=>x.src===(target.currentSrc||target.src))); }
+ if(target.matches('img.scene-img,img.royal-history-map,img.story-map,img.comic-long-image,.malo-comic-panel img,.royal-comic-frame img')){if(!target.naturalWidth)return;if(target.matches('img.royal-history-map,img.story-map')){e.preventDefault();e.stopImmediatePropagation();openImageViewer([enlargedMapItem(target)]);return;}const chapters=target.matches('img.scene-img')?chapterGallery(target):[];const images=chapters.length?chapters:comicImages();e.preventDefault();e.stopImmediatePropagation();openImageViewer(images.length?images:[{src:target.currentSrc||target.src,alt:target.alt}],chapters.length?readingChapterIndex():images.findIndex(x=>x.src===(target.currentSrc||target.src))); }
 },true);
 
 const bannerObserver=new MutationObserver(applyStoryBanner);

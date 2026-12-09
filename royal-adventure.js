@@ -27,6 +27,7 @@ function royalRender(id){
  app.querySelector('[data-royal-stop]').onclick=stopSpeech;
  const mapDetail=app.querySelector('#royal-map-detail');
  const mapPins=Array.from(app.querySelectorAll('[data-royal-map-point]'));
+ mapPins.forEach(btn=>{const point=royalMapDetails[id]?.[Number(btn.dataset.royalMapPoint)];if(point){btn.dataset.viewerMapTitle=point.title;btn.dataset.viewerMapText=point.detail;}});
  mapPins.forEach(button=>button.addEventListener('click',()=>{
   const idx=Number(button.dataset.royalMapPoint),point=royalMapDetails[id][idx];
   if(!point)return;
