@@ -30,7 +30,7 @@ const jabbokData={
         },
         {
           "title": "Ezau",
-          "text": "Jákobův dvojče. Čtyři sta mužů v jeho doprovodu Jákoba vyděsilo.",
+          "text": "Jákobovo dvojče. Čtyři sta mužů v jeho doprovodu Jákoba vyděsilo.",
           "x": 85,
           "y": 25
         }
