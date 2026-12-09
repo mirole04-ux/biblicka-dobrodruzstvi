@@ -22,15 +22,23 @@ const fallData={
       "points": [
         {
           "title": "Zakázaný strom",
-          "text": "Strom poznání dobrého a zlého nebyl jediným stromem v zahradě. Lidé měli k dispozici mnoho dalších plodů."
+          "text": "Strom poznání dobrého a zlého nebyl jediným stromem v zahradě. Lidé měli k dispozici mnoho dalších plodů.",
+          "x": 92,
+          "y": 52
         },
         {
           "title": "Had",
-          "text": "Zjevení 12,9 spojuje dávného hada se Satanem, který svádí lidi."
+          "text": "Bible popisuje hada jako lstivého tvora (Genesis 3,1). Zjevení 12,9 spojuje dávného hada se Satanem. Ellen G. Whiteová doplňuje, že tehdy patřil k nejmoudřejším a nejkrásnějším tvorům na zemi. Měl křídla, uměl létat a za letu se nádherně třpytil jako leštěné zlato. Satan využil jeho krásného vzhledu, aby Evu oklamal. Bible jeho křídla ani zlatý lesk výslovně nepopisuje.",
+          "x": 76,
+          "y": 38,
+          "source": "E. G. Whiteová – Patriarchové a proroci, 3. kapitola, PP 53.4",
+          "sourceUrl": "https://ellenwhiteresearch.com/p/PP%2B53.4"
         },
         {
           "title": "Svobodná vůle",
-          "text": "Bůh nestvořil člověka jako robota. Dal mu možnost rozhodovat se."
+          "text": "Bůh nestvořil člověka jako robota. Dal mu možnost rozhodovat se.",
+          "x": 65,
+          "y": 48
         }
       ]
     },
@@ -49,15 +57,21 @@ const fallData={
       "points": [
         {
           "title": "Zakázané ovoce",
-          "text": "Bible neuvádí jeho druh."
+          "text": "Bible neuvádí jeho druh.",
+          "x": 65,
+          "y": 87
         },
         {
           "title": "Fíkové listy",
-          "text": "Adam a Eva si z nich vytvořili první provizorní oděvy."
+          "text": "Adam a Eva si z nich vytvořili první provizorní oděvy.",
+          "x": 94,
+          "y": 65
         },
         {
           "title": "Hřích",
-          "text": "Rozhodnutí jednat proti Boží vůli a narušit vztah s Bohem."
+          "text": "Rozhodnutí jednat proti Boží vůli a narušit vztah s Bohem.",
+          "x": 21,
+          "y": 13
         }
       ]
     },
@@ -77,15 +91,21 @@ const fallData={
       "points": [
         {
           "title": "Úkryt mezi stromy",
-          "text": "První lidé poznali strach a snažili se před Bohem schovat."
+          "text": "První lidé poznali strach a snažili se před Bohem schovat.",
+          "x": 72,
+          "y": 47
         },
         {
           "title": "Boží otázka",
-          "text": "Bůh dal Adamovi příležitost přiznat své jednání."
+          "text": "Bůh dal Adamovi příležitost přiznat své jednání.",
+          "x": 88,
+          "y": 20
         },
         {
           "title": "Odpovědnost",
-          "text": "Přiznat vlastní chybu je správnější než obviňovat ostatní."
+          "text": "Přiznat vlastní chybu je správnější než obviňovat ostatní.",
+          "x": 39,
+          "y": 13
         }
       ]
     },
@@ -105,15 +125,21 @@ const fallData={
       "points": [
         {
           "title": "Trní a bodláčí",
-          "text": "Připomínají obtíže, které měly doprovázet obdělávání země."
+          "text": "Připomínají obtíže, které měly doprovázet obdělávání země.",
+          "x": 87,
+          "y": 62
         },
         {
           "title": "Práce",
-          "text": "Existovala již před pádem. Nová byla její bolestivá námaha."
+          "text": "Existovala již před pádem. Nová byla její bolestivá námaha.",
+          "x": 76,
+          "y": 46
         },
         {
           "title": "Prach země",
-          "text": "Člověk není nesmrtelný sám od sebe. Jeho život závisí na Bohu."
+          "text": "Člověk není nesmrtelný sám od sebe. Jeho život závisí na Bohu.",
+          "x": 55,
+          "y": 88
         }
       ]
     },
@@ -133,15 +159,21 @@ const fallData={
       "points": [
         {
           "title": "První evangelium",
-          "text": "Genesis 3,15 je v křesťanském výkladu prvním zaslíbením Spasitele."
+          "text": "Genesis 3,15 je v křesťanském výkladu prvním zaslíbením Spasitele.",
+          "x": 85,
+          "y": 20
         },
         {
           "title": "Oděvy z kůže",
-          "text": "Bůh se o první lidi postaral i po jejich neposlušnosti."
+          "text": "Bůh se o první lidi postaral i po jejich neposlušnosti.",
+          "x": 10,
+          "y": 49
         },
         {
           "title": "Eva",
-          "text": "Její jméno souvisí v biblickém vyprávění se životem."
+          "text": "Její jméno souvisí v biblickém vyprávění se životem.",
+          "x": 69,
+          "y": 36
         }
       ]
     },
@@ -161,15 +193,21 @@ const fallData={
       "points": [
         {
           "title": "Cherubové",
-          "text": "Nebeské bytosti, které zde dostaly úkol střežit cestu ke stromu života."
+          "text": "Nebeské bytosti, které zde dostaly úkol střežit cestu ke stromu života.",
+          "x": 29,
+          "y": 49
         },
         {
           "title": "Plamenný meč",
-          "text": "Součást ochrany vstupu ke stromu života."
+          "text": "Součást ochrany vstupu ke stromu života.",
+          "x": 7,
+          "y": 31
         },
         {
           "title": "Obnovený ráj",
-          "text": "Zjevení 21–22 popisuje nový svět a návrat stromu života."
+          "text": "Zjevení 21–22 popisuje nový svět a návrat stromu života.",
+          "x": 29,
+          "y": 68
         }
       ]
     }
@@ -360,7 +398,7 @@ function renderFall(){
  <div class="tools comic-entry"><button class="btn comic-entry-button" data-page="fall-comic">📖 Otevřít komiks →</button></div>
  <div class="chapter-tabs eden-chapter-tabs">${fallData.chapters.map((x,i)=>'<button class="chapter-tab '+(i===fallChapter?'active':'')+'" data-fall-chapter="'+i+'">'+(i+1)+'. kapitola</button>').join('')}</div>
  <article class="paper long-read eden-reading"><div class="reading-heading"><span class="pill">Kapitola ${fallChapter+1} ze ${fallData.chapters.length}</span><h2>${escapeHtml(c.title)}</h2><p class="muted">${escapeHtml(c.ref)}</p></div>
- <figure class="scene-card eden-scene"><div class="scene-image-wrap">${fallImage('fall-chapter-'+(fallChapter+1)+'.webp',c.title)}<p data-fall-image-note class="muted">Ilustrace kapitoly se připravuje.</p>${c.points.map((p,i)=>'<button class="scene-hotspot" data-fall-point="'+i+'" style="left:'+[16,50,82][i]+'%;top:80%" aria-label="'+escapeHtml(p.title)+'">✦</button>').join('')}<aside id="fall-tip" class="scene-popover" hidden></aside></div><figcaption>Klepni na hvězdičky a objev vysvětlení.</figcaption></figure>
+ <figure class="scene-card eden-scene"><div class="scene-image-wrap">${fallImage('fall-chapter-'+(fallChapter+1)+'.webp',c.title)}<p data-fall-image-note class="muted">Ilustrace kapitoly se připravuje.</p>${c.points.map((p,i)=>'<button class="scene-hotspot" data-fall-point="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+escapeHtml(p.title)+'" aria-expanded="false" aria-controls="fall-tip" title="'+escapeHtml(p.title)+'">✦</button>').join('')}<aside id="fall-tip" class="scene-popover" hidden></aside></div><figcaption>Klepni na hvězdičky a objev vysvětlení.</figcaption></figure>
  <div class="tools"><button class="btn ghost" data-fall-read>🔊 Přečíst kapitolu</button><button class="btn ghost" data-fall-stop>⏹ Zastavit</button></div>
  <div class="story-text">${c.paras.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')}</div>
  <div class="chapter-controls"><button class="btn alt" data-fall-chapter="${fallChapter-1}" ${fallChapter===0?'disabled':''}>← Předchozí</button><button class="btn" data-fall-chapter="${fallChapter+1}" ${fallChapter===fallData.chapters.length-1?'disabled':''}>Další kapitola →</button></div></article>
@@ -374,7 +412,16 @@ function renderFall(){
  app.querySelectorAll('[data-fall-chapter]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.fallChapter);if(i>=0&&i<fallData.chapters.length){stopSpeech();fallChapter=i;renderFall();window.scrollTo(0,0);}});
  app.querySelector('[data-fall-read]').onclick=e=>speakCzech(c.title+'. '+c.paras.join(' '),e.currentTarget);
  app.querySelector('[data-fall-stop]').onclick=()=>stopSpeech();
- app.querySelectorAll('[data-fall-point]').forEach(b=>b.onclick=()=>{const p=c.points[Number(b.dataset.fallPoint)],box=app.querySelector('#fall-tip');box.hidden=false;box.innerHTML='<button class="scene-popover-close" type="button">×</button><strong>⭐ '+escapeHtml(p.title)+'</strong><p>'+escapeHtml(p.text)+'</p>';box.querySelector('button').onclick=()=>box.hidden=true;});
+ const hotspots=app.querySelectorAll('[data-fall-point]'),box=app.querySelector('#fall-tip');
+ const closeTip=()=>{stopSpeech();box.hidden=true;hotspots.forEach(h=>{h.classList.remove('on');h.setAttribute('aria-expanded','false');});};
+ hotspots.forEach(b=>b.onclick=()=>{
+  const p=c.points[Number(b.dataset.fallPoint)],wasOpen=b.getAttribute('aria-expanded')==='true';
+  closeTip();if(wasOpen)return;
+  b.classList.add('on');b.setAttribute('aria-expanded','true');box.hidden=false;
+  box.innerHTML='<button class="scene-popover-close" type="button" aria-label="Zavřít vysvětlivku">×</button><strong>⭐ '+escapeHtml(p.title)+'</strong><p>'+escapeHtml(p.text)+'</p>'+(p.source?'<p><small><a href="'+escapeHtml(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(p.source)+' ↗</a></small></p>':'')+'<button type="button" class="read-chip" data-fall-point-read style="margin-top:8px">🔊 Přečíst</button>';
+  box.querySelector('.scene-popover-close').onclick=()=>{stopSpeech();closeTip();};
+  box.querySelector('[data-fall-point-read]').onclick=e=>speakCzech(p.title+'. '+p.text,e.currentTarget);
+ });
 }
 function renderFallComic(){
  app.innerHTML='<button class="back" data-page="story" data-id="fall">← Zpět k příběhu</button><section class="comic-long-header"><h1>Pád člověka a zaslíbení</h1><p>16 scén podle Genesis 3. Obrázky se postupně doplňují. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+fallPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+(p[2]?'<p>„'+escapeHtml(p[2])+'“</p>':'')+'</div></div><div class="creation-comic-frame eden-comic-frame">'+fallImage('pad-cloveka-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-fall-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="fall">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="fall">🎯 Vyzkoušet kvíz →</button></div>';

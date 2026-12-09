@@ -20,15 +20,23 @@
       "points": [
         {
           "title": "Zakázaný strom",
-          "text": "Strom poznání dobrého a zlého nebyl jediným stromem v zahradě. Lidé měli k dispozici mnoho dalších plodů."
+          "text": "Strom poznání dobrého a zlého nebyl jediným stromem v zahradě. Lidé měli k dispozici mnoho dalších plodů.",
+          "x": 92,
+          "y": 52
         },
         {
           "title": "Had",
-          "text": "Zjevení 12,9 spojuje dávného hada se Satanem, který svádí lidi."
+          "text": "Bible popisuje hada jako lstivého tvora (Genesis 3,1). Zjevení 12,9 spojuje dávného hada se Satanem. Ellen G. Whiteová doplňuje, že tehdy patřil k nejmoudřejším a nejkrásnějším tvorům na zemi. Měl křídla, uměl létat a za letu se nádherně třpytil jako leštěné zlato. Satan využil jeho krásného vzhledu, aby Evu oklamal. Bible jeho křídla ani zlatý lesk výslovně nepopisuje.",
+          "x": 76,
+          "y": 38,
+          "source": "E. G. Whiteová – Patriarchové a proroci, 3. kapitola, PP 53.4",
+          "sourceUrl": "https://ellenwhiteresearch.com/p/PP%2B53.4"
         },
         {
           "title": "Svobodná vůle",
-          "text": "Bůh nestvořil člověka jako robota. Dal mu možnost rozhodovat se."
+          "text": "Bůh nestvořil člověka jako robota. Dal mu možnost rozhodovat se.",
+          "x": 65,
+          "y": 48
         }
       ]
     },
@@ -47,15 +55,21 @@
       "points": [
         {
           "title": "Zakázané ovoce",
-          "text": "Bible neuvádí jeho druh."
+          "text": "Bible neuvádí jeho druh.",
+          "x": 65,
+          "y": 87
         },
         {
           "title": "Fíkové listy",
-          "text": "Adam a Eva si z nich vytvořili první provizorní oděvy."
+          "text": "Adam a Eva si z nich vytvořili první provizorní oděvy.",
+          "x": 94,
+          "y": 65
         },
         {
           "title": "Hřích",
-          "text": "Rozhodnutí jednat proti Boží vůli a narušit vztah s Bohem."
+          "text": "Rozhodnutí jednat proti Boží vůli a narušit vztah s Bohem.",
+          "x": 21,
+          "y": 13
         }
       ]
     },
@@ -75,15 +89,21 @@
       "points": [
         {
           "title": "Úkryt mezi stromy",
-          "text": "První lidé poznali strach a snažili se před Bohem schovat."
+          "text": "První lidé poznali strach a snažili se před Bohem schovat.",
+          "x": 72,
+          "y": 47
         },
         {
           "title": "Boží otázka",
-          "text": "Bůh dal Adamovi příležitost přiznat své jednání."
+          "text": "Bůh dal Adamovi příležitost přiznat své jednání.",
+          "x": 88,
+          "y": 20
         },
         {
           "title": "Odpovědnost",
-          "text": "Přiznat vlastní chybu je správnější než obviňovat ostatní."
+          "text": "Přiznat vlastní chybu je správnější než obviňovat ostatní.",
+          "x": 39,
+          "y": 13
         }
       ]
     },
@@ -103,15 +123,21 @@
       "points": [
         {
           "title": "Trní a bodláčí",
-          "text": "Připomínají obtíže, které měly doprovázet obdělávání země."
+          "text": "Připomínají obtíže, které měly doprovázet obdělávání země.",
+          "x": 87,
+          "y": 62
         },
         {
           "title": "Práce",
-          "text": "Existovala již před pádem. Nová byla její bolestivá námaha."
+          "text": "Existovala již před pádem. Nová byla její bolestivá námaha.",
+          "x": 76,
+          "y": 46
         },
         {
           "title": "Prach země",
-          "text": "Člověk není nesmrtelný sám od sebe. Jeho život závisí na Bohu."
+          "text": "Člověk není nesmrtelný sám od sebe. Jeho život závisí na Bohu.",
+          "x": 55,
+          "y": 88
         }
       ]
     },
@@ -131,15 +157,21 @@
       "points": [
         {
           "title": "První evangelium",
-          "text": "Genesis 3,15 je v křesťanském výkladu prvním zaslíbením Spasitele."
+          "text": "Genesis 3,15 je v křesťanském výkladu prvním zaslíbením Spasitele.",
+          "x": 85,
+          "y": 20
         },
         {
           "title": "Oděvy z kůže",
-          "text": "Bůh se o první lidi postaral i po jejich neposlušnosti."
+          "text": "Bůh se o první lidi postaral i po jejich neposlušnosti.",
+          "x": 10,
+          "y": 49
         },
         {
           "title": "Eva",
-          "text": "Její jméno souvisí v biblickém vyprávění se životem."
+          "text": "Její jméno souvisí v biblickém vyprávění se životem.",
+          "x": 69,
+          "y": 36
         }
       ]
     },
@@ -159,15 +191,21 @@
       "points": [
         {
           "title": "Cherubové",
-          "text": "Nebeské bytosti, které zde dostaly úkol střežit cestu ke stromu života."
+          "text": "Nebeské bytosti, které zde dostaly úkol střežit cestu ke stromu života.",
+          "x": 29,
+          "y": 49
         },
         {
           "title": "Plamenný meč",
-          "text": "Součást ochrany vstupu ke stromu života."
+          "text": "Součást ochrany vstupu ke stromu života.",
+          "x": 7,
+          "y": 31
         },
         {
           "title": "Obnovený ráj",
-          "text": "Zjevení 21–22 popisuje nový svět a návrat stromu života."
+          "text": "Zjevení 21–22 popisuje nový svět a návrat stromu života.",
+          "x": 29,
+          "y": 68
         }
       ]
     }
