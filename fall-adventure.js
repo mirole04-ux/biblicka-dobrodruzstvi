@@ -340,10 +340,10 @@ const fallQuestions=[
     "why": "Genesis 3,24 popisuje cheruby a plamenný meč."
   }
 ];
-additionalStories.push({id:'fall',name:fallData.name,ref:fallData.ref,topic:'pocatky',emoji:'🌿',image:'assets/fall-hero.webp',text:fallData.chapters.flatMap(c=>c.paras),questions:fallQuestions,background:[['Kde se děj odehrává?','Zahrada Eden; její přesné umístění neznáme.'],['Jaké bylo ovoce?','Bible druh ovoce neuvádí. Ilustrace je výtvarnou představou.']],reflection:['Proč je důležité důvěřovat Bohu?','Co můžeš udělat, když uděláš chybu?','Jakou naději nám dává Boží zaslíbení?'],verse:{ref:'Genesis 3,15',text:'Potomek ženy přemůže hada.',note:'Volné dětské shrnutí biblického verše.'}});
+additionalStories.push({id:'fall',name:fallData.name,ref:fallData.ref,topic:'pocatky',emoji:'🌿',image:'assets/fall-chapter-1.webp?v=5',text:fallData.chapters.flatMap(c=>c.paras),questions:fallQuestions,background:[['Kde se děj odehrává?','Zahrada Eden; její přesné umístění neznáme.'],['Jaké bylo ovoce?','Bible druh ovoce neuvádí. Ilustrace je výtvarnou představou.']],reflection:['Proč je důležité důvěřovat Bohu?','Co můžeš udělat, když uděláš chybu?','Jakou naději nám dává Boží zaslíbení?'],verse:{ref:'1 Jan 1,9 (B21)',text:'Když ale své hříchy vyznáváme, Bůh je věrný a spravedlivý – odpustí nám naše hříchy a očistí nás od každé nepravosti.',note:'Bible21'}});
 let fallChapter=0;
 function fallImage(src,alt,cls='scene-img'){
- return '<img class="'+cls+'" src="assets/'+src+'?v=4" alt="'+escapeHtml(alt)+'" loading="eager" decoding="async" hidden>';
+ return '<img class="'+cls+'" src="assets/'+src+'?v=5" alt="'+escapeHtml(alt)+'" loading="eager" decoding="async" hidden>';
 }
 function fallSetupImages(){
  app.querySelectorAll('img[hidden]').forEach(img=>{
@@ -357,7 +357,6 @@ function renderFall(){
  app.innerHTML=`
  <button class="back" data-page="topic-section" data-id="pocatky">← Zpět k příběhům</button>
  <div class="adventure-banner eden-adventure-banner"><span class="eyebrow">STARÝ ZÁKON · POČÁTKY · BD-003</span><h1>${escapeHtml(fallData.name)}</h1><p>${escapeHtml(fallData.intro)}</p><span class="banner-ref">${escapeHtml(fallData.ref)}</span></div>
- <figure class="scene-card eden-scene"><div class="scene-image-wrap">${fallImage('fall-hero.webp',fallData.name)}<p data-fall-image-note class="muted">Úvodní ilustrace se připravuje.</p></div></figure>
  <div class="tools comic-entry"><button class="btn comic-entry-button" data-page="fall-comic">📖 Otevřít komiks →</button></div>
  <div class="chapter-tabs eden-chapter-tabs">${fallData.chapters.map((x,i)=>'<button class="chapter-tab '+(i===fallChapter?'active':'')+'" data-fall-chapter="'+i+'">'+(i+1)+'. kapitola</button>').join('')}</div>
  <article class="paper long-read eden-reading"><div class="reading-heading"><span class="pill">Kapitola ${fallChapter+1} ze ${fallData.chapters.length}</span><h2>${escapeHtml(c.title)}</h2><p class="muted">${escapeHtml(c.ref)}</p></div>
@@ -369,7 +368,8 @@ function renderFall(){
  <section class="detail-box readable-block"><div class="readable-head"><h2>💡 Co příběh znamená?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(typeof fallData.message==='string'?fallData.message:JSON.stringify(fallData.message))}</p></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>❤️ Zamyšlení</h2>${readerButton()}</div><div class="readable-content"><ol>${story.reflection.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')}</ol></div></section>
  <section class="detail-box verse-box readable-block"><div class="readable-head"><h2>📜 Verš k zapamatování</h2>${readerButton()}</div><div class="readable-content"><p>„${escapeHtml(story.verse.text)}“</p><strong>${escapeHtml(story.verse.ref)}</strong><p>${state.completed?.fall!==undefined?'✅ Verš je odemčený.':'🔒 Odemkne se po kvízu.'}</p></div></section>
- <section class="detail-box"><h2>🎯 Kvíz k příběhu</h2><p>${fallQuestions.length} otázek.</p><button class="btn" data-page="quiz" data-id="fall">Spustit kvíz →</button></section>`;
+ ${storyUnlockedGames('fall')}
+ <section class="detail-box"><h2>🎯 Kvíz k příběhu</h2><p>${fallQuestions.length} otázek. Po dokončení se odemknou detektivka, pexeso a puzzle.</p><button class="btn" data-page="quiz" data-id="fall">Spustit kvíz →</button></section>`;
  fallSetupImages();
  app.querySelectorAll('[data-fall-chapter]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.fallChapter);if(i>=0&&i<fallData.chapters.length){stopSpeech();fallChapter=i;renderFall();window.scrollTo(0,0);}});
  app.querySelector('[data-fall-read]').onclick=e=>speakCzech(c.title+'. '+c.paras.join(' '),e.currentTarget);
@@ -379,4 +379,26 @@ function renderFall(){
 function renderFallComic(){
  app.innerHTML='<button class="back" data-page="story" data-id="fall">← Zpět k příběhu</button><section class="comic-long-header"><h1>Pád člověka a zaslíbení</h1><p>16 scén podle Genesis 3. Obrázky se postupně doplňují. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+fallPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+(p[2]?'<p>„'+escapeHtml(p[2])+'“</p>':'')+'</div></div><div class="creation-comic-frame eden-comic-frame">'+fallImage('pad-cloveka-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-fall-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="fall">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="fall">🎯 Vyzkoušet kvíz →</button></div>';
  fallSetupImages();
+}
+
+/* BD-003: vlastní úkoly; registrace pouze v hlavní aplikaci. */
+if(!window.BIBLE_TRIAL_ONLY){
+ royalGames.fall={
+  title:'Pád člověka a zaslíbení',
+  pairs:[
+   ['Strom poznání','Ze kterého stromu Bůh zakázal jíst?'],
+   ['Had','Kdo zpochybňoval Boží slova a pokoušel Evu?'],
+   ['Adam a Eva','Kteří dva lidé jedli zakázané ovoce?'],
+   ['Fíkové listy','Z čeho si lidé zhotovili první zakrytí po hříchu?'],
+   ['Kožený oděv','Co Bůh lidem opatřil před odchodem ze zahrady?'],
+   ['Cherubové','Kdo střežil cestu ke stromu života?']
+  ]
+ };
+ detectiveCases.push({
+  id:'fall-ukryti',story:'fall',title:'Záhada ukrytých lidí',
+  hints:['Dříve jsme se v zahradě cítili bezpečně. Jednoho dne jsme porušili Boží pokyn.','Ze strachu jsme se ukryli mezi stromy, když jsme zaslechli Boha.','Jeden z nás se vymlouval na ženu, druhý na hada.'],
+  options:['Kain a Ábel','Adam a Eva','Abraham a Sára','Noe a jeho žena'],
+  correct:1,ref:'Genesis 3,6–13',explanation:'Adam a Eva jedli zakázané ovoce a schovali se před Bohem. Bůh je hledal a dal jim i zaslíbení naděje.'
+ });
+ royalPuzzleIndices.fall=puzzlePictures.push(['fall-chapter-1.webp','Pokušení v zahradě Eden'])-1;
 }

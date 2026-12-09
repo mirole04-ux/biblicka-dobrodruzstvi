@@ -137,6 +137,11 @@ function restoreScreen(route){
   stopSpeech();selected=null;
   routeDepth=Math.max(0,Number(route.depth)||0);
   current={page:route.page||'home',id:route.id??undefined};
+  if(!BIBLE_TRIAL_ONLY&&current.id==='fall'&&['detective','puzzle','royal-memory'].includes(current.page)){
+    if(state.completed?.fall===undefined){current={page:'story',id:'fall'};}
+    else if(current.page==='detective'){playScope='unlocked';detectiveIndex=Math.max(0,detectiveAvailable().findIndex(c=>c.story==='fall'));detectiveHints=1;detectiveGuess=null;}
+    else if(current.page==='puzzle'){puzzleStoryMode='fall';setupPuzzle(3);}
+  }
   if(current.page==='play-quiz'&&playModes.some(m=>m[0]===current.id)){playMode=current.id;if(!activePlayQuestions.length)activePlayQuestions=taggedPlaySet();}
   elishaChapter=Number(route.chapter)||0;
   currentQuestion=Number(route.question)||0;
@@ -227,7 +232,7 @@ function render(){document.getElementById('profile-name').textContent=state.name
      app.innerHTML=renderBibleBanner(game.title,game.art,{caption:'Připravuje se'})+'<p class="empty-card">Tuhle hru teprve chystáme.</p><button class="btn alt" data-page="play-category" data-id="quick">Zpět k rychlým hrám</button>';
     }else renderMiniGame();
   }
-  if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-games')renderBookGames(current.id);if(current.page==='book-game')renderBookGame();if(current.page==='book-shelf')renderBookShelf();if(current.page==='book-extra')renderBookExtra();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='eden-comic')renderEdenComic();if(current.page==='fall-comic')renderFallComic();if(current.page==='eden-memory')renderEdenMemory();if(current.page==='royal-memory')renderRoyalMemory();if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
+  if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-games')renderBookGames(current.id);if(current.page==='book-game')renderBookGame();if(current.page==='book-shelf')renderBookShelf();if(current.page==='book-extra')renderBookExtra();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='eden-comic')renderEdenComic();if(current.page==='fall-comic')renderFallComic();if(current.page==='eden-memory')renderEdenMemory();if(current.page==='royal-memory'){if(current.id&&royalGames[current.id]&&royalMemoryId!==current.id){royalMemoryConfigured=false;royalMemoryPrepare(current.id);}renderRoyalMemory();}if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
   if(['play-hub','play-quiz','books','book-games','book-shelf','book-extra','book-list','book-detail','book-game','testament','topic-section','profile','verses','quiz','finish'].includes(current.page))app.insertAdjacentHTML('afterbegin',speakButtons());
   if(BIBLE_TRIAL_ONLY){
     app.querySelectorAll('[data-page]').forEach(el=>{
@@ -1025,6 +1030,7 @@ function selectAnswer(i){if(selected!==null)return;selected=i;const s=stories.fi
 
 function storyUnlockedGames(id){
  const unlocked=state.completed?.[id]!==undefined;
+ if(id==='fall'&&!BIBLE_TRIAL_ONLY)return `<section class="detail-box story-unlocks eden-unlock-gallery readable-block"><div class="readable-head"><h2>${unlocked?'🔓 Hry k příběhu':'🔒 Hry k dobrodružství'}</h2>${readerButton()}</div><div class="readable-content"><p>${unlocked?'Dobrodružství splněno! Vyzkoušej tři další výzvy.':'Nejdřív dokonči příběhový kvíz, aby se odemkly hry.'}</p></div><div class="eden-game-cards"><button ${unlocked?'':'disabled'} data-story-game="detective" data-story-id="fall"><img src="assets/fall-chapter-3.webp?v=5" alt=""><strong>🔎 Detektivka</strong><small>3 indicie · Záhada ukrytých lidí</small></button><button ${unlocked?'':'disabled'} data-story-game="memory" data-story-id="fall"><img src="assets/fall-chapter-2.webp?v=5" alt=""><strong>🃏 Slovní pexeso</strong><small>6 dvojic · 1 až 4 hráči</small></button><button ${unlocked?'':'disabled'} data-story-game="puzzle" data-story-id="fall"><img src="assets/fall-chapter-1.webp?v=5" alt=""><strong>🧩 Puzzle</strong><small>3 obtížnosti</small></button></div></section>`;
  if(id==='josias'||id==='mefiboset')return `<section class="detail-box story-unlocks royal-game-unlocks"><h2>${unlocked?'🔓 Hry k příběhu':'🔒 Hry k příběhu'}</h2><p>${unlocked?'Dobrodružství splněno! Vyzkoušej další tři výzvy.':'Nejdřív dokonči příběhový kvíz, aby se odemkly hry.'}</p><div class="eden-game-cards"><button ${unlocked?'':'disabled'} data-story-game="detective" data-story-id="${id}"><img src="assets/royal-${id}-chapter-2.webp" alt=""><strong>🔎 Detektivka</strong><small>3 indicie, záhada z příběhu</small></button><button ${unlocked?'':'disabled'} data-story-game="memory" data-story-id="${id}"><img src="assets/royal-${id}-chapter-1.webp" alt=""><strong>🃏 Slovní pexeso</strong><small>6 dvojic · 1 až 4 hráči</small></button><button ${unlocked?'':'disabled'} data-story-game="puzzle" data-story-id="${id}"><img src="assets/royal-${id}-chapter-4.webp" alt=""><strong>🧩 Puzzle</strong><small>3 obtížnosti</small></button></div></section>`;
  if(id==='eden')return `<section class="detail-box story-unlocks eden-unlock-gallery"><div class="readable-head"><h2>${unlocked?'🔓 Hry k Edenu':'🔒 Hry k dobrodružství'}</h2>${readerButton()}</div><p>${unlocked?'Příběh je dokončený. Vyzkoušej tři další úkoly z Edenu.':'Nejdřív dokonči kvíz k Edenu a odemknou se hry.'}</p><div class="eden-game-cards">
   <button ${unlocked?'':'disabled'} data-story-game="detective" data-story-id="eden"><img src="assets/eden-detective.webp" alt=""><strong>🔎 Detektivka</strong><small>Postupně odhal tři indicie</small></button>
@@ -1035,24 +1041,24 @@ function storyUnlockedGames(id){
  return `<section class="detail-box story-unlocks"><h2>${unlocked?'🔓 Odemčené hry':'🔒 Hry k dobrodružství'}</h2><p>${unlocked?'Výborně! Můžeš si procvičit '+desc+' i jinak.':'Dokonči příběhový kvíz a tyto hry se odemknou.'}</p><div class="story-game-links"><button ${unlocked?'':'disabled'} data-story-game="detective" data-story-id="${id}">🔎 Detektivka</button><button ${unlocked?'':'disabled'} data-story-game="${id==='eden'?'memory':'timeline'}" data-story-id="${id}">${id==='eden'?'🃏 Pexeso':'🕰️ Časová osa'}</button><button ${unlocked?'':'disabled'} data-story-game="puzzle" data-story-id="${id}">🧩 Puzzle</button></div></section>`;
 }
 function openStoryGame(id,mode){
- if(!['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset'].includes(id)||state.completed?.[id]===undefined)return;
+ if(!['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset',...(!BIBLE_TRIAL_ONLY?['fall']:[])].includes(id)||state.completed?.[id]===undefined)return;
  playScope='unlocked';
  if(mode==='memory'&&id==='eden'){edenMemoryBegin();return;}
- if(mode==='memory'&&(id==='josias'||id==='mefiboset')){royalMemoryBegin(id);return;}
+ if(mode==='memory'&&(id==='josias'||id==='mefiboset'||(id==='fall'&&!BIBLE_TRIAL_ONLY))){royalMemoryBegin(id);return;}
  if(mode==='detective'){
    const available=detectiveAvailable();
    const index=available.findIndex(c=>c.story===id);
    if(index<0)return;
-   detectiveIndex=index;detectiveHints=1;detectiveGuess=null;navigate('detective');
+   detectiveIndex=index;detectiveHints=1;detectiveGuess=null;navigate('detective',id==='fall'?id:undefined);
  }else if(mode==='timeline'){
    const found=timelineSets.find(s=>s.story===id);if(!found)return;
    timelineSet=found;timelinePicked=[];navigate('timeline');
  }else if(mode==='puzzle'){
-   puzzleStoryMode=id;setupPuzzle(3);navigate('puzzle');
+   puzzleStoryMode=id;setupPuzzle(3);navigate('puzzle',id==='fall'?id:undefined);
  }
 }
 
-function renderFinish(id){const s=stories.find(x=>x.id===id);app.innerHTML=`<section class="paper" style="text-align:center"><div class="story-illustration">🎉</div><h1>Dobrodružství dokončeno!</h1><p class="muted">${escapeHtml(s.name)}</p><h2>Správných odpovědí: ${state.completed[id]} / ${s.questions.length}</h2><p class="star-reward">⭐ Za toto dobrodružství až ${20+2*s.questions.length} hvězdiček. Celkem máš ${starsTotal()}.</p><p>🔓 Odemkly se nové otázky v sekci Hry a výzvy!</p>${['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset'].includes(id)?storyUnlockedGames(id):''}<p>Úkol si můžeš kdykoliv zopakovat. ${s.verse?'📜 Verš z příběhu je nyní v tvé Pokladnici!':''}</p><div class="tools"><button class="btn" data-page="topic" data-id="${s.topic}">Další dobrodružství</button><button class="btn alt" data-page="verses">Pokladnice veršů</button></div></section>`}
+function renderFinish(id){const s=stories.find(x=>x.id===id);app.innerHTML=`<section class="paper" style="text-align:center"><div class="story-illustration">🎉</div><h1>Dobrodružství dokončeno!</h1><p class="muted">${escapeHtml(s.name)}</p><h2>Správných odpovědí: ${state.completed[id]} / ${s.questions.length}</h2><p class="star-reward">⭐ Za toto dobrodružství až ${20+2*s.questions.length} hvězdiček. Celkem máš ${starsTotal()}.</p><p>🔓 Odemkly se nové otázky v sekci Hry a výzvy!</p>${['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset',...(!BIBLE_TRIAL_ONLY?['fall']:[])].includes(id)?storyUnlockedGames(id):''}<p>Úkol si můžeš kdykoliv zopakovat. ${s.verse?'📜 Verš z příběhu je nyní v tvé Pokladnici!':''}</p><div class="tools"><button class="btn" data-page="topic" data-id="${s.topic}">Další dobrodružství</button><button class="btn alt" data-page="verses">Pokladnice veršů</button></div></section>`}
 
 function renderProfile(){
  const name=escapeHtml(state.name||'Dobrodruh');
@@ -1261,8 +1267,8 @@ app.addEventListener('click',e=>{
   const mini=e.target.closest('[data-mini-start]');if(mini){miniStart(mini.dataset.miniStart);return;}
   const game=e.target.closest('[data-extra-game]');if(game){beginExtraGame(game.dataset.extraGame);return;}
   if(e.target.closest('[data-det-hint]')){detectiveHints=Math.min(3,detectiveHints+1);renderDetective();return;}
-  if(e.target.closest('[data-det-next]')){detectiveIndex=(detectiveIndex+1)%detectiveCases.length;detectiveHints=1;detectiveGuess=null;renderDetective();return;}
-  const dg=e.target.closest('[data-det-guess]');if(dg){detectiveGuess=Number(dg.dataset.detGuess);const c=detectiveCases[detectiveIndex];if(detectiveGuess===c.correct)grantStars('detective:'+c.id,8);renderDetective();return;}
+  if(e.target.closest('[data-det-next]')){detectiveIndex=(detectiveIndex+1)%Math.max(1,detectiveAvailable().length);detectiveHints=1;detectiveGuess=null;renderDetective();return;}
+  const dg=e.target.closest('[data-det-guess]');if(dg){detectiveGuess=Number(dg.dataset.detGuess);const available=detectiveAvailable(),c=available[detectiveIndex%Math.max(1,available.length)];if(c&&detectiveGuess===c.correct)grantStars('detective:'+c.id,8);renderDetective();return;}
   if(e.target.closest('[data-memory-hide]')){memoryHideMismatch();return;}
   const mc=e.target.closest('[data-memory-card]');if(mc){flipMemory(Number(mc.dataset.memoryCard));return;}
   if(e.target.closest('[data-memory-restart]')){memoryConfigured=false;setupMemory(memoryPlayers,memorySize);renderMemory();return;}
@@ -1315,7 +1321,7 @@ app.addEventListener('click',e=>{
   // Šipky „Zpět“ se chovají stejně jako systémové tlačítko Androidu.
   if(nav.classList.contains('back')){goBack();return}
   const p=nav.dataset.page;
-  if(p==='story'&&nav.dataset.id==='eden')edenChapter=0;if(p==='elisha'||p==='comic')elishaChapter=0;if(p==='story'&&nav.dataset.id==='creation')creationChapter=0;if(p==='story'&&nav.dataset.id==='malomocni')maloChapter=0;if(p==='story'&&nav.dataset.id==='sekera')sekeraChapter=0;if(p==='story'&&nav.dataset.id==='ehud')ehudChapter=0;
+  if(p==='story'&&nav.dataset.id==='fall'&&!BIBLE_TRIAL_ONLY)fallChapter=0;if(p==='story'&&nav.dataset.id==='eden')edenChapter=0;if(p==='elisha'||p==='comic')elishaChapter=0;if(p==='story'&&nav.dataset.id==='creation')creationChapter=0;if(p==='story'&&nav.dataset.id==='malomocni')maloChapter=0;if(p==='story'&&nav.dataset.id==='sekera')sekeraChapter=0;if(p==='story'&&nav.dataset.id==='ehud')ehudChapter=0;
   currentQuestion=0;quizCorrect=0;
   if(nav.hasAttribute('data-story-search')){
    libraryFilter='Vše';
