@@ -3,7 +3,7 @@
 const BIBLE_TRIAL_ONLY=window.BIBLE_TRIAL_ONLY===true;
 // Do ochutnávky patří pouze příběhy s vyprávěním, komiksem a kvízem.
 const trialStoryIds=new Set(['creation','eden','elisa','ehud','josias','mefiboset','malomocni','sekera','eutychos']);
-const trialUpcomingGames=new Set(['seek','daily']);
+const trialUpcomingGames=new Set(['seek','build','daily']);
 function trialRouteAllowed(page,id){
  if(!BIBLE_TRIAL_ONLY)return true;
  if(['home','library','play-hub','memory','puzzle','maze','timeline','detective','jericho','books','book-game','book-shelf','verses','profile','elisha','comic','creation-comic','eden-comic','eden-memory','malo-comic','sekera-comic','eutych-comic','ehud-comic'].includes(page))return true;
