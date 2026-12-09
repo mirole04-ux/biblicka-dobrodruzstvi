@@ -218,9 +218,14 @@ const fallPanels=[
     ""
   ],
   [
-    "Adamovo rozhodnutí",
-    "Eva dala ovoce také Adamovi a on jedl.",
-    ""
+    "Eva nabízí ovoce Adamovi",
+    "Eva podala zakázané ovoce Adamovi. Také on se musel rozhodnout, zda poslechne Boha.",
+    "Nic se nestalo. Dej si také. — Ale Bůh říkal, že nesmíme…"
+  ],
+  [
+    "Adam také jí",
+    "Adam se rozhodl neposlechnout Boha a jedl ze zakázaného ovoce.",
+    "Tak tedy…"
   ],
   [
     "Stud a strach",
@@ -228,19 +233,14 @@ const fallPanels=[
     "Co jsme to udělali?"
   ],
   [
-    "Kde jsi?",
+    "Kde jsi, Adame?",
     "Když zaslechli Boha, ukryli se mezi stromy. Bůh člověka zavolal.",
-    "Kde jsi?"
+    "Kde jsi, Adame?"
   ],
   [
-    "Hledání výmluv",
-    "Adam ukázal na Evu a Eva na hada. Místo přiznání se vymlouvali.",
+    "Výmluvy a následky",
+    "Adam se vymlouval na Evu a Eva na hada. Bůh jim vysvětlil, že neposlušnost přinese bolest, těžkou práci a smrt.",
     "Had mě podvedl."
-  ],
-  [
-    "Následky neposlušnosti",
-    "Bůh vysvětlil, že neposlušnost přinese bolest, těžkou práci a smrt.",
-    ""
   ],
   [
     "První zaslíbení",
