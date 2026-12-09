@@ -75,14 +75,14 @@ function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const app=document.getElementById('app');
 let activeVoiceButton=null;
-function resetVoiceButton(){if(activeVoiceButton&&activeVoiceButton.isConnected){activeVoiceButton.textContent=activeVoiceButton.hasAttribute('data-verse-speak')?'🔊':'🔊 Přečíst';activeVoiceButton.setAttribute('aria-pressed','false');}activeVoiceButton=null;}
+function resetVoiceButton(){if(activeVoiceButton&&activeVoiceButton.isConnected){activeVoiceButton.textContent=activeVoiceButton.matches('[data-verse-speak],[data-detail-speak]')?'🔊':'🔊 Přečíst';activeVoiceButton.setAttribute('aria-pressed','false');}activeVoiceButton=null;}
 function stopSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null;resetVoiceButton();}
 function speakCzech(text,button=null){
  if(!('speechSynthesis' in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
  if(button&&activeVoiceButton===button){stopSpeech();return;}
  stopSpeech();const msg=new SpeechSynthesisUtterance(String(text).trim());msg.lang='cs-CZ';msg.rate=.88;
  const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('cs'));if(voice)msg.voice=voice;
- if(button){activeVoiceButton=button;button.textContent=button.hasAttribute('data-verse-speak')?'⏹':'⏹ Zastavit';button.setAttribute('aria-pressed','true');}
+ if(button){activeVoiceButton=button;button.textContent=button.matches('[data-verse-speak],[data-detail-speak]')?'⏹':'⏹ Zastavit';button.setAttribute('aria-pressed','true');}
  msg.onend=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
  msg.onerror=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
  speech=msg;window.speechSynthesis.speak(msg);
@@ -202,6 +202,7 @@ function fallbackPage(){
   }
 }
 function goBack(){
+  if(dismissStoryDetail())return;
   if(routeDepth>0){history.back();return;}
   if(current.page!=='home'){const f=fallbackPage();navigate(f.page,f.id);return;}
   // Otevření modalu z VLASTNÍHO tlačítka funguje spolehlivě.
@@ -1352,7 +1353,65 @@ if(initialRoute&&initialRoute.page!=='home'){
   history.pushState({...initialRoute,depth:1,exitBoundary:false},'',routeUrl(initialRoute));
   restoreScreen({...initialRoute,depth:1});
 }else restoreScreen(homeRoute);
+
+/* Unified story detail controls. A temporary history entry keeps Android Back on the current chapter. */
+const detailSelector='.scene-popover, aside[id$="-tip"], .royal-map-detail';
+let detailHistory=false,detailClosing=false,activeDetail=null;
+function visibleStoryDetails(){return [...app.querySelectorAll(detailSelector)].filter(p=>!p.hidden&&p.getClientRects().length);}
+function clearStoryDetails(except=null){
+ for(const p of visibleStoryDetails()){if(p===except)continue;p.hidden=true;
+ const scope=p.closest('.scene-image-wrap')||p.closest('section')||app;
+ scope.querySelectorAll('.scene-hotspot,.royal-map-pin,[aria-controls="'+p.id+'"]').forEach(b=>{b.classList.remove('on','selected');b.setAttribute('aria-expanded','false');});}
+ if(!except)stopSpeech();
+}
+function dismissStoryDetail(){
+ if(detailClosing)return true;
+ if(!detailHistory&&!visibleStoryDetails().length)return false;
+ clearStoryDetails();activeDetail=null;
+ if(detailHistory&&history.state?.storyDetail){detailClosing=true;history.back();}
+ else detailHistory=false;
+ return true;
+}
+function decorateStoryDetail(p){
+ let close=p.querySelector('.scene-popover-close,.royal-map-close,[data-detail-close]');
+ if(!close){close=document.createElement('button');close.type='button';close.className='scene-popover-close';close.dataset.detailClose='';close.textContent='×';p.prepend(close);}
+ close.setAttribute('aria-label','Zavřít vysvětlivku');close.title='Zavřít';
+ let voice=p.querySelector('.read-chip,[data-detail-speak]');
+ if(!voice){voice=document.createElement('button');voice.type='button';voice.className='read-chip';p.append(voice);}
+ voice.dataset.detailSpeak='';voice.setAttribute('aria-label','Přečíst vysvětlivku');voice.title='Přečíst vysvětlivku';voice.setAttribute('aria-pressed',String(activeVoiceButton===voice));
+ voice.textContent=activeVoiceButton===voice?'⏹':'🔊';
+}
+const detailObserver=new MutationObserver(()=>{
+ const panels=visibleStoryDetails();
+ const p=panels.find(x=>x!==activeDetail)||panels[0];
+ if(p){if(activeDetail!==p){clearStoryDetails(p);stopSpeech();activeDetail=p;}
+ if(!p.querySelector('[data-detail-speak]'))decorateStoryDetail(p);
+ if(!detailHistory&&!detailClosing){history.pushState({...screenSnapshot(),storyDetail:true},'',location.href);detailHistory=true;}
+ }else if(activeDetail){activeDetail=null;stopSpeech();if(detailHistory&&!detailClosing&&history.state?.storyDetail){detailClosing=true;history.back();}}
+});
+detailObserver.observe(app,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+document.addEventListener('click',e=>{
+ const target=e.target;if(!(target instanceof Element))return;
+ const p=target.closest(detailSelector);
+ if(p&&target.closest('.scene-popover-close,.royal-map-close,[data-detail-close]')){e.preventDefault();e.stopImmediatePropagation();dismissStoryDetail();return;}
+ if(p&&target.closest('[data-detail-speak]')){e.preventDefault();e.stopImmediatePropagation();const button=target.closest('[data-detail-speak]');const copy=p.cloneNode(true);copy.querySelectorAll('button').forEach(x=>x.remove());speakCzech(copy.textContent.trim(),button);return;}
+ if(!activeDetail||p)return;
+ const hotspot=target.closest('.scene-hotspot,.royal-map-pin,[data-scene-point],button[data-ladder-point],button[data-jabbok-point],button[data-reunion-point]');
+ if(!hotspot){e.preventDefault();e.stopImmediatePropagation();dismissStoryDetail();}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dismissStoryDetail()){e.preventDefault();e.stopImmediatePropagation();}},true);
+const storyBannerImages={eden:'eden-hero.webp',fall:'fall-hero.webp',ladder:'ladder-chapter-2.webp',jabbok:'jabbok-chapter-3.webp',reunion:'reunion-chapter-3.webp',josias:'royal-josias-chapter-1.webp',mefiboset:'royal-mefiboset-chapter-3.webp',elisa:'elisha-chariots.webp'};
+function applyStoryBanner(){
+ const id=current.page==='elisha'?'elisa':current.page==='story'?current.id:null;
+ const banner=app.querySelector('.adventure-banner');const image=storyBannerImages[id];
+ if(banner&&image){banner.style.backgroundImage='linear-gradient(92deg,rgba(15,48,40,.92),rgba(15,48,40,.20)),url("assets/'+image+'")';banner.style.backgroundSize='cover';banner.style.backgroundPosition='center 46%';}
+}
+const bannerObserver=new MutationObserver(applyStoryBanner);
+bannerObserver.observe(app,{childList:true,subtree:true});
+
 window.addEventListener('popstate',event=>{
+  if(detailHistory||detailClosing){clearStoryDetails();activeDetail=null;detailHistory=false;detailClosing=false;return;}
+  if(event.state?.storyDetail){history.replaceState(screenSnapshot(),'',location.href);return;}
   const nativeRoute=event.state?.app===APP_ROUTE?event.state:null;
   if(nativeRoute?.exitBoundary){
     if(allowAppExit){history.back();return;}

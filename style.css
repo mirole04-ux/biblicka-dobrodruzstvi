@@ -2844,3 +2844,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  font-size:clamp(11px,1.4vw,14px);
  font-weight:750;
 }
+
+/* Unified story detail controls */
+.royal-map-detail{position:relative;padding-right:48px}.royal-map-detail .read-chip,.scene-popover .read-chip,aside[id$='-tip'] .read-chip{min-width:40px;min-height:40px;padding:7px 10px;margin-top:8px;font-size:19px;line-height:1}.royal-map-detail .royal-map-detail-top{padding-right:10px} [data-illustrated-pin][hidden],[data-schematic-pin][hidden]{display:none!important}
