@@ -105,6 +105,7 @@ function migrateRewards(){
 migrateRewards();
 function starsTotal(){return Object.values(state.starAwards||{}).reduce((sum,n)=>sum+Number(n||0),0)}
 function grantStars(key,amount){
+ if(key.startsWith('puzzle:')&&typeof puzzleStoryMode!=='undefined'&&puzzleStoryMode)markAdventure(puzzleStoryMode,'puzzle');
  const previous=state.starAwards[key]||0; if(amount>previous){state.starAwards[key]=amount;save();return amount-previous;}return 0;
 }
 
@@ -145,6 +146,7 @@ function restoreScreen(route){
   }
   if(current.page==='play-quiz'&&playModes.some(m=>m[0]===current.id)){playMode=current.id;if(!activePlayQuestions.length)activePlayQuestions=taggedPlaySet();}
   elishaChapter=Number(route.chapter)||0;
+  if(current.page==='story')restoreChapterBookmark(current.id);
   currentQuestion=Number(route.question)||0;
   quizCorrect=Number(route.correct)||0;
   if(route.bookTestament)bookTestament=route.bookTestament;if(route.bookMode)bookMode=route.bookMode;if(Number.isInteger(route.bookLevel))bookLevel=route.bookLevel;if(Array.isArray(route.bookPicked))bookPicked=route.bookPicked.slice();bookFeedback=route.bookFeedback||'';
@@ -161,6 +163,7 @@ function navigate(page,id,record=true){
   if(!trialRouteAllowed(page,id)){page='home';id=undefined;}
   stopSpeech();selected=null;
   current={page,id};
+  if(page==='story'||page==='elisha')restoreChapterBookmark(page==='elisha'?'elisa':id);
   if(record)rememberScreen();
   render();window.scrollTo(0,0);
 }
@@ -203,6 +206,7 @@ function fallbackPage(){
   }
 }
 function goBack(){
+  if(typeof imageDialog!=='undefined'&&imageDialog){closeImageViewer();return;}
   if(dismissStoryDetail())return;
   if(routeDepth>0){history.back();return;}
   if(current.page!=='home'){const f=fallbackPage();navigate(f.page,f.id);return;}
@@ -1363,7 +1367,7 @@ function readingStoryId(){return current.page==='elisha'?'elisa':current.page===
 function readingTabs(){return [...app.querySelectorAll('.chapter-tabs .chapter-tab')];}
 function readingChapterIndex(){return Math.max(0,readingTabs().findIndex(b=>b.classList.contains('active')||b.getAttribute('aria-current')==='step'));}
 function readingScroll(){const tabs=app.querySelector('.chapter-tabs');if(tabs){tabs.scrollIntoView({block:'start',behavior:'instant'});tabs.querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});}}
-function readingRecord(chapter,part=0,finished=false){const id=readingStoryId();if(!id)return;state.readingProgress??={};state.readingProgress[id]={chapter,part,finished};save();}
+function readingRecord(chapter,part=0,finished=false){const id=readingStoryId();if(!id)return;state.readingProgress??={};state.readingProgress[id]={chapter,part,finished};state.chapterBookmarks??={};state.chapterBookmarks[id]=chapter;if(finished)markAdventure(id,'read');save();}
 function readingSwitch(i){const btn=readingTabs()[i];if(!btn)return false;readingInternal=true;try{btn.click();}finally{readingInternal=false;}readingScroll();return true;}
 function readingText(el){const copy=el.cloneNode(true);copy.querySelectorAll('button,svg,[hidden],.scene-popover,.royal-map-detail').forEach(x=>x.remove());return copy.textContent.trim().replace(/\s+/g,' ');}
 function readingParts(){
@@ -1452,10 +1456,69 @@ function applyStoryBanner(){
  const banner=app.querySelector('.adventure-banner');const image=storyBannerImages[id];
  if(banner&&image){banner.style.backgroundImage='linear-gradient(92deg,rgba(15,48,40,.92),rgba(15,48,40,.20)),url("assets/'+image+'")';banner.style.backgroundSize='cover';banner.style.backgroundPosition='center 46%';}
 }
+
+/* Story navigation, progress and accessible image viewer. */
+const comicStoryIds={comic:'elisa','creation-comic':'creation','eden-comic':'eden','fall-comic':'fall','ladder-comic':'ladder','jabbok-comic':'jabbok','reunion-comic':'reunion','malo-comic':'malomocni','sekera-comic':'sekera','ehud-comic':'ehud','eutych-comic':'eutychos'};
+const storyOrder=['creation','eden','fall','noe','ladder','jabbok','reunion','ehud','elisa','sekera','malomocni','josias','mefiboset','eutychos','pavel'];
+function markAdventure(id,key){if(!id)return;state.adventureProgress??={};state.adventureProgress[id]??={};if(!state.adventureProgress[id][key]){state.adventureProgress[id][key]=true;save();}}
+function restoreChapterBookmark(id){
+ const n=Number(state.chapterBookmarks?.[id]);if(!Number.isInteger(n)||n<0)return;
+ const vars={creation:()=>creationChapter=n,eden:()=>edenChapter=n,fall:()=>fallChapter=n,ladder:()=>ladderChapter=n,jabbok:()=>jabbokChapter=n,reunion:()=>reunionChapter=n,malomocni:()=>maloChapter=n,sekera:()=>sekeraChapter=n,ehud:()=>ehudChapter=n,eutychos:()=>eutychChapter=n,elisa:()=>elishaChapter=n,josias:()=>royalChapter.josias=n,mefiboset:()=>royalChapter.mefiboset=n};
+ if(vars[id])vars[id]();
+}
+function storyProgressRows(id){
+ const p=state.adventureProgress?.[id]||{},aw=state.starAwards||{};
+ const rows=[['Příběh',!!p.read],['Komiks',!!p.comic],['Kvíz',state.completed?.[id]!==undefined]];
+ const buttons=[...app.querySelectorAll('[data-story-game]')];for(const mode of [...new Set(buttons.map(b=>b.dataset.storyGame))]){
+ const label={memory:'Pexeso',puzzle:'Puzzle',detective:'Detektivka',timeline:'Časová osa'}[mode]||mode;
+ let done=!!p[mode];if(mode==='memory')done||=!!aw['story:'+id+':memory'];
+ if(mode==='detective')done||=detectiveCases.some(c=>c.story===id&&aw['detective:'+c.id]>0);
+ if(mode==='timeline')done||=timelineSets.some(c=>c.story===id&&aw['timeline:'+c.id]>0);
+ rows.push([label,done]);}return rows;
+}
+function decorateAdventure(){
+ const id=readingStoryId(),banner=app.querySelector('.adventure-banner');
+ if(id&&banner&&!app.querySelector('[data-adventure-progress]')){
+ const rows=storyProgressRows(id),n=rows.filter(x=>x[1]).length;
+ const box=document.createElement('section');box.dataset.adventureProgress='';box.className='adventure-progress';
+ box.innerHTML='<details><summary>🧭 Moje dobrodružství · '+n+' / '+rows.length+'</summary><progress max="'+rows.length+'" value="'+n+'"></progress><div class="adventure-progress-items">'+rows.map(([t,v])=>'<span>'+ (v?'✅':'○')+' '+escapeHtml(t)+'</span>').join('')+'</div><button class="btn ghost" type="button" data-mark-story-read>✓ Označit příběh jako přečtený</button></details>';
+ banner.after(box);
+ const group=storyOrder.filter(x=>stories.some(s=>s.id===x)&&trialRouteAllowed('story',x));const ix=group.indexOf(id);
+ if(ix>=0&&!app.querySelector('[data-related-stories]')){const nav=document.createElement('section');nav.dataset.relatedStories='';nav.className='detail-box related-stories';nav.innerHTML='<h2>📖 Další biblická dobrodružství</h2>'+[group[ix-1],group[ix+1]].map((k,i)=>{const s=stories.find(x=>x.id===k);return s?'<button class="btn alt" data-page="'+(k==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(k)+'">'+(i?'Další: ':'Předchozí: ')+escapeHtml(s.name)+'</button>':'';}).join('');app.append(nav);}
+ }
+ if(current.page==='profile'&&!app.querySelector('#reading-rate')){const settings=app.querySelector('#journey-settings');if(settings){const div=document.createElement('div');div.innerHTML='<label for="reading-rate">🔊 Rychlost předčítání</label><select id="reading-rate"><option value="0.70">Pomalu</option><option value="0.88">Normálně</option><option value="1.10">Rychleji</option></select>';settings.append(div);div.querySelector('select').value=(Number(state.readingRate)||.88).toFixed(2);div.querySelector('select').onchange=e=>{state.readingRate=Number(e.target.value);save();};}}
+ const comicId=comicStoryIds[current.page]||(app.querySelector('.royal-comic-frame')?current.id:null);
+ if(comicId&&!app.querySelector('[data-comic-viewer]')){const header=app.querySelector('.comic-long-header');if(header){const btn=document.createElement('button');btn.className='btn';btn.dataset.comicViewer='';btn.textContent='⛶ Komiks přes celou obrazovku';header.after(btn);const done=document.createElement('button');done.className='btn ghost';done.dataset.markComicRead=comicId;done.textContent='✓ Komiks prohlédnut';app.append(done);}}
+}
+const adventureObserver=new MutationObserver(decorateAdventure);adventureObserver.observe(app,{childList:true,subtree:true});decorateAdventure();
+let imageDialog=null,imageDialogHistory=false,imageDialogClosing=false;
+function closeImageViewer(){if(!imageDialog)return false;const d=imageDialog;imageDialog=null;d.close();d.remove();if(imageDialogHistory&&history.state?.imageViewer){imageDialogClosing=true;history.back();}else imageDialogHistory=false;return true;}
+function openImageViewer(images,start=0,comicId=null){
+ if(!images.length)return;stopSpeech();let index=Math.max(0,Math.min(start,images.length-1)),touchX=0,touchY=0;
+ const d=document.createElement('dialog');d.className='adventure-image-viewer';d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-stage"><img alt=""></div><div class="image-viewer-bottom"><button type="button" data-view-prev>←</button><button type="button" data-view-next>→</button></div>';
+ document.body.append(d);imageDialog=d;const img=d.querySelector('img'),stage=d.querySelector('.image-viewer-stage');
+ function draw(){stage.classList.remove('zoomed');img.src=images[index].src;img.alt=images[index].alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;}
+ function move(n){index=Math.max(0,Math.min(index+n,images.length-1));draw();}
+ d.addEventListener('click',e=>{if(e.target.closest('[data-view-close]')||e.target===d)closeImageViewer();else if(e.target.closest('[data-view-prev]'))move(-1);else if(e.target.closest('[data-view-next]'))move(1);else if(e.target.closest('[data-view-zoom]'))stage.classList.toggle('zoomed');});
+ d.addEventListener('cancel',e=>{e.preventDefault();closeImageViewer();});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
+ stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});stage.addEventListener('touchend',e=>{if(stage.classList.contains('zoomed'))return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);},{passive:true});
+ draw();d.showModal();history.pushState({...screenSnapshot(),imageViewer:true},'',location.href);imageDialogHistory=true;
+}
+function comicImages(){return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&i.naturalWidth>0).map(i=>({src:i.currentSrc||i.src,alt:i.alt}));}
+document.addEventListener('click',e=>{
+ const target=e.target;if(!(target instanceof Element))return;
+ if(target.closest('[data-mark-story-read]')){markAdventure(readingStoryId(),'read');app.querySelector('[data-adventure-progress]')?.remove();decorateAdventure();return;}
+ const mark=target.closest('[data-mark-comic-read]');if(mark){markAdventure(mark.dataset.markComicRead,'comic');mark.textContent='✅ Komiks prohlédnut';return;}
+ if(target.closest('[data-comic-viewer]')){openImageViewer(comicImages());return;}
+ if(target.matches('img.scene-img,img.royal-history-map,img.story-map,img.comic-long-image,.malo-comic-panel img,.royal-comic-frame img')){if(!target.naturalWidth)return;const images=comicImages();e.preventDefault();e.stopImmediatePropagation();openImageViewer(images.length?images:[{src:target.currentSrc||target.src,alt:target.alt}],images.findIndex(x=>x.src===(target.currentSrc||target.src))); }
+},true);
+
 const bannerObserver=new MutationObserver(applyStoryBanner);
 bannerObserver.observe(app,{childList:true,subtree:true});
 
 window.addEventListener('popstate',event=>{
+  if(imageDialogHistory||imageDialogClosing){if(imageDialog){const d=imageDialog;imageDialog=null;d.close();d.remove();}imageDialogHistory=false;imageDialogClosing=false;return;}
+  if(event.state?.imageViewer){history.replaceState(screenSnapshot(),'',location.href);return;}
   if(detailHistory||detailClosing){clearStoryDetails();activeDetail=null;detailHistory=false;detailClosing=false;return;}
   if(event.state?.storyDetail){history.replaceState(screenSnapshot(),'',location.href);return;}
   const nativeRoute=event.state?.app===APP_ROUTE?event.state:null;
