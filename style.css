@@ -2875,3 +2875,5 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .viewer-hotspots .viewer-map-pin{background:#fffae9;color:#9a672b;border-color:#caa66e;box-shadow:0 2px 8px #0005;animation:none}.viewer-hotspots .viewer-map-pin[aria-expanded=true]{background:#285d54;color:#fff}.map-viewer .image-viewer-bottom{display:none}
 
 .schematic-zoom{margin:0 0 10px}.atlas-map svg,.malo-map svg,.ehud-map svg,.eutych-map svg{cursor:zoom-in}.viewer-hotspots .viewer-labelled-pin{width:auto;height:auto;min-height:29px;max-width:180px;padding:4px 8px;white-space:nowrap;border-radius:12px;font-size:clamp(10px,2.4vw,14px);line-height:1.2}.viewer-hotspots .viewer-labelled-pin[aria-expanded=true]{background:#285d54;color:white}
+
+.story-atlas-map{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:17px;background:#e6d3a6}.story-atlas-map .royal-history-map{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in}.story-atlas-map .royal-map-pin{z-index:2}.story-atlas-map .royal-map-pin[aria-expanded=true]{background:#285d54;color:#fff}
