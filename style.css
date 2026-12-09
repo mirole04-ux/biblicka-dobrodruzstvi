@@ -2847,3 +2847,5 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 /* Unified story detail controls */
 .royal-map-detail{position:relative;padding-right:48px}.royal-map-detail .read-chip,.scene-popover .read-chip,aside[id$='-tip'] .read-chip{min-width:40px;min-height:40px;padding:7px 10px;margin-top:8px;font-size:19px;line-height:1}.royal-map-detail .royal-map-detail-top{padding-right:10px} [data-illustrated-pin][hidden],[data-schematic-pin][hidden]{display:none!important}
+
+.chapter-tabs{scroll-margin-top:90px}.reading-now{background:#e7d99a55;border-radius:6px;outline:2px solid #d5b55b55}.reading-choice{max-width:min(90vw,480px);border:1px solid #b8c5b4;border-radius:18px;padding:22px;color:#214f4c;background:#fffdf6}.reading-choice::backdrop{background:#0007}.reading-choice .tools{display:flex;flex-wrap:wrap;gap:8px}
