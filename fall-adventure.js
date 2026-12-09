@@ -343,7 +343,7 @@ const fallQuestions=[
 additionalStories.push({id:'fall',name:fallData.name,ref:fallData.ref,topic:'pocatky',emoji:'🌿',image:'assets/fall-hero.webp',text:fallData.chapters.flatMap(c=>c.paras),questions:fallQuestions,background:[['Kde se děj odehrává?','Zahrada Eden; její přesné umístění neznáme.'],['Jaké bylo ovoce?','Bible druh ovoce neuvádí. Ilustrace je výtvarnou představou.']],reflection:['Proč je důležité důvěřovat Bohu?','Co můžeš udělat, když uděláš chybu?','Jakou naději nám dává Boží zaslíbení?'],verse:{ref:'Genesis 3,15',text:'Potomek ženy přemůže hada.',note:'Volné dětské shrnutí biblického verše.'}});
 let fallChapter=0;
 function fallImage(src,alt,cls='scene-img'){
- return '<img class="'+cls+'" src="assets/'+src+'" alt="'+escapeHtml(alt)+'" loading="eager" decoding="async" hidden>';
+ return '<img class="'+cls+'" src="assets/'+src+'?v=4" alt="'+escapeHtml(alt)+'" loading="eager" decoding="async" hidden>';
 }
 function fallSetupImages(){
  app.querySelectorAll('img[hidden]').forEach(img=>{
