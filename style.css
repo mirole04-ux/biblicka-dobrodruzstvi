@@ -2730,8 +2730,9 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 .home-bible-about[open] .home-about-icon{background:#f3cc75;color:#183d34}
 .home-bible-introduction{
- display:flex;
- align-items:center;
+ display:grid;
+ align-content:center;
+ gap:12px;
  min-height:clamp(145px,25vw,220px);
  margin:11px 0 0;
  padding:clamp(17px,4vw,30px) clamp(55px,23%,245px) clamp(17px,4vw,30px) clamp(17px,4vw,36px);
@@ -2745,6 +2746,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  font:500 clamp(17px,4.35vw,23px)/1.43 Georgia,serif;
  text-wrap:pretty;
 }
+.home-bible-introduction p{margin:0}
 .book-world-art .book-world-banner .book-world-picture{
  height:auto;
  min-height:0;

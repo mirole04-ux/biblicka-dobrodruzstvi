@@ -252,7 +252,10 @@ function renderHome(){
    </button>
    <details class="home-bible-about">
     <summary aria-label="O aplikaci" title="O aplikaci"><span class="home-about-icon" aria-hidden="true">i</span></summary>
-    <p class="home-bible-introduction">Prozkoumej příběhy od stvoření až po první křesťany. Každý příběh má své místo a každá otázka otevírá další objev.</p>
+    <div class="home-bible-introduction">
+     <p>Prozkoumej příběhy od stvoření až po první křesťany. Každý příběh má své místo a každá otázka otevírá další objev.</p>
+     <p>Biblická dobrodružství se pořád vyvíjejí a nové úkoly budou postupně přibývat. Narazíš na chybu? Řekni tomu, kdo ti poslal odkaz, co se stalo a kde. Pomůžeš nám aplikaci vylepšit a můžeš mít radost, že jsi něco objevil nebo objevila!</p>
+    </div>
    </details>
   </div>
   <button class="home-journey-link home-search-link" type="button" style="--home-art:url(assets/tile-find.webp)" data-page="library" data-story-search="focus">
