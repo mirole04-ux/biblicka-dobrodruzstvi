@@ -1,0 +1,42 @@
+'use strict';
+// Autorské doplňovačky. U každého vysvětlení je odkaz na biblické místo.
+const extraMiniFillQuestions=[
+ ['Čtvrtého dne Bůh umístil světla na nebeskou …','oblohu','horu','řeku','Světla na obloze měla oddělovat den od noci a označovat dny a roky.','Genesis 1,14–19'],
+ ['Po dokončení stvoření Bůh sedmého dne …','odpočinul','vysadil zahradu','stvořil ptáky','Bůh sedmého dne odpočinul od svého díla, požehnal mu a posvětil jej.','Genesis 2,1–3'],
+ ['Při druhém návratu k Noemovi měla holubice v zobáku olivový …','lístek','květ','plod','Když holubice přinesla olivový lístek, Noe poznal, že voda opadla.','Genesis 8,10–12'],
+ ['Bůh ukázal Abrahamovi na obloze …','hvězdy','mraky','duhu','Bůh přirovnal množství Abrahamových potomků k hvězdám na nebi.','Genesis 15,5'],
+ ['Při setkání u studny dala Rebeka napít poutníkovi i jeho …','velbloudům','koním','ovcím','Rebeka nabídla vodu i velbloudům a čerpala pro ně ze studny.','Genesis 24,17–20'],
+ ['Jákob ve snu viděl, že po žebříku vystupují a sestupují Boží …','andělé','proroci','králové','Jákob ve snu uviděl žebřík sahající k nebi a na něm Boží anděly.','Genesis 28,10–17'],
+ ['Faraon ve snu viděl, že hubené krávy sežraly krávy …','tučné','mladé','skvrnité','Josef vysvětlil, že po sedmi letech hojnosti přijde sedm let hladu.','Genesis 41,17–30'],
+ ['Mojžíšova maminka položila svého syna do košíku v rákosí u …','Nilu','Jordánu','Eufratu','Košík připravila z papyru, aby děťátko ochránila. Našla ho faraonova dcera.','Exodus 2,1–6'],
+ ['Mojžíš si před hořícím keřem zul …','sandály','rukavice','plášť','Mojžíš měl zout sandály, protože stál na svaté půdě.','Exodus 3,1–6'],
+ ['Když se lid dostal z Egypta, Miriam vzala do ruky …','bubínek','flétnu','harfu','Miriam se s dalšími ženami připojila k oslavě bubínky a tancem.','Exodus 15,20–21'],
+ ['Izraelci měli šestého dne nasbírat dvojnásobek …','many','fíků','ječmene','Dvojnásobná dávka vystačila i na sobotu, kdy mana nepadala.','Exodus 16,22–30'],
+ ['Vyzvědači přinesli z údolí Eškol veliký hrozen …','révy','palmy','olivy','Hrozen zavěšený na tyči nesli dva muži.','Numeri 13,23–24'],
+ ['Bileám si nejprve nevšiml anděla, kterého uviděla jeho …','oslice','velbloudice','koza','Oslice anděla spatřila dřív než Bileám a uhnula z cesty.','Numeri 22,21–33'],
+ ['Rachab měla do okna uvázat šarlatovou …','šňůru','stuhu','látku','Zvědové se s Rachab domluvili na šarlatové šňůře jako znamení pro její dům.','Jozue 2,17–21'],
+ ['Jozue nechal z Jordánu vynést dvanáct …','kamenů','košů','kmenů','Kameny měly dětem připomínat, že Izraelci přešli Jordán po suchu.','Jozue 4,1–9'],
+ ['Rút sbírala po žencích na Bóazově poli zbylé …','klasy','ořechy','hrozny','Rút sbírala klasy pro sebe a Noemi. Bóaz jí dovolil zůstat na jeho poli.','Rút 2,2–9'],
+ ['Když Samuel poprvé slyšel své jméno, běžel za …','Élím','Saulem','Davidem','Samuel si nejprve myslel, že ho volá Élí. Později pochopil, že k němu mluví Bůh.','1. Samuelova 3,3–10'],
+ ['Když David hrál Saulovi, používal strunný nástroj zvaný …','lyra','buben','trubka','David hrál na lyru a Saulovi se ulevilo.','1. Samuelova 16,23'],
+ ['Šalomoun požádal Boha o moudré …','srdce','rádce','učitele','Šalomoun si přál rozumět lidem a spravedlivě rozhodovat.','1. Královská 3,5–12'],
+ ['K proroku Eliášovi u potoka Kerít nosili jídlo …','krkavci','holubi','vrabci','Krkavci mu nosili chléb i maso. Eliáš pil z potoka.','1. Královská 17,2–6'],
+ ['Náman se podle Elíšovy rady ponořil sedmkrát do …','Jordánu','Nilu','Eufratu','Náman se v Jordánu ponořil sedmkrát a byl uzdraven.','2. Královská 5,9–14'],
+ ['Ester před návštěvou krále požádala svůj lid o třídenní …','půst','slavnost','odpočinek','Ester se chtěla postit se svými služebnicemi a požádala o totéž ostatní.','Ester 4,15–17'],
+ ['Jonáš dostal od Boha úkol jít do města …','Ninive','Betléma','Jericha','Jonáš po druhém Božím zavolání šel do Ninive a předal jeho obyvatelům poselství.','Jonáš 3,1–5'],
+ ['Anděl, který Marii oznámil narození Ježíše, se jmenoval …','Gabriel','Michael','Daniel','Bůh poslal Gabriela k Marii do galilejského města Nazaret.','Lukáš 1,26–33'],
+ ['Marie po narození uložila Ježíše do …','jeslí','košíku','postýlky','Marie zavinula Ježíše a položila ho do jeslí.','Lukáš 2,6–7'],
+ ['Mudrci za Ježíšem dali na cestě pozor na …','hvězdu','kometu','měsíc','Hvězda mudrce vedla k místu, kde byl Ježíš.','Matouš 2,1–11'],
+ ['Ježíš při křtu vstoupil do řeky …','Jordán','Nil','Eufrat','Ježíše pokřtil Jan v Jordánu.','Marek 1,9–11'],
+ ['Na svatbě v Káně Ježíš proměnil vodu ve …','víno','šťávu','zlato','Služebníci naplnili šest kamenných nádob vodou. Správce hostiny pak ochutnal víno.','Jan 2,1–11'],
+ ['Chlapec měl pro hladový zástup pět chlebů a dvě …','ryby','jablka','hrušky','Ježíš z pěti ječných chlebů a dvou ryb nasytil veliký zástup.','Jan 6,5–13'],
+ ['Zacheus vylezl na strom, protože chtěl vidět …','Ježíše','Piláta','Jana','Zacheus byl malé postavy, a tak vylezl nad zástup, aby Ježíše uviděl.','Lukáš 19,1–10'],
+ ['Milosrdný Samařan zraněnému člověku ošetřil …','rány','ruce','oči','Samařan rány ovázal a zraněného člověka odvezl do hostince.','Lukáš 10,30–35'],
+ ['Ježíš v podobenství vyprávěl o pastýři, který hledal jednu ztracenou …','ovci','kozu','krávu','Pastýř ztracenou ovci hledal, dokud ji nenašel.','Lukáš 15,3–7'],
+ ['Josef z Arimatie uložil Ježíšovo tělo do …','hrobu','domu','chrámu','Josef uložil Ježíšovo tělo do hrobu ve skále a přivalil ke vchodu kámen.','Matouš 27,57–60'],
+ ['Po cestě do Emauz učedníci poznali Ježíše, když lámal …','chléb','větve','kamínky','Při jídle Ježíš požehnal chléb, lámal jej a dával jim. Tehdy ho poznali.','Lukáš 24,28–35'],
+ ['Pavel a Silas se o půlnoci modlili a zpívali ve …','vězení','škole','svatyni','Další vězni je poslouchali. Potom zemětřesení otevřelo dveře vězení.','Skutky 16,25–26'],
+ ['Pavel po ztroskotání doplul na ostrov …','Malta','Kréta','Kypr','Když se všichni zachránili na břehu, zjistili, že jsou na Maltě.','Skutky 27,42–44 a 28,1']
+].map(([q,answer,firstDistractor,secondDistractor,why,ref])=>({
+ q,opts:[['',answer],['',firstDistractor],['',secondDistractor]],correct:0,why,ref
+}));

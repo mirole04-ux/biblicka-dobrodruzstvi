@@ -11,14 +11,35 @@ let bgItems=[],bgStep=0,bgSuccess=0,bgSelection=null,bgDone=false,bgRoundKey='',
 let bgJourneyLevel=0,bgJourneyTasks=[],bgPairsDeck=[],bgPairsOpen=[],bgPairsFound=new Set(),bgPairsBusy=false,bgPairsTimer=null;
 let bgPairPlayers=1,bgPairNames=['Hráč 1','Hráč 2','Hráč 3','Hráč 4'],bgPairScores=[0],bgPairTurn=0,bgPairConfigured=false;
 const bgScopeText=()=>bgScope==='SZ'?'Starý zákon':bgScope==='NZ'?'Nový zákon':'Celá Bible';
-const bgScopeBooks=()=>bgScope==='ALL'?bibleBooks:bibleBooks.filter(b=>b.testament===bgScope);
+const bgScopeBooks=(scope=bgScope)=>scope==='ALL'?bibleBooks:bibleBooks.filter(b=>b.testament===scope);
+const bgPairClues={
+ 'Genesis':'Stvoření světa','Exodus':'Odchod z Egypta','Leviticus':'Svatyně a kněžská služba','Numeri':'Putování pouští','Deuteronomium':'Mojžíšovo připomenutí zákona',
+ 'Jozue':'Přechod Jordánu a pád hradeb Jericha','Soudců':'Samson a Gedeón','Rút':'Věrnost moábské ženy a její tchyně','1. Samuelova':'Povolání mladého proroka a první izraelský král','2. Samuelova':'Davidovo kralování',
+ '1. Královská':'Šalomoun a Elijáš','2. Královská':'Elíša a králové','Ezdráš':'Návrat z babylonského zajetí','Nehemjáš':'Znovupostavení hradeb Jeruzaléma',
+ 'Ester':'Odvážná královna zachraňuje svůj lid','Jób':'Zkouška víry v utrpení','Žalmy':'Biblické písně a modlitby','Přísloví':'Moudrá životní ponaučení',
+ 'Kazatel':'Přemýšlení o smyslu života','Píseň písní':'Básně o lásce','Izajáš':'Zaslíbení Mesiáše','Jeremjáš':'Prorok před pádem Jeruzaléma',
+ 'Daniel':'Odvaha ve lví jámě','Ezechiel':'Vidění suchých kostí','Jonáš':'Bouře, moře a veliká ryba','Amos':'Výzva ke spravedlnosti',
+ 'Abakuk':'Prorok se ptá Boha proč','Malachiáš':'Poslední kniha Starého zákona',
+ 'Matouš':'Ježíšův rodokmen a Kázání na hoře','Marek':'Stručné vyprávění o Ježíšových činech','Lukáš':'Podobenství o milosrdném Samařanovi','Jan':'Na počátku bylo Slovo',
+ 'Skutky apoštolů':'Letnice a první křesťané','Římanům':'Pavel píše o víře a milosti','1. Korintským':'Pavlova kapitola o lásce',
+ '2. Korintským':'Pavel povzbuzuje věřící v těžkostech','Galatským':'Svoboda v Kristu','Efezským':'Boží zbroj',
+ 'Filipským':'Radujte se v Pánu','Koloským':'Kristus na prvním místě','1. Tesalonickým':'Naděje na Ježíšův návrat',
+ '2. Tesalonickým':'Vytrvalost a naděje','1. Timoteovi':'Rady mladému vedoucímu','2. Timoteovi':'Věrnost Písmu',
+ 'Titovi':'Rady pro správný život','Filemonovi':'Přijetí Onesima','Židům':'Ježíš jako nejvyšší kněz',
+ 'Jakubův':'Víra se projevuje skutky','1. Petrův':'Odvaha ve zkouškách','2. Petrův':'Pozor na falešné učitele',
+ '1. Janův':'Bůh je láska','2. Janův':'Choďme v pravdě a lásce','3. Janův':'Pohostinnost a věrnost','Judův':'Zápas o víru','Zjevení Janovo':'Nové nebe a nová země'
+};
 const bgHtml=x=>escapeHtml(String(x));
 const bgGroupName=(b)=>({'Pentateuch':'Pět knih Mojžíšových','Historické':'Historické knihy','Poezie a moudrost':'Poezie a moudrost','Proroci':'Proroci','Evangelia':'Evangelia','Dějiny církve':'Skutky apoštolů','Dopisy':'Dopisy','Proroctví':'Zjevení'})[b.group]||b.group;
 const bgGroupKey=b=>b.testament+'|'+b.group;
-const bgGroups=()=>{
- const groups=[...new Set(bgScopeBooks().map(bgGroupKey))];
- return groups.map(key=>{const [testament,group]=key.split('|');return {key,label:bgGroupName({group}),sub:bgScope==='ALL'?(testament==='SZ'?'Starý zákon':'Nový zákon'):'',emoji:({'Pentateuch':'📜','Historické':'🏛️','Poezie a moudrost':'🎵','Proroci':'🔥','Evangelia':'✝️','Dějiny církve':'⛵','Dopisy':'✉️','Proroctví':'🌅'})[group]||'📚'};});
+const bgGroups=(scope=bgScope)=>{
+ const groups=[...new Set(bgScopeBooks(scope).map(bgGroupKey))];
+ return groups.map(key=>{const [testament,group]=key.split('|');return {key,label:bgGroupName({group}),sub:scope==='ALL'?(testament==='SZ'?'Starý zákon':'Nový zákon'):'',emoji:({'Pentateuch':'📜','Historické':'🏛️','Poezie a moudrost':'🎵','Proroci':'🔥','Evangelia':'✝️','Dějiny církve':'⛵','Dopisy':'✉️','Proroctví':'🌅'})[group]||'📚'};});
 };
+function bgIntruderGroups(scope=bgScope){
+ const pool=bgScopeBooks(scope);
+ return bgGroups(scope).filter(g=>pool.filter(b=>bgGroupKey(b)===g.key).length>=3);
+}
 function bgRandom(items,n){return bookShuffle(items).slice(0,n);}
 function bgClearTimer(){if(bgPairsTimer){clearTimeout(bgPairsTimer);bgPairsTimer=null;}}
 function bgPersistBest(){
@@ -35,7 +56,6 @@ function bgPoints(){
  return Math.max(0,10-bgMistakes.size);
 }
 function beginBookExtra(scope,type){
- if(window.BIBLE_TRIAL_ONLY===true)return;
  if(!bgKinds[type])return;
  bgType=type;bgScope=['SZ','NZ','ALL'].includes(scope)?scope:'SZ';bookTestament=bgScope;
  bgJourneyLevel=Number(state.bookJourneyProgress?.[bgScope]||0);
@@ -85,35 +105,18 @@ function bgSetup(){
   bgRoundKey='journey:'+bgScope+':'+bgJourneyLevel;
   bgFeedback='Odpověz na otázky a odemkni další část stezky.';
  }else if(bgType==='pairs'){
-  const curated={
-   'Genesis':'Stvoření světa','Exodus':'Odchod z Egypta','Leviticus':'Svatyně a kněžská služba','Numeri':'Putování pouští','Deuteronomium':'Mojžíšovo připomenutí zákona',
-   'Jozue':'Přechod Jordánu a pád hradeb Jericha','Soudců':'Samson a Gedeón','Rút':'Věrnost moábské ženy a její tchyně','1. Samuelova':'Povolání mladého proroka a první izraelský král','2. Samuelova':'Davidovo kralování',
-   '1. Královská':'Šalomoun a Elijáš','2. Královská':'Elíša a králové','Ezdráš':'Návrat z babylonského zajetí','Nehemjáš':'Znovupostavení hradeb Jeruzaléma',
-   'Ester':'Odvážná královna zachraňuje svůj lid','Jób':'Zkouška víry v utrpení','Žalmy':'Biblické písně a modlitby','Přísloví':'Moudrá životní ponaučení',
-   'Kazatel':'Přemýšlení o smyslu života','Píseň písní':'Básně o lásce','Izajáš':'Zaslíbení Mesiáše','Jeremjáš':'Prorok před pádem Jeruzaléma',
-   'Daniel':'Odvaha ve lví jámě','Ezechiel':'Vidění suchých kostí','Jonáš':'Bouře, moře a veliká ryba','Amos':'Výzva ke spravedlnosti',
-   'Abakuk':'Prorok se ptá Boha proč','Malachiáš':'Poslední kniha Starého zákona',
-   'Matouš':'Ježíšův rodokmen a Kázání na hoře','Marek':'Stručné vyprávění o Ježíšových činech','Lukáš':'Podobenství o milosrdném Samařanovi','Jan':'Na počátku bylo Slovo',
-   'Skutky apoštolů':'Letnice a první křesťané','Římanům':'Pavel píše o víře a milosti','1. Korintským':'Pavlova kapitola o lásce',
-   '2. Korintským':'Pavel povzbuzuje věřící v těžkostech','Galatským':'Svoboda v Kristu','Efezským':'Boží zbroj',
-   'Filipským':'Radujte se v Pánu','Koloským':'Kristus na prvním místě','1. Tesalonickým':'Naděje na Ježíšův návrat',
-   '2. Tesalonickým':'Vytrvalost a naděje','1. Timoteovi':'Rady mladému vedoucímu','2. Timoteovi':'Věrnost Písmu',
-   'Titovi':'Rady pro správný život','Filemonovi':'Přijetí Onesima','Židům':'Ježíš jako nejvyšší kněz',
-   'Jakubův':'Víra se projevuje skutky','1. Petrův':'Odvaha ve zkouškách','2. Petrův':'Pozor na falešné učitele',
-   '1. Janův':'Bůh je láska','2. Janův':'Choďme v pravdě a lásce','3. Janův':'Pohostinnost a věrnost','Judův':'Zápas o víru','Zjevení Janovo':'Nové nebe a nová země'
-  };
-  const eligible=pool.filter(b=>curated[b.name]);
+  const eligible=pool.filter(b=>bgPairClues[b.name]);
   // Ve všech režimech se nabídne 4, 6 nebo 8 dvojic dle volby dítěte.
   let pairCount=Math.max(4,Math.min(8,Number(state.bookPairSize||6)));
   pairCount=Math.min(pairCount,eligible.length);
   const chosen=bgRandom(eligible,pairCount);
-  bgItems=chosen.map(b=>({book:b,clue:curated[b.name]}));
-  const deck=chosen.flatMap((b,i)=>[{pair:i,kind:'book',text:b.name},{pair:i,kind:'clue',text:curated[b.name]}]);
+  bgItems=chosen.map(b=>({book:b,clue:bgPairClues[b.name]}));
+  const deck=chosen.flatMap((b,i)=>[{pair:i,kind:'book',text:b.name},{pair:i,kind:'clue',text:bgPairClues[b.name]}]);
   bgPairsDeck=bookShuffle(deck);
   bgRoundKey='pairs:'+bgScope+':'+chosen.map(b=>bibleBooks.indexOf(b)).sort((a,b)=>a-b).join('_');
   bgFeedback='Otoč vždy dvě karty. Hledej knihu a popis, který k ní patří.';
  }else if(bgType==='intruder'){
-  const groups=bgGroups().filter(g=>pool.filter(b=>bgGroupKey(b)===g.key).length>=3);
+  const groups=bgIntruderGroups();
   const big=bgRandom(groups,1)[0];
   const inGroup=bgRandom(pool.filter(b=>bgGroupKey(b)===big.key),3);
   const out=bgRandom(pool.filter(b=>bgGroupKey(b)!==big.key),1)[0];
@@ -236,7 +239,6 @@ function bgRenderIntruder(){
  return '<div class="bg-intruder-scene"><div class="bg-magnifier">🔎</div><h3>Která kniha sem nepatří?</h3><p>Najdi knihu, která není ze skupiny <strong>'+bgHtml(bgGroupName(first.book))+'</strong>.</p><div class="bg-answer-grid">'+bgItems.map((item,i)=>'<button data-bg-answer="'+i+'" class="'+(bgMistakes.has(String(i))?'bg-wrong':'')+'">'+bgHtml(item.book.name)+'</button>').join('')+'</div></div>';
 }
 function renderBookExtra(){
- if(window.BIBLE_TRIAL_ONLY===true){navigate('home');return;}
  if((bgType==='sort'||bgType==='intruder'||bgType==='pairs')&&!bgItems.length||bgType==='journey'&&!bgJourneyTasks.length)bgSetup();
  const body=bgType==='sort'?bgRenderSort():bgType==='journey'?bgRenderJourney():bgType==='pairs'?bgRenderPairs():bgRenderIntruder();
  const buttonLabel=bgType==='journey'?'Další část cesty →':bgType==='pairs'?'Nové pexeso →':'Další kolo →';

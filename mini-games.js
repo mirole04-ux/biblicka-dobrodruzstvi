@@ -31,11 +31,12 @@ const miniMatches=[
  {title:'Kdo co použil?',pairs:[['David','🪨','Prak a kamínek'],['Mojžíš','🦯','Hůl'],['Noe','🚢','Archa'],['Petr','🎣','Rybářská síť'],['Chilkijáš','📜','Nalezená kniha Zákona'],['Gedeón','🏺','Džbán a pochodeň']]},
  {title:'Kdo a kde?',pairs:[['Jonáš','🐟','Velká ryba'],['Daniel','🦁','Lví jáma'],['Mefíbóšet','🍞','Davidův stůl'],['Jošijáš','🏛️','Jeruzalémský chrám'],['Rút','🌾','Pole s obilím'],['Noe','🌈','Duha po potopě']]}
 ];
+const miniDiffPoints=[[44,30],[31,44],[14,83]];
 const miniDiffScenes=[
  {title:'Zahrada a řeka',back:'creation-chapter-6.webp',left:['🌳','🦋','🌸','🪨','🐇','🌻','🐦','🍎','🌿'],right:['🌳','🐞','🌸','🪨','🐢','🌻','🦉','🍎','🌵'],different:[1,4,6,8]},
  {title:'U královského stolu',back:'royal-mefiboset-chapter-4.webp',left:['👑','🍞','🏺','🍇','🕯️','🥣','📜','🌸','🪙'],right:['👑','🥨','🏺','🍇','🪔','🥣','📜','🌿','🪙'],different:[1,4,7]}
 ];
-const miniFillQuestions=[
+const miniDailyFillQuestions=[
  {q:'David porazil Goliáše pomocí …',opts:[['🪨','kamínku a praku'],['🪓','sekery'],['🏹','luku']],correct:0,why:'David použil prak a hladký kámen (1S 17).'},
  {q:'Chilkijáš našel v chrámu …',opts:[['👑','korunu'],['📜','knihu Zákona'],['🗺️','mapu']],correct:1,why:'Knihu Zákona objevil při opravách chrámu (2Kr 22).'},
  {q:'Mefíbóšet směl jíst u Davidova …',opts:[['🍽️','stolu'],['🐴','koně'],['⛵','člunu']],correct:0,why:'David ho přijal ke svému stolu jako člena rodiny (2S 9).'},
@@ -43,6 +44,8 @@ const miniFillQuestions=[
  {q:'Daniel se nepřestal …',opts:[['🎶','smát'],['📖','psát'],['🙏','modlit']],correct:2,why:'Daniel zůstal věrný svému zvyku modlit se (Da 6).'},
  {q:'Jónatan byl věrným přítelem …',opts:[['👑','Davida'],['🐑','Noema'],['🌾','Rút']],correct:0,why:'Jónatan a David spolu uzavřeli přátelskou smlouvu (1S 20).'}
 ];
+const miniFillQuestions=[...miniDailyFillQuestions,...extraMiniFillQuestions];
+const miniFillRoundSize=6;
 let miniType='seek',miniStep=0,miniSelected=null,miniFound=new Set(),miniWrong=0,miniMessage='',miniDone=false,miniLevel=0,miniChoice=null,miniShuffle=0,miniMatchLeft=null,miniMatched=new Set(),miniFillAnswered=false,miniDailyDate='';
 let miniDecisionQuestion=null,miniDecisionOrder=[];
 const miniDecisionRetryGap=4;
@@ -101,7 +104,8 @@ function prepareMiniRound(id){
  if(roundCount){
   state.miniNextRound??={};
   miniLevel=(state.miniNextRound[id]??0)%roundCount;
-  state.miniNextRound[id]=(miniLevel+1)%roundCount;
+  const roundSize=id==='fill'?miniFillRoundSize:1;
+  state.miniNextRound[id]=(miniLevel+roundSize)%roundCount;
   save();
  }
 }
@@ -172,16 +176,23 @@ function miniMatch(){
  return '<h2>🎒 '+miniEsc(pack.title)+'</h2><p>Vyber postavu vlevo a odpovídající předmět vpravo. Správné dvojice se označí <strong>stejnou barvou a výraznou fajfkou.</strong></p><div class="mini-match-columns"><div><h3>Postavy</h3>'+leftOrder.map(i=>tile(i,false)).join('')+'</div><div><h3>Předměty</h3>'+rightOrder.map(i=>tile(i,true)).join('')+'</div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Začni výběrem postavy vlevo.')+'</p>'+(done?miniCompleteText():'');
 }
 function miniDiff(){
- const done=miniFound.size===3;if(done)miniReward();
- const points=[[44,30],[31,44],[14,83]];
+ const points=miniDiffPoints,done=miniFound.size===points.length;if(done)miniReward();
  const image=(side)=>'<div class="mini-real-diff-image"><img src="assets/mini-difference-eden-'+side+'.webp" alt="'+(side==='left'?'Zahrada Eden, původní obrázek':'Zahrada Eden, obrázek se třemi rozdíly')+'" draggable="false" onerror="this.parentElement.classList.add(&quot;mini-missing-image&quot;)">'+(side==='right'?points.map((p,i)=>miniFound.has(i)?'<span class="mini-diff-found" style="left:'+p[0]+'%;top:'+p[1]+'%">✓</span>':'').join(''):'')+'</div>';
  return '<h2>🖼️ Zahrada Eden – najdi 3 rozdíly</h2><p>Prohlédni si <strong>dva téměř stejné obrázky</strong>. Na pravém klikni tam, kde se liší.</p><p class="mini-note">Zatím je tu jeden zkušební obrázek zahrady Eden se třemi rozdíly.</p><div> class="mini-diff-pair mini-real-diff-pair"><div><h3>1. Původní obrázek</h3>'+image('left')+'</div><div><h3>2. Najdi změny</h3><div class="mini-diff-interactive" data-mini-diff-image>'+image('right')+'</div></div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Nalezeno '+miniFound.size+' ze 3 rozdílů.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
 }
 function miniFill(){
- const done=miniStep>=miniFillQuestions.length;
- if(done){miniReward();return miniCompleteText();}
+ if(miniStep>=miniFillRoundSize){
+  miniReward();
+  return miniCompleteText();
+ }
  const item=miniFillQuestions[(miniLevel+miniStep)%miniFillQuestions.length];
- return '<div class="mini-progress">Věta '+(miniStep+1)+' z '+miniFillQuestions.length+'</div><h2>📜 Doplň chybějící slovo</h2><p class="mini-question">'+miniEsc(item.q)+'</p><div class="mini-fill-options">'+item.opts.map((v,i)=>'<button type="button" data-mini-fill="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'\"><span>'+v[0]+'</span>'+miniEsc(v[1])+'</button>').join('')+'</div>'+(miniFillAnswered?'<div class="mini-explanation"><strong>'+(miniSelected===item.correct?'✅ Správně!':'💡 Příběh to vypráví takhle:')+'</strong><p>'+miniEsc(item.why)+'</p><button type="button" class="btn" data-mini-advance>Další věta →</button></div>':'');
+ const order=seededShuffle(item.opts.map((_,i)=>i),miniShuffle+miniLevel+miniStep);
+ const options=order.map(i=>{
+  const [icon,label]=item.opts[i];
+  return '<button type="button" data-mini-fill="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'">'+(icon?'<span aria-hidden="true">'+icon+'</span>':'')+miniEsc(label)+'</button>';
+ }).join('');
+ const feedback=miniFillAnswered?'<div class="mini-explanation"><strong>'+(miniSelected===item.correct?'✅ Správně!':'💡 Příběh to vypráví takhle')+'</strong><p>'+miniEsc(item.why)+(item.ref?' ('+miniEsc(item.ref)+')':'')+'</p><button type="button" class="btn" data-mini-advance>Další věta →</button></div>':'';
+ return '<div class="mini-progress">Věta '+(miniStep+1)+' z '+miniFillRoundSize+'</div><h2>📜 Doplň chybějící slovo</h2><p class="mini-question">'+miniEsc(item.q)+'</p><div class="mini-fill-options">'+options+'</div>'+feedback;
 }
 function miniDaily(){
  if(miniDailyDate!==miniToday())miniDailyDate=miniToday();
@@ -194,7 +205,7 @@ function miniDaily(){
   opts=['Chilkijáš','Goliáš','Jonáš'];correct=0;
   why='Velekněz Chilkijáš našel knihu Zákona (2Kr 22,8).';
  }else if(miniStep===1){
-  const q=miniFillQuestions[(new Date().getDate()+1)%miniFillQuestions.length];
+  const q=miniDailyFillQuestions[(new Date().getDate()+1)%miniDailyFillQuestions.length];
   title='📜 Doplň biblický příběh';intro=q.q;
   opts=q.opts.map(o=>o[0]+' '+o[1]);correct=q.correct;why=q.why;
  }else{
@@ -241,7 +252,7 @@ function miniHandleClick(event){
   if(imgWrap){
    const image=imgWrap.querySelector('img'),rect=image.getBoundingClientRect();
    const x=(event.clientX-rect.left)/rect.width*100,y=(event.clientY-rect.top)/rect.height*100;
-   const marks=[[44,30],[31,44],[14,83]];
+   const marks=miniDiffPoints;
    const target=marks.findIndex(([mx,my],i)=>!miniFound.has(i)&&Math.hypot((x-mx)*rect.width/100,(y-my)*rect.height/100)<Math.max(28,rect.width*.09));
    if(target>=0){miniFound.add(target);miniMessage='✅ Skvěle, rozdíl '+miniFound.size+' ze 3 nalezen!';}
    else miniMessage='Tohle místo vypadá stejně. Podívej se pozorněji.';

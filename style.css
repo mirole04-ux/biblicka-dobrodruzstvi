@@ -2838,3 +2838,9 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  aspect-ratio:2 / 1;
  object-position:center 38%;
 }
+
+#app small.game-content-count{
+ color:#245945;
+ font-size:clamp(11px,1.4vw,14px);
+ font-weight:750;
+}
