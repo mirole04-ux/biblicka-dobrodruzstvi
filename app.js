@@ -1539,7 +1539,7 @@ function openImageViewer(images,start=0,comicId=null){
   const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);d.classList.toggle('map-viewer',!!item.map);
   caption.querySelector('strong').textContent=item.title||'';caption.querySelector('p').textContent=item.text||'';
   layer.hidden=true;layer.replaceChildren();
-  for(const [i,p] of (item.points||[]).entries()){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const btn=document.createElement('button');btn.type='button';btn.className='scene-hotspot viewer-hotspot'+(item.map?' viewer-map-pin':'');btn.dataset.viewPoint=i;btn.style.left=p.x+'%';btn.style.top=p.y+'%';btn.textContent='✦';btn.setAttribute('aria-label','Vysvětlivka: '+p.title);btn.setAttribute('aria-expanded','false');layer.append(btn);}
+  for(const [i,p] of (item.points||[]).entries()){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const btn=document.createElement('button');btn.type='button';btn.className='scene-hotspot viewer-hotspot'+(item.map?' viewer-map-pin':'');btn.dataset.viewPoint=i;btn.style.left=p.x+'%';btn.style.top=p.y+'%';btn.textContent=p.label||'✦';if(p.label)btn.classList.add('viewer-labelled-pin');btn.setAttribute('aria-label','Vysvětlivka: '+p.title);btn.setAttribute('aria-expanded','false');layer.append(btn);}
   img.src=item.src;img.alt=item.alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;
   requestAnimationFrame(positionPoints);
  }
@@ -1568,6 +1568,25 @@ function openImageViewer(images,start=0,comicId=null){
 }
 function comicImages(){return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&(i.naturalWidth>0||!i.complete)).map((i,n)=>{const root=i.closest('article')||i.closest('.comic-flow-panel,.malo-comic-panel,.royal-comic-frame');const heading=root?.querySelector('h3')?.textContent?.trim()||i.alt||'';const title=heading.replace(/^Scéna\s+\d+\s*[·:–.-]\s*/i,'').replace(/^\d+\s*[.)·:–-]\s*/,'');return {src:i.currentSrc||i.src,alt:i.alt,title:(n+1)+'. '+title,text:root?.querySelector('.readable-content')?.textContent.trim()||''};});}
 // Use the original map buttons as the source of coordinates and explanations.
+const schematicMapSelector='.atlas-map,.malo-map,.ehud-map,.eutych-map';
+function enlargedSchematicMap(wrap){
+ const svg=wrap.querySelector('svg');if(!svg)return;
+ const copy=svg.cloneNode(true);copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
+ const vb=svg.viewBox.baseVal;if(!vb.width||!vb.height)return;
+ // Match the displayed map's aspect ratio so the original relative pin coordinates remain valid.
+ const rect=svg.getBoundingClientRect();const w=rect.width||vb.width,h=rect.height||vb.height;
+ copy.setAttribute('width',String(w));copy.setAttribute('height',String(h));
+ const points=[...wrap.querySelectorAll('[data-viewer-map-title][data-viewer-map-text]')].filter(btn=>!btn.hidden&&btn.style.left.endsWith('%')&&btn.style.top.endsWith('%')).map(btn=>({x:parseFloat(btn.style.left),y:parseFloat(btn.style.top),title:btn.dataset.viewerMapTitle,text:btn.dataset.viewerMapText,label:btn.textContent.trim()}));
+ // Keep the place names visible in the enlarged map using the original button labels.
+ openImageViewer([{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy)),alt:wrap.getAttribute('aria-label')||svg.getAttribute('aria-label')||'Orientační mapa',title:'Mapa příběhu',text:'Orientační schéma. Klepni na značky a objev podrobnosti.',points,map:true}]);
+}
+function decorateSchematicMaps(){
+ for(const wrap of app.querySelectorAll(schematicMapSelector)){
+ if(wrap.nextElementSibling?.hasAttribute('data-enlarge-schematic'))continue;
+ const btn=document.createElement('button');btn.type='button';btn.className='btn ghost schematic-zoom';btn.dataset.enlargeSchematic='';btn.textContent='⛶ Zvětšit mapu';btn.onclick=()=>enlargedSchematicMap(wrap);wrap.after(btn);
+ }
+}
+const schematicObserver=new MutationObserver(decorateSchematicMaps);schematicObserver.observe(app,{childList:true,subtree:true});decorateSchematicMaps();
 function enlargedMapItem(target){
  const wrap=target.closest('.royal-map-interactive')||target.parentElement;
  const points=[...wrap.querySelectorAll('[data-viewer-map-title][data-viewer-map-text]')]
@@ -1593,6 +1612,7 @@ document.addEventListener('click',e=>{
  if(target.closest('[data-mark-story-read]')){markAdventure(readingStoryId(),'read');app.querySelector('[data-adventure-progress]')?.remove();decorateAdventure();return;}
  const mark=target.closest('[data-mark-comic-read]');if(mark){markAdventure(mark.dataset.markComicRead,'comic');mark.textContent='✅ Komiks prohlédnut';return;}
  if(target.closest('[data-comic-viewer]')){openImageViewer(comicImages());return;}
+ const schematic=target.closest(schematicMapSelector);if(schematic&&!target.closest('button')){e.preventDefault();e.stopImmediatePropagation();enlargedSchematicMap(schematic);return;}
  if(target.matches('img.scene-img,img.royal-history-map,img.story-map,img.comic-long-image,.malo-comic-panel img,.royal-comic-frame img')){if(!target.naturalWidth)return;if(target.matches('img.royal-history-map,img.story-map')){e.preventDefault();e.stopImmediatePropagation();openImageViewer([enlargedMapItem(target)]);return;}const chapters=target.matches('img.scene-img')?chapterGallery(target):[];const images=chapters.length?chapters:comicImages();e.preventDefault();e.stopImmediatePropagation();openImageViewer(images.length?images:[{src:target.currentSrc||target.src,alt:target.alt}],chapters.length?readingChapterIndex():images.findIndex(x=>x.src===(target.currentSrc||target.src))); }
 },true);
 

@@ -65,6 +65,7 @@ function renderEhud(){
  app.querySelectorAll('[data-ehud-point]').forEach(b=>b.onclick=e=>{e.stopPropagation();let p=c.points[Number(b.dataset.ehudPoint)];let box=app.querySelector('#ehud-tip');box.hidden=false;box.innerHTML=`<button type="button" class="scene-popover-close">×</button><strong>⭐ ${escapeHtml(p.title)}</strong><p>${escapeHtml(p.text)}</p>`;box.querySelector('button').onclick=()=>box.hidden=true;});
  app.querySelector('.scene-image-wrap').onclick=e=>{if(!e.target.closest('.scene-hotspot')&&!e.target.closest('#ehud-tip'))app.querySelector('#ehud-tip').hidden=true};
  const marks={moab:['Moáb','Moáb byl sousedem Izraele na východní straně Mrtvého moře.'],jord:['Jordán','V příběhu se zmiňují strategické brody přes Jordán (Sd 3,28).'],efra:['Efrajimské pohoří','Ehúd tam zatroubil na polnici a svolal Izraelity (Sd 3,27).']};
+ app.querySelectorAll('[data-ehud-map]').forEach(btn=>{const p=marks[btn.dataset.ehudMap];if(p){btn.dataset.viewerMapTitle=p[0];btn.dataset.viewerMapText=p[1];}});
  app.querySelectorAll('[data-ehud-map]').forEach(b=>b.onclick=()=>{let [head,txt]=marks[b.dataset.ehudMap];app.querySelector('#ehud-map-info').innerHTML=`<strong>${head}</strong><p>${txt}</p>`});
 }
 function renderEhudComic(){

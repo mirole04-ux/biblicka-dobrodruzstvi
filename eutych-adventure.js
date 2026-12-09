@@ -49,6 +49,7 @@ function renderEutych(){
  app.querySelectorAll('[data-eutych-point]').forEach(b=>b.onclick=e=>{e.stopPropagation();const point=chapter.points[Number(b.dataset.eutychPoint)];const tip=app.querySelector('#eutych-tip');tip.innerHTML=`<button type="button" class="scene-popover-close" aria-label="Zavřít">×</button><strong>⭐ ${escapeHtml(point.title)}</strong><p>${escapeHtml(point.text)}</p>`;tip.hidden=false;tip.querySelector('button').onclick=()=>tip.hidden=true});
  app.querySelector('.scene-image-wrap').onclick=e=>{if(!e.target.closest('.scene-hotspot')&&!e.target.closest('#eutych-tip'))app.querySelector('#eutych-tip').hidden=true};
  const sites={troas:['Troada','Přístavní město na severozápadě Malé Asie. Zde se učedníci setkali s Pavlem.'],coast:['Egejské moře','Pavel cestoval mezi městy a přístavy. Přesnou cestu na této mapce nezobrazujeme.'],road:['Další cesta','Skutky 20 popisují, že Pavel po setkání pokračoval dál. Mapa zobrazuje jen oblast, ne podrobnosti jeho trasy.']};
+ app.querySelectorAll('[data-eutych-map]').forEach(btn=>{const p=sites[btn.dataset.eutychMap];if(p){btn.dataset.viewerMapTitle=p[0];btn.dataset.viewerMapText=p[1];}});
  app.querySelectorAll('[data-eutych-map]').forEach(b=>b.onclick=()=>{const [title,body]=sites[b.dataset.eutychMap];app.querySelector('#eutych-map-info').innerHTML=`<strong>${escapeHtml(title)}</strong><p>${escapeHtml(body)}</p>`});
 }
 function renderEutychComic(){

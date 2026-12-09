@@ -41,6 +41,7 @@ function renderMalo(){
  app.querySelectorAll('[data-malo-point]').forEach(b=>b.onclick=e=>{e.stopPropagation();const info=c.points[Number(b.dataset.maloPoint)];const tip=app.querySelector('#malo-tip');tip.innerHTML=`<button type="button" class="scene-popover-close" aria-label="Zavřít">×</button><strong>✨ ${escapeHtml(info.title)}</strong><p>${escapeHtml(info.text)}</p>`;tip.hidden=false;tip.querySelector('button').onclick=()=>tip.hidden=true;});
  app.querySelector('.scene-image-wrap').onclick=e=>{if(!e.target.closest('.scene-hotspot')&&!e.target.closest('#malo-tip'))app.querySelector('#malo-tip').hidden=true};
  const places={samaria:['Samaří','Opevněné město v izraelském severním království; během obležení zde lidé hladověli.'],camp:['Tábor Aramejců','Tábor za městem v příběhu zůstal opuštěný. Jeho skutečné umístění neznáme.'],road:['Cesta čtyř mužů','Čtyři muži za soumraku odešli od brány a našli opuštěný tábor. Přesná cesta není popsána.']};
+ app.querySelectorAll('[data-malo-map]').forEach(btn=>{const p=places[btn.dataset.maloMap];if(p){btn.dataset.viewerMapTitle=p[0];btn.dataset.viewerMapText=p[1];}});
  app.querySelectorAll('[data-malo-map]').forEach(b=>b.onclick=()=>{const [title,body]=places[b.dataset.maloMap];app.querySelector('#malo-map-info').innerHTML=`<strong>${title}</strong><p>${body}</p>`});
 }
 function renderMaloComic(){
