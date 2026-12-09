@@ -31,6 +31,7 @@ const miniMatches=[
  {title:'Kdo co použil?',pairs:[['David','🪨','Prak a kamínek'],['Mojžíš','🦯','Hůl'],['Noe','🚢','Archa'],['Petr','🎣','Rybářská síť'],['Chilkijáš','📜','Nalezená kniha Zákona'],['Gedeón','🏺','Džbán a pochodeň']]},
  {title:'Kdo a kde?',pairs:[['Jonáš','🐟','Velká ryba'],['Daniel','🦁','Lví jáma'],['Mefíbóšet','🍞','Davidův stůl'],['Jošijáš','🏛️','Jeruzalémský chrám'],['Rút','🌾','Pole s obilím'],['Noe','🌈','Duha po potopě']]}
 ];
+const miniDiffPoints=[[44,30],[31,44],[14,83]];
 const miniDiffScenes=[
  {title:'Zahrada a řeka',back:'creation-chapter-6.webp',left:['🌳','🦋','🌸','🪨','🐇','🌻','🐦','🍎','🌿'],right:['🌳','🐞','🌸','🪨','🐢','🌻','🦉','🍎','🌵'],different:[1,4,6,8]},
  {title:'U královského stolu',back:'royal-mefiboset-chapter-4.webp',left:['👑','🍞','🏺','🍇','🕯️','🥣','📜','🌸','🪙'],right:['👑','🥨','🏺','🍇','🪔','🥣','📜','🌿','🪙'],different:[1,4,7]}
@@ -175,8 +176,7 @@ function miniMatch(){
  return '<h2>🎒 '+miniEsc(pack.title)+'</h2><p>Vyber postavu vlevo a odpovídající předmět vpravo. Správné dvojice se označí <strong>stejnou barvou a výraznou fajfkou.</strong></p><div class="mini-match-columns"><div><h3>Postavy</h3>'+leftOrder.map(i=>tile(i,false)).join('')+'</div><div><h3>Předměty</h3>'+rightOrder.map(i=>tile(i,true)).join('')+'</div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Začni výběrem postavy vlevo.')+'</p>'+(done?miniCompleteText():'');
 }
 function miniDiff(){
- const done=miniFound.size===3;if(done)miniReward();
- const points=[[44,30],[31,44],[14,83]];
+ const points=miniDiffPoints,done=miniFound.size===points.length;if(done)miniReward();
  const image=(side)=>'<div class="mini-real-diff-image"><img src="assets/mini-difference-eden-'+side+'.webp" alt="'+(side==='left'?'Zahrada Eden, původní obrázek':'Zahrada Eden, obrázek se třemi rozdíly')+'" draggable="false" onerror="this.parentElement.classList.add(&quot;mini-missing-image&quot;)">'+(side==='right'?points.map((p,i)=>miniFound.has(i)?'<span class="mini-diff-found" style="left:'+p[0]+'%;top:'+p[1]+'%">✓</span>':'').join(''):'')+'</div>';
  return '<h2>🖼️ Zahrada Eden – najdi 3 rozdíly</h2><p>Prohlédni si <strong>dva téměř stejné obrázky</strong>. Na pravém klikni tam, kde se liší.</p><p class="mini-note">Zatím je tu jeden zkušební obrázek zahrady Eden se třemi rozdíly.</p><div> class="mini-diff-pair mini-real-diff-pair"><div><h3>1. Původní obrázek</h3>'+image('left')+'</div><div><h3>2. Najdi změny</h3><div class="mini-diff-interactive" data-mini-diff-image>'+image('right')+'</div></div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Nalezeno '+miniFound.size+' ze 3 rozdílů.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
 }
@@ -252,7 +252,7 @@ function miniHandleClick(event){
   if(imgWrap){
    const image=imgWrap.querySelector('img'),rect=image.getBoundingClientRect();
    const x=(event.clientX-rect.left)/rect.width*100,y=(event.clientY-rect.top)/rect.height*100;
-   const marks=[[44,30],[31,44],[14,83]];
+   const marks=miniDiffPoints;
    const target=marks.findIndex(([mx,my],i)=>!miniFound.has(i)&&Math.hypot((x-mx)*rect.width/100,(y-my)*rect.height/100)<Math.max(28,rect.width*.09));
    if(target>=0){miniFound.add(target);miniMessage='✅ Skvěle, rozdíl '+miniFound.size+' ze 3 nalezen!';}
    else miniMessage='Tohle místo vypadá stejně. Podívej se pozorněji.';
