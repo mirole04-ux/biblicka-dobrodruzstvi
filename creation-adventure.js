@@ -67,7 +67,7 @@ const creationChapters=[
 ];
 
 const creationComic=[
- ['Den 1','Bůh řekl: „Budiž světlo!“ A tma ustoupila světlu.','Budiž světlo!'],
+ ['Den 1','První den tma ustoupila světlu.','Budiž světlo!'],
  ['Den 2','Bůh oddělil vody a vytvořil oblohu mezi nimi.','Ať je obloha mezi vodami.'],
  ['Den 3','Ukázala se souš, moře dostalo své místo a země se zazelenala.','Ať země vydá rostliny.'],
  ['Den 4','Na obloze zazářilo slunce, měsíc i hvězdy.','Ať jsou světla na obloze.'],
