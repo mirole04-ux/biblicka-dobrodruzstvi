@@ -1503,24 +1503,82 @@ function decorateAdventure(){
 }
 const adventureObserver=new MutationObserver(decorateAdventure);adventureObserver.observe(app,{childList:true,subtree:true});decorateAdventure();
 let imageDialog=null,imageDialogHistory=false,imageDialogClosing=false;
-function closeImageViewer(){if(!imageDialog)return false;const d=imageDialog;imageDialog=null;d.close();d.remove();if(imageDialogHistory&&history.state?.imageViewer){imageDialogClosing=true;history.back();}else imageDialogHistory=false;return true;}
+function closeImageViewer(){if(hideViewerPoint())return true;if(!imageDialog)return false;const d=imageDialog;imageDialog=null;d.close();d.remove();if(imageDialogHistory&&history.state?.imageViewer){imageDialogClosing=true;history.back();}else imageDialogHistory=false;return true;}
+
+let viewerPointOpen=false,viewerPointClosing=false;
+function hideViewerPoint(fromHistory=false){
+ if(!viewerPointOpen&&!viewerPointClosing)return false;
+ const panel=imageDialog?.querySelector('[data-view-point-panel]');
+ if(panel)panel.hidden=true;
+ if(imageDialog?.contains(activeVoiceButton))stopSpeech();
+ imageDialog?.querySelectorAll('[data-view-point]').forEach(b=>b.setAttribute('aria-expanded','false'));
+ viewerPointOpen=false;
+ if(!fromHistory&&history.state?.imageViewerPoint){viewerPointClosing=true;history.back();}
+ else viewerPointClosing=false;
+ return true;
+}
 function openImageViewer(images,start=0,comicId=null){
  if(!images.length)return;stopSpeech();let index=Math.max(0,Math.min(start,images.length-1)),touchX=0,touchY=0;
- const d=document.createElement('dialog');d.className='adventure-image-viewer';d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-caption" hidden><strong></strong><p></p></div><div class="image-viewer-stage"><img alt=""></div><div class="image-viewer-bottom"><button type="button" data-view-prev>←</button><button type="button" data-view-next>→</button></div>';
- document.body.append(d);imageDialog=d;const img=d.querySelector('img'),stage=d.querySelector('.image-viewer-stage');
- function draw(){stage.classList.remove('zoomed');const caption=d.querySelector('.image-viewer-caption');caption.hidden=!images[index].title&&!images[index].text;caption.querySelector('strong').textContent=images[index].title||'';caption.querySelector('p').textContent=images[index].text||'';img.src=images[index].src;img.alt=images[index].alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;}
- function move(n){index=Math.max(0,Math.min(index+n,images.length-1));draw();}
- d.addEventListener('click',e=>{if(e.target.closest('[data-view-close]')||e.target===d)closeImageViewer();else if(e.target.closest('[data-view-prev]'))move(-1);else if(e.target.closest('[data-view-next]'))move(1);else if(e.target.closest('[data-view-zoom]'))stage.classList.toggle('zoomed');});
- d.addEventListener('cancel',e=>{e.preventDefault();closeImageViewer();});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
- stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});stage.addEventListener('touchend',e=>{if(stage.classList.contains('zoomed'))return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);},{passive:true});
- draw();d.showModal();history.pushState({...screenSnapshot(),imageViewer:true},'',location.href);imageDialogHistory=true;
+ const d=document.createElement('dialog');d.className='adventure-image-viewer';
+ d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-caption" hidden><strong></strong><p></p></div><div class="image-viewer-stage"><img alt=""><div class="viewer-hotspots" hidden></div></div><div class="image-viewer-bottom"><button type="button" data-view-prev aria-label="Předchozí obrázek">←</button><button type="button" data-view-next aria-label="Další obrázek">→</button></div><section class="viewer-point-panel" data-view-point-panel hidden aria-label="Vysvětlivka"><button type="button" data-view-point-close aria-label="Zavřít vysvětlivku">×</button><strong></strong><p></p><button class="read-chip" type="button" data-view-point-speak data-detail-speak aria-label="Přečíst vysvětlivku">🔊</button><div data-view-point-source></div></section>';
+ document.body.append(d);imageDialog=d;const img=d.querySelector('img'),stage=d.querySelector('.image-viewer-stage'),layer=d.querySelector('.viewer-hotspots'),panel=d.querySelector('[data-view-point-panel]');
+ function positionPoints(){
+  if(!images[index].points?.length||!img.naturalWidth||!img.naturalHeight||!img.complete){layer.hidden=true;return;}
+  const rect=img.getBoundingClientRect(),base=stage.getBoundingClientRect();
+  const scale=Math.min(rect.width/img.naturalWidth,rect.height/img.naturalHeight);
+  if(!scale){layer.hidden=true;return;}
+  const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+  layer.style.left=(rect.left-base.left+stage.scrollLeft+(rect.width-w)/2)+'px';
+  layer.style.top=(rect.top-base.top+stage.scrollTop+(rect.height-h)/2)+'px';
+  layer.style.width=w+'px';layer.style.height=h+'px';layer.hidden=false;
+ }
+ const resize=new ResizeObserver(positionPoints);resize.observe(stage);resize.observe(img);img.addEventListener('load',positionPoints);img.addEventListener('error',()=>layer.hidden=true);
+ d.addEventListener('close',()=>resize.disconnect(),{once:true});
+ function draw(){
+  stage.classList.remove('zoomed');stage.scrollTop=0;stage.scrollLeft=0;
+  const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);
+  caption.querySelector('strong').textContent=item.title||'';caption.querySelector('p').textContent=item.text||'';
+  layer.hidden=true;layer.replaceChildren();
+  for(const [i,p] of (item.points||[]).entries()){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const btn=document.createElement('button');btn.type='button';btn.className='scene-hotspot viewer-hotspot';btn.dataset.viewPoint=i;btn.style.left=p.x+'%';btn.style.top=p.y+'%';btn.textContent='✦';btn.setAttribute('aria-label','Vysvětlivka: '+p.title);btn.setAttribute('aria-expanded','false');layer.append(btn);}
+  img.src=item.src;img.alt=item.alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;
+  requestAnimationFrame(positionPoints);
+ }
+ function move(n){if(viewerPointOpen||viewerPointClosing)return;const next=Math.max(0,Math.min(index+n,images.length-1));if(next!==index){index=next;draw();}}
+ function showPoint(btn){
+  const point=images[index].points?.[Number(btn.dataset.viewPoint)];if(!point||viewerPointClosing)return;
+  stopSpeech();panel.querySelector('strong').textContent='⭐ '+point.title;panel.querySelector('p').textContent=point.text;const source=panel.querySelector('[data-view-point-source]');source.replaceChildren();
+  if(point.source){const link=document.createElement('a');link.textContent=point.source;try{const u=new URL(point.sourceUrl);if(['https:','http:'].includes(u.protocol)){link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';}}catch{}source.append(link);}
+  panel.querySelector('[data-view-point-speak]').textContent='🔊';panel.hidden=false;layer.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b===btn)));
+  if(!viewerPointOpen){history.pushState({...screenSnapshot(),imageViewer:true,imageViewerPoint:true},'',location.href);viewerPointOpen=true;}
+ }
+ d.addEventListener('click',e=>{
+  const target=e.target,point=target.closest('[data-view-point]');
+  if(point){if(viewerPointOpen&&point.getAttribute('aria-expanded')==='true')hideViewerPoint();else showPoint(point);return;}
+  if(viewerPointOpen){
+   if(target.closest('[data-view-point-close]'))hideViewerPoint();
+   else if(target.closest('[data-view-point-speak]'))speakCzech(panel.querySelector('strong').textContent+'. '+panel.querySelector('p').textContent,target.closest('[data-view-point-speak]'));
+   else if(!panel.contains(target))hideViewerPoint();
+   return;
+  }
+  if(target.closest('[data-view-close]')||target===d)closeImageViewer();else if(target.closest('[data-view-prev]'))move(-1);else if(target.closest('[data-view-next]'))move(1);else if(target.closest('[data-view-zoom]')){stage.classList.toggle('zoomed');requestAnimationFrame(positionPoints);}
+ });
+ d.addEventListener('cancel',e=>{e.preventDefault();if(!hideViewerPoint())closeImageViewer();});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
+ stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});stage.addEventListener('touchend',e=>{if(stage.classList.contains('zoomed')||viewerPointOpen||e.target.closest('[data-view-point]'))return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);},{passive:true});
+ draw();d.showModal();requestAnimationFrame(positionPoints);history.pushState({...screenSnapshot(),imageViewer:true},'',location.href);imageDialogHistory=true;
 }
-function comicImages(){return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&(i.naturalWidth>0||!i.complete)).map(i=>{const panel=i.closest('.comic-flow-panel,.malo-comic-panel,.royal-comic-frame');const root=panel?.closest('article')||panel;return {src:i.currentSrc||i.src,alt:i.alt,title:root?.querySelector('h3')?.textContent||'',text:root?.querySelector('.readable-content')?.textContent.trim()||''};});}
+function comicImages(){return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&(i.naturalWidth>0||!i.complete)).map((i,n)=>{const root=i.closest('article')||i.closest('.comic-flow-panel,.malo-comic-panel,.royal-comic-frame');const heading=root?.querySelector('h3')?.textContent?.trim()||i.alt||'';const title=heading.replace(/^Scéna\s+\d+\s*[·:–.-]\s*/i,'').replace(/^\d+\s*[.)·:–-]\s*/,'');return {src:i.currentSrc||i.src,alt:i.alt,title:(n+1)+'. '+title,text:root?.querySelector('.readable-content')?.textContent.trim()||''};});}
 function chapterGallery(target){
  const id=readingStoryId(),n=readingTabs().length;if(!id||!n)return [];
- if(id==='elisa'&&typeof elishaScenes!=='undefined')return elishaScenes.map((scene,i)=>({src:new URL(scene.src,location.href).href,alt:scene.alt,title:(i+1)+'. kapitola'}));
+ const chapters={creation:()=>creationChapters,eden:()=>edenStoryChapters,fall:()=>fallData.chapters,ladder:()=>ladderData.chapters,jabbok:()=>jabbokData.chapters,reunion:()=>reunionData.chapters,elisa:()=>elishaAdventure.chapters,malomocni:()=>maloChapters,sekera:()=>sekeraChapters,ehud:()=>ehudChapters,eutychos:()=>eutychChapters,josias:()=>royalData.josias.chapters,mefiboset:()=>royalData.mefiboset.chapters};
+ const list=chapters[id]?.()||[];
  const prefix={malomocni:'malo',eutychos:'eutych',josias:'royal-josias',mefiboset:'royal-mefiboset'}[id]||id;
- return Array.from({length:n},(_,i)=>({src:new URL('assets/'+prefix+'-chapter-'+(i+1)+'.webp',location.href).href,alt:'Ilustrace kapitoly '+(i+1),title:(i+1)+'. kapitola'}));
+ return Array.from({length:n},(_,i)=>{
+ const c=list[i],scene=id==='elisa'?elishaScenes[i]:null;
+ const raw=id==='eden'?edenChapterPoints[i]:scene?scene.points:c?.points;
+ const points=(raw||[]).map((p,j)=>Array.isArray(p)?{x:j?78:18,y:78,title:p[0],text:p[1]}:{...p});
+ const filename=scene?.src||(id==='eden'?'assets/'+edenChapterArtwork[i]:'assets/'+prefix+'-chapter-'+(i+1)+'.webp');
+ return {src:new URL(filename,location.href).href,alt:scene?.alt||c?.title||'Ilustrace kapitoly '+(i+1),title:(i+1)+'. kapitola',text:c?.title||'',chapter:true,points};
+ });
 }
 document.addEventListener('click',e=>{
  const target=e.target;if(!(target instanceof Element))return;
@@ -1534,6 +1592,8 @@ const bannerObserver=new MutationObserver(applyStoryBanner);
 bannerObserver.observe(app,{childList:true,subtree:true});
 
 window.addEventListener('popstate',event=>{
+  if(viewerPointOpen||viewerPointClosing){hideViewerPoint(true);return;}
+  if(event.state?.imageViewerPoint){history.replaceState({...screenSnapshot(),imageViewer:true},'',location.href);return;}
   if(imageDialogHistory||imageDialogClosing){if(imageDialog){const d=imageDialog;imageDialog=null;d.close();d.remove();}imageDialogHistory=false;imageDialogClosing=false;return;}
   if(event.state?.imageViewer){history.replaceState(screenSnapshot(),'',location.href);return;}
   if(detailHistory||detailClosing){clearStoryDetails();activeDetail=null;detailHistory=false;detailClosing=false;return;}
