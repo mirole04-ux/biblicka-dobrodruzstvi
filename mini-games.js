@@ -21,11 +21,12 @@ const miniBuildSets=[
  {title:'Jeruzalémský chrám',info:'1. Královská 6–8: Za Šalomouna byl vystavěn chrám.',parts:[['🧱','Kamenné zdi'],['🚪','Vstup'],['🕯️','Svícny'],['📜','Kniha při Jošijášově reformě']],notes:['Chrám byl vybudován z připravených materiálů.','Vstup vedl k bohoslužebnému prostoru.','Chrám měl své posvátné vybavení.','Kniha Zákona byla nalezena až o mnoho let později, při opravách za Jošijáše.']}
 ];
 const miniChoices=[
- {title:'Daniel a zákaz modliteb',story:'Králův příkaz zakazuje modlitbu k Bohu. Daniel se musí rozhodnout.',options:['Modlit se dál jako dříve','Posmívat se ostatním','Předstírat, že Boha neznám'],correct:0,why:'Daniel zůstal věrný Bohu a dál se modlil. Bible: Daniel 6.'},
- {title:'Davidův dávný slib',story:'David se stal králem. Vzpomene si na svého přítele Jónatana.',options:['Zapomenout na přátelství','Hledat někoho z Jónatanovy rodiny','Nechat si všechno pro sebe'],correct:1,why:'David hledal Jónatanova potomka, aby mu prokázal milosrdenství. Bible: 2S 9.'},
- {title:'Jošijáš slyší knihu Zákona',story:'Král slyší slova, která ukazují, co jeho lid zanedbal.',options:['Schovat knihu do skříně','Poslouchat, hledat Boha a jednat','Zakázat ostatním o tom mluvit'],correct:1,why:'Jošijáš se pokořil, dotázal se Hospodina a začal jednat. Bible: 2Kr 22–23.'},
- {title:'Soucit u cesty',story:'Někdo potřebuje pomoc. Co připomíná Ježíšův příběh o milosrdném Samařanovi?',options:['Jít kolem bez povšimnutí','Smát se tomu člověku','Pomoci podle svých možností'],correct:2,why:'Milosrdný Samařan pomohl zraněnému člověku. Bible: Lukáš 10,25–37.'}
+ {id:'daniel-modlitba',title:'Daniel a zákaz modliteb',story:'Králův příkaz zakazuje modlitbu k Bohu. Daniel se musí rozhodnout.',options:['Modlit se dál jako dříve','Posmívat se ostatním','Předstírat, že Boha neznám'],correct:0,why:'Daniel zůstal věrný Bohu a dál se modlil. Bible: Daniel 6.'},
+ {id:'david-slib',title:'Davidův dávný slib',story:'David se stal králem. Vzpomene si na svého přítele Jónatana.',options:['Zapomenout na přátelství','Hledat někoho z Jónatanovy rodiny','Nechat si všechno pro sebe'],correct:1,why:'David hledal Jónatanova potomka, aby mu prokázal milosrdenství. Bible: 2S 9.'},
+ {id:'josias-zakon',title:'Jošijáš slyší knihu Zákona',story:'Král slyší slova, která ukazují, co jeho lid zanedbal.',options:['Schovat knihu do skříně','Poslouchat, hledat Boha a jednat','Zakázat ostatním o tom mluvit'],correct:1,why:'Jošijáš se pokořil, dotázal se Hospodina a začal jednat. Bible: 2Kr 22–23.'},
+ {id:'samaritan',title:'Soucit u cesty',story:'Někdo potřebuje pomoc. Co připomíná Ježíšův příběh o milosrdném Samařanovi?',options:['Jít kolem bez povšimnutí','Smát se tomu člověku','Pomoci podle svých možností'],correct:2,why:'Milosrdný Samařan pomohl zraněnému člověku. Bible: Lukáš 10,25–37.'}
 ];
+const miniDecisionQuestions=[...miniChoices,...extraMiniChoices];
 const miniMatches=[
  {title:'Kdo co použil?',pairs:[['David','🪨','Prak a kamínek'],['Mojžíš','🦯','Hůl'],['Noe','🚢','Archa'],['Petr','🎣','Rybářská síť'],['Chilkijáš','📜','Nalezená kniha Zákona'],['Gedeón','🏺','Džbán a pochodeň']]},
  {title:'Kdo a kde?',pairs:[['Jonáš','🐟','Velká ryba'],['Daniel','🦁','Lví jáma'],['Mefíbóšet','🍞','Davidův stůl'],['Jošijáš','🏛️','Jeruzalémský chrám'],['Rút','🌾','Pole s obilím'],['Noe','🌈','Duha po potopě']]}
@@ -43,11 +44,57 @@ const miniFillQuestions=[
  {q:'Jónatan byl věrným přítelem …',opts:[['👑','Davida'],['🐑','Noema'],['🌾','Rút']],correct:0,why:'Jónatan a David spolu uzavřeli přátelskou smlouvu (1S 20).'}
 ];
 let miniType='seek',miniStep=0,miniSelected=null,miniFound=new Set(),miniWrong=0,miniMessage='',miniDone=false,miniLevel=0,miniChoice=null,miniShuffle=0,miniMatchLeft=null,miniMatched=new Set(),miniFillAnswered=false,miniDailyDate='';
+let miniDecisionQuestion=null,miniDecisionOrder=[];
+const miniDecisionRetryGap=4;
+
+function miniDecisionProgress(){
+ return state.miniDecisionProgress??={answered:0,correct:{},retry:{},last:null};
+}
+function selectMiniDecision(){
+ const progress=miniDecisionProgress();
+ const due=[],unseen=[],waiting=[];
+ for(const item of miniDecisionQuestions){
+  if(progress.correct[item.id])continue;
+  const retryAt=progress.retry[item.id];
+  if(retryAt===undefined)unseen.push(item);
+  else if(retryAt<=progress.answered)due.push(item);
+  else waiting.push(item);
+ }
+ // Čekající úlohy použij dříve pouze v závěru, kdy už žádná nová není.
+ waiting.sort((a,b)=>progress.retry[a.id]-progress.retry[b.id]);
+ const pool=due.length?due:unseen.length?unseen:waiting.slice(0,1);
+ const choices=pool.length>1?pool.filter(item=>item.id!==progress.last):pool;
+ miniDecisionQuestion=choices[Math.floor(Math.random()*choices.length)]??null;
+ miniChoice=null;
+ if(miniDecisionQuestion){
+  miniDecisionOrder=seededShuffle(miniDecisionQuestion.options.map((_,i)=>i),Math.floor(Math.random()*1000000));
+  progress.last=miniDecisionQuestion.id;
+  save();
+ }
+}
+function recordMiniDecision(answer){
+ if(!miniDecisionQuestion||miniChoice!==null||!miniDecisionOrder.includes(answer))return;
+ miniChoice=answer;
+ const progress=miniDecisionProgress(),id=miniDecisionQuestion.id;
+ progress.answered++;
+ if(answer===miniDecisionQuestion.correct){
+  progress.correct[id]=true;
+  delete progress.retry[id];
+ }else progress.retry[id]=progress.answered+miniDecisionRetryGap;
+ if(miniDecisionQuestions.every(item=>progress.correct[item.id]))miniReward();
+ else save();
+}
+
 function miniToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function miniEsc(s){return escapeHtml(String(s));}
 function prepareMiniRound(id){
  miniType=id;miniStep=0;miniSelected=null;miniFound=new Set();miniWrong=0;miniMessage='';miniDone=false;miniLevel=0;miniChoice=null;miniShuffle++;
  miniMatchLeft=null;miniMatched=new Set();miniFillAnswered=false;miniDailyDate=miniToday();
+ if(id==='choose'){
+  const progress=miniDecisionProgress();
+  if(miniDecisionQuestions.every(item=>progress.correct[item.id]))delete state.miniDecisionProgress;
+  selectMiniDecision();
+ }
  const roundCount=id==='match'?miniMatches.length:id==='fill'?miniFillQuestions.length:0;
  if(roundCount){
   state.miniNextRound??={};
@@ -101,9 +148,13 @@ function miniBuild(){
  return '<h2>🏗️ '+miniEsc(set.title)+'</h2><p>'+miniEsc(set.info)+'</p><p><strong>Jak hrát:</strong> Přečti nápovědu a vyber jednu ze tří nabízených částí. Správný dílek se objeví ve stavbě.</p><div class="mini-build-visual" style="background-image:linear-gradient(#f7f4dfb8,#e9f4e3b8),url(assets/royal-josias-chapter-2.webp)"><div class="mini-construction">'+blocks+'</div></div>'+(done?miniCompleteText():'<div class="mini-build-question"><span>Krok '+(miniStep+1)+' ze '+set.parts.length+'</span><p>'+miniEsc(hints[num])+'</p><div class="mini-build-choices">'+options.map(n=>'<button class="mini-piece" type="button" data-mini-build-choice="'+n+'"><span>'+set.parts[n][0]+'</span><strong>'+miniEsc(set.parts[n][1])+'</strong></button>').join('')+'</div></div>')+'<p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Kterou součást stavby vybereš?')+'</p>';
 }
 function miniChoose(){
- const item=miniChoices[miniStep%miniChoices.length],answer=miniChoice,done=miniStep>=miniChoices.length;
- if(done){miniReward();return miniCompleteText();}
- return '<div class="mini-progress">Situace '+(miniStep+1)+' z '+miniChoices.length+'</div><h2>'+miniEsc(item.title)+'</h2><p class="mini-question">'+miniEsc(item.story)+'</p><p>Jak by ses rozhodl(a)? Nejdřív si vyber, pak se dozvíš, co udělal biblický hrdina.</p><div class="mini-answer-grid">'+item.options.map((o,i)=>'<button type="button" data-mini-choose="'+i+'" '+(answer!==null?'disabled':'')+' class="'+(answer===i?'selected':'')+'">'+miniEsc(o)+'</button>').join('')+'</div>'+(answer!==null?'<div class="mini-explanation"><strong>'+ (answer===item.correct?'✅ Skvělá volba!':'💡 Zkus se nad příběhem zamyslet.')+'</strong><p>'+miniEsc(item.why)+'</p><button class="btn" type="button" data-mini-advance>Další situace →</button></div>':'');
+ const item=miniDecisionQuestion,answer=miniChoice;
+ if(!item){miniReward();return miniCompleteText();}
+ const progress=miniDecisionProgress();
+ const solved=miniDecisionQuestions.filter(question=>progress.correct[question.id]).length;
+ const options=miniDecisionOrder.map(i=>'<button type="button" data-mini-choose="'+i+'" '+(answer!==null?'disabled':'')+' class="'+(answer===i?'selected':'')+'">'+miniEsc(item.options[i])+'</button>').join('');
+ const feedback=answer===null?'':'<div class="mini-explanation"><strong>'+(answer===item.correct?'✅ Skvělá volba!':'💡 Takhle to vypráví Bible')+'</strong><p>'+miniEsc(item.why)+(item.ref?' ('+miniEsc(item.ref)+')':'')+'</p><button class="btn" type="button" data-mini-advance>Další situace →</button></div>';
+ return '<div class="mini-progress">Vyřešené situace '+solved+' ze '+miniDecisionQuestions.length+'</div><h2>'+miniEsc(item.title)+'</h2><p class="mini-question">'+miniEsc(item.story)+'</p><div class="mini-answer-grid">'+options+'</div>'+feedback;
 }
 function miniMatch(){
  const pack=miniMatches[miniLevel%miniMatches.length],pairs=pack.pairs,done=miniMatched.size===pairs.length;
@@ -153,23 +204,27 @@ function miniDaily(){
 }
 function renderMiniGame(){
  if(!miniCatalog[current.id]){navigate('play-hub');return;}
- if(miniType!==current.id&&(current.id==='match'||current.id==='fill'))prepareMiniRound(current.id);
+ if(miniType!==current.id&&['match','fill','choose'].includes(current.id))prepareMiniRound(current.id);
  miniType=current.id;
  const pieces={seek:miniSeek,build:miniBuild,choose:miniChoose,match:miniMatch,diff:miniDiff,fill:miniFill,daily:miniDaily};
  app.innerHTML=miniHeader()+'<div class="mini-content">'+pieces[miniType]()+'</div></section>';
 }
 function miniNext(){
- if(miniType==='match'||miniType==='fill'){
+ if(['match','fill','choose'].includes(miniType)){
   prepareMiniRound(miniType);
   renderMiniGame();
   return;
  }
  miniLevel++;miniStep=0;miniFound=new Set();miniSelected=null;miniMatchLeft=null;miniMatched=new Set();miniMessage='';miniDone=false;miniChoice=null;miniFillAnswered=false;
- if(miniType==='choose'){miniStart('choose');return;}
  if(miniType==='daily'){miniStart('daily');return;}
  renderMiniGame();
 }
 function miniAdvance(){
+ if(miniType==='choose'){
+  selectMiniDecision();
+  renderMiniGame();
+  return;
+ }
  miniStep++;miniSelected=null;miniFillAnswered=false;miniChoice=null;
  renderMiniGame();
 }
@@ -221,7 +276,7 @@ function miniHandleClick(event){
   else miniMessage='Vyber nejdřív odpovídající dílek dole.';
   renderMiniGame();return;
  }
- if(control.hasAttribute('data-mini-choose')){miniChoice=Number(control.dataset.miniChoose);renderMiniGame();return;}
+ if(control.hasAttribute('data-mini-choose')){recordMiniDecision(Number(control.dataset.miniChoose));renderMiniGame();return;}
  if(control.hasAttribute('data-mini-left')){miniMatchLeft=Number(control.dataset.miniLeft);renderMiniGame();return;}
  if(control.hasAttribute('data-mini-right')){
   const n=Number(control.dataset.miniRight);
