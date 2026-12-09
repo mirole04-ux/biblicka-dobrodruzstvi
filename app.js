@@ -77,15 +77,15 @@ const app=document.getElementById('app');
 let activeVoiceButton=null;
 function resetVoiceButton(){if(activeVoiceButton&&activeVoiceButton.isConnected){activeVoiceButton.textContent=activeVoiceButton.matches('[data-verse-speak],[data-detail-speak]')?'🔊':'🔊 Přečíst';activeVoiceButton.setAttribute('aria-pressed','false');}activeVoiceButton=null;}
 let readingSequence=0,readingInternal=false,readingResumePrompt=null;
-function stopSpeech(){if(typeof readingInternal!=='undefined'&&readingInternal)return;if(typeof readingSequence!=='undefined')readingSequence++;document.querySelectorAll('.reading-now').forEach(el=>el.classList.remove('reading-now'));if('speechSynthesis' in window&&(speech||window.speechSynthesis.speaking||window.speechSynthesis.pending))window.speechSynthesis.cancel();speech=null;resetVoiceButton();}
+function stopSpeech(){if(typeof readingInternal!=='undefined'&&readingInternal)return;if(typeof readingSequence!=='undefined')readingSequence++;document.querySelectorAll('.reading-now').forEach(el=>el.classList.remove('reading-now'));const hadSpeech=!!speech;speech=null;if('speechSynthesis' in window&&(hadSpeech||window.speechSynthesis.speaking||window.speechSynthesis.pending))window.speechSynthesis.cancel();resetVoiceButton();}
 function speakCzech(text,button=null){
  if(!('speechSynthesis' in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
  if(button&&activeVoiceButton===button){stopSpeech();return;}
  stopSpeech();const msg=new SpeechSynthesisUtterance(String(text).trim());msg.lang='cs-CZ';msg.rate=Number(state.readingRate)||.88;
- const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('cs'));if(voice)msg.voice=voice;
+ const voice=window.speechSynthesis.getVoices().find(v=>/^cs(?:[-_]|$)/i.test(v.lang));
  if(button){activeVoiceButton=button;button.textContent=button.matches('[data-verse-speak],[data-detail-speak]')?'⏹':'⏹ Zastavit';button.setAttribute('aria-pressed','true');}
  msg.onend=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
- msg.onerror=()=>{if(speech===msg){speech=null;resetVoiceButton();}};
+ msg.onerror=e=>{if(speech!==msg)return;if(voice&&['synthesis-failed','voice-unavailable','language-unavailable'].includes(e.error)){const retry=new SpeechSynthesisUtterance(msg.text);retry.lang='cs-CZ';retry.rate=msg.rate;retry.voice=voice;retry.onend=retry.onerror=()=>{if(speech===retry){speech=null;resetVoiceButton();}};speech=retry;window.speechSynthesis.speak(retry);}else{speech=null;resetVoiceButton();}};
  speech=msg;window.speechSynthesis.speak(msg);
 }
 function readerButton(text=''){return `<button type="button" class="read-chip" data-read-block aria-label="Přečíst tento blok" aria-pressed="false">🔊 Přečíst</button>`;}
@@ -1383,12 +1383,26 @@ function readingSpeakPart(part,token,done){
  if(token!==readingSequence)return;
  const text=String(part.text||'').trim();if(!text){done();return;}
  const synth=window.speechSynthesis;
- let msg=new SpeechSynthesisUtterance(text);msg.lang='cs-CZ';msg.rate=Number(state.readingRate)||.88;
- const voices=synth.getVoices();const voice=voices.find(v=>v.lang.toLowerCase().startsWith('cs')&&v.localService)||voices.find(v=>v.lang.toLowerCase().startsWith('cs'));if(voice)msg.voice=voice;
  part.el?.classList.add('reading-now');part.el?.scrollIntoView({block:'nearest',behavior:'smooth'});
- const finish=()=>{part.el?.classList.remove('reading-now');if(token===readingSequence){speech=null;done();}};
- const fail=event=>{if(token!==readingSequence)return;console.warn('Předčítání:',event.error);part.el?.classList.remove('reading-now');stopSpeech();const button=app.querySelector(readingButtonSelector);let note=app.querySelector('[data-reading-error]');if(!note&&button){note=document.createElement('p');note.dataset.readingError='';note.className='reading-error';button.parentElement.after(note);}if(note)note.textContent='Předčítání se nepodařilo spustit ('+(event.error||'chyba hlasu')+'). Zkus znovu klepnout na reproduktor. Pokud se chyba opakuje, zkontroluj český hlas v nastavení Androidu.';};
- msg.onend=finish;msg.onerror=fail;speech=msg;synth.resume();synth.speak(msg);
+ const voices=synth.getVoices().filter(v=>/^cs(?:[-_]|$)/i.test(v.lang));
+ const candidates=[null,...voices];let attempt=0;
+ function play(){
+  if(token!==readingSequence)return;
+  const msg=new SpeechSynthesisUtterance(text);msg.lang='cs-CZ';msg.rate=Number(state.readingRate)||.88;
+  const voice=candidates[attempt];if(voice)msg.voice=voice;
+  msg.onend=()=>{if(token!==readingSequence||speech!==msg)return;part.el?.classList.remove('reading-now');speech=null;done();};
+  msg.onerror=event=>{
+   if(token!==readingSequence||speech!==msg)return;
+   speech=null;
+   if(['synthesis-failed','voice-unavailable','language-unavailable','network','synthesis-unavailable'].includes(event.error)&&++attempt<candidates.length){setTimeout(play,150);return;}
+   part.el?.classList.remove('reading-now');stopSpeech();
+   const button=app.querySelector(readingButtonSelector);let note=app.querySelector('[data-reading-error]');
+   if(!note&&button){note=document.createElement('p');note.dataset.readingError='';note.className='reading-error';button.parentElement.after(note);}
+   if(note)note.textContent='Český hlas se nepodařilo spustit ('+(event.error||'chyba hlasu')+'). Vyzkoušej reproduktor u jiné vysvětlivky nebo ukázku převodu textu na řeč v nastavení Androidu.';
+  };
+  speech=msg;if(synth.paused)synth.resume();synth.speak(msg);
+ }
+ play();
 }
 function startContinuousReading(chapter,part=0){
  if(!('speechSynthesis'in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
