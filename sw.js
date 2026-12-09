@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v143';
+const CACHE='biblicka-dobrodruzstvi-v144';
 const FILES=[
  './assets/book-leviticus.webp',
  './assets/book-second-samuel.webp',
@@ -36,7 +36,7 @@ const FILES=[
  './royal-adventure.js?v=9',
  './royal-games.js?v=1',
  './mini-choices.js?v=1',
- './mini-games.js?v=7',
+ './mini-games.js?v=8',
  './leviticus.js?v=2',
  './pentateuch-guides.js?v=7',
  './historical-book-guides.js?v=5',

@@ -115,7 +115,7 @@ function miniSpeech(text,button){
 }
 function miniHeader(){
  const c=miniCatalog[miniType],daily=miniType==='daily';
- return '<button class="back" data-page="play-hub">← Zpět do herny</button><section class="mini-stage"><div class="mini-head"><span class="mini-icon">'+c.icon+'</span><div><span class="eyebrow dark">BIBLICKÁ HERNA</span><h1>'+miniEsc(c.title)+'</h1><p>'+miniEsc(c.intro)+'</p></div></div><div class="mini-toolbar"><button class="btn alt" type="button" data-mini-read>🔊 Přečíst návod</button>'+(miniType==='choose'?'':'<button class="btn alt" type="button" data-mini-reset>↻ Nová hra</button>')+'</div>'+(daily?'<p class="mini-note">Každý den tři krátké úkoly. Včerejší úkoly nemusíš dohánět.</p>':'');
+ return '<button class="back" data-page="play-hub">← Zpět do herny</button><section class="mini-stage"><div class="mini-head"><span class="mini-icon">'+c.icon+'</span><div><span class="eyebrow dark">BIBLICKÁ HERNA</span><h1>'+miniEsc(c.title)+'</h1><p>'+miniEsc(c.intro)+'</p></div></div><div class="mini-toolbar"><button class="btn alt" type="button" data-mini-read>🔊 Přečíst</button>'+(miniType==='choose'?'':'<button class="btn alt" type="button" data-mini-reset>↻ Nová hra</button>')+'</div>'+(daily?'<p class="mini-note">Každý den tři krátké úkoly. Včerejší úkoly nemusíš dohánět.</p>':'');
 }
 function miniReward(){
  if(miniDone)return;
