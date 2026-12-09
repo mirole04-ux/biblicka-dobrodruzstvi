@@ -77,7 +77,7 @@ const app=document.getElementById('app');
 let activeVoiceButton=null;
 function resetVoiceButton(){if(activeVoiceButton&&activeVoiceButton.isConnected){activeVoiceButton.textContent=activeVoiceButton.matches('[data-verse-speak],[data-detail-speak]')?'🔊':'🔊 Přečíst';activeVoiceButton.setAttribute('aria-pressed','false');}activeVoiceButton=null;}
 let readingSequence=0,readingInternal=false,readingResumePrompt=null;
-function stopSpeech(){if(typeof readingInternal!=='undefined'&&readingInternal)return;if(typeof readingSequence!=='undefined')readingSequence++;document.querySelectorAll('.reading-now').forEach(el=>el.classList.remove('reading-now'));if('speechSynthesis' in window)window.speechSynthesis.cancel();speech=null;resetVoiceButton();}
+function stopSpeech(){if(typeof readingInternal!=='undefined'&&readingInternal)return;if(typeof readingSequence!=='undefined')readingSequence++;document.querySelectorAll('.reading-now').forEach(el=>el.classList.remove('reading-now'));if('speechSynthesis' in window&&(speech||window.speechSynthesis.speaking||window.speechSynthesis.pending))window.speechSynthesis.cancel();speech=null;resetVoiceButton();}
 function speakCzech(text,button=null){
  if(!('speechSynthesis' in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
  if(button&&activeVoiceButton===button){stopSpeech();return;}
@@ -1371,7 +1371,7 @@ function readingRecord(chapter,part=0,finished=false){const id=readingStoryId();
 function readingSwitch(i){const btn=readingTabs()[i];if(!btn)return false;readingInternal=true;try{btn.click();}finally{readingInternal=false;}readingScroll();return true;}
 function readingText(el){const copy=el.cloneNode(true);copy.querySelectorAll('button,svg,[hidden],.scene-popover,.royal-map-detail').forEach(x=>x.remove());return copy.textContent.trim().replace(/\s+/g,' ');}
 function readingParts(){
- const article=app.querySelector('article.long-read,article.eden-reading');
+ const article=app.querySelector('article.long-read,article.eden-reading')||app.querySelector('.reading-heading')?.closest('article');
  if(!article)return [];
  const body=article.querySelector('.story-text')||article.querySelector('.reading-text');
  const paragraphs=body?[...body.querySelectorAll('p')]:[...article.querySelectorAll('p')].filter(p=>!p.closest('figure,.scene-image-wrap,.reading-heading,.tools,.chapter-controls'));
@@ -1379,10 +1379,20 @@ function readingParts(){
  return [...(title?[title]:[]),...paragraphs].map(el=>({el,text:readingText(el)})).filter(p=>p.text);
 }
 function readingExtras(){const article=app.querySelector('article.long-read,article.eden-reading');if(!article)return [];return [...app.querySelectorAll('.readable-block')].filter(el=>!article.contains(el)&&!el.closest('.story-unlocks')&&(article.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)).map(el=>({el,text:readingText(el.querySelector('.readable-content')||el)})).filter(p=>p.text);}
-function readingSpeakPart(part,token,done){if(token!==readingSequence)return;const msg=new SpeechSynthesisUtterance(part.text);msg.lang='cs-CZ';msg.rate=Number(state.readingRate)||.88;const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('cs'));if(voice)msg.voice=voice;part.el?.classList.add('reading-now');part.el?.scrollIntoView({block:'nearest',behavior:'smooth'});speech=msg;msg.onend=()=>{part.el?.classList.remove('reading-now');if(token===readingSequence){speech=null;done();}};msg.onerror=()=>{part.el?.classList.remove('reading-now');if(token===readingSequence)stopSpeech();};speechSynthesis.speak(msg);}
+function readingSpeakPart(part,token,done){
+ if(token!==readingSequence)return;
+ const text=String(part.text||'').trim();if(!text){done();return;}
+ const synth=window.speechSynthesis;
+ let msg=new SpeechSynthesisUtterance(text);msg.lang='cs-CZ';msg.rate=Number(state.readingRate)||.88;
+ const voices=synth.getVoices();const voice=voices.find(v=>v.lang.toLowerCase().startsWith('cs')&&v.localService)||voices.find(v=>v.lang.toLowerCase().startsWith('cs'));if(voice)msg.voice=voice;
+ part.el?.classList.add('reading-now');part.el?.scrollIntoView({block:'nearest',behavior:'smooth'});
+ const finish=()=>{part.el?.classList.remove('reading-now');if(token===readingSequence){speech=null;done();}};
+ const fail=event=>{if(token!==readingSequence)return;console.warn('Předčítání:',event.error);part.el?.classList.remove('reading-now');stopSpeech();const button=app.querySelector(readingButtonSelector);let note=app.querySelector('[data-reading-error]');if(!note&&button){note=document.createElement('p');note.dataset.readingError='';note.className='reading-error';button.parentElement.after(note);}if(note)note.textContent='Předčítání se nepodařilo spustit ('+(event.error||'chyba hlasu')+'). Zkus znovu klepnout na reproduktor. Pokud se chyba opakuje, zkontroluj český hlas v nastavení Androidu.';};
+ msg.onend=finish;msg.onerror=fail;speech=msg;synth.resume();synth.speak(msg);
+}
 function startContinuousReading(chapter,part=0){
  if(!('speechSynthesis'in window)){alert('Toto zařízení nepodporuje předčítání.');return;}
- stopSpeech();if(chapter!==readingChapterIndex())readingSwitch(chapter);
+ stopSpeech();app.querySelector('[data-reading-error]')?.remove();if(chapter!==readingChapterIndex())readingSwitch(chapter);
  const token=++readingSequence;const id=readingStoryId();let chapterNo=readingChapterIndex();const fullRun=chapterNo===0&&part===0;
  const run=(parts,start,extra=false)=>{const button=app.querySelector(readingButtonSelector);if(button){activeVoiceButton=button;button.textContent='⏹ Zastavit';button.setAttribute('aria-pressed','true');}
  const step=i=>{if(token!==readingSequence||readingStoryId()!==id)return;if(i<parts.length){readingRecord(chapterNo,extra?10000+i:i);readingSpeakPart(parts[i],token,()=>step(i+1));return;}
@@ -1390,13 +1400,13 @@ function startContinuousReading(chapter,part=0){
  if(!extra){run(readingExtras(),0,true);return;}
  readingRecord(chapterNo,0,true);if(fullRun)markAdventure(id,'read');resetVoiceButton();};
  step(start);};
- if(part>=10000)run(readingExtras(),part-10000,true);else run(readingParts(),part);
+ const parts=readingParts();if(!parts.length){const button=app.querySelector(readingButtonSelector);resetVoiceButton();if(button&&typeof button.onclick==='function')button.onclick({currentTarget:button});else alert('Text kapitoly se nepodařilo načíst.');return;}if(part>=10000)run(readingExtras(),part-10000,true);else run(parts,Math.min(part,parts.length-1));
 }
 function readingAsk(button){
  if(activeVoiceButton===button){stopSpeech();return;}
  const id=readingStoryId(),saved=state.readingProgress?.[id],chapter=readingChapterIndex();
  if(!saved||saved.finished){startContinuousReading(chapter);return;}
- readingResumePrompt?.remove();const d=document.createElement('dialog');d.className='reading-choice';d.innerHTML='<h2>Pokračovat v poslechu?</h2><p>Minule jsi skončil v '+(saved.chapter+1)+'. kapitole.</p><div class="tools"><button class="btn" data-choice="resume">Pokračovat</button><button class="btn alt" data-choice="start">Od začátku</button><button class="btn ghost" data-choice="here">Od této kapitoly</button><button class="btn ghost" data-choice="cancel">Zrušit</button></div>';document.body.append(d);readingResumePrompt=d;d.addEventListener('close',()=>{d.remove();readingResumePrompt=null;});d.addEventListener('click',e=>{const choice=e.target.closest('[data-choice]')?.dataset.choice;if(!choice){if(e.target===d)d.close();return;}d.close();if(choice==='resume')startContinuousReading(saved.chapter,saved.part);if(choice==='start')startContinuousReading(0);if(choice==='here')startContinuousReading(chapter);});d.showModal();
+ readingResumePrompt?.remove();const d=document.createElement('dialog');d.className='reading-choice';d.innerHTML='<h2>Pokračovat v poslechu?</h2><p>Minule jsi skončil v '+(saved.chapter+1)+'. kapitole.</p><div class="tools"><button class="btn" data-choice="resume">Pokračovat</button><button class="btn alt" data-choice="start">Od začátku</button><button class="btn ghost" data-choice="here">Od této kapitoly</button><button class="btn ghost" data-choice="cancel">Zrušit</button></div>';document.body.append(d);readingResumePrompt=d;d.addEventListener('close',()=>{d.remove();readingResumePrompt=null;});d.querySelectorAll('[data-choice]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const choice=btn.dataset.choice;d.close();if(choice==='resume')startContinuousReading(saved.chapter,saved.part);else if(choice==='start')startContinuousReading(0);else if(choice==='here')startContinuousReading(chapter);});d.addEventListener('click',e=>{if(e.target===d)d.close();});d.showModal();
 }
 document.addEventListener('click',e=>{
  const target=e.target;if(!(target instanceof Element))return;
@@ -1445,7 +1455,7 @@ document.addEventListener('click',e=>{
  const p=target.closest(detailSelector);
  if(p&&target.closest('.scene-popover-close,.royal-map-close,[data-detail-close]')){e.preventDefault();e.stopImmediatePropagation();dismissStoryDetail();return;}
  if(p&&target.closest('[data-detail-speak]')){e.preventDefault();e.stopImmediatePropagation();const button=target.closest('[data-detail-speak]');const copy=p.cloneNode(true);copy.querySelectorAll('button').forEach(x=>x.remove());speakCzech(copy.textContent.trim(),button);return;}
- if(!activeDetail||p)return;
+ if(!activeDetail||p||target.closest('dialog'))return;
  const hotspot=target.closest('.scene-hotspot,.royal-map-pin,[data-scene-point],button[data-ladder-point],button[data-jabbok-point],button[data-reunion-point]');
  if(!hotspot){e.preventDefault();e.stopImmediatePropagation();dismissStoryDetail();}
 },true);
@@ -1495,22 +1505,28 @@ let imageDialog=null,imageDialogHistory=false,imageDialogClosing=false;
 function closeImageViewer(){if(!imageDialog)return false;const d=imageDialog;imageDialog=null;d.close();d.remove();if(imageDialogHistory&&history.state?.imageViewer){imageDialogClosing=true;history.back();}else imageDialogHistory=false;return true;}
 function openImageViewer(images,start=0,comicId=null){
  if(!images.length)return;stopSpeech();let index=Math.max(0,Math.min(start,images.length-1)),touchX=0,touchY=0;
- const d=document.createElement('dialog');d.className='adventure-image-viewer';d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-stage"><img alt=""></div><div class="image-viewer-bottom"><button type="button" data-view-prev>←</button><button type="button" data-view-next>→</button></div>';
+ const d=document.createElement('dialog');d.className='adventure-image-viewer';d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-caption" hidden><strong></strong><p></p></div><div class="image-viewer-stage"><img alt=""></div><div class="image-viewer-bottom"><button type="button" data-view-prev>←</button><button type="button" data-view-next>→</button></div>';
  document.body.append(d);imageDialog=d;const img=d.querySelector('img'),stage=d.querySelector('.image-viewer-stage');
- function draw(){stage.classList.remove('zoomed');img.src=images[index].src;img.alt=images[index].alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;}
+ function draw(){stage.classList.remove('zoomed');const caption=d.querySelector('.image-viewer-caption');caption.hidden=!images[index].title&&!images[index].text;caption.querySelector('strong').textContent=images[index].title||'';caption.querySelector('p').textContent=images[index].text||'';img.src=images[index].src;img.alt=images[index].alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;}
  function move(n){index=Math.max(0,Math.min(index+n,images.length-1));draw();}
  d.addEventListener('click',e=>{if(e.target.closest('[data-view-close]')||e.target===d)closeImageViewer();else if(e.target.closest('[data-view-prev]'))move(-1);else if(e.target.closest('[data-view-next]'))move(1);else if(e.target.closest('[data-view-zoom]'))stage.classList.toggle('zoomed');});
  d.addEventListener('cancel',e=>{e.preventDefault();closeImageViewer();});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
  stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});stage.addEventListener('touchend',e=>{if(stage.classList.contains('zoomed'))return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);},{passive:true});
  draw();d.showModal();history.pushState({...screenSnapshot(),imageViewer:true},'',location.href);imageDialogHistory=true;
 }
-function comicImages(){return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&(i.naturalWidth>0||!i.complete)).map(i=>({src:i.currentSrc||i.src,alt:i.alt}));}
+function comicImages(){return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&(i.naturalWidth>0||!i.complete)).map(i=>{const panel=i.closest('.comic-flow-panel,.malo-comic-panel,.royal-comic-frame');const root=panel?.closest('article')||panel;return {src:i.currentSrc||i.src,alt:i.alt,title:root?.querySelector('h3')?.textContent||'',text:root?.querySelector('.readable-content')?.textContent.trim()||''};});}
+function chapterGallery(target){
+ const id=readingStoryId(),n=readingTabs().length;if(!id||!n)return [];
+ if(id==='elisa'&&typeof elishaScenes!=='undefined')return elishaScenes.map((scene,i)=>({src:new URL(scene.src,location.href).href,alt:scene.alt,title:(i+1)+'. kapitola'}));
+ const prefix={malomocni:'malo',eutychos:'eutych',josias:'royal-josias',mefiboset:'royal-mefiboset'}[id]||id;
+ return Array.from({length:n},(_,i)=>({src:new URL('assets/'+prefix+'-chapter-'+(i+1)+'.webp',location.href).href,alt:'Ilustrace kapitoly '+(i+1),title:(i+1)+'. kapitola'}));
+}
 document.addEventListener('click',e=>{
  const target=e.target;if(!(target instanceof Element))return;
  if(target.closest('[data-mark-story-read]')){markAdventure(readingStoryId(),'read');app.querySelector('[data-adventure-progress]')?.remove();decorateAdventure();return;}
  const mark=target.closest('[data-mark-comic-read]');if(mark){markAdventure(mark.dataset.markComicRead,'comic');mark.textContent='✅ Komiks prohlédnut';return;}
  if(target.closest('[data-comic-viewer]')){openImageViewer(comicImages());return;}
- if(target.matches('img.scene-img,img.royal-history-map,img.story-map,img.comic-long-image,.malo-comic-panel img,.royal-comic-frame img')){if(!target.naturalWidth)return;const images=comicImages();e.preventDefault();e.stopImmediatePropagation();openImageViewer(images.length?images:[{src:target.currentSrc||target.src,alt:target.alt}],images.findIndex(x=>x.src===(target.currentSrc||target.src))); }
+ if(target.matches('img.scene-img,img.royal-history-map,img.story-map,img.comic-long-image,.malo-comic-panel img,.royal-comic-frame img')){if(!target.naturalWidth)return;const chapters=target.matches('img.scene-img')?chapterGallery(target):[];const images=chapters.length?chapters:comicImages();e.preventDefault();e.stopImmediatePropagation();openImageViewer(images.length?images:[{src:target.currentSrc||target.src,alt:target.alt}],chapters.length?readingChapterIndex():images.findIndex(x=>x.src===(target.currentSrc||target.src))); }
 },true);
 
 const bannerObserver=new MutationObserver(applyStoryBanner);
