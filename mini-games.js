@@ -45,10 +45,20 @@ const miniFillQuestions=[
 let miniType='seek',miniStep=0,miniSelected=null,miniFound=new Set(),miniWrong=0,miniMessage='',miniDone=false,miniLevel=0,miniChoice=null,miniShuffle=0,miniMatchLeft=null,miniMatched=new Set(),miniFillAnswered=false,miniDailyDate='';
 function miniToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function miniEsc(s){return escapeHtml(String(s));}
-function miniStart(id){
- if(!miniCatalog[id])return;
+function prepareMiniRound(id){
  miniType=id;miniStep=0;miniSelected=null;miniFound=new Set();miniWrong=0;miniMessage='';miniDone=false;miniLevel=0;miniChoice=null;miniShuffle++;
  miniMatchLeft=null;miniMatched=new Set();miniFillAnswered=false;miniDailyDate=miniToday();
+ const roundCount=id==='match'?miniMatches.length:id==='fill'?miniFillQuestions.length:0;
+ if(roundCount){
+  state.miniNextRound??={};
+  miniLevel=(state.miniNextRound[id]??0)%roundCount;
+  state.miniNextRound[id]=(miniLevel+1)%roundCount;
+  save();
+ }
+}
+function miniStart(id){
+ if(!miniCatalog[id])return;
+ prepareMiniRound(id);
  navigate('mini-game',id);
 }
 function miniSpeech(text,button){
@@ -98,23 +108,26 @@ function miniChoose(){
 function miniMatch(){
  const pack=miniMatches[miniLevel%miniMatches.length],pairs=pack.pairs,done=miniMatched.size===pairs.length;
  if(done)miniReward();
- const order=[3,0,5,1,4,2],colors=['#e6f4df','#e3edf9','#fce8e7','#f9efd3','#eee3fa','#dcf4f2'];
+ const positions=pairs.map((_,i)=>i);
+ const leftOrder=seededShuffle(positions,miniShuffle);
+ const rightOrder=seededShuffle(positions,miniShuffle+1);
+ const colors=['#e6f4df','#e3edf9','#fce8e7','#f9efd3','#eee3fa','#dcf4f2'];
  function tile(i,right){
   const found=miniMatched.has(i),p=pairs[i];
   return '<button class="mini-match-option '+(miniMatchLeft===i&&!right?'picked':'')+' '+(found?'done':'')+'" style="--pair-match:'+colors[i]+'" data-mini-'+(right?'right':'left')+'="'+i+'" '+(found?'disabled':'')+'>'+(found?'✅ ':'')+(right?p[1]+' '+miniEsc(p[2]):miniEsc(p[0]))+'</button>';
  }
- return '<h2>🎒 '+miniEsc(pack.title)+'</h2><p>Vyber postavu vlevo a odpovídající předmět vpravo. Správné dvojice se označí <strong>stejnou barvou a výraznou fajfkou.</strong></p><div class="mini-match-columns"><div><h3>Postavy</h3>'+pairs.map((_,i)=>tile(i,false)).join('')+'</div><div><h3>Předměty</h3>'+order.map(i=>tile(i,true)).join('')+'</div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Začni výběrem postavy vlevo.')+'</p>'+(done?miniCompleteText():'');
+ return '<h2>🎒 '+miniEsc(pack.title)+'</h2><p>Vyber postavu vlevo a odpovídající předmět vpravo. Správné dvojice se označí <strong>stejnou barvou a výraznou fajfkou.</strong></p><div class="mini-match-columns"><div><h3>Postavy</h3>'+leftOrder.map(i=>tile(i,false)).join('')+'</div><div><h3>Předměty</h3>'+rightOrder.map(i=>tile(i,true)).join('')+'</div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Začni výběrem postavy vlevo.')+'</p>'+(done?miniCompleteText():'');
 }
 function miniDiff(){
  const done=miniFound.size===3;if(done)miniReward();
  const points=[[44,30],[31,44],[14,83]];
  const image=(side)=>'<div class="mini-real-diff-image"><img src="assets/mini-difference-eden-'+side+'.webp" alt="'+(side==='left'?'Zahrada Eden, původní obrázek':'Zahrada Eden, obrázek se třemi rozdíly')+'" draggable="false" onerror="this.parentElement.classList.add(&quot;mini-missing-image&quot;)">'+(side==='right'?points.map((p,i)=>miniFound.has(i)?'<span class="mini-diff-found" style="left:'+p[0]+'%;top:'+p[1]+'%">✓</span>':'').join(''):'')+'</div>';
- return '<h2>🖼️ Zahrada Eden – najdi 3 rozdíly</h2><p>Prohlédni si <strong>dva téměř stejné obrázky</strong>. Na pravém klikni tam, kde se liší.</p><div class="mini-diff-pair mini-real-diff-pair"><div><h3>1. Původní obrázek</h3>'+image('left')+'</div><div><h3>2. Najdi změny</h3><div class="mini-diff-interactive" data-mini-diff-image>'+image('right')+'</div></div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Nalezeno '+miniFound.size+' ze 3 rozdílů.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
+ return '<h2>🖼️ Zahrada Eden – najdi 3 rozdíly</h2><p>Prohlédni si <strong>dva téměř stejné obrázky</strong>. Na pravém klikni tam, kde se liší.</p><p class="mini-note">Zatím je tu jeden zkušební obrázek zahrady Eden se třemi rozdíly.</p><div> class="mini-diff-pair mini-real-diff-pair"><div><h3>1. Původní obrázek</h3>'+image('left')+'</div><div><h3>2. Najdi změny</h3><div class="mini-diff-interactive" data-mini-diff-image>'+image('right')+'</div></div></div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Nalezeno '+miniFound.size+' ze 3 rozdílů.')+'</p>'+(done?miniCompleteText():'<button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button>');
 }
 function miniFill(){
  const done=miniStep>=miniFillQuestions.length;
  if(done){miniReward();return miniCompleteText();}
- const item=miniFillQuestions[miniStep];
+ const item=miniFillQuestions[(miniLevel+miniStep)%miniFillQuestions.length];
  return '<div class="mini-progress">Věta '+(miniStep+1)+' z '+miniFillQuestions.length+'</div><h2>📜 Doplň chybějící slovo</h2><p class="mini-question">'+miniEsc(item.q)+'</p><div class="mini-fill-options">'+item.opts.map((v,i)=>'<button type="button" data-mini-fill="'+i+'" '+(miniFillAnswered?'disabled':'')+' class="'+(miniSelected===i?'selected':'')+'\"><span>'+v[0]+'</span>'+miniEsc(v[1])+'</button>').join('')+'</div>'+(miniFillAnswered?'<div class="mini-explanation"><strong>'+(miniSelected===item.correct?'✅ Správně!':'💡 Příběh to vypráví takhle:')+'</strong><p>'+miniEsc(item.why)+'</p><button type="button" class="btn" data-mini-advance>Další věta →</button></div>':'');
 }
 function miniDaily(){
@@ -140,15 +153,20 @@ function miniDaily(){
 }
 function renderMiniGame(){
  if(!miniCatalog[current.id]){navigate('play-hub');return;}
+ if(miniType!==current.id&&(current.id==='match'||current.id==='fill'))prepareMiniRound(current.id);
  miniType=current.id;
  const pieces={seek:miniSeek,build:miniBuild,choose:miniChoose,match:miniMatch,diff:miniDiff,fill:miniFill,daily:miniDaily};
  app.innerHTML=miniHeader()+'<div class="mini-content">'+pieces[miniType]()+'</div></section>';
 }
 function miniNext(){
+ if(miniType==='match'||miniType==='fill'){
+  prepareMiniRound(miniType);
+  renderMiniGame();
+  return;
+ }
  miniLevel++;miniStep=0;miniFound=new Set();miniSelected=null;miniMatchLeft=null;miniMatched=new Set();miniMessage='';miniDone=false;miniChoice=null;miniFillAnswered=false;
  if(miniType==='choose'){miniStart('choose');return;}
  if(miniType==='daily'){miniStart('daily');return;}
- if(miniType==='fill'){miniStart('fill');return;}
  renderMiniGame();
 }
 function miniAdvance(){

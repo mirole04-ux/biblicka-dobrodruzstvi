@@ -7,35 +7,26 @@
   <meta name="description" content="Biblická dobrodružství – příběhy a hry pro děti." />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <title>Biblická dobrodružství – Na zkoušku</title>
-  <link rel="stylesheet" href="style.css?v=55" />
-<style>
-/* Oddělená veřejná ochutnávka – žádné odkazy na další části projektu. */
-.trial-hero{margin:12px 0 20px;padding:clamp(20px,4vw,36px);border-radius:24px;color:#fff4db;background:linear-gradient(112deg,#183d42ed,#245c56d9 61%,#604b39be),url('assets/creation-chapter-6.webp') center 55% / cover;box-shadow:0 12px 26px #17372b28}
-.trial-hero h1{font:700 clamp(29px,5vw,46px)/1.14 Georgia,serif;color:#fff8e4;margin:13px 0 12px;max-width:680px}
-.trial-hero p{max-width:680px;margin:0;color:#ebf3e8;font-size:clamp(15px,2.1vw,18px);line-height:1.55}
-.trial-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
-.trial-game-card{display:flex;flex-direction:column;text-align:left;border:1px solid #d5dacb;background:#fffcf3;padding:0;overflow:hidden;border-radius:20px;box-shadow:0 8px 20px #193b3114;cursor:pointer;color:#274d40;transition:transform .18s,box-shadow .18s}
-.trial-game-card:focus-visible{outline:3px solid #c89348;outline-offset:3px}
-.trial-game-card:hover{transform:translateY(-3px);box-shadow:0 11px 26px #193b3126}
-.trial-game-card img{width:100%;height:clamp(140px,22vw,215px);object-fit:cover;object-position:center;display:block;background:#b6c8bc}
-.trial-card-text{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
-.trial-card-text strong{font:700 clamp(20px,2.6vw,27px)/1.22 Georgia,serif;color:#245747}
-.trial-card-text small{font-size:clamp(13px,1.6vw,16px);color:#61776d;line-height:1.45;flex:1}
-.trial-card-text b{font-size:15px;color:#24765d;margin-top:8px}
-.trial-footer-note{text-align:center;color:#64786a;font-size:13px;margin:23px 0}
-#profile-btn{display:none!important}
-@media(max-width:620px){.trial-game-grid{grid-template-columns:1fr;gap:13px}.trial-game-card img{height:170px}.trial-card-text{padding:14px 18px 18px}.trial-hero{padding:22px}.trial-hero h1{font-size:29px}}
-</style>
+  <link rel="stylesheet" href="style.css?v=127" />
+  <style>
+    .trial-app .app-shell { width: 100%; }
+    .trial-app main { min-width: 0; }
+    @media (min-width: 760px) {
+      .trial-app .memory-stage .memory-grid {
+        width: min(100%, calc(clamp(42px, (100dvh - 310px) / var(--memory-rows), 140px) * var(--memory-cols))) !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="trial-app">
   <div class="app-shell">
     <header class="topbar">
       <button id="global-back" class="global-back" aria-label="Zpět" hidden>← Zpět</button>
       <button id="home-btn" class="brand" aria-label="Přejít na hlavní stránku"><span class="brand-icon">✦</span> Biblická dobrodružství</button>
-      <span id="profile-btn" hidden><span id="profile-name">Host</span></span>
+      <button id="profile-btn" class="profile-pill" type="button">👤 <span id="profile-name">Host</span></button>
     </header>
     <main id="app" tabindex="-1" aria-live="polite"></main>
-    <footer>Pro radost z objevování Bible · Online testovací verze v0.55</footer>
+    <footer>Pro radost z objevování Bible · Ochutnávka v0.95</footer>
   </div>
   <dialog id="exit-dialog" class="exit-dialog" aria-labelledby="exit-heading" aria-describedby="exit-description">
     <div class="exit-art" aria-hidden="true">📖</div>
@@ -47,23 +38,32 @@
     </div>
   </dialog>
   <script>window.BIBLE_TRIAL_ONLY=true;</script>
-  <script src="adventure.js?v=37" defer></script>
+  <script src="adventure.js?v=47" defer></script>
   <script src="books.js?v=37" defer></script>
   <script src="stories-extra.js?v=37" defer></script>
   <script src="stories-v20.js?v=37" defer></script>
   <script src="comic.js?v=37" defer></script>
   <script src="book-descriptions.js?v=37" defer></script>
-  <script src="extras.js?v=40" defer></script>
+  <script src="extras.js?v=74" defer></script>
   <script src="malomocni-adventure.js?v=37" defer></script>
   <script src="sekera-adventure.js?v=37" defer></script>
   <script src="eutych-adventure.js?v=37" defer></script>
   <script src="ehud-adventure.js?v=38" defer></script>
-  <script src="creation-adventure.js?v=57" defer></script>
+  <script src="creation-adventure.js?v=62" defer></script>
   <script src="jericho-questions.js?v=40" defer></script>
   <script src="jericho-kids.js?v=46" defer></script>
   <script src="jericho-bank.js?v=46" defer></script>
   <script src="jericho.js?v=47" defer></script>
   <script src="book-shelf.js?v=55" defer></script>
-  <script src="app.js?v=56" defer></script>
+  <script src="eden-adventure.js?v=66" defer></script>
+  <script src="eden-memory.js?v=71" defer></script>
+  <script src="book-extra-games.js?v=71" defer></script>
+  <script src="royal-adventure.js?v=9" defer></script>
+  <script src="royal-games.js?v=1" defer></script>
+  <script src="mini-games.js?v=5" defer></script>
+  <script src="leviticus.js?v=2" defer></script>
+  <script src="pentateuch-guides.js?v=7" defer></script>
+  <script src="historical-book-guides.js?v=5" defer></script>
+  <script src="app.js?v=119" defer></script>
 </body>
 </html>
