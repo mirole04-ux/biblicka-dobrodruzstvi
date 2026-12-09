@@ -1,0 +1,366 @@
+{
+  "id": "BD-026",
+  "name": "Jákobovo setkání s Ezauem",
+  "ref": "Genesis 33,1–20",
+  "topic": "patriarchove",
+  "intro": "Po dvaceti letech se dva bratři znovu setkávají. Přinese setkání pomstu, nebo odpuštění?",
+  "chapters": [
+    {
+      "title": "Strach před setkáním",
+      "ref": "Genesis 33,1–2",
+      "paras": [
+        "Po noci u Jaboku Jákob pokračoval v cestě. Kulhal, protože měl poraněnou kyčel. Nesl si však nové jméno Izrael a Boží požehnání.",
+        "Když zvedl oči, spatřil Ezaua se čtyřmi sty muži. Před dvaceti lety musel před bratrem utéct, protože ho připravil o otcovo požehnání podvodem.",
+        "Jákob rozdělil děti mezi jejich matky. Napřed postavil služebnice s dětmi, za ně Leu s jejími dětmi a nakonec Ráchel s Josefem."
+      ],
+      "points": [
+        {
+          "title": "Ezauův doprovod",
+          "text": "Bible uvádí čtyři sta mužů, ale neříká, že chtěli zaútočit.",
+          "x": 80,
+          "y": 25
+        },
+        {
+          "title": "Jákob",
+          "text": "Po zápasu u Jaboku kulhal.",
+          "x": 30,
+          "y": 60
+        },
+        {
+          "title": "Rodina",
+          "text": "Josef byl tehdy ještě dítě. Benjamín se narodil až později.",
+          "x": 72,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "title": "Sedm poklon",
+      "ref": "Genesis 33,3",
+      "paras": [
+        "Tentokrát Jákob nezůstal za svou rodinou. Vydal se před všechny ostatní vstříc Ezauovi.",
+        "Sedmkrát se poklonil až k zemi, než se přiblížil k bratrovi. Tak projevoval úctu a pokoru.",
+        "Kdysi se snažil získat výhodu lstí. Nyní se nesnažil dokázat, že je důležitější než Ezau. Udělal první krok k usmíření."
+      ],
+      "points": [
+        {
+          "title": "Poklona",
+          "text": "Ve starověku byla hluboká poklona projevem úcty.",
+          "x": 35,
+          "y": 65
+        },
+        {
+          "title": "Sedmkrát",
+          "text": "Bible výslovně uvádí sedm poklon.",
+          "x": 55,
+          "y": 78
+        },
+        {
+          "title": "Odvaha",
+          "text": "Jákob šel před svou rodinou.",
+          "x": 78,
+          "y": 35
+        }
+      ]
+    },
+    {
+      "title": "Objetí místo pomsty",
+      "ref": "Genesis 33,4–7",
+      "paras": [
+        "Ezau se rozběhl Jákobovi naproti. Místo útoku ho objal, padl mu kolem krku a políbil ho. Oba bratři plakali.",
+        "Dlouhé odloučení skončilo překvapivým setkáním. Jákob se obával pomsty, ale Ezau ho přijal jako bratra.",
+        "Ezau si všiml žen a dětí a zeptal se, kdo jsou. Jákob odpověděl, že jsou to děti, které mu Bůh milostivě daroval. Rodina postupně přistoupila a poklonila se."
+      ],
+      "points": [
+        {
+          "title": "Objetí",
+          "text": "Ezau přijal bratra bez pomsty.",
+          "x": 50,
+          "y": 42
+        },
+        {
+          "title": "Slzy",
+          "text": "Bible říká, že plakali oba.",
+          "x": 48,
+          "y": 25
+        },
+        {
+          "title": "Ráchel a Josef",
+          "text": "Přistoupili k Ezauovi jako poslední.",
+          "x": 82,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "title": "Dar, který vyjadřoval úctu",
+      "ref": "Genesis 33,8–11",
+      "paras": [
+        "Ezau se zeptal, proč mu Jákob posílal všechna ta stáda. Jákob vysvětlil, že chtěl získat jeho přízeň.",
+        "Ezau odpověděl, že má dost, a nabídl Jákobovi, aby si svůj majetek ponechal. Jákob však naléhal, aby dar přijal.",
+        "Jákob byl vděčný za bratrovo laskavé přijetí a za všechno, co mu Bůh dal. Ezau nakonec dar přijal. Dar nebyl platbou za odpuštění, ale projevem úcty a vděčnosti."
+      ],
+      "points": [
+        {
+          "title": "Stáda",
+          "text": "Ovce, kozy a další zvířata představovala cenný majetek.",
+          "x": 78,
+          "y": 65
+        },
+        {
+          "title": "Ezau",
+          "text": "Nejprve dar odmítl, protože měl dost.",
+          "x": 65,
+          "y": 35
+        },
+        {
+          "title": "Dar",
+          "text": "Jákob naléhal, aby jej bratr přijal.",
+          "x": 25,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "title": "Každý svou cestou",
+      "ref": "Genesis 33,12–20",
+      "paras": [
+        "Ezau nabídl, že pojedou společně. Jákob vysvětlil, že děti a zvířata potřebují pomalejší tempo. Ezau se toho dne vrátil do Seíru.",
+        "Jákob zamířil do Sukótu, kde si postavil dům a přístřešky pro dobytek. Později bezpečně dorazil k Šekemu v Kanaánu.",
+        "Tam koupil pozemek za sto kesít a postavil oltář, který pojmenoval El Elohé Izrael, tedy Bůh, Bůh Izraele.",
+        "Bratři nemuseli pokračovat stejnou cestou, aby se mohli rozejít v pokoji. Příběh nás učí, že pokora a odpuštění mohou otevřít cestu k nápravě vztahů."
+      ],
+      "points": [
+        {
+          "title": "Sukót",
+          "text": "Název souvisí s přístřešky, které Jákob postavil.",
+          "x": 35,
+          "y": 45
+        },
+        {
+          "title": "Šekem",
+          "text": "Město v Kanaánu, u něhož Jákob koupil pozemek.",
+          "x": 80,
+          "y": 25
+        },
+        {
+          "title": "Oltář",
+          "text": "Jákob postavil oltář Bohu Izraele.",
+          "x": 58,
+          "y": 72
+        }
+      ]
+    }
+  ],
+  "message": "Minulost nezměníme, ale můžeme přiznat chybu, napravovat ji a učit se odpouštět. Usmíření vyžaduje ochotu obou stran; nikdo nemusí kvůli odpuštění zůstávat v nebezpečí.",
+  "sources": [
+    {
+      "name": "Genesis 33",
+      "url": "https://www.bibleserver.com/CEP.B21/Genesis33"
+    }
+  ],
+  "comic": [
+    [
+      "Nové ráno",
+      "Po nočním zápase nastalo ráno.",
+      ""
+    ],
+    [
+      "Prach v dálce",
+      "Na obzoru se objevila početná skupina.",
+      ""
+    ],
+    [
+      "Rodina čeká",
+      "Jákob seřadil svou rodinu.",
+      ""
+    ],
+    [
+      "První krok",
+      "Tentokrát se neschovával za ostatními.",
+      ""
+    ],
+    [
+      "Sedm poklon",
+      "Sedmkrát se poklonil až k zemi.",
+      ""
+    ],
+    [
+      "Ezau běží",
+      "Ezau se náhle rozběhl.",
+      ""
+    ],
+    [
+      "Bratrské objetí",
+      "Dlouhé odloučení skončilo objetím.",
+      ""
+    ],
+    [
+      "Neznámé tváře",
+      "Ezau spatřil ženy a děti.",
+      "Kdo jsou ti, kteří jsou s tebou?"
+    ],
+    [
+      "Jákobova rodina",
+      "Rodina postupně přistupovala k Ezauovi.",
+      "Bůh mi daroval tyto děti."
+    ],
+    [
+      "Rozhovor o daru",
+      "Bratři hovořili o stádech.",
+      "Bratře, mám dost."
+    ],
+    [
+      "Přijatý dar",
+      "Jákob naléhal a Ezau nakonec dar přijal.",
+      ""
+    ],
+    [
+      "Cesty se rozcházejí",
+      "Bratři se rozešli v pokoji.",
+      ""
+    ]
+  ],
+  "questions": [
+    {
+      "q": "Kolik mužů doprovázelo Ezaua?",
+      "a": [
+        "40",
+        "400",
+        "70"
+      ],
+      "correct": 1,
+      "why": "Genesis 33,1"
+    },
+    {
+      "q": "Kdo šel před rodinou?",
+      "a": [
+        "Jákob",
+        "Josef",
+        "Ráchel"
+      ],
+      "correct": 0,
+      "why": "Genesis 33,3"
+    },
+    {
+      "q": "Kolikrát se Jákob poklonil?",
+      "a": [
+        "Třikrát",
+        "Desetkrát",
+        "Sedmkrát"
+      ],
+      "correct": 2,
+      "why": "Genesis 33,3"
+    },
+    {
+      "q": "Jak Ezau přijal Jákoba?",
+      "a": [
+        "Objal ho",
+        "Odešel bez pozdravu",
+        "Vyhnal ho"
+      ],
+      "correct": 0,
+      "why": "Genesis 33,4"
+    },
+    {
+      "q": "Kdo přistoupil k Ezauovi jako poslední?",
+      "a": [
+        "Lea a její děti",
+        "Ráchel a Josef",
+        "Jákobovi služebníci"
+      ],
+      "correct": 1,
+      "why": "Genesis 33,7"
+    },
+    {
+      "q": "Co Ezau nakonec přijal?",
+      "a": [
+        "Korunu",
+        "Dům",
+        "Dar ze stád"
+      ],
+      "correct": 2,
+      "why": "Genesis 33,11"
+    },
+    {
+      "q": "Proč Jákob chtěl cestovat pomalu?",
+      "a": [
+        "Kvůli dětem a zvířatům",
+        "Protože zabloudil",
+        "Čekal na vojáky"
+      ],
+      "correct": 0,
+      "why": "Genesis 33,13–14"
+    },
+    {
+      "q": "Kde Jákob koupil pozemek?",
+      "a": [
+        "V Egyptě",
+        "U Šekemu",
+        "V Jerichu"
+      ],
+      "correct": 1,
+      "why": "Genesis 33,18–19"
+    }
+  ],
+  "reflection": [
+    "Jak můžeš udělat první krok k usmíření?",
+    "Co tě překvapilo na Ezauově jednání?",
+    "Jak můžeš projevit vděčnost člověku, kterému jsi ublížil?"
+  ],
+  "verse": {
+    "ref": "Genesis 33,4",
+    "text": "Ezau mu běžel naproti, objal ho a oba plakali.",
+    "note": "Volné dětské znění."
+  },
+  "memory": [
+    [
+      "Ezau",
+      "Jákobovo dvojče"
+    ],
+    [
+      "400",
+      "Ezauovi muži"
+    ],
+    [
+      "Sedm",
+      "Počet poklon"
+    ],
+    [
+      "Ráchel",
+      "Josefova matka"
+    ],
+    [
+      "Seír",
+      "Místo Ezauova návratu"
+    ],
+    [
+      "Šekem",
+      "Místo Jákobova oltáře"
+    ]
+  ],
+  "detective": {
+    "id": "reunion-brother",
+    "story": "reunion",
+    "title": "Záhada nečekaného objetí",
+    "hints": [
+      "Měl jsem dvojče, které mě kdysi podvedlo.",
+      "Přišel jsem se čtyřmi sty muži.",
+      "Místo pomsty jsem svého bratra objal."
+    ],
+    "options": [
+      "Lában",
+      "Ezau",
+      "Josef",
+      "Izák"
+    ],
+    "correct": 1,
+    "ref": "Genesis 33,1–11",
+    "explanation": "Ezau přijal Jákoba a oba bratři plakali."
+  },
+  "illustrations": {
+    "status": "pending",
+    "chapters": 5,
+    "comic": 12
+  }
+}
