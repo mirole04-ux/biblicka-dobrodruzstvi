@@ -48,20 +48,29 @@ let miniDecisionQuestion=null,miniDecisionOrder=[];
 const miniDecisionRetryGap=4;
 
 function miniDecisionProgress(){
- return state.miniDecisionProgress??={answered:0,correct:{},retry:{},last:null};
+ const progress=state.miniDecisionProgress??={answered:0,seen:{},revisit:{},last:null};
+ // Uchovej i situace probrané v předchozí verzi náhledu.
+ if(!progress.seen){
+  progress.seen={...progress.correct};
+  for(const id of Object.keys(progress.retry??{}))progress.seen[id]=true;
+  progress.revisit={};
+  delete progress.correct;
+  delete progress.retry;
+  save();
+ }
+ return progress;
 }
 function selectMiniDecision(){
  const progress=miniDecisionProgress();
  const due=[],unseen=[],waiting=[];
  for(const item of miniDecisionQuestions){
-  if(progress.correct[item.id])continue;
-  const retryAt=progress.retry[item.id];
-  if(retryAt===undefined)unseen.push(item);
-  else if(retryAt<=progress.answered)due.push(item);
-  else waiting.push(item);
+  const revisitAt=progress.revisit[item.id];
+  if(revisitAt!==undefined){
+   if(revisitAt<=progress.answered)due.push(item);
+   else waiting.push(item);
+  }else if(!progress.seen[item.id])unseen.push(item);
  }
- // Čekající úlohy použij dříve pouze v závěru, kdy už žádná nová není.
- waiting.sort((a,b)=>progress.retry[a.id]-progress.retry[b.id]);
+ waiting.sort((a,b)=>progress.revisit[a.id]-progress.revisit[b.id]);
  const pool=due.length?due:unseen.length?unseen:waiting.slice(0,1);
  const choices=pool.length>1?pool.filter(item=>item.id!==progress.last):pool;
  miniDecisionQuestion=choices[Math.floor(Math.random()*choices.length)]??null;
@@ -77,12 +86,9 @@ function recordMiniDecision(answer){
  miniChoice=answer;
  const progress=miniDecisionProgress(),id=miniDecisionQuestion.id;
  progress.answered++;
- if(answer===miniDecisionQuestion.correct){
-  progress.correct[id]=true;
-  delete progress.retry[id];
- }else progress.retry[id]=progress.answered+miniDecisionRetryGap;
- if(miniDecisionQuestions.every(item=>progress.correct[item.id]))miniReward();
- else save();
+ progress.seen[id]=true;
+ delete progress.revisit[id];
+ save();
 }
 
 function miniToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -90,11 +96,7 @@ function miniEsc(s){return escapeHtml(String(s));}
 function prepareMiniRound(id){
  miniType=id;miniStep=0;miniSelected=null;miniFound=new Set();miniWrong=0;miniMessage='';miniDone=false;miniLevel=0;miniChoice=null;miniShuffle++;
  miniMatchLeft=null;miniMatched=new Set();miniFillAnswered=false;miniDailyDate=miniToday();
- if(id==='choose'){
-  const progress=miniDecisionProgress();
-  if(miniDecisionQuestions.every(item=>progress.correct[item.id]))delete state.miniDecisionProgress;
-  selectMiniDecision();
- }
+ if(id==='choose')selectMiniDecision();
  const roundCount=id==='match'?miniMatches.length:id==='fill'?miniFillQuestions.length:0;
  if(roundCount){
   state.miniNextRound??={};
@@ -113,7 +115,7 @@ function miniSpeech(text,button){
 }
 function miniHeader(){
  const c=miniCatalog[miniType],daily=miniType==='daily';
- return '<button class="back" data-page="play-hub">← Zpět do herny</button><section class="mini-stage"><div class="mini-head"><span class="mini-icon">'+c.icon+'</span><div><span class="eyebrow dark">BIBLICKÁ HERNA</span><h1>'+miniEsc(c.title)+'</h1><p>'+miniEsc(c.intro)+'</p></div></div><div class="mini-toolbar"><button class="btn alt" type="button" data-mini-read>🔊 Přečíst návod</button><button class="btn alt" type="button" data-mini-reset>↻ Nová hra</button></div>'+(daily?'<p class="mini-note">Každý den tři krátké úkoly. Včerejší úkoly nemusíš dohánět.</p>':'');
+ return '<button class="back" data-page="play-hub">← Zpět do herny</button><section class="mini-stage"><div class="mini-head"><span class="mini-icon">'+c.icon+'</span><div><span class="eyebrow dark">BIBLICKÁ HERNA</span><h1>'+miniEsc(c.title)+'</h1><p>'+miniEsc(c.intro)+'</p></div></div><div class="mini-toolbar"><button class="btn alt" type="button" data-mini-read>🔊 Přečíst návod</button>'+(miniType==='choose'?'':'<button class="btn alt" type="button" data-mini-reset>↻ Nová hra</button>')+'</div>'+(daily?'<p class="mini-note">Každý den tři krátké úkoly. Včerejší úkoly nemusíš dohánět.</p>':'');
 }
 function miniReward(){
  if(miniDone)return;
@@ -149,12 +151,12 @@ function miniBuild(){
 }
 function miniChoose(){
  const item=miniDecisionQuestion,answer=miniChoice;
- if(!item){miniReward();return miniCompleteText();}
+ if(!item)return '<div class="mini-complete" role="status"><h2>Prošel jsi všechny situace</h2><p>K příběhům se můžeš kdykoli vrátit.</p><div class="mini-actions"><button type="button" class="btn" data-mini-next>Prozkoumat znovu</button><button type="button" class="btn alt" data-page="play-hub">Zpět do herny</button></div></div>';
  const progress=miniDecisionProgress();
- const solved=miniDecisionQuestions.filter(question=>progress.correct[question.id]).length;
+ const seen=miniDecisionQuestions.filter(question=>progress.seen[question.id]).length;
  const options=miniDecisionOrder.map(i=>'<button type="button" data-mini-choose="'+i+'" '+(answer!==null?'disabled':'')+' class="'+(answer===i?'selected':'')+'">'+miniEsc(item.options[i])+'</button>').join('');
- const feedback=answer===null?'':'<div class="mini-explanation"><strong>'+(answer===item.correct?'✅ Skvělá volba!':'💡 Takhle to vypráví Bible')+'</strong><p>'+miniEsc(item.why)+(item.ref?' ('+miniEsc(item.ref)+')':'')+'</p><button class="btn" type="button" data-mini-advance>Další situace →</button></div>';
- return '<div class="mini-progress">Vyřešené situace '+solved+' ze '+miniDecisionQuestions.length+'</div><h2>'+miniEsc(item.title)+'</h2><p class="mini-question">'+miniEsc(item.story)+'</p><div class="mini-answer-grid">'+options+'</div>'+feedback;
+ const feedback=answer===null?'':'<div class="mini-explanation"><strong>Jak příběh pokračoval v Bibli</strong><p>'+miniEsc(item.why)+(item.ref?' ('+miniEsc(item.ref)+')':'')+'</p><div class="mini-actions"><button class="btn" type="button" data-mini-advance>Další situace →</button><button class="btn alt" type="button" data-mini-revisit>Připomenout později</button></div></div>';
+ return '<div class="mini-progress">Prozkoumané situace '+seen+' ze '+miniDecisionQuestions.length+'</div><h2>'+miniEsc(item.title)+'</h2><p class="mini-question">'+miniEsc(item.story)+'</p><p>Vyber, co bys udělal nebo udělala ty. Pak se dozvíš, jak příběh pokračoval v Bibli.</p><div class="mini-answer-grid">'+options+'</div>'+feedback;
 }
 function miniMatch(){
  const pack=miniMatches[miniLevel%miniMatches.length],pairs=pack.pairs,done=miniMatched.size===pairs.length;
@@ -210,6 +212,10 @@ function renderMiniGame(){
  app.innerHTML=miniHeader()+'<div class="mini-content">'+pieces[miniType]()+'</div></section>';
 }
 function miniNext(){
+ if(miniType==='choose'){
+  const progress=miniDecisionProgress();
+  state.miniDecisionProgress={answered:0,seen:{},revisit:{},last:progress.last};
+ }
  if(['match','fill','choose'].includes(miniType)){
   prepareMiniRound(miniType);
   renderMiniGame();
@@ -246,6 +252,12 @@ function miniHandleClick(event){
  if(!control||!app.contains(control))return;
  if(control.hasAttribute('data-mini-reset')){miniStart(miniType);return;}
  if(control.hasAttribute('data-mini-next')){miniNext();return;}
+ if(control.hasAttribute('data-mini-revisit')&&miniDecisionQuestion&&miniChoice!==null){
+  const progress=miniDecisionProgress();
+  progress.revisit[miniDecisionQuestion.id]=progress.answered+miniDecisionRetryGap;
+  miniAdvance();
+  return;
+ }
  if(control.hasAttribute('data-mini-advance')){miniAdvance();return;}
  if(control.hasAttribute('data-mini-read')){
   const p=app.querySelector('.mini-content');
