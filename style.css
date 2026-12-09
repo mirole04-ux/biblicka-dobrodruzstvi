@@ -2657,6 +2657,23 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .home-search-icon{width:42px;height:42px}
  .home-redesign .home-search-link .home-menu-copy{max-width:65%}
 }
+@media(min-width:651px){
+ .home-redesign .home-journey-link:not(.home-bible-link){
+  padding-right:46%;
+  background:#fff9eb;
+ }
+ .home-redesign .home-journey-link:not(.home-bible-link)::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 0 auto;
+  width:44%;
+  pointer-events:none;
+  background:
+   linear-gradient(90deg,#fff9eb,rgba(255,249,235,.35) 22%,transparent 52%),
+   var(--home-art) right 40% / cover no-repeat;
+ }
+}
 @media (prefers-reduced-motion:reduce){
  .home-redesign .home-journey-link{transition:none}
  .home-redesign .home-journey-link:hover{transform:none}
