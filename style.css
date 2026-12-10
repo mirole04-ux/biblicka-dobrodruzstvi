@@ -2877,3 +2877,45 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .schematic-zoom{margin:0 0 10px}.atlas-map svg,.malo-map svg,.ehud-map svg,.eutych-map svg{cursor:zoom-in}.viewer-hotspots .viewer-labelled-pin{width:auto;height:auto;min-height:29px;max-width:180px;padding:4px 8px;white-space:nowrap;border-radius:12px;font-size:clamp(10px,2.4vw,14px);line-height:1.2}.viewer-hotspots .viewer-labelled-pin[aria-expanded=true]{background:#285d54;color:white}
 
 .story-atlas-map{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:17px;background:#e6d3a6}.story-atlas-map .royal-history-map{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in}.story-atlas-map .royal-map-pin{z-index:2}.story-atlas-map .royal-map-pin[aria-expanded=true]{background:#285d54;color:#fff}
+
+/* Královské knihy mají společný reliéf a vlastní zastavení. */
+.journey-numbered-map{
+ --journey-art:url("assets/map-kings.webp");
+ height:clamp(420px,68vw,575px);
+ max-width:665px;
+ margin-inline:auto;
+}
+.journey-numbered-map .historical-map-label{left:5%;right:auto;top:21%;max-width:29%}
+.journey-numbered-map .genesis-map-point{
+ width:44px;
+ justify-content:center;
+ border-radius:50%;
+}
+.journey-numbered-map .numeri-map-number{flex-basis:23px;height:23px}
+[data-journey-book="1KI"] [data-numeri-place="2"]{margin-left:-25px}
+[data-journey-book="1KI"] [data-numeri-place="3"]{margin-top:-9px}
+[data-journey-book="2KI"] [data-numeri-place="5"]{margin-left:-19px}
+[data-journey-book="2KI"] [data-numeri-place="3"]{margin-left:30px}
+[data-journey-book="1KI"] [data-numeri-place="2"]::after,
+[data-journey-book="2KI"] [data-numeri-place="3"]::after{
+ content:"";
+ position:absolute;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#245849;
+ border:1px solid #fff7dc;
+}
+[data-journey-book="1KI"] [data-numeri-place="2"]::after{right:-8px}
+[data-journey-book="2KI"] [data-numeri-place="3"]::after{left:-12px}
+.journey-place-key{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(115px,1fr));
+ gap:4px 26px;
+ margin:14px 0;
+ padding-left:25px;
+ font-size:clamp(.85rem,2.1vw,.96rem);
+}
+.journey-place-key li::marker{font-weight:750;color:#28624c}
+.genesis-chapter-label .guide-chapter-question{display:block;margin-top:5px;color:#245945}
+.new-cover .illustrated-book[data-cover-focus="face"]{background-position:center 25%}

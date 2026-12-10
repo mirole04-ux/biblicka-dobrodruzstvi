@@ -207,23 +207,24 @@ function pentateuchBookSources(bookName, guide) {
 }
 
 function bookJourneyMap(guide) {
- const {points, title, showRoute = true, waterLabel = 'Mrtvé moře'} = guide.interactive;
+ const {points, title, showRoute = true, waterLabel = 'Mrtvé moře', numberedPins = false} = guide.interactive;
  const route = points.map(({x,y}) => `${x},${y}`).join(' ');
  return `<p>Klepni na zastávku a otevři její příběh v Bibli21.</p>
-  <div class="genesis-map numeri-map illustrated-journey-map" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
+  <div class="genesis-map numeri-map illustrated-journey-map${numberedPins ? ' journey-numbered-map' : ''}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
    <span class="journey-north" role="img" aria-label="Sever">↑ S</span>
    <span class="historical-map-label" aria-hidden="true">${escapeHtml(waterLabel)}</span>
    ${showRoute ? `<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <polyline points="${route}" fill="none" stroke="#875730" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
    </svg>` : ''}
    ${points.map(({name,x,y}, index) => `<button class="genesis-map-point numeri-map-point" type="button" data-numeri-place="${index}"
-      style="left:${x}%;top:${y}%" aria-controls="numeri-place-detail" aria-pressed="false">
-     <span class="numeri-map-number" aria-hidden="true">${index+1}</span><span>${escapeHtml(name)}</span>
+      style="left:${x}%;top:${y}%" aria-controls="numeri-place-detail" aria-pressed="false"${numberedPins ? ` aria-label="${escapeHtml(name)}"` : ''}>
+     <span class="numeri-map-number" aria-hidden="true">${index+1}</span>${numberedPins ? '' : `<span>${escapeHtml(name)}</span>`}
     </button>`).join('')}
   </div>
   <div class="genesis-map-info genesis-person" id="numeri-place-detail" aria-live="polite">
    <strong>Vyber zastávku na mapě</strong>
   </div>
+  ${numberedPins ? `<ol class="journey-place-key" aria-label="Místa na mapě">${points.map(({name}) => `<li>${escapeHtml(name)}</li>`).join('')}</ol>` : ''}
   ${bookMapDistance(...guide.interactive.distance)}
   <p class="numeri-map-note genesis-muted">${guide.code === 'RUT' ? 'Zastavení v Betlémě a jeho okolí jsou rozmístěna orientačně. Skutečná trasa z Moábu zůstává nejistá.' : !showRoute ? 'Vybraná místa příběhu jsou rozmístěna orientačně. Údaje v kilometrech vycházejí ze zeměpisných poloh.' : 'Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.'}</p>`;
 }
@@ -274,10 +275,10 @@ function pentateuchEnrichment(bookName, guide) {
  const chapters = guide.chapters.map(([group, entries]) => `
   <div class="genesis-chapter-group">
    <h3>${escapeHtml(group)} <small>(${chapter + 1}–${chapter + entries.length})</small></h3>
-   ${entries.map(([title, description]) => {
+   ${entries.map(([title, description, question]) => {
     chapter += 1;
     return `<div class="genesis-chapter-row">
-     <div class="genesis-chapter-label"><strong>${chapter}. kapitola – ${escapeHtml(title)}</strong><span>${escapeHtml(description)}</span></div>
+     <div class="genesis-chapter-label"><strong>${chapter}. kapitola – ${escapeHtml(title)}</strong><span>${escapeHtml(description)}</span>${question ? `<span class="guide-chapter-question"><b>K zamyšlení</b> ${escapeHtml(question)}</span>` : ''}</div>
      ${pentateuchBibleLink(guide.code + '.' + chapter, '📖 Číst', 'Číst ' + bookName + ' ' + chapter + ' v Bibli21')}
     </div>`;
    }).join('')}
@@ -297,17 +298,25 @@ function pentateuchEnrichment(bookName, guide) {
     </details>`).join('')}
   </div>`;
 
- const commentary = `<p>Doplňující čtení v knize <em>${guide.commentary ? 'Na úsvitu dějin' : 'Patriarchové a proroci'}</em>. Začni příběhem v Bibli a pak si všimni, co zdůrazňuje Ellen G. Whiteová.</p>
+ const commentaryEntries = guide.commentary || pentateuchCommentary[guide.code];
+ const commentary = commentaryEntries?.length ? `<p>Doplňující čtení v knize <em>${guide.commentary ? 'Na úsvitu dějin' : 'Patriarchové a proroci'}</em>. Začni příběhem v Bibli a pak si všimni, co zdůrazňuje Ellen G. Whiteová.</p>
   <div class="genesis-egw-list">
-   ${(guide.commentary || pentateuchCommentary[guide.code]).map(([title, sectionId, passage, reference, description]) => `
+   ${commentaryEntries.map(([title, sectionId, passage, reference, description]) => `
     <div>
      <div class="genesis-person-top"><strong>${escapeHtml(title)}</strong>${readerButton()}</div>
      <div class="readable-content"><p>${escapeHtml(description)}</p></div>
      ${pentateuchBibleLink(passage, reference)} ·
      <a href="https://text.egwwritings.org/read/${guide.commentary ? sectionId : '11254.' + sectionId}" target="_blank" rel="noopener noreferrer">Český text EGW ↗</a>
     </div>`).join('')}
-  </div>`;
+  </div>` : '';
 
+ const adventures = (guide.adventures || []).flatMap(([id, title, reference]) => {
+  const page = id === 'elisa' ? 'elisha' : 'story';
+  if(!stories.some(story => story.id === id) || !trialRouteAllowed(page,id))return [];
+  return [`<button class="genesis-related-story" type="button" data-page="${page}" data-id="${id}">
+   <span aria-hidden="true">📖</span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(reference)}</small><span aria-hidden="true">›</span>
+  </button>`];
+ });
  return `<section class="genesis-enrichment pentateuch-enrichment">
   <div class="genesis-section-heading"><h2>✨ Objevuj ${escapeHtml(bookName)} do hloubky</h2><p>${escapeHtml(guide.subtitle)}</p></div>
   ${accordion('📑', 'Obsah knihy ' + bookName, chapterCount + (chapterCount === 4 ? ' kapitoly' : ' kapitol') + ' s odkazy na Bibli21.', chapters)}
@@ -317,6 +326,7 @@ function pentateuchEnrichment(bookName, guide) {
   ${accordion('📖', 'Hlavní témata', 'Příběhy a myšlenky, které můžeš zkoumat dál.', cards(guide.themes))}
   ${accordion('🏺', 'Doba, zvyky a zajímavosti', 'Jak lidé v příbězích žili.', cards(guide.context))}
   ${accordion('❤️', 'K rozhovoru', 'Otázky domů nebo do sobotní školy.', '<ul>' + guide.reflection.map(question => '<li>' + escapeHtml(question) + '</li>').join('') + '</ul>')}
-  ${accordion('📚', 'Ellen G. Whiteová – další souvislosti', 'České texty k biblickému studiu.', commentary)}
+  ${adventures.length ? accordion('🎒', 'Biblická dobrodružství', 'Hotové příběhy s komiksem a kvízem.', '<div class="genesis-people">' + adventures.join('') + '</div>') : ''}
+  ${commentary ? accordion('📚', 'Ellen G. Whiteová – další souvislosti', 'České texty k biblickému studiu.', commentary) : ''}
  </section>`;
 }
