@@ -14,5 +14,12 @@
 - Eva se neobjevuje v ilustracích před čtvrtou kapitolou Edenu; do úvodní scény Edenu neumisťovat Evu.
 - Komiks se musí scénově měnit. Každý snímek má odpovídat ději bez opakovaného či dějově nesprávného záběru.
 
+## Text v komiksu
+
+- Replika, která je v bublině, patří na obrazovce jen do bubliny. Neopakuj ji v popisku ani v nadpisu nad panelem.
+- Nad panelem použij krátký název a popis, který doplní děj. Vynech popis, pokud by jen opakoval repliku.
+- Ukládej popis a přesný přepis bubliny odděleně. Pro vlastní předčítání a čtečky obrazovky použij `comicPanelCopy(narration, dialogue)`. Pokud obrázek chybí, může být replika vidět jako náhradní text panelu.
+- Před vydáním projdi každý panel na mobilu a porovnej text nad obrázkem s bublinami. U panelu s bublinou ověř i tlačítko **Přečíst**.
+
 ## Kontrola před zveřejněním
 Zkontrolovat všechny jednotlivé obrázky, včetně náhledů, kapitol, komiksů, puzzlí a detektivek. Porovnat text a časovou návaznost se sousedními příběhy.

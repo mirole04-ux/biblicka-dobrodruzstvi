@@ -168,7 +168,7 @@ const weddingData={
   "comic": [
     [
       "Dohoda s Lábanem",
-      "Jákob nabídl sedm let práce za Ráchel.",
+      "Jákob si přál vzít Ráchel a předložil Lábanovi svůj návrh.",
       "Budu ti sloužit sedm let za Ráchel."
     ],
     [
@@ -182,14 +182,14 @@ const weddingData={
       ""
     ],
     [
-      "Sedm let jako pár dní",
-      "Jákobovi roky připadaly krátké, protože Ráchel miloval.",
+      "Dlouhé čekání",
+      "Láska k Ráchel pomáhala Jákobovi vytrvat.",
       "Ty roky jsou pro mne jako pár dní."
     ],
     [
       "Čas splnit dohodu",
       "Po sedmi letech Jákob požádal Lábana o splnění slibu.",
-      "Můj čas služby uplynul."
+      "Můj čas už uplynul. Dej mi Ráchel za ženu."
     ],
     [
       "Svatební hostina",
@@ -199,7 +199,7 @@ const weddingData={
     [
       "Večerní záměna",
       "Lában přivedl místo Ráchel její sestru Leu.",
-      ""
+      "Pojď, dcero."
     ],
     [
       "Ranní překvapení",
@@ -207,14 +207,14 @@ const weddingData={
       "To není Ráchel!"
     ],
     [
-      "Proč jsi mě podvedl?",
-      "Jákob se obrátil na Lábana a žádal vysvětlení.",
-      "Proč jsi mě podvedl?"
+      "Jákob žádá vysvětlení",
+      "Lában vysvětluje, jak je to u nich se svatbami.",
+      "Proč jsi mě oklamal? U nás se mladší nevdává dříve než starší."
     ],
     [
       "Nová podmínka",
-      "Lában požadoval dalších sedm let služby.",
-      "Dokonči svatební týden a pracuj dalších sedm let."
+      "Jákob se musí rozhodnout, zda přijme novou dohodu.",
+      "Za Ráchel mi budeš sloužit ještě sedm let."
     ],
     [
       "Svatba s Ráchel",
@@ -224,7 +224,7 @@ const weddingData={
     [
       "Další roky služby",
       "Jákob dále pracoval pro Lábana. V rodině však nebylo vše jednoduché.",
-      ""
+      "Pro tebe budu sloužit dál. Děkuji, Jákobe."
     ]
   ],
   "questions": [
@@ -463,7 +463,7 @@ ${renderIllustratedAtlas('wedding')}
  });
 }
 function renderWeddingComic(){
- app.innerHTML='<button class="back" data-page="story" data-id="wedding">← Zpět k příběhu</button><section class="comic-long-header"><h1>Lábanův podvod a Jákobova svatba</h1><p>12 scén podle Genesis 29,15–30. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+weddingPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+'</div></div><div class="creation-comic-frame eden-comic-frame">'+weddingImage('wedding-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-wedding-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="wedding">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="wedding">🎯 Vyzkoušet kvíz →</button></div>';
+ app.innerHTML='<button class="back" data-page="story" data-id="wedding">← Zpět k příběhu</button><section class="comic-long-header"><h1>Lábanův podvod a Jákobova svatba</h1><p>12 scén podle Genesis 29,15–30. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+weddingPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div>'+comicPanelCopy(p[1],p[2])+'</div><div class="creation-comic-frame eden-comic-frame">'+weddingImage('wedding-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-wedding-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="wedding">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="wedding">🎯 Vyzkoušet kvíz →</button></div>';
  weddingSetupImages();
 }
 

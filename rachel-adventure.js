@@ -153,19 +153,19 @@ const rachelData={
       ""
     ],
     [
-      "Odkud jste?",
+      "Rozhovor s pastýři",
       "Jákob se dal s pastýři do řeči.",
-      "Bratři, odkud jste? / Z Cháranu."
+      "Bratři, odkud jste? Z Cháranu."
     ],
     [
       "Zpráva o Lábanovi",
       "Pastýři znali Jákobova strýce.",
-      "Znáte Lábana? / Ano, známe."
+      "Znáte Lábana? Ano, známe."
     ],
     [
-      "Ráchel přichází",
+      "Dívka se stádem",
       "Pastýři ukázali na dívku vedoucí ovce.",
-      "Tamhle přichází jeho dcera Ráchel."
+      "Hle, přichází Ráchel!"
     ],
     [
       "Čekání u studny",
@@ -175,7 +175,7 @@ const rachelData={
     [
       "Pomoc bez váhání",
       "Jákob odvalil veliký kámen.",
-      ""
+      "Pomohu ti!"
     ],
     [
       "Voda pro ovce",
@@ -185,12 +185,12 @@ const rachelData={
     [
       "Radostné setkání",
       "Jákob Ráchel vysvětlil, že je synem Rebeky.",
-      "Jsem syn tvé tety Rebeky."
+      "Jsem příbuzný tvého otce. Poběžím to říct otci!"
     ],
     [
       "Zpráva pro Lábana",
       "Ráchel běžela oznámit novinu svému otci.",
-      "Tatínku, přijel náš příbuzný!"
+      ""
     ],
     [
       "Nový domov",
@@ -394,7 +394,7 @@ ${renderIllustratedAtlas('rachel')}
  });
 }
 function renderRachelComic(){
- app.innerHTML='<button class="back" data-page="story" data-id="rachel">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákob a Ráchel u studny</h1><p>12 scén podle Genesis 29,1–14. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+rachelPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+'</div></div><div class="creation-comic-frame eden-comic-frame">'+rachelImage('rachel-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-rachel-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="rachel">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="rachel">🎯 Vyzkoušet kvíz →</button></div>';
+ app.innerHTML='<button class="back" data-page="story" data-id="rachel">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákob a Ráchel u studny</h1><p>12 scén podle Genesis 29,1–14. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+rachelPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div>'+comicPanelCopy(p[1],p[2])+'</div><div class="creation-comic-frame eden-comic-frame">'+rachelImage('rachel-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-rachel-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="rachel">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="rachel">🎯 Vyzkoušet kvíz →</button></div>';
  rachelSetupImages();
 }
 
