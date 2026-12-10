@@ -297,6 +297,16 @@
 .malo-comic-lead .readable-head{margin-bottom:4px}
 .malo-comic-lead h3{font-size:1.04rem;line-height:1.2}
 .malo-comic-lead p{margin:0 0 4px;line-height:1.38;color:#53432c}
+.readable-content .comic-transcript{
+ position:absolute;
+ width:1px;
+ height:1px;
+ margin:0;
+ padding:0;
+ border:0;
+ overflow:hidden;
+ clip-path:inset(50%);
+}
 .malo-comic-panel img{display:block;width:100%;height:auto;border:1px solid #382d1f}
 @media(max-width:700px){.malo-comic-feed{width:calc(100vw - 14px);max-width:none;margin-left:calc(50% - 50vw + 7px)}.malo-comic-panel.readable-block{border-radius:10px}.malo-comic-lead{padding:8px 10px 4px}.malo-comic-lead p{font-size:.96rem}.malo-map{aspect-ratio:700/380}}
 

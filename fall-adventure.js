@@ -243,12 +243,12 @@ const fallPanels=[
   [
     "Had lže",
     "Had popřel Boží varování a slíbil Evě poznání dobra a zla.",
-    "Nezemřete! Budete jako Bůh."
+    "Nezemřete! Budete jako Bůh a poznáte víc."
   ],
   [
     "Eva se rozhoduje",
     "Eva se zadívala na lákavé ovoce a rozhodla se neposlechnout Boha.",
-    "Vypadá tak lákavě…"
+    "Vypadá tak lákavě… Možná se přece nic nestane…"
   ],
   [
     "Zakázané ovoce",
@@ -263,7 +263,7 @@ const fallPanels=[
   [
     "Adam také jí",
     "Adam se rozhodl neposlechnout Boha a jedl ze zakázaného ovoce.",
-    "Tak tedy…"
+    ""
   ],
   [
     "Stud a strach",
@@ -271,7 +271,7 @@ const fallPanels=[
     "Co jsme to udělali?"
   ],
   [
-    "Kde jsi, Adame?",
+    "Úkryt mezi stromy",
     "Když zaslechli Boha, ukryli se mezi stromy. Bůh člověka zavolal.",
     "Kde jsi, Adame?"
   ],
@@ -424,7 +424,7 @@ function renderFall(){
  });
 }
 function renderFallComic(){
- app.innerHTML='<button class="back" data-page="story" data-id="fall">← Zpět k příběhu</button><section class="comic-long-header"><h1>Pád člověka a zaslíbení</h1><p>16 scén podle Genesis 3. Obrázky se postupně doplňují. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+fallPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+'</div></div><div class="creation-comic-frame eden-comic-frame">'+fallImage('pad-cloveka-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-fall-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="fall">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="fall">🎯 Vyzkoušet kvíz →</button></div>';
+ app.innerHTML='<button class="back" data-page="story" data-id="fall">← Zpět k příběhu</button><section class="comic-long-header"><h1>Pád člověka a zaslíbení</h1><p>16 scén podle Genesis 3. Obrázky se postupně doplňují. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+fallPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div>'+comicPanelCopy(p[1],p[2])+'</div><div class="creation-comic-frame eden-comic-frame">'+fallImage('pad-cloveka-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-fall-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="fall">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="fall">🎯 Vyzkoušet kvíz →</button></div>';
  fallSetupImages();
 }
 

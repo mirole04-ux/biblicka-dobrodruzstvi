@@ -481,7 +481,33 @@ ${renderIllustratedAtlas('family')}
  });
 }
 function renderFamilyComic(){
- app.innerHTML='<button class="back" data-page="story" data-id="family">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákobova rodina a jeho stáda</h1><p>12 scén podle Genesis 29,31–30,43. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+familyPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+'</div></div><div class="creation-comic-frame eden-comic-frame">'+familyImage('family-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-family-image-note class="muted">Obrázek se nepodařilo načíst.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="family">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="family">🎯 Vyzkoušet kvíz →</button></div>';
+ const panels = familyPanels.map(([title,narration,dialogue],index)=>{
+  const file = 'family-comic-'+String(index+1).padStart(2,'0')+'.webp';
+  return `<article class="malo-comic-panel readable-block">
+   <div class="malo-comic-lead">
+    <div class="readable-head"><h3>Scéna ${index+1} · ${escapeHtml(title)}</h3>${readerButton()}</div>
+    ${comicPanelCopy(narration,dialogue)}
+   </div>
+   <div class="creation-comic-frame eden-comic-frame">
+    ${familyImage(file,title,'')}
+    <div data-family-image-note class="muted">
+     <p>Obrázek se nepodařilo načíst.</p>
+     ${dialogue ? `<p aria-hidden="true">${escapeHtml(dialogue)}</p>` : ''}
+    </div>
+   </div>
+  </article>`;
+ }).join('');
+ app.innerHTML=`
+  <button class="back" data-page="story" data-id="family">← Zpět k příběhu</button>
+  <section class="comic-long-header">
+   <h1>Jákobova rodina a jeho stáda</h1>
+   <p>12 scén podle Genesis 29,31–30,43. Dialogy jsou volným převyprávěním.</p>
+  </section>
+  <section class="malo-comic-feed creation-comic eden-comic">${panels}</section>
+  <div class="comic-long-footer">
+   <button class="btn" data-page="story" data-id="family">← Zpět k příběhu</button>
+   <button class="btn alt" data-page="quiz" data-id="family">🎯 Vyzkoušet kvíz →</button>
+  </div>`;
  familySetupImages();
 }
 
