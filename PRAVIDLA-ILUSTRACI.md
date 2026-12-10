@@ -18,9 +18,9 @@
 - Nad obrázkem zobrazovat pouze název scény a krátký vypravěčský popis děje.
 - Přímá řeč patří pouze do komiksových bublin v obrázku (nebo do bubliny vykreslené přes ilustraci, pokud obrázek bublinu neobsahuje).
 - **Text bubliny se nesmí opakovat nad obrázkem ani pod ním**, ani jako samostatný řádek s ikonou dialogu. Popis scény nesmí doslovně opisovat repliku.
-- Dialogy ve zdrojových datech ponechat pro přípravu ilustrací; nevykreslovat je jako další viditelný odstavec.
+- Popis a přesný přepis bubliny ukládat odděleně. Pro předčítání a čtečky obrazovky použít `comicPanelCopy(narration, dialogue)`. Pokud obrázek chybí, může být replika vidět jako náhradní text panelu.
 - Používat klasické zaoblené komiksové bubliny a jejich špičku směrovat ke správné postavě. Je-li postava sama, zvolit přiměřený typ bubliny (např. myšlenkovou).
-- Před zveřejněním porovnat každý obrázek s titulkem, popisem a bublinami. Prověřit, že replika není zobrazena dvakrát a že dialog i postavy odpovídají scéně.
+- Před zveřejněním porovnat každý obrázek s titulkem, popisem a bublinami. Prověřit, že se replika nezobrazuje dvakrát, že dialog i postavy odpovídají scéně a že tlačítko **Přečíst** zahrne i repliku. Kontrolu provést i na mobilu.
 
 ## Kontrola před zveřejněním
 Zkontrolovat všechny jednotlivé obrázky, včetně náhledů, kapitol, komiksů, puzzlí a detektivek. Porovnat text a časovou návaznost se sousedními příběhy.

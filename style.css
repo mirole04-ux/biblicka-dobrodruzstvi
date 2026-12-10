@@ -297,6 +297,16 @@
 .malo-comic-lead .readable-head{margin-bottom:4px}
 .malo-comic-lead h3{font-size:1.04rem;line-height:1.2}
 .malo-comic-lead p{margin:0 0 4px;line-height:1.38;color:#53432c}
+.readable-content .comic-transcript{
+ position:absolute;
+ width:1px;
+ height:1px;
+ margin:0;
+ padding:0;
+ border:0;
+ overflow:hidden;
+ clip-path:inset(50%);
+}
 .malo-comic-panel img{display:block;width:100%;height:auto;border:1px solid #382d1f}
 @media(max-width:700px){.malo-comic-feed{width:calc(100vw - 14px);max-width:none;margin-left:calc(50% - 50vw + 7px)}.malo-comic-panel.readable-block{border-radius:10px}.malo-comic-lead{padding:8px 10px 4px}.malo-comic-lead p{font-size:.96rem}.malo-map{aspect-ratio:700/380}}
 
@@ -2878,15 +2888,17 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 .story-atlas-map{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:17px;background:#e6d3a6}.story-atlas-map .royal-history-map{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in}.story-atlas-map .royal-map-pin{z-index:2}.story-atlas-map .royal-map-pin[aria-expanded=true]{background:#285d54;color:#fff}
 
-/* Kreslené mapy Královských knih používají stejné souřadnice zastavení. */
+/* Kreslené mapy používají souřadnice z průvodců knih. */
 [data-journey-book="1KI"]{--journey-art:url("assets/map-first-kings.webp")}
 [data-journey-book="2KI"]{--journey-art:url("assets/map-second-kings.webp")}
+[data-journey-book="1CH"]{--journey-art:url("assets/map-first-chronicles.webp")}
 .journey-named-map{
  height:clamp(420px,68vw,575px);
  max-width:500px;
  margin-inline:auto;
 }
 .journey-named-map .historical-map-label{left:5%;right:auto;top:21%;max-width:29%}
+[data-journey-book="1CH"] .historical-map-label{top:15%}
 .journey-named-map .genesis-map-point{
  min-width:44px;
  justify-content:center;
