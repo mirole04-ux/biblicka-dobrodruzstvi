@@ -1,5 +1,5 @@
 'use strict';
-// BD-024C draft — register in index.html only after art, atlas and route integration are ready.
+// BD-024C: text and activities released; illustrations pending.
 const familyData={
   "id": "BD-024C",
   "name": "Jákobova rodina a jeho stáda",
@@ -431,6 +431,7 @@ const familyQuestions=familyData.questions;
 if(!window.BIBLE_TRIAL_ONLY)additionalStories.push({id:'family',name:familyData.name,ref:familyData.ref,topic:familyData.topic,emoji:'🐑',text:familyData.chapters.flatMap(c=>c.paras),questions:familyData.questions,background:[['Rodina','Bible popisuje bolestné důsledky soupeření a mnohoženství.'],['Pastevectví','Ovce a kozy byly zdrojem obživy; odměna mohla být vyplácena ve zvířatech.']],reflection:familyData.reflection,verse:familyData.verse});
 let familyChapter=0;
 function familyImage(src,alt,cls='scene-img'){
+ if(!familyData.illustrations.availableChapters && !familyData.illustrations.availableComic)return '';
  return '<img class="'+cls+'" src="assets/'+src+'?v=1" alt="'+escapeHtml(alt)+'" loading="eager" decoding="async" style="display:none" hidden>';
 }
 function familySetupImages(){
@@ -452,17 +453,17 @@ function renderFamily(){
  <div class="tools"><button class="btn ghost" data-family-read>🔊 Přečíst kapitolu</button><button class="btn ghost" data-family-stop>⏹ Zastavit</button></div>
  <div class="story-text">${c.paras.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')}</div>
  <div class="chapter-controls"><button class="btn alt" data-family-chapter="${familyChapter-1}" ${familyChapter===0?'disabled':''}>← Předchozí</button><button class="btn" data-family-chapter="${familyChapter+1}" ${familyChapter===familyData.chapters.length-1?'disabled':''}>Další kapitola →</button></div></article>
-${renderIllustratedAtlas('family')}
+${familyMapPreview()}
  <section class="detail-box readable-block"><div class="readable-head"><h2>🧭 Přehled pěti kapitol</h2>${readerButton()}</div><div class="readable-content"><ol class="creation-timeline">${familyData.chapters.map(x=>'<li>'+escapeHtml(x.title)+'</li>').join('')}</ol></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>💡 Co příběh znamená?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(familyData.message)}</p></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>🏺 Dobové a biblické souvislosti</h2>${readerButton()}</div><div class="readable-content"><p>V patriarchální společnosti byly rodinné vztahy a obživa úzce spojené. Bible popisuje mnohoženství i služebnictví, ale neříká, že jsou správným vzorem. Jákobových jedenáct synů se narodilo čtyřem matkám. Benjamín se narodí později (Genesis 35,16–18). Chovatelé ovcí a koz získávali mléko, vlnu a další obživu. Zbarvení zvířat souvisí s dědičností, nikoli s pohledem na pruhované pruty.</p><p><strong>Další četba:</strong> Ellen G. Whiteová, <em>Patriarchové a proroci</em>, kapitola 17 (Jákobův útěk a vyhnanství). Kapitola pojednává také o Jákobově službě u Lábana a o jeho rodině. <a href="https://m.egwwritings.org/en/book/84.758" target="_blank" rel="noopener noreferrer">Číst kapitolu</a>.</p></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>❤️ Zamyšlení</h2>${readerButton()}</div><div class="readable-content"><ol>${story.reflection.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')}</ol></div></section>
  <section class="detail-box verse-box readable-block"><div class="readable-head"><h2>📜 Verš k zapamatování</h2>${readerButton()}</div><div class="readable-content"><p>„${escapeHtml(story.verse.text)}“</p><strong>${escapeHtml(story.verse.ref)}</strong><p>${state.completed?.family!==undefined?'✅ Verš je odemčený.':'🔒 Odemkne se po kvízu.'}</p></div></section>
  ${storyUnlockedGames('family')}
- <section class="detail-box"><h2>🎯 Kvíz k příběhu</h2><p>${familyQuestions.length} otázek. Po dokončení se odemknou detektivka, pexeso a puzzle.</p><button class="btn" data-page="quiz" data-id="family">Spustit kvíz →</button></section>`;
+ <section class="detail-box"><h2>🎯 Kvíz k příběhu</h2><p>${familyQuestions.length} otázek. Po dokončení se odemknou detektivka a pexeso. Puzzle se připravuje.</p><button class="btn" data-page="quiz" data-id="family">Spustit kvíz →</button></section>`;
 
 
- bindIllustratedAtlas('family');
+
  familySetupImages();
  app.querySelectorAll('[data-family-chapter]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.familyChapter);if(i>=0&&i<familyData.chapters.length){stopSpeech();familyChapter=i;renderFamily();window.scrollTo(0,0);}});
  app.querySelector('[data-family-read]').onclick=e=>speakCzech(c.title+'. '+c.paras.join(' '),e.currentTarget);
@@ -486,4 +487,6 @@ function renderFamilyComic(){
 
 
 
-if(!window.BIBLE_TRIAL_ONLY){royalGames.family={title:familyData.name,pairs:familyData.memory};detectiveCases.push(familyData.detective);royalPuzzleIndices.family=puzzlePictures.push(['family-chapter-3.webp','Jákobova rodina a jeho stáda'])-1;}
+if(!window.BIBLE_TRIAL_ONLY){royalGames.family={title:familyData.name,pairs:familyData.memory};detectiveCases.push(familyData.detective);}
+
+function familyMapPreview(){return '<section class="detail-box readable-block"><div class="readable-head"><h2>🗺️ Kde se příběh odehrává?</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(familyData.map.note)+'</p><p>Ilustrovaná mapa se připravuje.</p><div class="facts-grid">'+familyData.map.points.map(p=>'<div><h3>📍 '+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.text)+'</p></div>').join('')+'</div></div></section>';}
