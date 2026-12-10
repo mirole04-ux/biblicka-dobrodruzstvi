@@ -364,37 +364,47 @@
     "explanation": "Lában porušil dohodu s Jákobem a přivedl Leu místo Ráchel."
   },
   "illustrations": {
-    "status": "pending",
+    "status": "complete",
     "chapters": 5,
     "comic": 12,
-    "map": false,
+    "map": true,
     "availableChapters": 5,
-    "availableComic": 11
+    "availableComic": 12
   },
   "map": {
     "file": "wedding-map.webp",
     "title": "Lábanova usedlost a okolí Cháranu",
-    "note": "Orientační schéma, nikoli historický plán. Přesná poloha Lábanova domu, pastvin ani místa svatební hostiny není známá.",
+    "note": "Orientační schéma, nikoli historický plán. Přesná poloha Lábanova domu, pastvin ani místa svatební hostiny není známá. Červené šipky pouze propojují motivy příběhu; neukazují doloženou trasu. Obrázek není v měřítku.",
     "points": [
       {
         "title": "Cháran",
-        "text": "Město v severní Mezopotámii. Odtud pocházeli pastýři, které Jákob potkal u studny (Genesis 29,4–6). V jeho okolí žila Lábanova rodina."
+        "text": "Město v severní Mezopotámii. Odtud pocházeli pastýři, které Jákob potkal u studny (Genesis 29,4–6). V jeho okolí žila Lábanova rodina.",
+        "x": 34,
+        "y": 22
       },
       {
         "title": "Lábanův domov",
-        "text": "Jákob zde žil a sloužil svému strýci. Lában s ním uzavřel dohodu o sedmi letech práce za Ráchel (Genesis 29,15–19). Přesnou podobu ani polohu domu Bible neuvádí."
+        "text": "Jákob zde žil a sloužil svému strýci. Lában s ním uzavřel dohodu o sedmi letech práce za Ráchel (Genesis 29,15–19). Přesnou podobu ani polohu domu Bible neuvádí.",
+        "x": 72,
+        "y": 33
       },
       {
         "title": "Pastviny",
-        "text": "Jákob pracoval pro Lábana sedm let a potom dalších sedm let. Později připomíná, že se o jeho stáda staral ve dne i v noci (Genesis 29,20.30; 31,38–41)."
+        "text": "Jákob pracoval pro Lábana sedm let a potom dalších sedm let. Později připomíná, že se o jeho stáda staral ve dne i v noci (Genesis 29,20.30; 31,38–41).",
+        "x": 51,
+        "y": 53
       },
       {
         "title": "Studna a napájení stád",
-        "text": "Voda byla pro pastýře důležitá. U studny se Jákob poprvé setkal s Ráchel (Genesis 29,1–12). Není známo, kde přesně tato studna ležela."
+        "text": "Voda byla pro pastýře důležitá. U studny se Jákob poprvé setkal s Ráchel (Genesis 29,1–12). Není známo, kde přesně tato studna ležela.",
+        "x": 19,
+        "y": 53
       },
       {
         "title": "Místo svatební hostiny",
-        "text": "Lában svolal lidi z okolí a uspořádal hostinu. Večer přivedl k Jákobovi Leu místo Ráchel (Genesis 29,22–25). Po dokončení svatebního týdne s Leou se Jákob oženil také s Ráchel (Genesis 29,27–28)."
+        "text": "Lában svolal lidi z okolí a uspořádal hostinu. Večer přivedl k Jákobovi Leu místo Ráchel (Genesis 29,22–25). Po dokončení svatebního týdne s Leou se Jákob oženil také s Ráchel (Genesis 29,27–28).",
+        "x": 80,
+        "y": 80
       }
     ]
   }
