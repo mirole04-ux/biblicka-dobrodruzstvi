@@ -1,6 +1,7 @@
 const kingsCommentarySource = {
  title:'Proroci a králové',
- pageUrl:'https://knihy.8u.cz/data/proroci-a-kralove.pdf#page='
+ pageUrl:'https://knihy.8u.cz/data/proroci-a-kralove.pdf#page=',
+ contentsPage:2
 };
 
 Object.assign(historicalBookGuides, {
@@ -62,13 +63,13 @@ Object.assign(historicalBookGuides, {
   ],
   interactive:{
    icon:'🗺️',title:'Mapa chrámu a rozděleného království',caption:'Pět míst spojených se Šalomounem, Achabem a Eliášem.',
-   showRoute:false,numberedPins:true,waterLabel:'Středozemní moře',
+   showRoute:false,namedPins:true,waterLabel:'Středozemní moře',
    distance:['Jeruzalém a Samaří leží přibližně 56 km od sebe. Od Samaří k Jizreelu je asi 33 km. Jde o orientační vzdálenosti vzdušnou čarou.', 'https://www.openbible.info/geo/preview/1kgs', 'Místa v 1. Královské podle OpenBible ↗'],
    points:[
     {name:'Jeruzalém',x:41.5,y:82.7,text:'Šalomounovo sídlo a místo, kde stál chrám se schránou smlouvy. Po rozdělení království zůstává centrem Judy.',passages:[['1KI.6','Stavba chrámu · 1. Královská 6'],['1KI.8','Modlitba při zasvěcení · 1. Královská 8']]},
     {name:'Týr',x:39.9,y:31.7,text:'Pobřežní město, odkud král Chíram pomáhá Šalomounovi zajistit dřevo pro chrám.',passages:[['1KI.5','Dohoda s Chíramem · 1. Královská 5']]},
-    {name:'Karmel',x:34.6,y:50.2,text:'Pohoří u pobřeží. Na Karmelu se Eliáš modlí a po dlouhém suchu přichází déšť. Bod označuje oblast, kde se děj odehrává.',passages:[['1KI.18','Eliáš na Karmelu · 1. Královská 18']]},
-    {name:'Jizreel',x:45.2,y:56.1,text:'V Jizreelu měl Achab palác vedle Nábotovy vinice. Po událostech na Karmelu sem míří také Eliáš.',passages:[['1KI.18','Déšť a cesta do Jizreelu · 1. Královská 18'],['1KI.21','Nábotova vinice · 1. Královská 21']]},
+    {name:'Karmel',x:34.6,y:50.2,labelOffset:[-34,0],text:'Pohoří u pobřeží. Na Karmelu se Eliáš modlí a po dlouhém suchu přichází déšť. Bod označuje oblast, kde se děj odehrává.',passages:[['1KI.18','Eliáš na Karmelu · 1. Královská 18']]},
+    {name:'Jizreel',x:45.2,y:56.1,labelOffset:[17,-9],text:'V Jizreelu měl Achab palác vedle Nábotovy vinice. Po událostech na Karmelu sem míří také Eliáš.',passages:[['1KI.18','Déšť a cesta do Jizreelu · 1. Královská 18'],['1KI.21','Nábotova vinice · 1. Královská 21']]},
     {name:'Samaří',x:39.8,y:65.5,text:'Král Omri zde postaví nové sídlo severního království. Za Achaba město ohrožuje aramejský král.',passages:[['1KI.16','Vznik královského sídla · 1. Královská 16'],['1KI.20','Ohrožení Samaří · 1. Královská 20']]}
    ]
   },
@@ -153,15 +154,15 @@ Object.assign(historicalBookGuides, {
   ],
   interactive:{
    icon:'🗺️',title:'Mapa Elíšových příběhů a judských králů',caption:'Šest zastavení od Damašku po Jeruzalém.',
-   showRoute:false,numberedPins:true,waterLabel:'Středozemní moře',
+   showRoute:false,namedPins:true,waterLabel:'Středozemní moře',
    distance:['Jeruzalém je od Lakiše asi 43 km a od Damašku asi 220 km vzdušnou čarou. Babylon leží mimo tuto mapu, asi 870 km od Jeruzaléma vzdušnou čarou.', 'https://www.openbible.info/geo/preview/2kgs', 'Místa ve 2. Královské podle OpenBible ↗'],
    points:[
-    {name:'Damašek',x:83.7,y:23.5,text:'Město aramejských králů. Elíša tu jedná s Chazaelem a později v Damašku uvidí judský král Achaz oltář, který chce napodobit.',passages:[['2KI.8','Chazael v Damašku · 2. Královská 8'],['2KI.16','Achazův oltář · 2. Královská 16']]},
+    {name:'Damašek',x:83.7,y:23.5,labelOffset:[-12,0],text:'Město aramejských králů. Elíša tu jedná s Chazaelem a později v Damašku uvidí judský král Achaz oltář, který chce napodobit.',passages:[['2KI.8','Chazael v Damašku · 2. Královská 8'],['2KI.16','Achazův oltář · 2. Královská 16']]},
     {name:'Šunem',x:45.5,y:54.4,text:'Žena ze Šunemu nabídne Elíšovi místo k odpočinku a později hledá pomoc pro svého syna.',passages:[['2KI.4','Pohostinná žena · 2. Královská 4'],['2KI.8','Návrat domů · 2. Královská 8']]},
     {name:'Samaří',x:39.8,y:65.5,text:'Město severního království zažije hlad při obléhání Aramejci. Později ho dobydou Asyřané a odvedou část obyvatel do zajetí.',passages:[['2KI.7','Čtyři muži a opuštěný tábor · 2. Královská 7'],['2KI.17','Pád Samaří · 2. Královská 17']]},
-    {name:'Jericho',x:49.6,y:79.5,text:'Po Eliášově odchodu lidé z Jericha požádají Elíšu o pomoc. Bůh skrze něj uzdraví špatnou vodu u pramene.',passages:[['2KI.2','Uzdravení pramene · 2. Královská 2']]},
+    {name:'Jericho',x:49.6,y:79.5,labelOffset:[49,0],text:'Po Eliášově odchodu lidé z Jericha požádají Elíšu o pomoc. Bůh skrze něj uzdraví špatnou vodu u pramene.',passages:[['2KI.2','Uzdravení pramene · 2. Královská 2']]},
     {name:'Jeruzalém',x:41.5,y:82.7,text:'Ezechiáš tu prosí za ohrožené město a Jošiáš obnovuje smlouvu. Závěr knihy vypráví o dobytí města a zničení chrámu Babyloňany.',passages:[['2KI.19','Ezechiášova modlitba · 2. Královská 19'],['2KI.25','Dobytí Jeruzaléma · 2. Královská 25']]},
-    {name:'Lakiš',x:26.2,y:90,text:'Důležité opevněné město Judy. Odtud posílá asyrský král své velitele k Jeruzalému.',passages:[['2KI.18','Asyrští poslové z Lakiše · 2. Královská 18']]}
+    {name:'Lakiš',x:26.2,y:90,labelOffset:[0,14],text:'Důležité opevněné město Judy. Odtud posílá asyrský král své velitele k Jeruzalému.',passages:[['2KI.18','Asyrští poslové z Lakiše · 2. Královská 18']]}
    ]
   },
   themes:[

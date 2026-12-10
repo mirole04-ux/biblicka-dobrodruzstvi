@@ -201,30 +201,36 @@ function pentateuchBibleLink(passage, label, name = label) {
 }
 
 function pentateuchBookSources(bookName, guide) {
- return `<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje">
+ const source = guide.commentarySource;
+ return `<nav class="genesis-book-sources${source?.contentsPage ? ' guide-book-sources-stacked' : ''}" aria-label="Otevřít biblické zdroje">
   ${pentateuchBibleLink(guide.code + '.1', '📖 Číst ' + bookName + ' od 1. kapitoly')}
+  ${source?.contentsPage ? `<a href="${escapeHtml(source.pageUrl + source.contentsPage)}" target="_blank" rel="noopener noreferrer">📚 Ellen G. Whiteová · Obsah knihy ${escapeHtml(source.title)} (PDF)</a>` : ''}
  </nav>`;
 }
 
 function bookJourneyMap(guide) {
- const {points, title, showRoute = true, waterLabel = 'Mrtvé moře', numberedPins = false} = guide.interactive;
+ const {points, title, showRoute = true, waterLabel = 'Mrtvé moře', namedPins = false} = guide.interactive;
  const route = points.map(({x,y}) => `${x},${y}`).join(' ');
- return `<p>Klepni na zastávku a otevři její příběh v Bibli21.</p>
-  <div class="genesis-map numeri-map illustrated-journey-map${numberedPins ? ' journey-numbered-map' : ''}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
+ return `<p>${namedPins ? 'Klepni na název místa a objev jeho příběh v Bibli21.' : 'Klepni na zastávku a otevři její příběh v Bibli21.'}</p>
+  <div class="genesis-map numeri-map illustrated-journey-map${namedPins ? ' journey-named-map' : ''}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
    <span class="journey-north" role="img" aria-label="Sever">↑ S</span>
    <span class="historical-map-label" aria-hidden="true">${escapeHtml(waterLabel)}</span>
    ${showRoute ? `<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <polyline points="${route}" fill="none" stroke="#875730" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
    </svg>` : ''}
-   ${points.map(({name,x,y}, index) => `<button class="genesis-map-point numeri-map-point" type="button" data-numeri-place="${index}"
-      style="left:${x}%;top:${y}%" aria-controls="numeri-place-detail" aria-pressed="false"${numberedPins ? ` aria-label="${escapeHtml(name)}"` : ''}>
-     <span class="numeri-map-number" aria-hidden="true">${index+1}</span>${numberedPins ? '' : `<span>${escapeHtml(name)}</span>`}
-    </button>`).join('')}
+   ${points.map(({name,x,y,labelOffset}, index) => {
+    const [dx,dy] = labelOffset || [0,0];
+    const anchor = labelOffset ? `<span class="journey-place-anchor" aria-hidden="true"
+     style="left:${x}%;top:${y}%;--leader-length:${Math.hypot(dx,dy)}px;--leader-angle:${Math.atan2(dy,dx)}rad"></span>` : '';
+    return `${anchor}<button class="genesis-map-point numeri-map-point" type="button" data-numeri-place="${index}"
+      style="left:calc(${x}% + ${dx}px);top:calc(${y}% + ${dy}px)" aria-controls="numeri-place-detail" aria-pressed="false">
+     ${namedPins ? '' : `<span class="numeri-map-number" aria-hidden="true">${index+1}</span>`}<span>${escapeHtml(name)}</span>
+    </button>`;
+   }).join('')}
   </div>
   <div class="genesis-map-info genesis-person" id="numeri-place-detail" aria-live="polite">
    <strong>Vyber zastávku na mapě</strong>
   </div>
-  ${numberedPins ? `<ol class="journey-place-key" aria-label="Místa na mapě">${points.map(({name}) => `<li>${escapeHtml(name)}</li>`).join('')}</ol>` : ''}
   ${bookMapDistance(...guide.interactive.distance)}
   <p class="numeri-map-note genesis-muted">${guide.code === 'RUT' ? 'Zastavení v Betlémě a jeho okolí jsou rozmístěna orientačně. Skutečná trasa z Moábu zůstává nejistá.' : !showRoute ? 'Vybraná místa příběhu jsou rozmístěna orientačně. Údaje v kilometrech vycházejí ze zeměpisných poloh.' : 'Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.'}</p>`;
 }

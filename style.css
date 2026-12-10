@@ -2881,42 +2881,51 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 /* Kreslené mapy Královských knih používají stejné souřadnice zastavení. */
 [data-journey-book="1KI"]{--journey-art:url("assets/map-first-kings.webp")}
 [data-journey-book="2KI"]{--journey-art:url("assets/map-second-kings.webp")}
-.journey-numbered-map{
+.journey-named-map{
  height:clamp(420px,68vw,575px);
  max-width:500px;
  margin-inline:auto;
 }
-.journey-numbered-map .historical-map-label{left:5%;right:auto;top:21%;max-width:29%}
-.journey-numbered-map .genesis-map-point{
- width:44px;
+.journey-named-map .historical-map-label{left:5%;right:auto;top:21%;max-width:29%}
+.journey-named-map .genesis-map-point{
+ min-width:44px;
  justify-content:center;
- border-radius:50%;
+ padding-inline:8px;
+ border:1px solid #d6ba76;
+ white-space:nowrap;
+ font-size:clamp(11px,1.35vw,13px);
 }
-.journey-numbered-map .numeri-map-number{flex-basis:23px;height:23px}
-[data-journey-book="1KI"] [data-numeri-place="2"]{margin-left:-25px}
-[data-journey-book="1KI"] [data-numeri-place="3"]{margin-top:-9px}
-[data-journey-book="2KI"] [data-numeri-place="5"]{margin-left:-19px}
-[data-journey-book="2KI"] [data-numeri-place="3"]{margin-left:30px}
-[data-journey-book="1KI"] [data-numeri-place="2"]::after,
-[data-journey-book="2KI"] [data-numeri-place="3"]::after{
+.journey-place-anchor{
+ position:absolute;
+ z-index:1;
+ pointer-events:none;
+}
+.journey-place-anchor::before,
+.journey-place-anchor::after{
  content:"";
  position:absolute;
- width:8px;
- height:8px;
+}
+.journey-place-anchor::before{
+ width:var(--leader-length);
+ border-top:2px solid #fff3cc;
+ transform-origin:left center;
+ transform:rotate(var(--leader-angle));
+}
+.journey-place-anchor::after{
+ width:9px;
+ height:9px;
+ border:1px solid #fff3cc;
  border-radius:50%;
  background:#245849;
- border:1px solid #fff7dc;
+ transform:translate(-50%,-50%);
 }
-[data-journey-book="1KI"] [data-numeri-place="2"]::after{right:-8px}
-[data-journey-book="2KI"] [data-numeri-place="3"]::after{left:-12px}
-.journey-place-key{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(115px,1fr));
- gap:4px 26px;
- margin:14px 0;
- padding-left:25px;
- font-size:clamp(.85rem,2.1vw,.96rem);
-}
-.journey-place-key li::marker{font-weight:750;color:#28624c}
 .genesis-chapter-label .guide-chapter-question{display:block;margin-top:5px;color:#245945}
-.new-cover .illustrated-book[data-cover-focus="face"]{background-position:center 25%}
+.new-cover .illustrated-book[data-cover-focus="face"]{
+ background-size:cover;
+ background-position:center top;
+ background-repeat:no-repeat;
+}
+.new-cover .illustrated-book[data-cover-focus="face"] .cover-emblem{top:auto;bottom:39px}
+.new-cover .illustrated-book[data-cover-focus="face"] .cover-title{top:auto;bottom:54px}
+.new-cover .illustrated-book[data-cover-focus="face"] .cover-tag{top:auto;bottom:31px;left:80px}
+.guide-book-sources-stacked{flex-direction:column;align-items:flex-start}

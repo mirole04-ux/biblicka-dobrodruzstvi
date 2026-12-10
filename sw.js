@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v183';
+const CACHE='biblicka-dobrodruzstvi-v184';
 const FILES=[
  "./assets/wedding-chapter-1.webp",
  "./assets/wedding-chapter-1.webp?v=1",
@@ -82,7 +82,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=139',
+ './style.css?v=140',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
@@ -109,9 +109,9 @@ const FILES=[
  './mini-fill-questions.js?v=1',
  './mini-games.js?v=10',
  './leviticus.js?v=2',
- './pentateuch-guides.js?v=9',
+ './pentateuch-guides.js?v=10',
  './historical-book-guides.js?v=5',
- './kings-guides.js?v=2',
+ './kings-guides.js?v=3',
  './assets/book-first-kings.webp',
  './assets/book-second-kings.webp',
  './assets/map-first-kings.webp',
