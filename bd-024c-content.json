@@ -17,20 +17,20 @@
         {
           "title": "Lea",
           "text": "Starší Lábanova dcera. Bůh viděl, že není milována (Gn 29,31).",
-          "x": 8,
-          "y": 72
+          "x": 34,
+          "y": 48
         },
         {
           "title": "Čtyři synové",
           "text": "Ruben, Šimeon, Lévi a Juda se narodili Lee (Gn 29,32–35).",
-          "x": 89,
-          "y": 81
+          "x": 25,
+          "y": 82
         },
         {
           "title": "Juda",
           "text": "Při jeho narození Lea chválila Hospodina. Z Judova rodu později pocházel král David.",
-          "x": 90,
-          "y": 16
+          "x": 62,
+          "y": 71
         }
       ]
     },
@@ -46,20 +46,20 @@
         {
           "title": "Bilha",
           "text": "Matka Dana a Neftalího (Gn 30,3–8).",
-          "x": 9,
-          "y": 18
+          "x": 22,
+          "y": 39
         },
         {
           "title": "Zilpa",
           "text": "Matka Gáda a Ašera (Gn 30,9–13).",
-          "x": 91,
-          "y": 19
+          "x": 69,
+          "y": 37
         },
         {
           "title": "Soupeření",
           "text": "Ráchel a Lea se porovnávaly. Naše hodnota však nezávisí na tom, zda máme více než druzí.",
           "x": 50,
-          "y": 89
+          "y": 83
         }
       ]
     },
@@ -75,20 +75,20 @@
         {
           "title": "Mandragory",
           "text": "Ruben je našel při sklizni pšenice (Gn 30,14). Jsou to rostliny, ne kouzelný lék; jejich části mohou být jedovaté.",
-          "x": 10,
-          "y": 80
+          "x": 49,
+          "y": 55
         },
         {
           "title": "Dína",
-          "text": "Dcera Ley a Jákoba, sestra jejich synů (Gn 30,21).",
-          "x": 90,
-          "y": 83
+          "text": "Dcera Ley a Jákoba, sestra jejich synů (Gn 30,21). Na obrázku ještě není; narodila se později.",
+          "x": 12,
+          "y": 86
         },
         {
           "title": "Josef",
-          "text": "První Ráchelin syn. Jeho příběh později zavede rodinu až do Egypta (Gn 30,22–24).",
-          "x": 89,
-          "y": 15
+          "text": "První Ráchelin syn. Jeho příběh později zavede rodinu až do Egypta (Gn 30,22–24). Na obrázku ještě není; narodil se až po události s mandragorami.",
+          "x": 79,
+          "y": 88
         }
       ]
     },
@@ -104,20 +104,20 @@
         {
           "title": "Odměna za práci",
           "text": "Jákob chtěl prací zabezpečit svou rodinu (Gn 30,30–33).",
-          "x": 9,
-          "y": 20
+          "x": 40,
+          "y": 47
         },
         {
           "title": "Zbarvení zvířat",
           "text": "Dohoda určovala, jaká zvířata budou Jákobovou odměnou.",
-          "x": 89,
-          "y": 72
+          "x": 58,
+          "y": 76
         },
         {
           "title": "Tři dny cesty",
           "text": "Lában oddělil část stád na vzdálenost tří dnů cesty. Přesná trasa ani vzdálenost v kilometrech nejsou uvedeny (Gn 30,36).",
-          "x": 90,
-          "y": 17
+          "x": 52,
+          "y": 19
         }
       ]
     },
@@ -133,20 +133,20 @@
         {
           "title": "Pruhované pruty",
           "text": "Jákob je připravil a položil k napajedlům (Gn 30,37–38). Nejde o vědecké vysvětlení dědičnosti.",
-          "x": 9,
-          "y": 83
+          "x": 55,
+          "y": 73
         },
         {
           "title": "Oddělené stádo",
           "text": "Jákob choval svá zvířata odděleně od Lábanových (Gn 30,40).",
-          "x": 90,
-          "y": 68
+          "x": 82,
+          "y": 39
         },
         {
           "title": "Boží péče",
           "text": "V Gn 31,7–12 Jákob připisuje svůj úspěch Boží pomoci.",
-          "x": 90,
-          "y": 15
+          "x": 43,
+          "y": 83
         }
       ]
     }
@@ -366,12 +366,12 @@
     "explanation": "Ruben, prvorozený syn Ley a Jákoba, našel mandragory při sklizni pšenice."
   },
   "illustrations": {
-    "status": "planned",
+    "status": "complete",
     "chapters": 5,
     "comic": 12,
-    "map": false,
-    "availableChapters": 0,
-    "availableComic": 0
+    "map": true,
+    "availableChapters": 5,
+    "availableComic": 12
   },
   "map": {
     "file": "family-map.webp",
@@ -381,38 +381,38 @@
       {
         "title": "Cháran a okolí",
         "text": "Oblast severní Mezopotámie, kde Jákob žil u Lábana (Gn 29,4–6).",
-        "x": 30,
-        "y": 18
+        "x": 20,
+        "y": 13
       },
       {
         "title": "Rodinné obydlí",
         "text": "Zde je symbolicky znázorněno místo života Jákobovy rostoucí rodiny; jeho přesná poloha není známá.",
-        "x": 74,
-        "y": 26
+        "x": 76,
+        "y": 27
       },
       {
         "title": "Pšeničné pole",
         "text": "Ruben při sklizni našel mandragory (Gn 30,14).",
-        "x": 20,
-        "y": 49
+        "x": 35,
+        "y": 46
       },
       {
         "title": "Pastviny a napajedla",
         "text": "Jákob pásl Lábanova zvířata a připravoval pruhované pruty u napajedel (Gn 30,37–40).",
-        "x": 50,
-        "y": 66
+        "x": 30,
+        "y": 81
       },
       {
         "title": "Oddělené stádo",
         "text": "Lában svěřil vybraná zvířata synům a oddělil je na tři dny cesty (Gn 30,35–36).",
-        "x": 84,
-        "y": 82
+        "x": 82,
+        "y": 67
       }
     ]
   },
   "productionNotes": {
-    "status": "draft",
-    "hotspots": "Souřadnice jsou pouze výchozí návrh; po vytvoření obrázků posunout podle skutečných motivů mimo tváře, bez duplicit.",
+    "status": "complete",
+    "hotspots": "Souřadnice přizpůsobeny hotovým ilustracím; značky mimo tváře, u mapy orientační. Dína a Josef v kapitole 3 mají doplňující vysvětlivky, nejsou na scéně zobrazeni.",
     "chaptersArt": [
       "Lea se čtyřmi malými syny u rodinného obydlí, klidná barevná scéna, čtyři chlapci různého věku.",
       "Bilha a Zilpa s jejich čtyřmi dětmi, oddělené skupiny, Lea a Ráchel mohou být v pozadí; nesnižovat důstojnost služebnic.",

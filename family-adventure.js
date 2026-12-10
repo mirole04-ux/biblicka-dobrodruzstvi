@@ -1,5 +1,5 @@
 'use strict';
-// BD-024C: text and activities released; illustrations pending.
+// BD-024C: complete illustrations, atlas and activities.
 const familyData={
   "id": "BD-024C",
   "name": "Jákobova rodina a jeho stáda",
@@ -19,20 +19,20 @@ const familyData={
         {
           "title": "Lea",
           "text": "Starší Lábanova dcera. Bůh viděl, že není milována (Gn 29,31).",
-          "x": 8,
-          "y": 72
+          "x": 34,
+          "y": 48
         },
         {
           "title": "Čtyři synové",
           "text": "Ruben, Šimeon, Lévi a Juda se narodili Lee (Gn 29,32–35).",
-          "x": 89,
-          "y": 81
+          "x": 25,
+          "y": 82
         },
         {
           "title": "Juda",
           "text": "Při jeho narození Lea chválila Hospodina. Z Judova rodu později pocházel král David.",
-          "x": 90,
-          "y": 16
+          "x": 62,
+          "y": 71
         }
       ]
     },
@@ -48,20 +48,20 @@ const familyData={
         {
           "title": "Bilha",
           "text": "Matka Dana a Neftalího (Gn 30,3–8).",
-          "x": 9,
-          "y": 18
+          "x": 22,
+          "y": 39
         },
         {
           "title": "Zilpa",
           "text": "Matka Gáda a Ašera (Gn 30,9–13).",
-          "x": 91,
-          "y": 19
+          "x": 69,
+          "y": 37
         },
         {
           "title": "Soupeření",
           "text": "Ráchel a Lea se porovnávaly. Naše hodnota však nezávisí na tom, zda máme více než druzí.",
           "x": 50,
-          "y": 89
+          "y": 83
         }
       ]
     },
@@ -77,20 +77,20 @@ const familyData={
         {
           "title": "Mandragory",
           "text": "Ruben je našel při sklizni pšenice (Gn 30,14). Jsou to rostliny, ne kouzelný lék; jejich části mohou být jedovaté.",
-          "x": 10,
-          "y": 80
+          "x": 49,
+          "y": 55
         },
         {
           "title": "Dína",
-          "text": "Dcera Ley a Jákoba, sestra jejich synů (Gn 30,21).",
-          "x": 90,
-          "y": 83
+          "text": "Dcera Ley a Jákoba, sestra jejich synů (Gn 30,21). Na obrázku ještě není; narodila se později.",
+          "x": 12,
+          "y": 86
         },
         {
           "title": "Josef",
-          "text": "První Ráchelin syn. Jeho příběh později zavede rodinu až do Egypta (Gn 30,22–24).",
-          "x": 89,
-          "y": 15
+          "text": "První Ráchelin syn. Jeho příběh později zavede rodinu až do Egypta (Gn 30,22–24). Na obrázku ještě není; narodil se až po události s mandragorami.",
+          "x": 79,
+          "y": 88
         }
       ]
     },
@@ -106,20 +106,20 @@ const familyData={
         {
           "title": "Odměna za práci",
           "text": "Jákob chtěl prací zabezpečit svou rodinu (Gn 30,30–33).",
-          "x": 9,
-          "y": 20
+          "x": 40,
+          "y": 47
         },
         {
           "title": "Zbarvení zvířat",
           "text": "Dohoda určovala, jaká zvířata budou Jákobovou odměnou.",
-          "x": 89,
-          "y": 72
+          "x": 58,
+          "y": 76
         },
         {
           "title": "Tři dny cesty",
           "text": "Lában oddělil část stád na vzdálenost tří dnů cesty. Přesná trasa ani vzdálenost v kilometrech nejsou uvedeny (Gn 30,36).",
-          "x": 90,
-          "y": 17
+          "x": 52,
+          "y": 19
         }
       ]
     },
@@ -135,20 +135,20 @@ const familyData={
         {
           "title": "Pruhované pruty",
           "text": "Jákob je připravil a položil k napajedlům (Gn 30,37–38). Nejde o vědecké vysvětlení dědičnosti.",
-          "x": 9,
-          "y": 83
+          "x": 55,
+          "y": 73
         },
         {
           "title": "Oddělené stádo",
           "text": "Jákob choval svá zvířata odděleně od Lábanových (Gn 30,40).",
-          "x": 90,
-          "y": 68
+          "x": 82,
+          "y": 39
         },
         {
           "title": "Boží péče",
           "text": "V Gn 31,7–12 Jákob připisuje svůj úspěch Boží pomoci.",
-          "x": 90,
-          "y": 15
+          "x": 43,
+          "y": 83
         }
       ]
     }
@@ -368,12 +368,12 @@ const familyData={
     "explanation": "Ruben, prvorozený syn Ley a Jákoba, našel mandragory při sklizni pšenice."
   },
   "illustrations": {
-    "status": "planned",
+    "status": "complete",
     "chapters": 5,
     "comic": 12,
-    "map": false,
-    "availableChapters": 0,
-    "availableComic": 0
+    "map": true,
+    "availableChapters": 5,
+    "availableComic": 12
   },
   "map": {
     "file": "family-map.webp",
@@ -383,38 +383,38 @@ const familyData={
       {
         "title": "Cháran a okolí",
         "text": "Oblast severní Mezopotámie, kde Jákob žil u Lábana (Gn 29,4–6).",
-        "x": 30,
-        "y": 18
+        "x": 20,
+        "y": 13
       },
       {
         "title": "Rodinné obydlí",
         "text": "Zde je symbolicky znázorněno místo života Jákobovy rostoucí rodiny; jeho přesná poloha není známá.",
-        "x": 74,
-        "y": 26
+        "x": 76,
+        "y": 27
       },
       {
         "title": "Pšeničné pole",
         "text": "Ruben při sklizni našel mandragory (Gn 30,14).",
-        "x": 20,
-        "y": 49
+        "x": 35,
+        "y": 46
       },
       {
         "title": "Pastviny a napajedla",
         "text": "Jákob pásl Lábanova zvířata a připravoval pruhované pruty u napajedel (Gn 30,37–40).",
-        "x": 50,
-        "y": 66
+        "x": 30,
+        "y": 81
       },
       {
         "title": "Oddělené stádo",
         "text": "Lában svěřil vybraná zvířata synům a oddělil je na tři dny cesty (Gn 30,35–36).",
-        "x": 84,
-        "y": 82
+        "x": 82,
+        "y": 67
       }
     ]
   },
   "productionNotes": {
-    "status": "draft",
-    "hotspots": "Souřadnice jsou pouze výchozí návrh; po vytvoření obrázků posunout podle skutečných motivů mimo tváře, bez duplicit.",
+    "status": "complete",
+    "hotspots": "Souřadnice přizpůsobeny hotovým ilustracím; značky mimo tváře, u mapy orientační. Dína a Josef v kapitole 3 mají doplňující vysvětlivky, nejsou na scéně zobrazeni.",
     "chaptersArt": [
       "Lea se čtyřmi malými syny u rodinného obydlí, klidná barevná scéna, čtyři chlapci různého věku.",
       "Bilha a Zilpa s jejich čtyřmi dětmi, oddělené skupiny, Lea a Ráchel mohou být v pozadí; nesnižovat důstojnost služebnic.",
@@ -449,21 +449,22 @@ function renderFamily(){
  <div class="tools comic-entry"><button class="btn comic-entry-button" data-page="family-comic">📖 Otevřít komiks →</button></div>
  <div class="chapter-tabs eden-chapter-tabs">${familyData.chapters.map((x,i)=>'<button class="chapter-tab '+(i===familyChapter?'active':'')+'" data-family-chapter="'+i+'">'+(i+1)+'. kapitola</button>').join('')}</div>
  <article class="paper long-read eden-reading"><div class="reading-heading"><span class="pill">Kapitola ${familyChapter+1} ze ${familyData.chapters.length}</span><h2>${escapeHtml(c.title)}</h2><p class="muted">${escapeHtml(c.ref)}</p></div>
- <figure class="scene-card eden-scene"><div class="scene-image-wrap" data-family-scene style="line-height:1.5">${familyImage('family-chapter-'+(familyChapter+1)+'.webp',c.title)}<p data-family-image-note class="muted" style="padding:12px">Ilustrace kapitoly se připravuje. Vysvětlivky už můžeš otevřít:</p>${c.points.map((p,i)=>'<button class="btn ghost" data-family-point="'+i+'" style="margin:5px" aria-label="'+escapeHtml(p.title)+'" aria-expanded="false" aria-controls="family-tip" title="'+escapeHtml(p.title)+'">✦ '+escapeHtml(p.title)+'</button>').join('')}<aside id="family-tip" class="detail-box" style="position:relative;padding:14px 40px 14px 14px;margin:12px;line-height:1.5" hidden></aside></div><figcaption>Klepni na hvězdičky a objev vysvětlení.</figcaption></figure>
+ <figure class="scene-card eden-scene"><div class="scene-image-wrap" data-family-scene style="line-height:1.5">${familyImage('family-chapter-'+(familyChapter+1)+'.webp',c.title)}<p data-family-image-note class="muted" style="padding:12px">Pokud se obrázek nenačte, můžeš vysvětlivky otevřít zde:</p>${c.points.map((p,i)=>'<button class="btn ghost" data-family-point="'+i+'" style="margin:5px" aria-label="'+escapeHtml(p.title)+'" aria-expanded="false" aria-controls="family-tip" title="'+escapeHtml(p.title)+'">✦ '+escapeHtml(p.title)+'</button>').join('')}<aside id="family-tip" class="detail-box" style="position:relative;padding:14px 40px 14px 14px;margin:12px;line-height:1.5" hidden></aside></div><figcaption>Klepni na hvězdičky a objev vysvětlení.</figcaption></figure>
  <div class="tools"><button class="btn ghost" data-family-read>🔊 Přečíst kapitolu</button><button class="btn ghost" data-family-stop>⏹ Zastavit</button></div>
  <div class="story-text">${c.paras.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')}</div>
  <div class="chapter-controls"><button class="btn alt" data-family-chapter="${familyChapter-1}" ${familyChapter===0?'disabled':''}>← Předchozí</button><button class="btn" data-family-chapter="${familyChapter+1}" ${familyChapter===familyData.chapters.length-1?'disabled':''}>Další kapitola →</button></div></article>
-${familyMapPreview()}
+${renderIllustratedAtlas('family')}
  <section class="detail-box readable-block"><div class="readable-head"><h2>🧭 Přehled pěti kapitol</h2>${readerButton()}</div><div class="readable-content"><ol class="creation-timeline">${familyData.chapters.map(x=>'<li>'+escapeHtml(x.title)+'</li>').join('')}</ol></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>💡 Co příběh znamená?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(familyData.message)}</p></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>🏺 Dobové a biblické souvislosti</h2>${readerButton()}</div><div class="readable-content"><p>V patriarchální společnosti byly rodinné vztahy a obživa úzce spojené. Bible popisuje mnohoženství i služebnictví, ale neříká, že jsou správným vzorem. Jákobových jedenáct synů se narodilo čtyřem matkám. Benjamín se narodí později (Genesis 35,16–18). Chovatelé ovcí a koz získávali mléko, vlnu a další obživu. Zbarvení zvířat souvisí s dědičností, nikoli s pohledem na pruhované pruty.</p><p><strong>Další četba:</strong> Ellen G. Whiteová, <em>Patriarchové a proroci</em>, kapitola 17 (Jákobův útěk a vyhnanství). Kapitola pojednává také o Jákobově službě u Lábana a o jeho rodině. <a href="https://m.egwwritings.org/en/book/84.758" target="_blank" rel="noopener noreferrer">Číst kapitolu</a>.</p></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>❤️ Zamyšlení</h2>${readerButton()}</div><div class="readable-content"><ol>${story.reflection.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')}</ol></div></section>
  <section class="detail-box verse-box readable-block"><div class="readable-head"><h2>📜 Verš k zapamatování</h2>${readerButton()}</div><div class="readable-content"><p>„${escapeHtml(story.verse.text)}“</p><strong>${escapeHtml(story.verse.ref)}</strong><p>${state.completed?.family!==undefined?'✅ Verš je odemčený.':'🔒 Odemkne se po kvízu.'}</p></div></section>
  ${storyUnlockedGames('family')}
- <section class="detail-box"><h2>🎯 Kvíz k příběhu</h2><p>${familyQuestions.length} otázek. Po dokončení se odemknou detektivka a pexeso. Puzzle se připravuje.</p><button class="btn" data-page="quiz" data-id="family">Spustit kvíz →</button></section>`;
+ <section class="detail-box"><h2>🎯 Kvíz k příběhu</h2><p>${familyQuestions.length} otázek. Po dokončení se odemknou detektivka, pexeso a puzzle.</p><button class="btn" data-page="quiz" data-id="family">Spustit kvíz →</button></section>`;
 
 
 
+ bindIllustratedAtlas('family');
  familySetupImages();
  app.querySelectorAll('[data-family-chapter]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.familyChapter);if(i>=0&&i<familyData.chapters.length){stopSpeech();familyChapter=i;renderFamily();window.scrollTo(0,0);}});
  app.querySelector('[data-family-read]').onclick=e=>speakCzech(c.title+'. '+c.paras.join(' '),e.currentTarget);
@@ -480,13 +481,12 @@ ${familyMapPreview()}
  });
 }
 function renderFamilyComic(){
- app.innerHTML='<button class="back" data-page="story" data-id="family">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákobova rodina a jeho stáda</h1><p>12 scén podle Genesis 29,31–30,43. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+familyPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+(p[2]?'<p class="muted" data-family-image-note>💬 '+escapeHtml(p[2])+'</p>':'')+'</div></div><div class="creation-comic-frame eden-comic-frame">'+familyImage('family-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-family-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="family">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="family">🎯 Vyzkoušet kvíz →</button></div>';
+ app.innerHTML='<button class="back" data-page="story" data-id="family">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákobova rodina a jeho stáda</h1><p>12 scén podle Genesis 29,31–30,43. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+familyPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+(p[2]?'<p class="muted" data-family-image-note>💬 '+escapeHtml(p[2])+'</p>':'')+'</div></div><div class="creation-comic-frame eden-comic-frame">'+familyImage('family-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-family-image-note class="muted">Obrázek se nepodařilo načíst.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="family">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="family">🎯 Vyzkoušet kvíz →</button></div>';
  familySetupImages();
 }
 
 
 
 
-if(!window.BIBLE_TRIAL_ONLY){royalGames.family={title:familyData.name,pairs:familyData.memory};detectiveCases.push(familyData.detective);}
+if(!window.BIBLE_TRIAL_ONLY){royalGames.family={title:familyData.name,pairs:familyData.memory};detectiveCases.push(familyData.detective);royalPuzzleIndices.family=puzzlePictures.push(['family-chapter-5.webp',familyData.name])-1;}
 
-function familyMapPreview(){return '<section class="detail-box readable-block"><div class="readable-head"><h2>🗺️ Kde se příběh odehrává?</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(familyData.map.note)+'</p><p>Ilustrovaná mapa se připravuje.</p><div class="facts-grid">'+familyData.map.points.map(p=>'<div><h3>📍 '+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.text)+'</p></div>').join('')+'</div></div></section>';}
