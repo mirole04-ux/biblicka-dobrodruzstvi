@@ -1,3 +1,8 @@
+const kingsCommentarySource = {
+ title:'Proroci a králové',
+ pageUrl:'https://knihy.8u.cz/data/proroci-a-kralove.pdf#page='
+};
+
 Object.assign(historicalBookGuides, {
  '1. Královská': {
   code:'1KI',
@@ -77,6 +82,13 @@ Object.assign(historicalBookGuides, {
    ['Práce na chrámu','1KI.6','1. Královská 6','Dělníci opracovávali stavební kameny předem. Kniha uvádí sedm let stavby chrámu.'],
    ['Dřevo a obchod','1KI.5','1. Královská 5','Cedrové dřevo z Libanonu bylo ceněné pro stavbu. Chíramovi lidé ho dopravovali k moři a svazovali do vorů.'],
    ['Vedle sebe vládli dva králové','1KI.15','1. Královská 15','Kniha přeskakuje mezi severem a jihem. Rok nástupu jednoho krále často počítá podle toho, jak dlouho už vládl král druhého království.']
+  ],
+  commentarySource:kingsCommentarySource,
+  commentary:[
+   ['Šalomounova prosba o moudrost',9,'1KI.3','1. Královská 3','Whiteová si všímá, že Šalomoun si uvědomoval, jak náročný úkol dostal. Moudrost potřeboval, aby dokázal dobře sloužit lidem, které měl vést.'],
+   ['Modlitba při zasvěcení chrámu',14,'1KI.8','1. Královská 8','Autorka zdůrazňuje Šalomounovu pokoru. V modlitbě uznává, že ani nebesa nemohou Boha obsáhnout, a prosí, aby Bůh vyslyšel i cizince.'],
+   ['Vůdce má lidem ulehčit',30,'1KI.12','1. Královská 12','Whiteová připomíná radu starších, aby Rechoboám lidem ulehčil jejich břemeno. To, jak král odpověděl na prosbu o pomoc, mělo pro celé království následky.'],
+   ['Péče o unaveného Eliáše',54,'1KI.19','1. Královská 19','V jejím výkladu dostane osamělý Eliáš nejdřív jídlo a čas k odpočinku. Na hoře pak poznává, že Bůh může člověka povzbudit i tichým hlasem.']
   ],
   reflection:['Kdy jsi naposledy potřeboval moudrou radu?', 'Co bys udělal, kdyby ti někdo veřejně nabídl něco, co patří druhému?', 'Komu můžeš říct, když máš pocit, že musíš všechno zvládnout sám?']
  },
@@ -163,6 +175,14 @@ Object.assign(historicalBookGuides, {
    ['Asyrská výprava','2KI.18','2. Královská 18','Sancheríbova výprava do Judy se obvykle datuje do roku 701 př. Kr. Reliéfy z asyrského Ninive zobrazují dobytí Lakiše.'],
    ['Babylonské zajetí','2KI.24','2. Královská 24','Část obyvatel odchází do zajetí už s Joakinem. Dobytí Jeruzaléma a zničení chrámu se obvykle klade do roku 587 nebo 586 př. Kr.'],
    ['Kde ležela velká říše','2KI.25','2. Královská 25','Babylon ležel na Eufratu v dnešním Iráku. Ribla, kde Cidkiáše soudili, ležela severně od území vyobrazeného na mapě.']
+  ],
+  commentarySource:kingsCommentarySource,
+  commentary:[
+   ['Uzdravení vody v Jerichu',75,'2KI.2','2. Královská 2,19–22','Whiteová připisuje uzdravení pramene Bohu. Obraz soli spojuje s Ježíšovými slovy o soli země a s tím, jak může Boží laskavost skrze lidi pomáhat druhým.'],
+   ['Dívenka v Námanově domě',79,'2KI.5','2. Královská 5,1–14','Autorka si všímá odvahy izraelské dívenky. I v cizím domě si pamatuje, co poznala o Bohu, a její slova pomohou Námanovi najít cestu k uzdravení.'],
+   ['Ezechiášův dopis a modlitba',114,'2KI.19','2. Královská 19,14–19','Whiteová popisuje, jak Ezechiáš rozloží výhrůžný dopis před Bohem. V modlitbě předkládá konkrétní starost a prosí, aby lidé poznali, že Bůh žije.'],
+   ['Jošiáš bere nalezenou knihu vážně',129,'2KI.22','2. Královská 22–23','Podle Whiteové vede slyšení knihy Zákona krále k pokoře a nápravě. Jošiáš svolá lid, aby se také ostatní dozvěděli, co bylo v knize nalezeno.'],
+   ['Naděje po pádu Jeruzaléma',149,'2KI.25','2. Královská 25','Whiteová si všímá, že uprostřed zkázy Bůh dál povzbuzoval lidi. Připomíná Jeremjášovu zkušenost a naději, která zůstala i po ztrátě města.']
   ],
   reflection:['Kdy ti někdo pomohl s maličkostí, na které ti záleželo?', 'Jak bys mohl předat dobrou zprávu někomu, koho ostatní přehlížejí?', 'Co ti pomáhá najít naději, když se situace dlouho nemění?'],
   adventures:[

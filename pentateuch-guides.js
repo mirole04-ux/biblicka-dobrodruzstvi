@@ -299,14 +299,18 @@ function pentateuchEnrichment(bookName, guide) {
   </div>`;
 
  const commentaryEntries = guide.commentary || pentateuchCommentary[guide.code];
- const commentary = commentaryEntries?.length ? `<p>Doplňující čtení v knize <em>${guide.commentary ? 'Na úsvitu dějin' : 'Patriarchové a proroci'}</em>. Začni příběhem v Bibli a pak si všimni, co zdůrazňuje Ellen G. Whiteová.</p>
+ const commentaryBook = guide.commentarySource?.title || (guide.commentary ? 'Na úsvitu dějin' : 'Patriarchové a proroci');
+ const commentaryUrl = sectionId => guide.commentarySource
+  ? guide.commentarySource.pageUrl + sectionId
+  : 'https://text.egwwritings.org/read/' + (guide.commentary ? sectionId : '11254.' + sectionId);
+ const commentary = commentaryEntries?.length ? `<p>Doplňující čtení v knize <em>${escapeHtml(commentaryBook)}</em>. Začni příběhem v Bibli a pak si všimni, co zdůrazňuje Ellen G. Whiteová.</p>
   <div class="genesis-egw-list">
    ${commentaryEntries.map(([title, sectionId, passage, reference, description]) => `
     <div>
      <div class="genesis-person-top"><strong>${escapeHtml(title)}</strong>${readerButton()}</div>
      <div class="readable-content"><p>${escapeHtml(description)}</p></div>
      ${pentateuchBibleLink(passage, reference)} ·
-     <a href="https://text.egwwritings.org/read/${guide.commentary ? sectionId : '11254.' + sectionId}" target="_blank" rel="noopener noreferrer">Český text EGW ↗</a>
+     <a href="${escapeHtml(commentaryUrl(sectionId))}" target="_blank" rel="noopener noreferrer">Český text EGW${guide.commentarySource ? ' (PDF, str. ' + escapeHtml(String(sectionId)) + ')' : ''} ↗</a>
     </div>`).join('')}
   </div>` : '';
 

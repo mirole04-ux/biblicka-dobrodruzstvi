@@ -2878,11 +2878,12 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 .story-atlas-map{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:17px;background:#e6d3a6}.story-atlas-map .royal-history-map{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in}.story-atlas-map .royal-map-pin{z-index:2}.story-atlas-map .royal-map-pin[aria-expanded=true]{background:#285d54;color:#fff}
 
-/* Královské knihy mají společný reliéf a vlastní zastavení. */
+/* Kreslené mapy Královských knih používají stejné souřadnice zastavení. */
+[data-journey-book="1KI"]{--journey-art:url("assets/map-first-kings.webp")}
+[data-journey-book="2KI"]{--journey-art:url("assets/map-second-kings.webp")}
 .journey-numbered-map{
- --journey-art:url("assets/map-kings.webp");
  height:clamp(420px,68vw,575px);
- max-width:665px;
+ max-width:500px;
  margin-inline:auto;
 }
 .journey-numbered-map .historical-map-label{left:5%;right:auto;top:21%;max-width:29%}
