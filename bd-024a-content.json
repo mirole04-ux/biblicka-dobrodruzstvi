@@ -15,20 +15,20 @@
       ],
       "points": [
         {
-          "x": 48,
-          "y": 67,
+          "x": 69,
+          "y": 51,
           "title": "Studna",
           "text": "Studna umožňovala získat vodu i tam, kde nebyla snadno dostupná na povrchu."
         },
         {
-          "x": 70,
-          "y": 44,
+          "x": 89,
+          "y": 60,
           "title": "Tři stáda",
           "text": "Genesis 29,2 uvádí tři stáda ležící u studny."
         },
         {
-          "x": 39,
-          "y": 78,
+          "x": 66,
+          "y": 40,
           "title": "Velký kámen",
           "text": "Pastýři po napojení stád vraceli kámen na otvor studny. Bible neuvádí jeho rozměry."
         }
@@ -44,20 +44,20 @@
       ],
       "points": [
         {
-          "x": 33,
-          "y": 45,
+          "x": 47,
+          "y": 32,
           "title": "Pastýři",
           "text": "Pastva a napájení stád patřily k pravidelným povinnostem pastýřů."
         },
         {
-          "x": 77,
-          "y": 25,
-          "title": "Cháran",
-          "text": "Město v severní Mezopotámii spojené s Abrahamovou rodinou."
+          "x": 90,
+          "y": 28,
+          "title": "Ráchel přichází",
+          "text": "Pastýři řekli Jákobovi, že jsou z Cháranu, a ukázali na Lábanovu dceru Ráchel, která přicházela s ovcemi (Genesis 29,4–6)."
         },
         {
-          "x": 55,
-          "y": 72,
+          "x": 78,
+          "y": 49,
           "title": "Společná práce",
           "text": "Pastýři řekli, že čekají, až se shromáždí všechna stáda. Genesis 29,8."
         }
@@ -74,20 +74,20 @@
       ],
       "points": [
         {
-          "x": 73,
-          "y": 42,
+          "x": 82,
+          "y": 34,
           "title": "Ráchel",
           "text": "Lábanova dcera byla pastýřkou. Její jméno znamená ovce či bahnice."
         },
         {
-          "x": 34,
-          "y": 63,
+          "x": 20,
+          "y": 59,
           "title": "Jákob pomáhá",
           "text": "Jákob sám odvalil kámen a napojil Lábanovy ovce."
         },
         {
-          "x": 79,
-          "y": 76,
+          "x": 78,
+          "y": 85,
           "title": "Napájení ovcí",
           "text": "Stáda potřebovala pravidelný přístup k vodě."
         }
@@ -104,22 +104,22 @@
       ],
       "points": [
         {
-          "x": 38,
-          "y": 46,
+          "x": 55,
+          "y": 28,
           "title": "Lában",
           "text": "Bratr Rebeky a otec Ráchel a Ley."
         },
         {
-          "x": 69,
-          "y": 27,
+          "x": 39,
+          "y": 50,
           "title": "Pohostinnost",
           "text": "Lában vyšel příbuznému naproti, objal ho a přivedl domů."
         },
         {
-          "x": 75,
-          "y": 70,
-          "title": "Jeden měsíc",
-          "text": "Genesis 29,14 uvádí, že Jákob u Lábana pobýval měsíc."
+          "x": 92,
+          "y": 85,
+          "title": "Pobyt u Lábana",
+          "text": "Lában Jákoba přijal do svého domu. Genesis 29,14 uvádí, že u něj Jákob pobýval celý měsíc. Jídlo na ilustraci připomíná pohostinnost."
         }
       ]
     }
@@ -335,8 +335,9 @@
     "explanation": "Ráchel se setkala s Jákobem, když přivedla otcovo stádo ke studni."
   },
   "illustrations": {
-    "status": "pending",
+    "status": "complete",
     "chapters": 4,
-    "comic": 12
+    "comic": 12,
+    "map": true
   }
 }
