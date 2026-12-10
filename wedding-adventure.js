@@ -368,7 +368,36 @@ const weddingData={
     "status": "pending",
     "chapters": 5,
     "comic": 12,
-    "map": false
+    "map": false,
+    "availableChapters": 5,
+    "availableComic": 11
+  },
+  "map": {
+    "file": "wedding-map.webp",
+    "title": "Lábanova usedlost a okolí Cháranu",
+    "note": "Orientační schéma, nikoli historický plán. Přesná poloha Lábanova domu, pastvin ani místa svatební hostiny není známá.",
+    "points": [
+      {
+        "title": "Cháran",
+        "text": "Město v severní Mezopotámii. Odtud pocházeli pastýři, které Jákob potkal u studny (Genesis 29,4–6). V jeho okolí žila Lábanova rodina."
+      },
+      {
+        "title": "Lábanův domov",
+        "text": "Jákob zde žil a sloužil svému strýci. Lában s ním uzavřel dohodu o sedmi letech práce za Ráchel (Genesis 29,15–19). Přesnou podobu ani polohu domu Bible neuvádí."
+      },
+      {
+        "title": "Pastviny",
+        "text": "Jákob pracoval pro Lábana sedm let a potom dalších sedm let. Později připomíná, že se o jeho stáda staral ve dne i v noci (Genesis 29,20.30; 31,38–41)."
+      },
+      {
+        "title": "Studna a napájení stád",
+        "text": "Voda byla pro pastýře důležitá. U studny se Jákob poprvé setkal s Ráchel (Genesis 29,1–12). Není známo, kde přesně tato studna ležela."
+      },
+      {
+        "title": "Místo svatební hostiny",
+        "text": "Lában svolal lidi z okolí a uspořádal hostinu. Večer přivedl k Jákobovi Leu místo Ráchel (Genesis 29,22–25). Po dokončení svatebního týdne s Leou se Jákob oženil také s Ráchel (Genesis 29,27–28)."
+      }
+    ]
   }
 };
 const weddingPanels=weddingData.comic;
@@ -397,7 +426,7 @@ function renderWedding(){
  <div class="tools"><button class="btn ghost" data-wedding-read>🔊 Přečíst kapitolu</button><button class="btn ghost" data-wedding-stop>⏹ Zastavit</button></div>
  <div class="story-text">${c.paras.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')}</div>
  <div class="chapter-controls"><button class="btn alt" data-wedding-chapter="${weddingChapter-1}" ${weddingChapter===0?'disabled':''}>← Předchozí</button><button class="btn" data-wedding-chapter="${weddingChapter+1}" ${weddingChapter===weddingData.chapters.length-1?'disabled':''}>Další kapitola →</button></div></article>
-<section class="detail-box"><h2>🗺️ Kde se příběh odehrává?</h2><p>V okolí Cháranu, kde žil Lában se svou rodinou. Přesná poloha jeho domu a pastvin není známa. Vlastní ilustrované schéma se připravuje.</p></section>
+<section class="detail-box readable-block" id="wedding-map-preview"><div class="readable-head"><h2>🗺️ Kde se příběh odehrává?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(weddingData.map.note)}</p><p class="muted">Malovaná mapa se připravuje. Zatím můžeš prozkoumat místa příběhu:</p><div class="facts-grid">${weddingData.map.points.map(p=>'<div><h3>📍 '+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.text)+'</p></div>').join('')}</div></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>🧭 Přehled pěti kapitol</h2>${readerButton()}</div><div class="readable-content"><ol class="creation-timeline">${weddingData.chapters.map(x=>'<li>'+escapeHtml(x.title)+'</li>').join('')}</ol></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>💡 Co příběh znamená?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(weddingData.message)}</p></div></section>
  <section class="detail-box readable-block"><div class="readable-head"><h2>🏺 Dobové a biblické souvislosti</h2>${readerButton()}</div><div class="readable-content"><p>V patriarchální společnosti byly sňatky spojeny s rodinnými dohodami. Lában uvádí místní zvyk, podle něhož se starší dcera vdávala první. Bible popisuje i mnohoženství, ale jako původní vzor manželství uvádí spojení muže a ženy (Genesis 2,24).</p><p><strong>Další četba:</strong> Ellen G. Whiteová, <em>Patriarchové a proroci</em>, kapitola 17 (Jákobův útěk a vyhnanství). Kapitola pojednává také o Jákobově službě u Lábana a bolestných důsledcích podvodu v rodině. <a href="https://m.egwwritings.org/en/book/84.758" target="_blank" rel="noopener noreferrer">Číst kapitolu</a>.</p></div></section>

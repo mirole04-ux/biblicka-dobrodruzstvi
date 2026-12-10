@@ -367,6 +367,35 @@
     "status": "pending",
     "chapters": 5,
     "comic": 12,
-    "map": false
+    "map": false,
+    "availableChapters": 5,
+    "availableComic": 11
+  },
+  "map": {
+    "file": "wedding-map.webp",
+    "title": "Lábanova usedlost a okolí Cháranu",
+    "note": "Orientační schéma, nikoli historický plán. Přesná poloha Lábanova domu, pastvin ani místa svatební hostiny není známá.",
+    "points": [
+      {
+        "title": "Cháran",
+        "text": "Město v severní Mezopotámii. Odtud pocházeli pastýři, které Jákob potkal u studny (Genesis 29,4–6). V jeho okolí žila Lábanova rodina."
+      },
+      {
+        "title": "Lábanův domov",
+        "text": "Jákob zde žil a sloužil svému strýci. Lában s ním uzavřel dohodu o sedmi letech práce za Ráchel (Genesis 29,15–19). Přesnou podobu ani polohu domu Bible neuvádí."
+      },
+      {
+        "title": "Pastviny",
+        "text": "Jákob pracoval pro Lábana sedm let a potom dalších sedm let. Později připomíná, že se o jeho stáda staral ve dne i v noci (Genesis 29,20.30; 31,38–41)."
+      },
+      {
+        "title": "Studna a napájení stád",
+        "text": "Voda byla pro pastýře důležitá. U studny se Jákob poprvé setkal s Ráchel (Genesis 29,1–12). Není známo, kde přesně tato studna ležela."
+      },
+      {
+        "title": "Místo svatební hostiny",
+        "text": "Lában svolal lidi z okolí a uspořádal hostinu. Večer přivedl k Jákobovi Leu místo Ráchel (Genesis 29,22–25). Po dokončení svatebního týdne s Leou se Jákob oženil také s Ráchel (Genesis 29,27–28)."
+      }
+    ]
   }
 }
