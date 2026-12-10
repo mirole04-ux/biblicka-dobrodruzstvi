@@ -2878,15 +2878,17 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 .story-atlas-map{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:17px;background:#e6d3a6}.story-atlas-map .royal-history-map{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in}.story-atlas-map .royal-map-pin{z-index:2}.story-atlas-map .royal-map-pin[aria-expanded=true]{background:#285d54;color:#fff}
 
-/* Kreslené mapy Královských knih používají stejné souřadnice zastavení. */
+/* Kreslené mapy používají souřadnice z průvodců knih. */
 [data-journey-book="1KI"]{--journey-art:url("assets/map-first-kings.webp")}
 [data-journey-book="2KI"]{--journey-art:url("assets/map-second-kings.webp")}
+[data-journey-book="1CH"]{--journey-art:url("assets/map-first-chronicles.webp")}
 .journey-named-map{
  height:clamp(420px,68vw,575px);
  max-width:500px;
  margin-inline:auto;
 }
 .journey-named-map .historical-map-label{left:5%;right:auto;top:21%;max-width:29%}
+[data-journey-book="1CH"] .historical-map-label{top:15%}
 .journey-named-map .genesis-map-point{
  min-width:44px;
  justify-content:center;
