@@ -422,7 +422,7 @@ const familyData={
       "Jákob a Lában jednají u ohrady s různě zbarvenými ovcemi a kozami, jasně odlišné postavy.",
       "Jákob u napájecího žlabu s pruhovanými pruty, v pozadí oddělená stáda a velbloudi."
     ],
-    "comicArt": "12 samostatných scén, střídání celků, polocelků a detailů, text bublin pouze z pole comic; zaoblené bubliny směřují ke správné postavě. Žádné hvězdy přímo v ilustraci; jsou součástí aplikace. Bůh není zobrazen jako postava. Zachovat vzhled Jákoba, Ley, Ráchel a Lábana z BD-024B.",
+    "comicArt": "12 samostatných scén, střídání celků, polocelků a detailů, text bublin pouze z pole comic; zaoblené bubliny směřují ke správné postavě. Žádné hvězdy přímo v ilustraci; jsou součástí aplikace. Bůh není zobrazen jako postava. Zachovat vzhled Jákoba, Ley, Ráchel a Lábana z BD-024B. Dialogy z pole comic jsou určeny jen pro bubliny; nesmějí se vykreslovat nad ani pod ilustrací.",
     "mapArt": "Malované dětské orientační schéma s pěti jasně rozlišitelnými motivy, bez falešné kilometráže. Oddělené stádo označit jako tři dny cesty, nikoli jako přesný bod."
   }
 };
@@ -481,7 +481,7 @@ ${renderIllustratedAtlas('family')}
  });
 }
 function renderFamilyComic(){
- app.innerHTML='<button class="back" data-page="story" data-id="family">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákobova rodina a jeho stáda</h1><p>12 scén podle Genesis 29,31–30,43. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+familyPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+(p[2]?'<p class="muted" data-family-image-note>💬 '+escapeHtml(p[2])+'</p>':'')+'</div></div><div class="creation-comic-frame eden-comic-frame">'+familyImage('family-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-family-image-note class="muted">Obrázek se nepodařilo načíst.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="family">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="family">🎯 Vyzkoušet kvíz →</button></div>';
+ app.innerHTML='<button class="back" data-page="story" data-id="family">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákobova rodina a jeho stáda</h1><p>12 scén podle Genesis 29,31–30,43. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+familyPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+'</div></div><div class="creation-comic-frame eden-comic-frame">'+familyImage('family-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-family-image-note class="muted">Obrázek se nepodařilo načíst.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="family">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="family">🎯 Vyzkoušet kvíz →</button></div>';
  familySetupImages();
 }
 

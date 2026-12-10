@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v186';
+const CACHE='biblicka-dobrodruzstvi-v187';
 const FILES=[
  "./assets/family-chapter-1.webp",
  "./assets/family-chapter-1.webp?v=1",
@@ -36,7 +36,7 @@ const FILES=[
  "./assets/family-comic-12.webp?v=1",
  "./assets/family-map.webp",
 
- './family-adventure.js?v=2',
+ './family-adventure.js?v=3',
  "./assets/wedding-comic-12.webp",
  "./assets/wedding-comic-12.webp?v=1",
  "./assets/wedding-map.webp",
