@@ -2956,3 +2956,11 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .atlas-tile:focus-visible{outline:3px solid #b9862c;outline-offset:3px}
 .atlas-source-links{display:grid;gap:8px;margin:12px 0}.atlas-neighbors{margin:14px 0}
 @media(min-width:680px){.atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Atlas: vícestránkový mapový prohlížeč a jednotná ilustrace nabídky. */
+.map-viewer.atlas-gallery-viewer .image-viewer-bottom{display:flex}
+.atlas-gallery-viewer .image-viewer-stage:not(.zoomed){touch-action:pan-y}
+.viewer-atlas-speak[hidden]{display:none!important}
+.viewer-atlas-speak{margin:6px auto 0}
+.atlas-banner-art img{object-fit:contain!important;width:100%;height:auto}
+.illustrated-journey-map{cursor:zoom-in}

@@ -305,6 +305,22 @@ function atlasStoryInfo(m){
  const note='Orientační ilustrovaná mapa. Přesná poloha některých míst a průběh cest nejsou jisté; mapa není v měřítku.';
  return {note,ref:stories.find(s=>s.id===m.id)?.ref||m.book+' '+m.chapter,points:royal?royal.map(p=>[p.x,p.y,p.title,p.detail]):atlasLegacyPoints[m.id]||[]};
 }
+
+const atlasJourneyPoints={genesis:[["ur","Ur","Genesis 11,28–31","Místo spojované s počátkem Abrahamovy rodiny. Jeho přesná identifikace je předmětem historické diskuse.",85,78],["haran","Cháran","Genesis 11,31–12,4","Rodina zde pobývala před Abrahamovou cestou do Kanaánu.",58,17],["sichem","Šekem","Genesis 12,6–7","Jedna z prvních zastávek v Kanaánu. Abraham tu podle Bible vystavěl oltář.",39,43],["betel","Bét-el","Genesis 12,8","Abraham rozložil stan mezi Bét-elem a Ajem a vzýval Hospodina.",38,59],["hebron","Hebron","Genesis 13,18","Oblast Mamre, kde Abraham pobýval a postavil oltář.",34,77],["egypt","Egypt","Genesis 12,10–20","Kvůli hladu Abraham sestoupil do Egypta. Později tam končí i Josefův příběh.",12,86]],exodus:[["gosen","Gošen","Exodus 8,22; 9,26","Oblast v Egyptě spojovaná s pobytem Izraelitů.",17,26],["rameses","Rameses","Exodus 12,37","Biblické výchozí místo při odchodu z Egypta.",24,42],["sukot","Sukót","Exodus 12,37; 13,20","Jedna z prvních uvedených zastávek.",32,58],["more","Přechod moře","Exodus 14","Přesné místo přechodu není známo; umístění na obrázku je ilustrativní.",41,79],["mara","Mara","Exodus 15,23–25","Místo s hořkou vodou. Přesná poloha je nejistá.",66,54],["elim","Elím","Exodus 15,27","Podle Bible dvanáct pramenů a sedmdesát palem.",73,73],["sinaj","Sinaj","Exodus 19–20","Hora přijetí Desatera; její přesná identifikace je sporná.",79,30]]};
+function atlasBookPoints(m){
+ const points=atlasJourneyPoints[m.id];
+ if(points)return points.map(([key,title,ref,text,x,y])=>({x,y,title,text:ref+' · '+text}));
+ const guide=(typeof pentateuchGuides==='undefined'?null:pentateuchGuides[m.book])||(typeof historicalBookGuides==='undefined'?null:historicalBookGuides[m.book]);
+ return (guide?.interactive?.points||[]).map(p=>({x:p.x,y:p.y,title:p.name,text:p.text}));
+}
+function atlasGallery(){
+ return atlasEntries().map(m=>({src:'assets/'+m.file,alt:m.title,title:m.title,text:atlasDescriptions[m.id]||'',map:true,atlas:true,points:m.kind==='story'?atlasStoryInfo(m).points.map(([x,y,title,text])=>({x,y,title,text})):atlasBookPoints(m)}));
+}
+function openAtlasGallery(id){
+ const all=atlasEntries(),n=all.findIndex(m=>m.id===id);
+ if(n>=0)openImageViewer(atlasGallery(),n);
+}
+
 function atlasBookMap(m){
  if(m.id==='genesis'||m.id==='exodus'){
   const t=document.createElement('template');t.innerHTML=m.id==='genesis'?genesisEnrichment():exodusEnrichment();
@@ -316,7 +332,7 @@ function atlasBookMap(m){
 function renderAtlas(scope){
  const all=atlasEntries(),filter=['SZ','NZ'].includes(scope)?scope:'all',items=all.filter(m=>filter==='all'||m.testament===filter);
  const groups=[...new Set(items.map(m=>m.book))];
- app.innerHTML=renderBibleBanner('🗺️ Biblický atlas','map-genesis.webp',{caption:'Vydej se na místa biblických příběhů. Mapy jsou seřazené podle knih Bible.'})+
+ app.innerHTML=renderBibleBanner('🗺️ Biblický atlas','tile-atlas.webp',{variant:'atlas-banner-art',caption:'Vydej se na místa biblických příběhů. Mapy jsou seřazené podle knih Bible.'})+
  '<div class="book-filter-chips atlas-filters" role="group" aria-label="Vyber část Bible">'+[['all','Všechny mapy'],['SZ','Starý zákon'],['NZ','Nový zákon']].map(([id,label])=>'<button type="button" class="btn alt" data-page="atlas" data-id="'+id+'" aria-pressed="'+(filter===id)+'">'+label+' · '+all.filter(m=>id==='all'||m.testament===id).length+'</button>').join('')+'</div>'+
  '<p class="atlas-count">'+items.length+' map · '+groups.length+' biblických knih</p>'+
  groups.map(book=>'<section class="atlas-group"><h2>'+escapeHtml(book)+'</h2><div class="atlas-grid">'+items.filter(m=>m.book===book).map(m=>'<button type="button" class="atlas-tile" data-page="atlas-map" data-id="'+m.id+'"><img src="assets/'+m.file+'" loading="lazy" decoding="async" alt=""><span><small>'+ (m.kind==='book'?'Mapa knihy':'Mapa příběhu')+'</small><strong>'+escapeHtml(m.title)+'</strong></span></button>').join('')+'</div></section>').join('');
@@ -334,12 +350,12 @@ function renderAtlasMap(id){
  const storyMap=info?'<div class="royal-map-interactive story-atlas-map"><img class="royal-history-map" src="assets/'+m.file+'" alt="'+escapeHtml(m.title)+'">'+info.points.map(([x,y,title,text],i)=>'<button type="button" class="royal-map-pin" style="left:'+x+'%;top:'+y+'%" data-atlas-gallery-point="'+i+'" data-viewer-map-title="'+escapeHtml(title)+'" data-viewer-map-text="'+escapeHtml(text)+'" aria-label="'+escapeHtml(title)+'" aria-expanded="false" aria-controls="atlas-place-detail">✦</button>').join('')+'</div><div class="royal-map-detail" id="atlas-place-detail" hidden aria-live="polite"></div><p>⭐ Klepni na hvězdičku nebo na obrázek pro zvětšení.</p>':'';
  const details=info?'<section class="detail-box"><div class="readable-block"><div class="readable-head"><h2>📍 Místa na mapě</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(info.note)+'</p><div class="facts-grid">'+info.points.map(p=>'<div class="readable-block"><div class="readable-head"><h3>📍 '+escapeHtml(p[2])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[3])+'</p></div></div>').join('')+'</div></div></div></section>':'';
  const about='<section class="detail-box readable-block atlas-about"><div class="readable-head"><h2>🧭 Co tato mapa ukazuje?</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(atlasDescriptions[m.id]||'Prozkoumej jednotlivá místa a související biblické události.')+'</p></div></section>';
- app.innerHTML='<div class="page-head"><p class="eyebrow dark">'+escapeHtml(m.book)+' · '+(n+1)+' z '+all.length+' map</p><h1>'+escapeHtml(m.title)+'</h1></div><section class="detail-box"><div class="readable-head"><h2>🗺️ Prozkoumej mapu</h2></div>'+ (info?'<p class="muted">'+escapeHtml(info.ref)+'</p>'+storyMap:atlasBookMap(m)) +(!info?'<button class="btn alt" type="button" data-atlas-enlarge>⛶ Zvětšit ilustraci</button>':'')+'</section>'+about+atlasInternalLinks(m)+details+
+ app.innerHTML='<div class="page-head"><p class="eyebrow dark">'+escapeHtml(m.book)+' · '+(n+1)+' z '+all.length+' map</p><h1>'+escapeHtml(m.title)+'</h1></div><section class="detail-box"><div class="readable-head"><h2>🗺️ Prozkoumej mapu</h2></div>'+ (info?'<p class="muted">'+escapeHtml(info.ref)+'</p>'+storyMap:atlasBookMap(m)) +'<button class="btn alt" type="button" data-atlas-enlarge>⛶ Zvětšit mapu a procházet atlas</button>'+'</section>'+about+atlasInternalLinks(m)+details+
  '<div class="game-buttons atlas-neighbors"><button class="btn alt" data-page="atlas-map" data-id="'+(all[n-1]?.id||'')+'" '+(n===0?'disabled':'')+'>← Předchozí mapa</button><button class="btn" data-page="atlas-map" data-id="'+(all[n+1]?.id||'')+'" '+(n===all.length-1?'disabled':'')+'>Další mapa →</button></div><button class="btn alt" data-page="atlas" data-id="all">🗺️ Všechny mapy</button>';
  if(info){
   const buttons=[...app.querySelectorAll('[data-atlas-gallery-point]')],detail=app.querySelector('#atlas-place-detail');
   buttons.forEach(b=>b.onclick=()=>{const was=b.getAttribute('aria-expanded')==='true';buttons.forEach(p=>p.setAttribute('aria-expanded','false'));detail.hidden=was;if(!was){const p=info.points[Number(b.dataset.atlasGalleryPoint)];b.setAttribute('aria-expanded','true');detail.innerHTML='<div class="readable-block"><div class="readable-head"><h3>📍 '+escapeHtml(p[2])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[3])+'</p></div></div>';}});
- }else app.querySelector('[data-atlas-enlarge]')?.addEventListener('click',()=>openImageViewer([{src:'assets/'+m.file,alt:m.title,title:m.title,text:'Orientační ilustrace. Interaktivní místa jsou na předchozí obrazovce.',map:true}]));
+ }
 }
 
 function renderHome(){
@@ -372,12 +388,14 @@ function renderHome(){
  </div>
  <div class="home-end-scene" aria-hidden="true"></div>
  </div>`;
+ const atlasTile=app.querySelector('[data-page="atlas"]');if(atlasTile){const art=new Image();art.onload=()=>atlasTile.style.setProperty('--home-art','url(assets/tile-atlas.webp)');art.src='assets/tile-atlas.webp';}
+
 }
 function renderBibleBanner(title, art, {caption='', back='', variant=''}={}){
  return `<header class="book-library-list-intro bible-section-banner">
   ${back}
   <h1 class="book-banner-title">${title}</h1>
-  <div class="bible-section-picture ${variant}"><img src="assets/${art}" alt=""></div>
+  <div class="bible-section-picture ${variant}"><img src="assets/${art}" alt=""${variant==='atlas-banner-art'?' onerror="this.onerror=null;this.src=\'assets/map-genesis.webp\'"':'' }></div>
   ${caption?`<div class="book-banner-footer"><p class="book-banner-description">${caption}</p></div>`:''}
  </header>`;
 }
@@ -690,14 +708,7 @@ function genesisEnrichment(){
  ];
  const accordion=([emoji,title,description,content])=>
   '<details class="genesis-accordion" name="genesis-guide"><summary><span class="genesis-accordion-icon" aria-hidden="true">'+emoji+'</span><span class="genesis-accordion-titles"><strong>'+title+'</strong><small>'+description+'</small></span><span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary><div class="genesis-accordion-content"><div class="genesis-read-tools">'+readerButton()+'</div><div class="genesis-speak-content">'+content+'</div></div></details>';
- const mapPlaces=[
-  ['ur','Ur','Genesis 11,28–31','Místo spojované s počátkem Abrahamovy rodiny. Jeho přesná identifikace je předmětem historické diskuse.',85,78],
-  ['haran','Cháran','Genesis 11,31–12,4','Rodina zde pobývala před Abrahamovou cestou do Kanaánu.',58,17],
-  ['sichem','Šekem','Genesis 12,6–7','Jedna z prvních zastávek v Kanaánu. Abraham tu podle Bible vystavěl oltář.',39,43],
-  ['betel','Bét-el','Genesis 12,8','Abraham rozložil stan mezi Bét-elem a Ajem a vzýval Hospodina.',38,59],
-  ['hebron','Hebron','Genesis 13,18','Oblast Mamre, kde Abraham pobýval a postavil oltář.',34,77],
-  ['egypt','Egypt','Genesis 12,10–20','Kvůli hladu Abraham sestoupil do Egypta. Později tam končí i Josefův příběh.',12,86]
- ];
+ const mapPlaces=atlasJourneyPoints.genesis;
  const markerMarkup=mapPlaces.map(([key,title,ref,detail,x,y])=>
   '<button class="genesis-map-point" type="button" data-genesis-place="'+key+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+title+' – otevřít detail" aria-pressed="false"><span class="genesis-map-dot"></span><span>'+title+'</span></button>'
  ).join('');
@@ -849,15 +860,7 @@ function exodusEnrichment(){
    ).join('')+
    '</div><p class="genesis-muted">Některé odkazy vedou přímo na kapitolu, jiné do obsahu knihy, kde je možné kapitolu zvolit.</p>']
  ];
- const mapPoints=[
-  ['gosen','Gošen','Exodus 8,22; 9,26','Oblast v Egyptě spojovaná s pobytem Izraelitů.',17,26],
-  ['rameses','Rameses','Exodus 12,37','Biblické výchozí místo při odchodu z Egypta.',24,42],
-  ['sukot','Sukót','Exodus 12,37; 13,20','Jedna z prvních uvedených zastávek.',32,58],
-  ['more','Přechod moře','Exodus 14','Přesné místo přechodu není známo; umístění na obrázku je ilustrativní.',41,79],
-  ['mara','Mara','Exodus 15,23–25','Místo s hořkou vodou. Přesná poloha je nejistá.',66,54],
-  ['elim','Elím','Exodus 15,27','Podle Bible dvanáct pramenů a sedmdesát palem.',73,73],
-  ['sinaj','Sinaj','Exodus 19–20','Hora přijetí Desatera; její přesná identifikace je sporná.',79,30]
- ];
+ const mapPoints=atlasJourneyPoints.exodus;
  const map='<div class="genesis-map exodus-map illustrated-journey-map" data-journey-book="EXO" role="group" aria-label="Schématická mapa exodu">'+
   '<span class="journey-north" role="img" aria-label="Sever">↑ S</span><span class="historical-map-label exodus-sea-label" aria-hidden="true">Rudé moře</span>'+
   '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 26 L24 42 L32 58 Q47 68 41 79 L66 54 L73 73 L79 30" fill="none" stroke="#996739" stroke-width="1.25" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
@@ -1615,7 +1618,7 @@ function hideViewerPoint(fromHistory=false){
 function openImageViewer(images,start=0,comicId=null){
  if(!images.length)return;stopSpeech();let index=Math.max(0,Math.min(start,images.length-1)),touchX=0,touchY=0;
  const d=document.createElement('dialog');d.className='adventure-image-viewer';
- d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-caption" hidden><strong></strong><p></p></div><div class="image-viewer-stage"><img alt=""><div class="viewer-hotspots" hidden></div></div><div class="image-viewer-bottom"><button type="button" data-view-prev aria-label="Předchozí obrázek">←</button><button type="button" data-view-next aria-label="Další obrázek">→</button></div><section class="viewer-point-panel" data-view-point-panel hidden aria-label="Vysvětlivka"><button type="button" data-view-point-close aria-label="Zavřít vysvětlivku">×</button><strong></strong><p></p><button class="read-chip" type="button" data-view-point-speak data-detail-speak aria-label="Přečíst vysvětlivku">🔊</button><div data-view-point-source></div></section>';
+ d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-caption" hidden><strong></strong><p></p><button class="read-chip viewer-atlas-speak" type="button" data-view-atlas-speak data-detail-speak hidden aria-label="Přečíst popis mapy">🔊 Přečíst</button></div><div class="image-viewer-stage"><img alt=""><div class="viewer-hotspots" hidden></div></div><div class="image-viewer-bottom"><button type="button" data-view-prev aria-label="Předchozí obrázek">←</button><button type="button" data-view-next aria-label="Další obrázek">→</button></div><section class="viewer-point-panel" data-view-point-panel hidden aria-label="Vysvětlivka"><button type="button" data-view-point-close aria-label="Zavřít vysvětlivku">×</button><strong></strong><p></p><button class="read-chip" type="button" data-view-point-speak data-detail-speak aria-label="Přečíst vysvětlivku">🔊</button><div data-view-point-source></div></section>';
  document.body.append(d);imageDialog=d;const img=d.querySelector('img'),stage=d.querySelector('.image-viewer-stage'),layer=d.querySelector('.viewer-hotspots'),panel=d.querySelector('[data-view-point-panel]');
  function positionPoints(){
   if(!images[index].points?.length||!img.naturalWidth||!img.naturalHeight||!img.complete){layer.hidden=true;return;}
@@ -1631,14 +1634,14 @@ function openImageViewer(images,start=0,comicId=null){
  d.addEventListener('close',()=>resize.disconnect(),{once:true});
  function draw(){
   stage.classList.remove('zoomed');stage.scrollTop=0;stage.scrollLeft=0;
-  const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);d.classList.toggle('map-viewer',!!item.map);
+  const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);d.classList.toggle('map-viewer',!!item.map);d.classList.toggle('atlas-gallery-viewer',!!item.atlas);d.querySelector('[data-view-atlas-speak]').hidden=!item.atlas;
   caption.querySelector('strong').textContent=item.title||'';caption.querySelector('p').textContent=item.text||'';
   layer.hidden=true;layer.replaceChildren();
   for(const [i,p] of (item.points||[]).entries()){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const btn=document.createElement('button');btn.type='button';btn.className='scene-hotspot viewer-hotspot'+(item.map?' viewer-map-pin':'');btn.dataset.viewPoint=i;btn.style.left=p.x+'%';btn.style.top=p.y+'%';btn.textContent=p.label||'✦';if(p.label)btn.classList.add('viewer-labelled-pin');btn.setAttribute('aria-label','Vysvětlivka: '+p.title);btn.setAttribute('aria-expanded','false');layer.append(btn);}
   img.src=item.src;img.alt=item.alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;
   requestAnimationFrame(positionPoints);
  }
- function move(n){if(viewerPointOpen||viewerPointClosing)return;const next=Math.max(0,Math.min(index+n,images.length-1));if(next!==index){index=next;draw();}}
+ function move(n){if(viewerPointOpen||viewerPointClosing)return;const next=Math.max(0,Math.min(index+n,images.length-1));if(next!==index){stopSpeech();index=next;draw();}}
  function showPoint(btn){
   const point=images[index].points?.[Number(btn.dataset.viewPoint)];if(!point||viewerPointClosing)return;
   stopSpeech();panel.querySelector('strong').textContent=(images[index].map?'📍 ':'⭐ ')+point.title;panel.querySelector('p').textContent=point.text;const source=panel.querySelector('[data-view-point-source]');source.replaceChildren();
@@ -1655,6 +1658,7 @@ function openImageViewer(images,start=0,comicId=null){
    else if(!panel.contains(target))hideViewerPoint();
    return;
   }
+  if(target.closest('[data-view-atlas-speak]')){const item=images[index];speakCzech((item.title||'')+'. '+(item.text||''),target.closest('[data-view-atlas-speak]'));return;}
   if(target.closest('[data-view-close]')||target===d)closeImageViewer();else if(target.closest('[data-view-prev]'))move(-1);else if(target.closest('[data-view-next]'))move(1);else if(target.closest('[data-view-zoom]')){stage.classList.toggle('zoomed');requestAnimationFrame(positionPoints);}
  });
  d.addEventListener('cancel',e=>{e.preventDefault();if(!hideViewerPoint())closeImageViewer();});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
@@ -1707,6 +1711,7 @@ document.addEventListener('click',e=>{
  if(target.closest('[data-mark-story-read]')){markAdventure(readingStoryId(),'read');app.querySelector('[data-adventure-progress]')?.remove();decorateAdventure();return;}
  const mark=target.closest('[data-mark-comic-read]');if(mark){markAdventure(mark.dataset.markComicRead,'comic');mark.textContent='✅ Komiks prohlédnut';return;}
  if(target.closest('[data-comic-viewer]')){openImageViewer(comicImages());return;}
+ if(current.page==='atlas-map'&&(target.closest('img.royal-history-map')||target.closest('.illustrated-journey-map')&&!target.closest('button,a')||target.closest('[data-atlas-enlarge]'))){e.preventDefault();e.stopImmediatePropagation();openAtlasGallery(current.id);return;}
  const schematic=target.closest(schematicMapSelector);if(schematic&&!target.closest('button')){e.preventDefault();e.stopImmediatePropagation();enlargedSchematicMap(schematic);return;}
  if(target.matches('img.scene-img,img.royal-history-map,img.story-map,img.comic-long-image,.malo-comic-panel img,.royal-comic-frame img')){if(!target.naturalWidth)return;if(target.matches('img.royal-history-map,img.story-map')){e.preventDefault();e.stopImmediatePropagation();openImageViewer([enlargedMapItem(target)]);return;}const chapters=target.matches('img.scene-img')?chapterGallery(target):[];const images=chapters.length?chapters:comicImages();e.preventDefault();e.stopImmediatePropagation();openImageViewer(images.length?images:[{src:target.currentSrc||target.src,alt:target.alt}],chapters.length?readingChapterIndex():images.findIndex(x=>x.src===(target.currentSrc||target.src))); }
 },true);
