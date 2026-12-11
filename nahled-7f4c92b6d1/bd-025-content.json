@@ -1,0 +1,378 @@
+{
+  "id": "BD-025",
+  "name": "Jákobův zápas u Jaboku",
+  "ref": "Genesis 32,2–33",
+  "topic": "patriarchove",
+  "intro": "Po dlouhých letech se Jákob vrací domů. Čeká ho setkání s bratrem, kterému kdysi ublížil, a noc, která změní jeho život.",
+  "chapters": [
+    {
+      "title": "Návrat po dlouhých letech",
+      "ref": "Genesis 32,2–9",
+      "paras": [
+        "Od chvíle, kdy Jákob viděl ve snu žebřík do nebe, uplynulo mnoho let. U Lábana založil rodinu a získal početná stáda. Nyní se vracel do své rodné země.",
+        "Na cestě potkal Boží posly a místo nazval Machanajim. Poslal také vlastní posly k Ezauovi, aby mu oznámili svůj návrat a požádali ho o přízeň.",
+        "Poslové se vrátili se zprávou, že Ezau přichází naproti se čtyřmi sty muži. Jákob dostal strach. Vzpomínka na podvod, kterým kdysi získal požehnání, mu připomínala, proč se bratra obával.",
+        "Rozdělil lidi a stáda do dvou táborů. Doufal, že pokud jeden tábor postihne neštěstí, druhý unikne. Nevěděl ještě, jak setkání dopadne."
+      ],
+      "points": [
+        {
+          "title": "Jákob",
+          "text": "Od odchodu k Lábanovi uplynulo dvacet let (Genesis 31,41).",
+          "x": 28,
+          "y": 48
+        },
+        {
+          "title": "Dva tábory",
+          "text": "Jákob rozdělil svou skupinu, protože se bál útoku.",
+          "x": 76,
+          "y": 65
+        },
+        {
+          "title": "Ezau",
+          "text": "Jákobovo dvojče. Čtyři sta mužů v jeho doprovodu Jákoba vyděsilo.",
+          "x": 85,
+          "y": 25
+        }
+      ]
+    },
+    {
+      "title": "Modlitba plná obav",
+      "ref": "Genesis 32,10–22",
+      "paras": [
+        "Jákob si uvědomoval, že vlastní plány nestačí. Obrátil se k Bohu Abrahama a Izáka a připomněl si jeho příkaz vrátit se domů.",
+        "V modlitbě přiznal, že si nezaslouží všechno dobro, které dostal. Kdysi přešel Jordán jen s holí, nyní měl velkou rodinu a stáda. Prosil Boha o záchranu před Ezauem.",
+        "Připravil pro bratra bohatý dar ze svých stád. Jednotlivé skupiny zvířat poslal napřed s odstupem. Chtěl tím projevit úctu a usmířit se.",
+        "Jákob nemohl změnit minulost. Mohl však přiznat svou chybu, prosit o pomoc a udělat krok k nápravě. Podobně můžeme jednat i my, když někomu ublížíme."
+      ],
+      "points": [
+        {
+          "title": "Modlitba",
+          "text": "Jákob prosil o ochranu a připomínal si Boží zaslíbení.",
+          "x": 32,
+          "y": 38
+        },
+        {
+          "title": "Dary",
+          "text": "Stáda byla v tehdejší době významným majetkem. Jákob je poslal Ezauovi.",
+          "x": 78,
+          "y": 68
+        },
+        {
+          "title": "Pokora",
+          "text": "Jákob uznal, že za své požehnání vděčí Bohu.",
+          "x": 20,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "title": "Tajemný zápas v noci",
+      "ref": "Genesis 32,23–25",
+      "paras": [
+        "V noci Jákob převedl svou rodinu a majetek přes brod na Jaboku. Potom zůstal sám.",
+        "Náhle s ním začal zápasit neznámý muž. Zápas trval až do svítání. Bible nepopisuje všechny podrobnosti této zvláštní události.",
+        "Jákob zprvu nepoznal, s kým se setkal. Ellen G. Whiteová popisuje, že se v jeho osamělé modlitbě objevil nebeský návštěvník a Jákob jej nejprve považoval za nepřítele.",
+        "Nešlo pouze o zkoušku tělesné síly. Jákob potřeboval ujištění o Božím odpuštění a jeho důvěra měla projít velkou zkouškou."
+      ],
+      "points": [
+        {
+          "title": "Jabok",
+          "text": "Přítok Jordánu na jeho východní straně.",
+          "x": 83,
+          "y": 75
+        },
+        {
+          "title": "Brod",
+          "text": "Mělčí místo, kde bylo možné přejít vodní tok.",
+          "x": 68,
+          "y": 85
+        },
+        {
+          "title": "Tajemný muž",
+          "text": "Genesis jej nejprve popisuje jako muže; Ozeáš 12,5 mluví o andělu.",
+          "x": 47,
+          "y": 32,
+          "source": "E. G. Whiteová – Patriarchové a proroci, 18. kapitola",
+          "sourceUrl": "https://m.egwwritings.org/en/book/84.813"
+        }
+      ]
+    },
+    {
+      "title": "Nepustím tě, dokud mi nepožehnáš",
+      "ref": "Genesis 32,26–29",
+      "paras": [
+        "Když se blížilo ráno, tajemný zápasník se dotkl Jákobovy kyčle a poranil ji. Jákob pochopil, že se nesetkal s obyčejným člověkem.",
+        "Návštěvník ho vyzval, aby jej pustil, protože svítalo. Jákob však prosil o požehnání. Už se nemohl spoléhat na svou sílu, ale držel se naděje v Boží milosrdenství.",
+        "Když se ho návštěvník zeptal na jméno, odpověděl: Jákob. Dostal nové jméno Izrael, protože zápasil s Bohem i lidmi a obstál.",
+        "Ellen G. Whiteová vysvětluje tuto událost jako vítězství víry, pokory a vytrvalé prosby, nikoli jako vítězství člověka nad Bohem tělesnou silou."
+      ],
+      "points": [
+        {
+          "title": "Kyčel",
+          "text": "Jákobovo zranění mu připomínalo, že jeho vlastní síla nestačí.",
+          "x": 29,
+          "y": 70
+        },
+        {
+          "title": "Požehnání",
+          "text": "Jákob prosil o Boží požehnání; nešlo o získání odměny silou.",
+          "x": 67,
+          "y": 28,
+          "source": "E. G. Whiteová – Patriarchové a proroci, 18. kapitola",
+          "sourceUrl": "https://m.egwwritings.org/en/book/84.813"
+        },
+        {
+          "title": "Izrael",
+          "text": "Nové jméno vyjadřuje Jákobův zápas s Bohem a lidmi.",
+          "x": 82,
+          "y": 52
+        }
+      ]
+    },
+    {
+      "title": "Nové jméno – Izrael",
+      "ref": "Genesis 32,30–33",
+      "paras": [
+        "Jákob se zeptal na jméno svého návštěvníka. Ten mu své jméno neřekl, ale požehnal mu.",
+        "Jákob nazval místo Penúel, protože si uvědomil, že se setkal s Bohem tváří v tvář a zůstal naživu.",
+        "Když odcházel, vyšlo slunce. Jákob kvůli poraněné kyčli kulhal. Bible také vysvětluje zvyk Izraelitů nejíst určitou šlachu v oblasti kyčle.",
+        "Před Jákobem stále bylo setkání s Ezauem. Odcházel však s novým jménem a požehnáním. Jeho příběh připomíná, že skutečná odvaha může vyrůstat z pokory a důvěry v Boha."
+      ],
+      "points": [
+        {
+          "title": "Penúel",
+          "text": "Jméno místa odkazuje na Boží tvář.",
+          "x": 80,
+          "y": 52
+        },
+        {
+          "title": "Východ slunce",
+          "text": "Zápas skončil za svítání.",
+          "x": 82,
+          "y": 18
+        },
+        {
+          "title": "Kulhající Jákob",
+          "text": "Následek nočního zápasu zůstal viditelný.",
+          "x": 32,
+          "y": 80
+        }
+      ]
+    }
+  ],
+  "message": "Jákob se učil spoléhat na Boha místo vlastních triků a síly. Když nás tíží vlastní chyby, můžeme prosit o odpuštění, napravovat je a důvěřovat Bohu.",
+  "sources": [
+    {
+      "name": "Genesis 32 – Bible21",
+      "url": "https://www.bibleserver.com/CEP.B21/Genesis32"
+    },
+    {
+      "name": "Patriarchové a proroci – 18. kapitola",
+      "url": "https://m.egwwritings.org/en/book/84.813"
+    }
+  ],
+  "comic": [
+    [
+      "Návrat domů",
+      "Jákob se vrací s rodinou a stády.",
+      ""
+    ],
+    [
+      "Zpráva poslů",
+      "Ezau přichází se čtyřmi sty muži.",
+      "Ezau ti jde naproti!"
+    ],
+    [
+      "Dva tábory",
+      "Jákob rozděluje lidi a stáda.",
+      ""
+    ],
+    [
+      "Prosba o ochranu",
+      "Jákob se modlí k Bohu.",
+      "Prosím, zachraň mě před bratrem."
+    ],
+    [
+      "Dary pro Ezaua",
+      "Jákob posílá napřed stáda.",
+      ""
+    ],
+    [
+      "Přechod Jaboku",
+      "Rodina přechází přes brod.",
+      ""
+    ],
+    [
+      "Sám v noci",
+      "Jákob zůstává na břehu sám.",
+      ""
+    ],
+    [
+      "Tajemný zápas",
+      "Neznámý muž zápasí s Jákobem.",
+      ""
+    ],
+    [
+      "Poraněná kyčel",
+      "Jákob ztrácí svou tělesnou oporu.",
+      ""
+    ],
+    [
+      "Prosba o požehnání",
+      "Jákob se nevzdává naděje.",
+      "Nepustím tě, dokud mi nepožehnáš!"
+    ],
+    [
+      "Nové jméno",
+      "Návštěvník dává Jákobovi nové jméno.",
+      "Tvé jméno bude Izrael."
+    ],
+    [
+      "Východ slunce",
+      "Jákob kulhá z Penúelu vstříc novému dni.",
+      ""
+    ]
+  ],
+  "questions": [
+    {
+      "q": "Kdo šel Jákobovi naproti?",
+      "a": [
+        "Lában",
+        "Ezau",
+        "Josef"
+      ],
+      "correct": 1,
+      "why": "Genesis 32,7"
+    },
+    {
+      "q": "Kolik mužů doprovázelo Ezaua?",
+      "a": [
+        "40",
+        "12",
+        "400"
+      ],
+      "correct": 2,
+      "why": "Genesis 32,7"
+    },
+    {
+      "q": "Co Jákob poslal bratrovi?",
+      "a": [
+        "Dary ze stád",
+        "Korunu",
+        "Meč"
+      ],
+      "correct": 0,
+      "why": "Genesis 32,14–22"
+    },
+    {
+      "q": "Který potok překročila rodina?",
+      "a": [
+        "Nil",
+        "Jabok",
+        "Eufrat"
+      ],
+      "correct": 1,
+      "why": "Genesis 32,23"
+    },
+    {
+      "q": "Jak dlouho trval zápas?",
+      "a": [
+        "Do svítání",
+        "Tři dny",
+        "Do poledne"
+      ],
+      "correct": 0,
+      "why": "Genesis 32,25"
+    },
+    {
+      "q": "Kde byl Jákob poraněn?",
+      "a": [
+        "Na ruce",
+        "Na čele",
+        "V kyčli"
+      ],
+      "correct": 2,
+      "why": "Genesis 32,26"
+    },
+    {
+      "q": "Jaké nové jméno dostal?",
+      "a": [
+        "Abraham",
+        "Izrael",
+        "Samuel"
+      ],
+      "correct": 1,
+      "why": "Genesis 32,29"
+    },
+    {
+      "q": "Jak nazval místo setkání?",
+      "a": [
+        "Penúel",
+        "Jericho",
+        "Betlém"
+      ],
+      "correct": 0,
+      "why": "Genesis 32,31"
+    }
+  ],
+  "reflection": [
+    "Jak můžeš napravit chybu vůči druhému člověku?",
+    "Co můžeš dělat, když máš strach?",
+    "Proč není vítězství vždy otázkou tělesné síly?"
+  ],
+  "verse": {
+    "ref": "Genesis 32,27",
+    "text": "Nepustím tě, dokud mi nepožehnáš!",
+    "note": "Volné dětské znění."
+  },
+  "memory": [
+    [
+      "Ezau",
+      "Jákobův bratr"
+    ],
+    [
+      "400 mužů",
+      "Ezauův doprovod"
+    ],
+    [
+      "Jabok",
+      "Vodní tok, který rodina překročila"
+    ],
+    [
+      "Kyčel",
+      "Místo Jákobova zranění"
+    ],
+    [
+      "Izrael",
+      "Jákobovo nové jméno"
+    ],
+    [
+      "Penúel",
+      "Místo nočního setkání s Bohem"
+    ]
+  ],
+  "detective": {
+    "id": "jabbok-night",
+    "story": "jabbok",
+    "title": "Záhada nového jména",
+    "hints": [
+      "Bál jsem se setkání se svým bratrem.",
+      "Celou noc jsem zápasil u vodního toku.",
+      "Dostal jsem jméno Izrael."
+    ],
+    "options": [
+      "Mojžíš",
+      "Izák",
+      "Jákob",
+      "Josef"
+    ],
+    "correct": 2,
+    "ref": "Genesis 32,23–33",
+    "explanation": "Jákob dostal požehnání a nové jméno Izrael."
+  },
+  "illustrations": {
+    "status": "complete",
+    "chapters": 5,
+    "comic": 12
+  }
+}

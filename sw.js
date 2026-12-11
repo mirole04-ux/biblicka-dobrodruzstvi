@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v193';
+const CACHE='biblicka-dobrodruzstvi-v194';
 const FILES=[
  "./assets/ladder-map.webp",
  "./assets/jabbok-map.webp",
@@ -180,7 +180,9 @@ self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
  const url=new URL(event.request.url);
  if(url.origin!==self.location.origin)return;
- const dynamic=url.pathname.endsWith('/')||/\.(html|js|css|webmanifest)$/.test(url.pathname)||/\/assets\/(?:fall-|pad-cloveka-comic-|ladder-|jabbok-|reunion-|rachel-|wedding-|family-|flight-)/.test(url.pathname);
+ // Neuchovavat samostatne docasne ukazky v PWA cache.
+ if(/\/nahled-[a-z0-9]+(?:\/|$)/.test(url.pathname))return;
+ const dynamic=url.pathname.endsWith('/assets/tile-atlas.webp')||url.pathname.endsWith('/')||/\.(html|js|css|webmanifest)$/.test(url.pathname)||/\/assets\/(?:fall-|pad-cloveka-comic-|ladder-|jabbok-|reunion-|rachel-|wedding-|family-|flight-)/.test(url.pathname);
  if(dynamic){event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));}return response;}).catch(()=>caches.match(event.request)));}
  else {event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));}return response;})));}
 });
