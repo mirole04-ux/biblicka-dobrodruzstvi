@@ -137,7 +137,7 @@ function routeFromHash(){
     const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
     const [pagePart,query='']=raw.split('?');
     const page=decodeURIComponent(pagePart||'home');
-    if(!['home','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho'].includes(page))return null;
+    if(!['home','atlas','atlas-map','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho'].includes(page))return null;
     const params=new URLSearchParams(query);
     if(!trialRouteAllowed(page,params.get('id')))return null;
     return {app:APP_ROUTE,page,id:params.get('id'),chapter:Math.max(0,Math.min(3,Number(params.get('chapter'))||0)),question:Math.max(0,Number(params.get('question'))||0),correct:0};
@@ -211,7 +211,8 @@ function fallbackPage(){
     case 'book-detail':return {page:'book-list',id:bookTestament};
     case 'book-list':return {page:'books'};
     case 'testament':return {page:'books'};
-    case 'books':case 'library':return {page:'home'};
+    case 'atlas-map':return {page:'atlas',id:'all'};
+    case 'atlas':case 'books':case 'library':return {page:'home'};
     default:return {page:'home'};
   }
 }
@@ -243,6 +244,7 @@ function updateBackButton(){
 // Vytvoříme nejprve HOME jako počáteční položku a až pak původní stránku.
 function completedCount(){return Object.keys(state.completed||{}).filter(id=>!BIBLE_TRIAL_ONLY||trialStoryIds.has(id)).length}
 function render(){document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
+  if(current.page==='atlas')renderAtlas(current.id);if(current.page==='atlas-map')renderAtlasMap(current.id);
   if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='play-category')renderPlayCategory(current.id);
   if(current.page==='mini-game'){
     if(BIBLE_TRIAL_ONLY&&trialUpcomingGames.has(current.id)){
@@ -262,6 +264,49 @@ const themeSections={
  SZ:[['🌱','Počátky: stvoření až Noe','pocatky',['creation','eden','fall','noe']],['🏕️','Patriarchové a putování','patriarchove',['ladder','rachel','wedding','family','flight','jabbok','reunion']],['🌊','Egypt, Mojžíš a exodus','exodus',[]],['⚔️','Jozue a soudci','soudci',['ehud']],['👑','Králové a královny','kralove',['josias','mefiboset']],['🔥','Proroci a jejich příběhy','proroci',['daniel','elisa','josias','mefiboset','malomocni','sekera']],['🏛️','Zajetí a návrat','zajeti',[]],['🎵','Moudrost, žalmy a poezie','moudrost',[]]],
  NZ:[['🌟','Ježíšovo narození a dětství','narozeni',[]],['💧','Ježíšův život a zázraky','zazraky',[]],['🌾','Podobenství a učení','podobenstvi',[]],['❤️','Poslední týden a vzkříšení','vzkriseni',[]],['🕊️','První křesťané','prvnicirkev',[]],['⛵','Apoštolové a Pavlovy cesty','apostolove',['pavel','eutychos']],['✉️','Dopisy první církve','dopisy',[]],['🌅','Zaslíbení a naděje','nadeje',[]]]
 };
+
+/* Biblický atlas – stejná obrazová data jako v příbězích a knihách. */
+const atlasRegistry=[["genesis","Genesis","Abrahamova cesta","map-genesis.webp","book",0],["ladder","Genesis","Jákobova cesta do Cháranu","ladder-map.webp","story",28],["rachel","Genesis","Jákob a Ráchel u studny","rachel-map.webp","story",29],["wedding","Genesis","Lábanova usedlost a okolí Cháranu","wedding-map.webp","story",29],["family","Genesis","Jákobova rodina a stáda","family-map.webp","story",30],["jabbok","Genesis","Jákob u řeky Jabok","jabbok-map.webp","story",32],["reunion","Genesis","Setkání Jákoba s Ezauem","reunion-map.webp","story",33],["exodus","Exodus","Cesta z Egypta","map-exodus.webp","book",0],["numeri","Numeri","Od Sinaje k Jordánu","map-numeri.webp","book",0],["jozue","Jozue","Mapa Jozuova příběhu","map-jozue.webp","book",0],["ehud","Soudců","Ehúd – levoruký zachránce","ehud-map.webp","story",3],["rut","Rút","Z Moábu do Betléma","map-rut.webp","book",0],["first-samuel","1. Samuelova","Samuel a David","map-first-samuel.webp","book",0],["second-samuel","2. Samuelova","Davidovo království","map-second-samuel.webp","book",0],["mefiboset","2. Samuelova","David a Mefíbóšet","royal-mefiboset-map.webp","story",9],["first-kings","1. Královská","Chrám a rozdělené království","map-first-kings.webp","book",0],["second-kings","2. Královská","Elíšovy příběhy a judští králové","map-second-kings.webp","book",0],["sekera","2. Královská","Plovoucí sekera","sekera-map.webp","story",6],["elisa","2. Královská","Elíša a neviditelné vojsko","elisha-map.webp","story",6],["malomocni","2. Královská","Čtyři malomocní","malo-map.webp","story",6],["josias","2. Královská","Jošijáš a kniha Zákona","royal-josias-map.webp","story",22],["first-chronicles","1. Paralipomenon","Mapa Davidovy vlády","map-first-chronicles.webp","book",0],["eutychos","Skutky apoštolů","Eutychos – večer plný překvapení","eutych-map.webp","story",20]];
+const atlasLegacyPoints={"ladder":[[19,77,"Beer-šeba","Odtud Jákob vyrazil."],[40,51,"Bét-el","Místo snu o žebříku."],[80,14,"Cháran","Cíl jeho putování."]],"jabbok":[[35.3,43.2,"Machanajim","Oblast setkání s Božími posly; poloha nejistá."],[77,48,"Jabok","Řeka, kterou Jákobova rodina překročila."],[62.7,51.7,"Penúel","Místo nočního zápasu, přibližná oblast."],[12,57,"Jordán","Řeka západně od oblasti Jaboku."]],"reunion":[[57.7,26.8,"Penúel / Jabok","Oblast předchozího nočního zápasu."],[37.3,33.6,"Sukót","Jákob tu postavil dům a přístřešky."],[13.8,29.8,"Šekem","Místo zakoupeného pozemku a oltáře."],[85.8,42.4,"Seír","Oblast, kam se vrátil Ezau."]]};
+function atlasEntries(){
+ return atlasRegistry.map(([id,book,title,file,kind,chapter])=>({id,book,title,file,kind,chapter,index:bibleBooks.findIndex(b=>b.name===book),testament:bibleBooks.find(b=>b.name===book)?.testament})).filter(m=>m.index>=0).sort((a,b)=>a.index-b.index||a.chapter-b.chapter);
+}
+function atlasStoryInfo(m){
+ const existing=illustratedAtlasData[m.id];
+ if(existing)return {note:existing.note,ref:existing.ref,points:existing.points.map(([x,y,title,text])=>[x/12,y/9,title,text])};
+ const royal=typeof royalMapDetails==='undefined'?null:royalMapDetails[m.id];
+ const note='Orientační ilustrovaná mapa. Přesná poloha některých míst a průběh cest nejsou jisté; mapa není v měřítku.';
+ return {note,ref:stories.find(s=>s.id===m.id)?.ref||m.book+' '+m.chapter,points:royal?royal.map(p=>[p.x,p.y,p.title,p.detail]):atlasLegacyPoints[m.id]||[]};
+}
+function atlasBookMap(m){
+ if(m.id==='genesis'||m.id==='exodus'){
+  const t=document.createElement('template');t.innerHTML=m.id==='genesis'?genesisEnrichment():exodusEnrichment();
+  return t.content.querySelector('.illustrated-journey-map')?.closest('.genesis-speak-content')?.innerHTML||'';
+ }
+ const guide=(typeof pentateuchGuides==='undefined'?null:pentateuchGuides[m.book])||(typeof historicalBookGuides==='undefined'?null:historicalBookGuides[m.book]);
+ return guide?.interactive?.points?bookJourneyMap(guide):'';
+}
+function renderAtlas(scope){
+ const all=atlasEntries(),filter=['SZ','NZ'].includes(scope)?scope:'all',items=all.filter(m=>filter==='all'||m.testament===filter);
+ const groups=[...new Set(items.map(m=>m.book))];
+ app.innerHTML=renderBibleBanner('🗺️ Biblický atlas','map-genesis.webp',{caption:'Vydej se na místa biblických příběhů. Mapy jsou seřazené podle knih Bible.'})+
+ '<div class="book-filter-chips atlas-filters" role="group" aria-label="Vyber část Bible">'+[['all','Všechny mapy'],['SZ','Starý zákon'],['NZ','Nový zákon']].map(([id,label])=>'<button type="button" class="btn alt" data-page="atlas" data-id="'+id+'" aria-pressed="'+(filter===id)+'">'+label+' · '+all.filter(m=>id==='all'||m.testament===id).length+'</button>').join('')+'</div>'+
+ '<p class="atlas-count">'+items.length+' map · '+groups.length+' biblických knih</p>'+
+ groups.map(book=>'<section class="atlas-group"><h2>'+escapeHtml(book)+'</h2><div class="atlas-grid">'+items.filter(m=>m.book===book).map(m=>'<button type="button" class="atlas-tile" data-page="atlas-map" data-id="'+m.id+'"><img src="assets/'+m.file+'" loading="lazy" decoding="async" alt=""><span><small>'+ (m.kind==='book'?'Mapa knihy':'Mapa příběhu')+'</small><strong>'+escapeHtml(m.title)+'</strong></span></button>').join('')+'</div></section>').join('');
+}
+function renderAtlasMap(id){
+ const all=atlasEntries(),n=all.findIndex(m=>m.id===id);if(n<0){renderAtlas('all');return;}
+ const m=all[n],info=m.kind==='story'?atlasStoryInfo(m):null;
+ const storyMap=info?'<p>'+escapeHtml(info.note)+'</p><div class="royal-map-interactive story-atlas-map"><img class="royal-history-map" src="assets/'+m.file+'" alt="'+escapeHtml(m.title)+'">'+info.points.map(([x,y,title,text],i)=>'<button type="button" class="royal-map-pin" style="left:'+x+'%;top:'+y+'%" data-atlas-gallery-point="'+i+'" data-viewer-map-title="'+escapeHtml(title)+'" data-viewer-map-text="'+escapeHtml(text)+'" aria-label="'+escapeHtml(title)+'" aria-expanded="false" aria-controls="atlas-place-detail">✦</button>').join('')+'</div><div class="royal-map-detail" id="atlas-place-detail" hidden aria-live="polite"></div><p>⭐ Klepni na hvězdičku nebo na obrázek pro zvětšení.</p><div class="facts-grid">'+info.points.map(p=>'<div class="readable-block"><div class="readable-head"><h3>📍 '+escapeHtml(p[2])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[3])+'</p></div></div>').join('')+'</div>':'';
+ app.innerHTML='<div class="page-head"><p class="eyebrow dark">'+escapeHtml(m.book)+' · '+(n+1)+' z '+all.length+' map</p><h1>'+escapeHtml(m.title)+'</h1></div><section class="detail-box readable-block"><div class="readable-head"><h2>🗺️ Prozkoumej mapu</h2>'+readerButton()+'</div><div class="readable-content">'+(info?'<p class="muted">'+escapeHtml(info.ref)+'</p>'+storyMap:atlasBookMap(m))+'</div>'+(!info?'<button class="btn alt" type="button" data-atlas-enlarge>⛶ Zvětšit ilustraci</button>':'')+'</section>'+
+ '<div class="atlas-source-links"><button class="btn alt" data-page="book-detail" data-id="'+m.index+'">📖 Otevřít knihu: '+escapeHtml(m.book)+'</button>'+(m.kind==='story'?'<button class="btn" data-page="'+(m.id==='elisa'?'elisha':'story')+'" data-id="'+m.id+'">📚 Otevřít příběh</button>':'')+'</div>'+
+ '<div class="game-buttons atlas-neighbors"><button class="btn alt" data-page="atlas-map" data-id="'+(all[n-1]?.id||'')+'" '+(n===0?'disabled':'')+'>← Předchozí mapa</button><button class="btn" data-page="atlas-map" data-id="'+(all[n+1]?.id||'')+'" '+(n===all.length-1?'disabled':'')+'>Další mapa →</button></div><button class="btn alt" data-page="atlas" data-id="all">🗺️ Všechny mapy</button>';
+ if(info){
+  const buttons=[...app.querySelectorAll('[data-atlas-gallery-point]')],detail=app.querySelector('#atlas-place-detail');
+  buttons.forEach(b=>b.onclick=()=>{const was=b.getAttribute('aria-expanded')==='true';buttons.forEach(p=>p.setAttribute('aria-expanded','false'));detail.hidden=was;if(!was){const p=info.points[Number(b.dataset.atlasGalleryPoint)];b.setAttribute('aria-expanded','true');detail.innerHTML='<strong>📍 '+escapeHtml(p[2])+'</strong><p>'+escapeHtml(p[3])+'</p>';}});
+ }else app.querySelector('[data-atlas-enlarge]')?.addEventListener('click',()=>openImageViewer([{src:'assets/'+m.file,alt:m.title,title:m.title,text:'Orientační ilustrace. Interaktivní místa jsou na předchozí obrazovce.',map:true}]));
+}
+
 function renderHome(){
  app.innerHTML=`<div class="home-redesign">
  <div class="home-journey-menu" role="group" aria-label="Hlavní nabídka">
@@ -286,6 +331,7 @@ function renderHome(){
    <span class="home-search-icon" aria-hidden="true"><span></span></span><span class="home-menu-copy"><strong>Hledat příběh</strong><small>Podle názvu nebo biblického odkazu</small></span>
   </button>
   <button class="home-journey-link" style="--home-art:url(assets/tile-games.webp)" data-page="play-hub"><span class="home-menu-art" aria-hidden="true">🎲</span><span class="home-menu-copy"><strong>Hry a výzvy</strong><small>Detektivky, pexeso, puzzle, bludiště a kvízy</small></span></button>
+  <button class="home-journey-link" style="--home-art:url(assets/map-genesis.webp)" data-page="atlas" data-id="all"><span class="home-menu-art" aria-hidden="true">🗺️</span><span class="home-menu-copy"><strong>Biblický atlas</strong><small>Mapy příběhů a knih Bible</small></span></button>
   <button class="home-journey-link" style="--home-art:url(assets/tile-challenge.webp)" data-page="verses"><span class="home-menu-art" aria-hidden="true">📜</span><span class="home-menu-copy"><strong>Pokladnice veršů</strong><small>Verše z dokončených dobrodružství</small></span></button>
   <button class="home-journey-link" style="--home-art:url(assets/tile-journey.webp)" data-page="profile"><span class="home-menu-art" aria-hidden="true">🧭</span><span class="home-menu-copy"><strong>Moje cesta</strong><small>${completedCount()} dokončených příběhů · ${starsTotal()} hvězdiček</small></span></button>
  </div>
