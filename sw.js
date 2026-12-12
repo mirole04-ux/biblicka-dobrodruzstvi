@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v195';
+const CACHE='biblicka-dobrodruzstvi-v196';
 const FILES=[
  "./assets/ladder-map.webp",
  "./assets/jabbok-map.webp",
@@ -129,7 +129,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=146',
+ './style.css?v=147',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
