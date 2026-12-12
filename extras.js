@@ -33,16 +33,16 @@ const memoryPictures=[
  ['Noemova archa','Gn 6–9'],['Daniel mezi lvy','Da 6'],['Ohnivý vůz','2Kr 2'],['Rút na poli','Rút 2'],
  ['Josefův plášť','Gn 37'],['Mojžíš a Desatero','Ex 20'],['Jonáš a velká ryba','Jon 1–2'],['Davidova harfa','1S 16'],
  ['Královna Ester','Est 4'],['Gedeónova pochodeň','Sd 7'],['Mojžíš v košíku','Ex 2'],['Ježíš utišuje bouři','Mk 4'],
- ['Zacheus na stromě','Lk 19'],['Pavlova plavba','Sk 27'],['Dobrý pastýř','J 10'],['Hradby Jericha','Joz 6'],['Stvoření světa','Gn 1'],['Ježíš učí u jezera','Mt 5']
+ ['Zacheus na stromě','Lk 19'],['Pavlova plavba','Sk 27'],['Dobrý pastýř','J 10'],['Hradby Jericha','Joz 6'],['Stvoření světa','Gn 1'],['Ježíš učí u jezera','Mt 5'],['Jákobův žebřík','Gn 28','ladder-chapter-3.webp']
 ];
 const memorySizes=[[4,4],[4,5],[4,6],[5,5],[6,5],[6,6]];
-let memoryPlayers=1,memorySize='4x4',memoryNames=['Hráč 1','Hráč 2','Hráč 3','Hráč 4'],memoryConfigured=false;
+let memoryPlayers=1,memorySize='4x4',memoryNames=Array.from({length:6},(_,i)=>`Hráč ${i+1}`),memoryConfigured=false;
 let memoryDeck=[],memoryFlipped=[],memoryFound=[],memoryTurn=0,memoryScores=[],memoryBusy=false,memoryRound=0,memoryMix=0,memoryShuffleMessage='',memoryShuffleCountdown=0,memoryMatchedFlash=[];
 function memoryDimensions(){const [a,b]=memorySize.split('x').map(Number);return window.innerWidth<700?[Math.max(a,b),Math.min(a,b)]:[a,b];}
 function memoryPairsNeeded(){const [r,c]=memoryDimensions();return Math.floor(r*c/2);}
 function memoryName(i){return escapeHtml(memoryNames[i]||`Hráč ${i+1}`);}
 function setupMemory(players=memoryPlayers,size=memorySize){
- memoryPlayers=Math.max(1,Math.min(4,Number(players)||1));memorySize=memorySizes.some(([a,b])=>`${a}x${b}`===size)?size:'4x4';
+ memoryPlayers=Math.max(1,Math.min(6,Number(players)||1));memorySize=memorySizes.some(([a,b])=>`${a}x${b}`===size)?size:'4x4';
  memoryTurn=0;memoryFlipped=[];memoryFound=[];memoryScores=Array(memoryPlayers).fill(0);memoryBusy=false;memoryRound++;memoryMix=0;memoryShuffleMessage='';memoryShuffleCountdown=0;memoryMatchedFlash=[];
  const need=memoryPairsNeeded();const picks=seededShuffle([...memoryPictures.keys()],memoryRound*53).slice(0,need);
  const cards=picks.flatMap((pic,pair)=>[{pair,pic},{pair,pic}]);memoryDeck=seededShuffle(cards,memoryRound*17+memoryPlayers);
@@ -54,7 +54,7 @@ function memoryTile(card,i,won){
  // aby se ostatní karty nečekaně neposouvaly.
  if(memoryFound.includes(card.pair))return '<div class="memory-card memory-removed" aria-hidden="true"></div>';
  const show=memoryFlipped.includes(i);
- return `<button class="memory-card ${show?'open':''}" ${memoryBusy||won?'disabled':''} data-memory-card="${i}" aria-label="${show?escapeHtml(memoryPictures[card.pic][0]):'Otočit kartu'}">${show?`<img src="assets/memory-${String(card.pic+1).padStart(2,'0')}.webp" alt=""><small>${escapeHtml(memoryPictures[card.pic][0])}</small>`:'<span class="memory-back">✦</span>'}</button>`;
+ return `<button class="memory-card ${show?'open':''}" ${memoryBusy||won?'disabled':''} data-memory-card="${i}" aria-label="${show?escapeHtml(memoryPictures[card.pic][0]):'Otočit kartu'}">${show?`<img src="assets/${memoryPictures[card.pic][2]||`memory-${String(card.pic+1).padStart(2,'0')}.webp`}" alt=""><small>${escapeHtml(memoryPictures[card.pic][0])}</small>`:'<span class="memory-back">✦</span>'}</button>`;
 }
 function memoryBoard(){
  const [rows,cols]=memoryDimensions();
@@ -69,7 +69,7 @@ function memoryBoard(){
 function renderMemory(){
  const won=memoryFound.length===memoryPairsNeeded();
  const [rows,cols]=memoryDimensions();
- const options=`<div class="memory-options"><label>Počet hráčů ${[1,2,3,4].map(n=>`<button class="${memoryPlayers===n?'active':''}" data-memory-player="${n}">${n}</button>`).join('')}</label><label>Velikost ${memorySizes.map(([r,c])=>`<button class="${memorySize===`${r}x${c}`?'active':''}" data-memory-size="${r}x${c}">${r}×${c}</button>`).join('')}</label></div>`;
+ const options=`<div class="memory-options"><label>Počet hráčů ${[1,2,3,4,5,6].map(n=>`<button class="${memoryPlayers===n?'active':''}" data-memory-player="${n}">${n}</button>`).join('')}</label><label>Velikost ${memorySizes.map(([r,c])=>`<button class="${memorySize===`${r}x${c}`?'active':''}" data-memory-size="${r}x${c}">${r}×${c}</button>`).join('')}</label></div>`;
  if(!memoryConfigured){app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><h1>🃏 Biblické pexeso</h1><p>Vyber velikost hrací plochy a pojmenuj hráče.</p>${options}<div class="memory-names">${Array.from({length:memoryPlayers},(_,i)=>`<label>Jméno hráče ${i+1}<input maxlength="24" data-memory-name="${i}" value="${memoryName(i)}" autocomplete="off"></label>`).join('')}</div><button class="btn memory-start" data-memory-start>▶ Začít hrát</button></section>`;return;}
  app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper memory-stage"><h1>🃏 Biblické pexeso</h1><div class="memory-current" role="status">${won?'🏆 Konec hry':`🎯 Hraje: ${memoryName(memoryTurn)}`}${!won&&memoryFlipped.length===1?' · vyber druhou kartu':''}${memoryBusy?' · zapamatuj si obrázky!':''}</div><div class="memory-scoreboard">${memoryScores.map((n,i)=>`<span class="${memoryTurn===i&&!won?'active':''}">${memoryName(i)}: <strong>${n} b</strong></span>`).join('')}</div>${memoryShuffleMessage?`<p class="memory-mixed" role="status">🔀 ${memoryShuffleMessage}</p>`:''}${memoryBoard()}${memoryBusy&&memoryMatchedFlash.length===0?`<div class="memory-hide-action"><p>Obrázky zůstanou otevřené, dokud je neschováš.</p><button class="btn" type="button" data-memory-hide>🙈 Schovat karty →</button></div>`:""}${won?`<div class="game-success"><strong>🎉 Všechny dvojice nalezeny!</strong><p>${memoryPlayers>1?`Vítězí ${memoryScores.map((n,i)=>n===Math.max(...memoryScores)?memoryName(i):null).filter(Boolean).join(' a ')}.`:'Výborně, celé pexeso je hotové!'}</p></div>`:`<p class="muted">Každý nalezený pár = 1 bod. Správná dvojice zmizí, hráč pokračuje. Po chybě zůstanou karty odkryté až do stisknutí tlačítka Schovat. Posledních 6 a 4 karet se seskupí a po chybném tahu promíchá. ${rows*cols%2?'Při rozměru 5×5 je jedno políčko nehrací.':''}</p>`}<button class="btn alt" data-memory-restart>Nová hra ↻</button><button class="btn alt" data-memory-config>Jména a velikost ⚙</button></section>`;
 }

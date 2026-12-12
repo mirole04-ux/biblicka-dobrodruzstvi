@@ -1068,7 +1068,7 @@ function renderPlayCategory(id){
   };
   const oldGames=[
    ['detective','🔎','Detektiv 2.0','Indicie z příběhů','tile-detective.webp'],
-   ['memory','🃏','Obrázkové pexeso','1 až 4 hráči','tile-memory.webp'],
+   ['memory','🃏','Obrázkové pexeso','1 až 6 hráčů','tile-memory.webp'],
    ['puzzle','🧩','Obrázkové puzzle','3 obtížnosti','tile-puzzle.webp'],
    ['maze','🐑','Bludiště','Hledej cestu','tile-maze.webp'],
    ['timeline','🕰️','Časová osa','Seřaď události','tile-timeline.webp']

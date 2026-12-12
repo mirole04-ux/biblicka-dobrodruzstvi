@@ -3006,3 +3006,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .home-redesign .home-search-icon span{width:20px;height:20px;border-width:2.5px;margin:0 5px 5px 0}
  .home-redesign .home-search-icon span::after{width:11px;height:2.5px;top:13px;left:13px}
 }
+
+/* V197 – šest hráčů obrázkového pexesa. */
+.memory-scoreboard span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){.memory-scoreboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.memory-scoreboard span{padding:6px 5px;font-size:12px}.memory-names{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-options button{min-width:32px}}
