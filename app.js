@@ -90,6 +90,7 @@ function speakCzech(text,button=null,onDone=null,onError=null){
  speech=msg;window.speechSynthesis.speak(msg);
 }
 const illustratedAtlasData={family:{"file":"family-map.webp","title":"Jákobova rodina a stáda v okolí Cháranu","ref":"Genesis 29,31–30,43","note":"Názorné schéma, nikoli doložený historický plán. Přesná poloha obydlí, pole, napajedel a pastvin není známá. Tři dny cesty mezi stády jsou biblický údaj, nikoli přesně známá trasa nebo vzdálenost v kilometrech. Schéma není v měřítku.","points":[[240,117,"Cháran a okolí","Oblast severní Mezopotámie, kde Jákob žil u Lábana (Gn 29,4–6)."],[912,243,"Rodinné obydlí","Zde je symbolicky znázorněno místo života Jákobovy rostoucí rodiny; jeho přesná poloha není známá."],[420,414,"Pšeničné pole","Ruben při sklizni našel mandragory (Gn 30,14)."],[360,729,"Pastviny a napajedla","Jákob pásl Lábanova zvířata a připravoval pruhované pruty u napajedel (Gn 30,37–40)."],[984,603,"Oddělené stádo","Lában svěřil vybraná zvířata synům a oddělil je na tři dny cesty (Gn 30,35–36)."]]},"elisa":{"file":"elisha-map.webp","title":"Elíša a neviditelné vojsko","ref":"2. Královská 6,8–23","note":"Dótan a Samaří jsou známá místa. Přesná trasa aramejského vojska není doložena. Malovaná mapa je orientační, nikoli v měřítku; naznačené cesty jsou pouze ilustrační. Poloha Jizreelského údolí je na ilustraci nepřesná; ve skutečnosti leží severně od Dótanu.","points":[[444,387,"Dótan","Tell Dothan leží severně od Samaří. Podle 2Kr 6,13–17 zde aramejští vojáci obklíčili Elíšu.",-27,-20],[564,540,"Samaří","Do Samaří Elíša přivedl vojáky, kterým se otevřely oči. Izraelský král je pohostil a propustil (2Kr 6,19–23).",26,5],[840,495,"Jizreelské údolí","Úrodné údolí důležité pro cesty a spojení oblastí. Pomáhá zasadit Dótan do širší krajiny.",-20,-24],[732,306,"Galilejské jezero","Jezero leží severovýchodně od Dótanu. V tomto příběhu zde žádná událost popsána není.",29,0],[300,756,"Jeruzalém","Jižně od Samaří ležel Jeruzalém, centrum jižního království Juda. Slouží jako orientační bod.",-26,1],[1080,162,"Damašek","Damašek byl hlavním centrem Aramu. Bible ovšem neurčuje přesný pochod vojsk.",26,0],[156,378,"Středozemní moře","Moře ukazuje širší polohu izraelského území v oblasti Levanty.",0,-25]]},"malomocni":{"file":"malo-map.webp","title":"Čtyři malomocní","ref":"2. Královská 6,24–7,20","note":"Výukové schéma: skutečné umístění tábora ani přesnou cestu čtyř mužů neznáme. Malovaná mapa je orientační, nikoli v měřítku; naznačené cesty jsou pouze ilustrační.","points":[[240,405,"Samaří","Opevněné město v izraelském severním království; během obležení zde lidé hladověli.",0,-29],[1032,387,"Tábor Aramejců","Tábor za městem v příběhu zůstal opuštěný. Jeho skutečné umístění neznáme.",0,-29],[660,558,"Cesta čtyř mužů","Čtyři muži za soumraku odešli od brány a našli opuštěný tábor. Přesná cesta není popsána.",0,34]]},"ehud":{"file":"ehud-map.webp","title":"Ehúd – levoruký zachránce","ref":"Soudců 3,12–30","note":"Moáb ležel východně od Mrtvého moře. Přesné místo brodů a průběh cesty nejsou známy. Malovaná mapa je orientační, nikoli v měřítku; naznačené cesty jsou pouze ilustrační.","points":[[1044,639,"Moáb","Moáb byl sousedem Izraele na východní straně Mrtvého moře.",0,-27],[648,513,"Brody Jordánu","V příběhu se zmiňují strategické brody přes Jordán (Sd 3,28). Jejich přesné místo neznáme.",30,-10],[252,315,"Efrajimské pohoří","Ehúd tam zatroubil na polnici a svolal Izraelity (Sd 3,27).",0,-28],[216,468,"Jericho","Město palem je v Sd 3,13 spojováno s Jerichem. Přesné místo Eglónova sídla není jisté.",-25,5]]},"eutychos":{"file":"eutych-map.webp","title":"Eutychos – večer plný překvapení","ref":"Skutky 20,7–12","note":"Troada byla přístavní město. Přesné místo domu, kde se věřící sešli, není známo. Malovaná mapa je orientační, nikoli v měřítku; naznačené cesty jsou pouze ilustrační.","points":[[516,333,"Troada","Přístavní město na severozápadě Malé Asie. Zde se učedníci setkali s Pavlem.",28,-5],[204,477,"Egejské moře","Pavel cestoval mezi městy a přístavy. Přesnou cestu na této mapce nezobrazujeme.",0,-28],[840,711,"Assos","Podle Skutků 20,13–14 pokračoval Pavel po setkání do Assosu pěšky, zatímco jeho druhové pluli lodí.",28,0]]},"sekera":{"file":"sekera-map.webp","title":"Plovoucí sekera","ref":"2. Královská 6,1–7","note":"Bible uvádí řeku Jordán, nikoli konkrétní místo zázraku. Značka řeky neoznačuje místo děje. Malovaná mapa je orientační, nikoli v měřítku; naznačené cesty jsou pouze ilustrační. Ani popisek „místo zázraku (přibl.)“ neoznačuje doloženou lokalitu.","points":[[780,306,"Galilejské jezero","Jezero na horním toku Jordánu slouží na mapě jako zeměpisný orientační bod. Příběh zde žádnou událost nepopisuje.",28,0],[564,513,"Řeka Jordán","Proročtí učedníci šli k Jordánu pro dřevo. Právě do řeky spadla vypůjčená železná sekera. Bible neuvádí přesné místo (2Kr 6,1–7).",28,0],[288,360,"Centrální hornatina","Na západ od Jordánu se rozkládá hornatá krajina. Výchozí místo učedníků Bible v tomto příběhu nepojmenovává.",0,-27],[552,801,"Mrtvé moře","Jordán ústí do Mrtvého moře. Je zde pouze jako orientační bod, nikoli místo popsané události.",29,0],[888,504,"Místo zázraku není známo","Bible uvádí pouze řeku Jordán. Nakreslený úsek je ilustrací, nikoli určením místa zázraku.",0,0]]},"rachel":{"file":"rachel-map.webp","title":"Jákob a Ráchel u studny","ref":"Genesis 29,1–14","note":"Malované orientační schéma okolí Cháranu. Přesná poloha studny a Lábanova domu ani průběh Jákobovy cesty nejsou známé. Obrázek není v měřítku.","points":[[925,294,"Cháran a Lábanův domov","Pastýři byli z Cháranu. Lában přijal Jákoba ve svém domě (Genesis 29,4.13–14). Jeho přesná poloha není známá."],[623,418,"Studna v poli","Jákob přišel ke studni zakryté velikým kamenem. Bible neuvádí její přesnou polohu (Genesis 29,1–3)."],[454,643,"Pastviny a stáda","U studny odpočívala tři stáda. Ráchel přivedla ovce svého otce Lábana (Genesis 29,2.9)."],[809,659,"Setkání u studny","Jákob odvalil kámen, napojil Lábanovo stádo a řekl Ráchel, že je synem Rebeky (Genesis 29,10–12)."]]},"wedding":{"file":"wedding-map.webp","title":"Lábanova usedlost a okolí Cháranu","ref":"Genesis 29,15–30","note":"Orientační schéma, nikoli historický plán. Přesná poloha Lábanova domu, pastvin ani místa svatební hostiny není známá. Červené šipky pouze propojují motivy příběhu; neukazují doloženou trasu. Obrázek není v měřítku.","points":[[408,198,"Cháran","Město v severní Mezopotámii. Odtud pocházeli pastýři, které Jákob potkal u studny (Genesis 29,4–6). V jeho okolí žila Lábanova rodina."],[864,297,"Lábanův domov","Jákob zde žil a sloužil svému strýci. Lában s ním uzavřel dohodu o sedmi letech práce za Ráchel (Genesis 29,15–19). Přesnou podobu ani polohu domu Bible neuvádí."],[612,477,"Pastviny","Jákob pracoval pro Lábana sedm let a potom dalších sedm let. Později připomíná, že se o jeho stáda staral ve dne i v noci (Genesis 29,20.30; 31,38–41)."],[228,477,"Studna a napájení stád","Voda byla pro pastýře důležitá. U studny se Jákob poprvé setkal s Ráchel (Genesis 29,1–12). Není známo, kde přesně tato studna ležela."],[960,720,"Místo svatební hostiny","Lában svolal lidi z okolí a uspořádal hostinu. Večer přivedl k Jákobovi Leu místo Ráchel (Genesis 29,22–25). Po dokončení svatebního týdne s Leou se Jákob oženil také s Ráchel (Genesis 29,27–28)."]]}};
+if(!BIBLE_TRIAL_ONLY&&typeof ebedAtlas!=='undefined')illustratedAtlasData['ebed-melech']=ebedAtlas;
 function renderIllustratedAtlas(id){
  const m=illustratedAtlasData[id];if(!m)return '';
  return '<section class="detail-box readable-block" id="'+(id==='elisa'?'map-explore':'story-atlas-'+id)+'"><div class="readable-head"><h2>🗺️ Kde se příběh odehrává?</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(m.note)+'</p><div class="royal-map-interactive story-atlas-map"><img class="royal-history-map" src="assets/'+m.file+'" alt="'+escapeHtml(m.title)+' – orientační mapa" loading="lazy">'+m.points.map(([x,y,title,description],i)=>'<button type="button" class="royal-map-pin" style="left:'+(x/12)+'%;top:'+(y/9)+'%" data-atlas-point="'+i+'" data-viewer-map-title="'+escapeHtml(title)+'" data-viewer-map-text="'+escapeHtml(description)+'" aria-label="'+escapeHtml(title)+'" aria-expanded="false" aria-controls="story-atlas-detail-'+id+'">✦</button>').join('')+'</div><div class="royal-map-detail" id="story-atlas-detail-'+id+'" hidden aria-live="polite"></div><p>⭐ Klepni na hvězdičku nebo mimo značky pro zvětšení mapy.</p><div class="facts-grid">'+m.points.map(p=>'<div><h3>📍 '+escapeHtml(p[2])+'</h3><p>'+escapeHtml(p[3])+'</p></div>').join('')+'</div></div></section>';
@@ -114,6 +115,10 @@ function migrateRewards(){
  state.rewardsMigratedV15=true;save();
 }
 migrateRewards();
+if(!BIBLE_TRIAL_ONLY&&state.starAwards['ebed:ebed-detective']){
+ state.starAwards['detective:ebed-cloth']=Math.max(Number(state.starAwards['detective:ebed-cloth'])||0,Number(state.starAwards['ebed:ebed-detective'])||0);
+ delete state.starAwards['ebed:ebed-detective'];save();
+}
 function starsTotal(){return Object.values(state.starAwards||{}).reduce((sum,n)=>sum+Number(n||0),0)}
 function grantStars(key,amount){
  if(key.startsWith('puzzle:')&&typeof puzzleStoryMode!=='undefined'&&puzzleStoryMode)markAdventure(puzzleStoryMode,'puzzle');
@@ -151,7 +156,7 @@ function restoreScreen(route){
   stopSpeech();selected=null;
   routeDepth=Math.max(0,Number(route.depth)||0);
   current={page:route.page||'home',id:route.id??undefined};
-  if(!BIBLE_TRIAL_ONLY&&['fall','ladder','rachel','wedding','family','flight','jabbok','reunion'].includes(current.id)&&['detective','puzzle','royal-memory'].includes(current.page)){
+  if(!BIBLE_TRIAL_ONLY&&['fall','ladder','rachel','wedding','family','flight','jabbok','reunion','ebed-melech'].includes(current.id)&&['detective','puzzle','royal-memory'].includes(current.page)){
     if(state.completed?.[current.id]===undefined){current={page:'story',id:current.id};}
     else if(current.page==='detective'){playScope='unlocked';detectiveIndex=Math.max(0,detectiveAvailable().findIndex(c=>c.story===current.id));detectiveHints=1;detectiveGuess=null;}
     else if(current.page==='puzzle'){puzzleStoryMode=current.id;setupPuzzle(3);}
@@ -210,7 +215,8 @@ function fallbackPage(){
     case 'mini-game':return {page:'play-hub'};
     case 'play-category':return {page:'play-hub'};
     case 'play-hub':return {page:'home'};
-    case 'detective':case 'memory':case 'puzzle':case 'maze':case 'timeline':return {page:'play-hub'};
+    case 'detective':case 'puzzle':if(current.id==='ebed-melech')return {page:'story',id:'ebed-melech'};
+    case 'memory':case 'maze':case 'timeline':return {page:'play-hub'};
     case 'topic-section':return {page:'testament',id:Object.values(themeSections).flat().find(r=>r[2]===current.id)&&themeSections.SZ.some(r=>r[2]===current.id)?'SZ':'NZ'};
     case 'book-detail':return {page:'book-list',id:bookTestament};
     case 'book-list':return {page:'books'};
@@ -1158,20 +1164,20 @@ function storyUnlockedGames(id){
  return `<section class="detail-box story-unlocks"><h2>${unlocked?'🔓 Odemčené hry':'🔒 Hry k dobrodružství'}</h2><p>${unlocked?'Výborně! Můžeš si procvičit '+desc+' i jinak.':'Dokonči příběhový kvíz a tyto hry se odemknou.'}</p><div class="story-game-links"><button ${unlocked?'':'disabled'} data-story-game="detective" data-story-id="${id}">🔎 Detektivka</button><button ${unlocked?'':'disabled'} data-story-game="${id==='eden'?'memory':'timeline'}" data-story-id="${id}">${id==='eden'?'🃏 Pexeso':'🕰️ Časová osa'}</button><button ${unlocked?'':'disabled'} data-story-game="puzzle" data-story-id="${id}">🧩 Puzzle</button></div></section>`;
 }
 function openStoryGame(id,mode){
- if(!['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset',...(!BIBLE_TRIAL_ONLY?['fall','ladder','rachel','wedding','family','flight','jabbok','reunion']:[])].includes(id)||state.completed?.[id]===undefined)return;
+ if(!['creation','eden','malomocni','sekera','eutychos','ehud','josias','mefiboset',...(!BIBLE_TRIAL_ONLY?['fall','ladder','rachel','wedding','family','flight','jabbok','reunion','ebed-melech']:[])].includes(id)||state.completed?.[id]===undefined)return;
  playScope='unlocked';
  if(mode==='memory'&&id==='eden'){edenMemoryBegin();return;}
- if(mode==='memory'&&(id==='josias'||id==='mefiboset'||(['fall','ladder','rachel','wedding','family','flight','jabbok','reunion'].includes(id)&&!BIBLE_TRIAL_ONLY))){royalMemoryBegin(id);return;}
+ if(mode==='memory'&&(id==='josias'||id==='mefiboset'||(['fall','ladder','rachel','wedding','family','flight','jabbok','reunion','ebed-melech'].includes(id)&&!BIBLE_TRIAL_ONLY))){royalMemoryBegin(id);return;}
  if(mode==='detective'){
    const available=detectiveAvailable();
    const index=available.findIndex(c=>c.story===id);
    if(index<0)return;
-   detectiveIndex=index;detectiveHints=1;detectiveGuess=null;navigate('detective',['fall','ladder','rachel','wedding','family','flight','jabbok','reunion'].includes(id)?id:undefined);
+   detectiveIndex=index;detectiveHints=1;detectiveGuess=null;navigate('detective',['fall','ladder','rachel','wedding','family','flight','jabbok','reunion','ebed-melech'].includes(id)?id:undefined);
  }else if(mode==='timeline'){
    const found=timelineSets.find(s=>s.story===id);if(!found)return;
    timelineSet=found;timelinePicked=[];navigate('timeline');
  }else if(mode==='puzzle'){
-   puzzleStoryMode=id;setupPuzzle(3);navigate('puzzle',['fall','ladder','rachel','wedding','family','flight','jabbok','reunion'].includes(id)?id:undefined);
+   puzzleStoryMode=id;setupPuzzle(3);navigate('puzzle',['fall','ladder','rachel','wedding','family','flight','jabbok','reunion','ebed-melech'].includes(id)?id:undefined);
  }
 }
 
@@ -1466,7 +1472,7 @@ if(initialRoute&&initialRoute.page!=='home'){
 
 
 /* Continuous reading and chapter navigation, shared by chapter-based adventures. */
-const readingButtonSelector='#read-chapter,[data-creation-read],[data-eden-read],[data-fall-read],[data-ladder-read],[data-jabbok-read],[data-reunion-read],[data-rachel-read],[data-wedding-read],[data-family-read],[data-flight-read],[data-royal-read],[data-malo-read],[data-sekera-read],[data-ehud-read],[data-eutych-read],[data-continuous-read]';
+const readingButtonSelector='#read-chapter,[data-creation-read],[data-eden-read],[data-fall-read],[data-ladder-read],[data-jabbok-read],[data-reunion-read],[data-rachel-read],[data-ebed-read],[data-wedding-read],[data-family-read],[data-flight-read],[data-royal-read],[data-malo-read],[data-sekera-read],[data-ehud-read],[data-eutych-read],[data-continuous-read]';
 
 function readingStoryId(){return current.page==='elisha'?'elisa':current.page==='story'?current.id:null;}
 function readingTabs(){return [...app.querySelectorAll('.chapter-tabs .chapter-tab')];}
@@ -1562,11 +1568,11 @@ document.addEventListener('click',e=>{
  if(p&&target.closest('.scene-popover-close,.royal-map-close,[data-detail-close]')){e.preventDefault();e.stopImmediatePropagation();dismissStoryDetail();return;}
  if(p&&target.closest('[data-detail-speak]')){e.preventDefault();e.stopImmediatePropagation();const button=target.closest('[data-detail-speak]');const copy=p.cloneNode(true);copy.querySelectorAll('button').forEach(x=>x.remove());speakCzech(copy.textContent.trim(),button);return;}
  if(!activeDetail||p||target.closest('dialog'))return;
- const hotspot=target.closest('.scene-hotspot,.royal-map-pin,[data-scene-point],button[data-ladder-point],button[data-jabbok-point],button[data-reunion-point],button[data-rachel-point],button[data-wedding-point],button[data-family-point],button[data-flight-point]');
+ const hotspot=target.closest('.scene-hotspot,.royal-map-pin,[data-scene-point],button[data-ladder-point],button[data-jabbok-point],button[data-reunion-point],button[data-rachel-point],button[data-ebed-point],button[data-wedding-point],button[data-family-point],button[data-flight-point]');
  if(!hotspot){e.preventDefault();e.stopImmediatePropagation();dismissStoryDetail();}
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dismissStoryDetail()){e.preventDefault();e.stopImmediatePropagation();}},true);
-const storyBannerImages={family:'family-chapter-1.webp',wedding:'wedding-chapter-3.webp',rachel:'rachel-chapter-3.webp',eden:'eden-hero.webp',fall:'fall-hero.webp',ladder:'ladder-chapter-2.webp',jabbok:'jabbok-chapter-3.webp',reunion:'reunion-chapter-3.webp',josias:'royal-josias-chapter-1.webp',mefiboset:'royal-mefiboset-chapter-3.webp',elisa:'elisha-chariots.webp'};
+const storyBannerImages={'ebed-melech':'ebed-chapter-2.webp',family:'family-chapter-1.webp',wedding:'wedding-chapter-3.webp',rachel:'rachel-chapter-3.webp',eden:'eden-hero.webp',fall:'fall-hero.webp',ladder:'ladder-chapter-2.webp',jabbok:'jabbok-chapter-3.webp',reunion:'reunion-chapter-3.webp',josias:'royal-josias-chapter-1.webp',mefiboset:'royal-mefiboset-chapter-3.webp',elisa:'elisha-chariots.webp'};
 function applyStoryBanner(){
  const id=current.page==='elisha'?'elisa':current.page==='story'?current.id:null;
  const banner=app.querySelector('.adventure-banner');const image=storyBannerImages[id];
@@ -1574,12 +1580,12 @@ function applyStoryBanner(){
 }
 
 /* Story navigation, progress and accessible image viewer. */
-const comicStoryIds={comic:'elisa','creation-comic':'creation','eden-comic':'eden','fall-comic':'fall','ladder-comic':'ladder','jabbok-comic':'jabbok','reunion-comic':'reunion','rachel-comic':'rachel','wedding-comic':'wedding','family-comic':'family','flight-comic':'flight','malo-comic':'malomocni','sekera-comic':'sekera','ehud-comic':'ehud','eutych-comic':'eutychos'};
-const storyOrder=['creation','eden','fall','noe','ladder','rachel','wedding','family','flight','jabbok','reunion','ehud','mefiboset','sekera','elisa','malomocni','josias','pavel','eutychos'];
+const comicStoryIds={'ebed-comic':'ebed-melech',comic:'elisa','creation-comic':'creation','eden-comic':'eden','fall-comic':'fall','ladder-comic':'ladder','jabbok-comic':'jabbok','reunion-comic':'reunion','rachel-comic':'rachel','wedding-comic':'wedding','family-comic':'family','flight-comic':'flight','malo-comic':'malomocni','sekera-comic':'sekera','ehud-comic':'ehud','eutych-comic':'eutychos'};
+const storyOrder=['creation','eden','fall','noe','ladder','rachel','wedding','family','flight','jabbok','reunion','ehud','mefiboset','sekera','elisa','malomocni','josias','ebed-melech','pavel','eutychos'];
 function markAdventure(id,key){if(!id)return;state.adventureProgress??={};state.adventureProgress[id]??={};if(!state.adventureProgress[id][key]){state.adventureProgress[id][key]=true;save();}}
 function restoreChapterBookmark(id){
  const n=Number(state.chapterBookmarks?.[id]);if(!Number.isInteger(n)||n<0)return;
- const vars={creation:()=>creationChapter=n,eden:()=>edenChapter=n,fall:()=>fallChapter=n,ladder:()=>ladderChapter=n,jabbok:()=>jabbokChapter=n,reunion:()=>reunionChapter=n,rachel:()=>rachelChapter=Math.min(3,n),wedding:()=>weddingChapter=Math.min(4,n),family:()=>familyChapter=Math.min(4,n),flight:()=>flightChapter=Math.min(4,n),malomocni:()=>maloChapter=n,sekera:()=>sekeraChapter=n,ehud:()=>ehudChapter=n,eutychos:()=>eutychChapter=n,elisa:()=>elishaChapter=n,josias:()=>royalChapter.josias=n,mefiboset:()=>royalChapter.mefiboset=n};
+ const vars={'ebed-melech':()=>{if(typeof ebedChapter==='number')ebedChapter=Math.min(3,n);},creation:()=>creationChapter=n,eden:()=>edenChapter=n,fall:()=>fallChapter=n,ladder:()=>ladderChapter=n,jabbok:()=>jabbokChapter=n,reunion:()=>reunionChapter=n,rachel:()=>rachelChapter=Math.min(3,n),wedding:()=>weddingChapter=Math.min(4,n),family:()=>familyChapter=Math.min(4,n),flight:()=>flightChapter=Math.min(4,n),malomocni:()=>maloChapter=n,sekera:()=>sekeraChapter=n,ehud:()=>ehudChapter=n,eutychos:()=>eutychChapter=n,elisa:()=>elishaChapter=n,josias:()=>royalChapter.josias=n,mefiboset:()=>royalChapter.mefiboset=n};
  if(vars[id])vars[id]();
 }
 function storyProgressRows(id){
@@ -1702,9 +1708,9 @@ function enlargedMapItem(target){
 }
 function chapterGallery(target){
  const id=readingStoryId(),n=readingTabs().length;if(!id||!n)return [];
- const chapters={creation:()=>creationChapters,eden:()=>edenStoryChapters,fall:()=>fallData.chapters,ladder:()=>ladderData.chapters,jabbok:()=>jabbokData.chapters,reunion:()=>reunionData.chapters,rachel:()=>rachelData.chapters,wedding:()=>weddingData.chapters,family:()=>familyData.chapters,flight:()=>flightData.chapters,elisa:()=>elishaAdventure.chapters,malomocni:()=>maloChapters,sekera:()=>sekeraChapters,ehud:()=>ehudChapters,eutychos:()=>eutychChapters,josias:()=>royalData.josias.chapters,mefiboset:()=>royalData.mefiboset.chapters};
+ const chapters={'ebed-melech':()=>typeof ebedContent==='undefined'?[]:ebedContent.chapters,creation:()=>creationChapters,eden:()=>edenStoryChapters,fall:()=>fallData.chapters,ladder:()=>ladderData.chapters,jabbok:()=>jabbokData.chapters,reunion:()=>reunionData.chapters,rachel:()=>rachelData.chapters,wedding:()=>weddingData.chapters,family:()=>familyData.chapters,flight:()=>flightData.chapters,elisa:()=>elishaAdventure.chapters,malomocni:()=>maloChapters,sekera:()=>sekeraChapters,ehud:()=>ehudChapters,eutychos:()=>eutychChapters,josias:()=>royalData.josias.chapters,mefiboset:()=>royalData.mefiboset.chapters};
  const list=chapters[id]?.()||[];
- const prefix={malomocni:'malo',eutychos:'eutych',josias:'royal-josias',mefiboset:'royal-mefiboset'}[id]||id;
+ const prefix={'ebed-melech':'ebed',malomocni:'malo',eutychos:'eutych',josias:'royal-josias',mefiboset:'royal-mefiboset'}[id]||id;
  return Array.from({length:n},(_,i)=>{
  const c=list[i],scene=id==='elisa'?elishaScenes[i]:null;
  const raw=id==='eden'?edenChapterPoints[i]:scene?scene.points:c?.points;
