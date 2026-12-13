@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v198';
+const CACHE='biblicka-dobrodruzstvi-v199';
 const FILES=[
  "./assets/ladder-map.webp",
  "./assets/jabbok-map.webp",
@@ -129,7 +129,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=148',
+ './style.css?v=149',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
@@ -159,9 +159,11 @@ const FILES=[
  './pentateuch-guides.js?v=10',
  './historical-book-guides.js?v=5',
  './kings-guides.js?v=3',
- './chronicles-guides.js?v=1',
+ './chronicles-guides.js?v=2',
  './assets/book-first-chronicles.webp',
  './assets/map-first-chronicles.webp',
+ './assets/book-second-chronicles.webp',
+ './assets/map-second-chronicles.webp',
  './assets/book-first-kings.webp',
  './assets/book-second-kings.webp',
  './assets/map-first-kings.webp',
@@ -172,7 +174,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=153',
+ './app.js?v=154',
  './ebed-adventure.js?v=1',
  './ebed-adventure.css?v=1',
  './assets/ebed-1.webp','./assets/ebed-2.webp','./assets/ebed-3.webp','./assets/ebed-4.webp','./assets/ebed-map.svg',
