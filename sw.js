@@ -1,5 +1,6 @@
-const CACHE='biblicka-dobrodruzstvi-v204';
+const CACHE='biblicka-dobrodruzstvi-v205';
 const FILES=[
+ './pavel-adventure.js?v=2','./assets/pavel-map.webp','./assets/pavel-chapter-1.webp','./assets/pavel-chapter-2.webp','./assets/pavel-chapter-3.webp','./assets/pavel-chapter-4.webp','./assets/pavel-comic-1.webp','./assets/pavel-comic-2.webp','./assets/pavel-comic-3.webp','./assets/pavel-comic-4.webp','./assets/pavel-comic-5.webp','./assets/pavel-comic-6.webp','./assets/pavel-comic-7.webp','./assets/pavel-comic-8.webp',
  "./assets/ladder-map.webp",
  "./assets/jabbok-map.webp",
  "./assets/reunion-map.webp",
@@ -136,7 +137,7 @@ const FILES=[
  './stories-v20.js?v=37',
  './comic.js?v=38',
  './book-descriptions.js?v=37',
- './extras.js?v=84',
+ './extras.js?v=85',
  './malomocni-adventure.js?v=51',
  './sekera-adventure.js?v=50',
  './eutych-adventure.js?v=50',
