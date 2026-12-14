@@ -2893,12 +2893,15 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 [data-journey-book="2KI"]{--journey-art:url("assets/map-second-kings.webp")}
 [data-journey-book="1CH"]{--journey-art:url("assets/map-first-chronicles.webp")}
 [data-journey-book="2CH"]{--journey-art:url("assets/map-second-chronicles.webp")}
+[data-journey-book="EZR"]{--journey-art:url("assets/map-ezra.webp")}
 .journey-named-map{
  height:clamp(420px,68vw,575px);
  max-width:500px;
  margin-inline:auto;
 }
 .journey-named-map .historical-map-label{left:5%;right:auto;top:21%;max-width:29%}
+.journey-named-map[data-journey-book="EZR"]{height:auto;min-height:230px;max-width:690px;aspect-ratio:3/2}
+[data-journey-book="EZR"] .historical-map-label{left:4%;top:34px;max-width:23%}
 [data-journey-book="1CH"] .historical-map-label,[data-journey-book="2CH"] .historical-map-label{top:15%}
 .journey-named-map .genesis-map-point{
  min-width:44px;
