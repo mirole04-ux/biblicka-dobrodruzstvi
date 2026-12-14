@@ -1,6 +1,6 @@
-const CACHE='biblicka-dobrodruzstvi-v203';
+const CACHE='biblicka-dobrodruzstvi-v204';
 const FILES=[
- './pavel-adventure.js?v=1','./assets/pavel-map.webp','./assets/pavel-chapter-1.webp','./assets/pavel-chapter-2.webp','./assets/pavel-chapter-3.webp','./assets/pavel-chapter-4.webp','./assets/pavel-comic-1.webp','./assets/pavel-comic-2.webp','./assets/pavel-comic-3.webp','./assets/pavel-comic-4.webp','./assets/pavel-comic-5.webp','./assets/pavel-comic-6.webp','./assets/pavel-comic-7.webp','./assets/pavel-comic-8.webp',
+ './pavel-adventure.js?v=2','./assets/pavel-map.webp','./assets/pavel-chapter-1.webp','./assets/pavel-chapter-2.webp','./assets/pavel-chapter-3.webp','./assets/pavel-chapter-4.webp','./assets/pavel-comic-1.webp','./assets/pavel-comic-2.webp','./assets/pavel-comic-3.webp','./assets/pavel-comic-4.webp','./assets/pavel-comic-5.webp','./assets/pavel-comic-6.webp','./assets/pavel-comic-7.webp','./assets/pavel-comic-8.webp',
  "./assets/ladder-map.webp",
  "./assets/jabbok-map.webp",
  "./assets/reunion-map.webp",
