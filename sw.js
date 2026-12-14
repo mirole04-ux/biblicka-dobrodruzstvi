@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v218';
+const CACHE='biblicka-dobrodruzstvi-v219';
 const FILES=[
  './abram-adventure.js?v=1','./assets/abram-chapter-1.webp','./assets/abram-chapter-2.webp','./assets/abram-chapter-3.webp','./assets/abram-chapter-4.webp','./assets/abram-comic-1.webp','./assets/abram-comic-2.webp','./assets/abram-comic-3.webp','./assets/abram-comic-4.webp','./assets/abram-comic-5.webp','./assets/abram-comic-6.webp','./assets/abram-comic-7.webp','./assets/abram-comic-8.webp',
  './babel-adventure.js?v=2','./assets/babel-workshop.webp','./assets/babel-chapter-1.webp','./assets/babel-chapter-2.webp','./assets/babel-chapter-3.webp','./assets/babel-chapter-4.webp','./assets/babel-comic-1.webp','./assets/babel-comic-2.webp','./assets/babel-comic-3.webp','./assets/babel-comic-4.webp','./assets/babel-comic-5.webp','./assets/babel-comic-6.webp','./assets/babel-comic-7.webp','./assets/babel-comic-8.webp',
@@ -136,7 +136,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=157',
+ './style.css?v=158',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
@@ -172,6 +172,7 @@ const FILES=[
  './psalms-guide.js?v=1',
  './proverbs-guide.js?v=1',
  './ecclesiastes-guide.js?v=1',
+ './song-of-songs-guide.js?v=1',
  './assets/book-ezra.webp',
  './assets/map-ezra.webp',
  './assets/book-nehemiah.webp',
@@ -186,6 +187,8 @@ const FILES=[
  './assets/map-proverbs.webp',
  './assets/book-ecclesiastes.webp',
  './assets/map-ecclesiastes.webp',
+ './assets/book-song-of-songs.webp',
+ './assets/map-song-of-songs.webp',
  './assets/book-first-chronicles.webp',
  './assets/map-first-chronicles.webp',
  './assets/book-second-chronicles.webp',
@@ -200,7 +203,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=171',
+ './app.js?v=172',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',
