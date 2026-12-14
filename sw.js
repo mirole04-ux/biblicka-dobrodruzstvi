@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v221';
+const CACHE='biblicka-dobrodruzstvi-v222';
 const FILES=[
  './abram-adventure.js?v=2','./assets/abram-chapter-1.webp','./assets/abram-chapter-2.webp','./assets/abram-chapter-3.webp','./assets/abram-chapter-4.webp','./assets/abram-comic-1.webp','./assets/abram-comic-2.webp','./assets/abram-comic-3.webp','./assets/abram-comic-4.webp','./assets/abram-comic-5.webp','./assets/abram-comic-6.webp','./assets/abram-comic-7.webp','./assets/abram-comic-8.webp',
  './babel-adventure.js?v=2','./assets/babel-workshop.webp','./assets/babel-chapter-1.webp','./assets/babel-chapter-2.webp','./assets/babel-chapter-3.webp','./assets/babel-chapter-4.webp','./assets/babel-comic-1.webp','./assets/babel-comic-2.webp','./assets/babel-comic-3.webp','./assets/babel-comic-4.webp','./assets/babel-comic-5.webp','./assets/babel-comic-6.webp','./assets/babel-comic-7.webp','./assets/babel-comic-8.webp',
@@ -203,7 +203,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=174',
+ './app.js?v=175',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',

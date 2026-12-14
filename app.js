@@ -1777,7 +1777,7 @@ function positionBookMapLabels(layer,item,width,height){
 function openImageViewer(images,start=0,comicId=null){
  if(!images.length)return;stopSpeech();let index=Math.max(0,Math.min(start,images.length-1)),touchX=0,touchY=0;
  const d=document.createElement('dialog');d.className='adventure-image-viewer';
- d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-caption" hidden><strong></strong><p></p><button class="read-chip viewer-atlas-speak" type="button" data-view-atlas-speak data-detail-speak hidden aria-label="Přečíst popis mapy">🔊 Přečíst</button></div><div class="image-viewer-stage"><img alt=""><div class="viewer-hotspots" hidden></div></div><div class="image-viewer-bottom"><button type="button" data-view-prev aria-label="Předchozí obrázek">←</button><button type="button" data-view-next aria-label="Další obrázek">→</button></div><section class="viewer-point-panel" data-view-point-panel hidden aria-label="Vysvětlivka"><button type="button" data-view-point-close aria-label="Zavřít vysvětlivku">×</button><strong></strong><p></p><button class="read-chip" type="button" data-view-point-speak data-detail-speak aria-label="Přečíst vysvětlivku">🔊</button><div data-view-point-source></div></section>';
+ d.innerHTML='<div class="image-viewer-top"><button type="button" data-view-close aria-label="Zavřít">×</button><span data-view-count></span><button type="button" data-view-zoom aria-label="Zvětšit">＋</button></div><div class="image-viewer-caption" hidden><strong></strong><p></p><button class="read-chip viewer-atlas-speak" type="button" data-view-caption-speak data-detail-speak hidden aria-label="Přečíst popis mapy">🔊 Přečíst</button></div><div class="image-viewer-stage"><img alt=""><span id="viewer-comic-dialogue" hidden></span><div class="viewer-hotspots" hidden></div></div><div class="image-viewer-bottom"><button type="button" data-view-prev aria-label="Předchozí obrázek">←</button><button type="button" data-view-next aria-label="Další obrázek">→</button></div><section class="viewer-point-panel" data-view-point-panel hidden aria-label="Vysvětlivka"><button type="button" data-view-point-close aria-label="Zavřít vysvětlivku">×</button><strong></strong><p></p><button class="read-chip" type="button" data-view-point-speak data-detail-speak aria-label="Přečíst vysvětlivku">🔊</button><div data-view-point-source></div></section>';
  document.body.append(d);imageDialog=d;const img=d.querySelector('img'),stage=d.querySelector('.image-viewer-stage'),layer=d.querySelector('.viewer-hotspots'),panel=d.querySelector('[data-view-point-panel]');
  function positionPoints(){
   if(!images[index].points?.length||!img.naturalWidth||!img.naturalHeight||!img.complete){layer.hidden=true;return;}
@@ -1794,7 +1794,7 @@ function openImageViewer(images,start=0,comicId=null){
  d.addEventListener('close',()=>resize.disconnect(),{once:true});
  function draw(){
   stage.classList.remove('zoomed');stage.scrollTop=0;stage.scrollLeft=0;
-  const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);d.classList.toggle('map-viewer',!!item.map);d.classList.toggle('atlas-gallery-viewer',!!item.atlas);d.querySelector('[data-view-atlas-speak]').hidden=!item.atlas;
+  const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);d.classList.toggle('map-viewer',!!item.map);d.classList.toggle('atlas-gallery-viewer',!!item.atlas);const captionSpeech=d.querySelector('[data-view-caption-speak]');captionSpeech.hidden=!item.atlas&&!item.comic;captionSpeech.setAttribute('aria-label',item.comic?'Přečíst scénu komiksu':'Přečíst popis mapy');
   caption.querySelector('strong').textContent=item.title||'';caption.querySelector('p').textContent=item.text||'';
   layer.hidden=true;layer.replaceChildren();d.classList.toggle('book-map-viewer',!!item.bookMap);
   if(item.route)layer.insertAdjacentHTML('beforeend',atlasRouteOverlay(item.route));
@@ -1802,7 +1802,9 @@ function openImageViewer(images,start=0,comicId=null){
    layer.insertAdjacentHTML('beforeend','<svg class="viewer-map-leaders" aria-hidden="true"></svg>');
   }
   for(const [i,p] of (item.points||[]).entries()){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const btn=document.createElement('button');btn.type='button';btn.className='scene-hotspot viewer-hotspot'+(item.map?' viewer-map-pin':'');btn.dataset.viewPoint=i;const [dx,dy]=p.labelOffset||[0,0];btn.style.left=`calc(${p.x}% + ${dx}px)`;btn.style.top=`calc(${p.y}% + ${dy}px)`;btn.textContent=p.label||'✦';if(p.label)btn.classList.add('viewer-labelled-pin');btn.setAttribute('aria-label','Vysvětlivka: '+p.title);btn.setAttribute('aria-expanded','false');layer.append(btn);}
-  img.src=item.src;img.alt=item.alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;
+  img.src=item.src;img.alt=item.alt||'Ilustrace';
+  d.querySelector('#viewer-comic-dialogue').textContent=item.dialogue||'';
+  if(item.dialogue)img.setAttribute('aria-describedby','viewer-comic-dialogue');else img.removeAttribute('aria-describedby');d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;
   requestAnimationFrame(positionPoints);
  }
  function move(n){if(viewerPointOpen||viewerPointClosing)return;const next=Math.max(0,Math.min(index+n,images.length-1));if(next!==index){stopSpeech();index=next;draw();}}
@@ -1825,14 +1827,24 @@ function openImageViewer(images,start=0,comicId=null){
    else if(!panel.contains(target))hideViewerPoint();
    return;
   }
-  if(target.closest('[data-view-atlas-speak]')){const item=images[index];speakCzech((item.title||'')+'. '+(item.text||''),target.closest('[data-view-atlas-speak]'));return;}
+  const captionSpeech=target.closest('[data-view-caption-speak]');
+  if(captionSpeech){const item=images[index];speakCzech([item.title?item.title+'.':'',item.text,item.dialogue].filter(Boolean).join(' '),captionSpeech);return;}
   if(target.closest('[data-view-close]')||target===d)closeImageViewer();else if(target.closest('[data-view-prev]'))move(-1);else if(target.closest('[data-view-next]'))move(1);else if(target.closest('[data-view-zoom]')){stage.classList.toggle('zoomed');requestAnimationFrame(positionPoints);}
  });
  d.addEventListener('cancel',e=>{e.preventDefault();if(!hideViewerPoint())closeImageViewer();});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
  stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});stage.addEventListener('touchend',e=>{if(stage.classList.contains('zoomed')||viewerPointOpen||e.target.closest('[data-view-point]'))return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);},{passive:true});
  draw();d.showModal();requestAnimationFrame(positionPoints);history.pushState({...screenSnapshot(),imageViewer:true},'',location.href);imageDialogHistory=true;
 }
-function comicImages(){return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&(i.naturalWidth>0||!i.complete)).map((i,n)=>{const root=i.closest('article')||i.closest('.comic-flow-panel,.malo-comic-panel,.royal-comic-frame');const heading=root?.querySelector('h3')?.textContent?.trim()||i.alt||'';const title=heading.replace(/^Scéna\s+\d+\s*[·:–.-]\s*/i,'').replace(/^\d+\s*[.)·:–-]\s*/,'');return {src:i.currentSrc||i.src,alt:i.alt,title:(n+1)+'. '+title,text:root?.querySelector('.readable-content')?.textContent.trim()||''};});}
+function comicImages(){
+ return [...app.querySelectorAll('.comic-flow-panel img,.malo-comic-panel img,.royal-comic-frame img')].filter(i=>!i.hidden&&(i.naturalWidth>0||!i.complete)).map((i,n)=>{const root=i.closest('article')||i.closest('.comic-flow-panel,.malo-comic-panel,.royal-comic-frame');const heading=root?.querySelector('h3')?.textContent?.trim()||i.alt||'';const title=heading.replace(/^Scéna\s+\d+\s*[·:–.-]\s*/i,'').replace(/^\d+\s*[.)·:–-]\s*/,'');
+  // The bubble is part of the art; keep its transcript for sound and accessibility only.
+  const copy=root?.querySelector('.readable-content')?.cloneNode(true);
+  const items=copy?[...copy.querySelectorAll('.comic-transcript')]:[];
+  const dialogue=items.map(p=>p.textContent.trim()).filter(Boolean).join(' ');
+  items.forEach(p=>p.remove());
+  return {src:i.currentSrc||i.src,alt:i.alt,title:(n+1)+'. '+title,text:copy?.textContent.trim()||'',dialogue,comic:true};
+ });
+}
 // Use the original map buttons as the source of coordinates and explanations.
 const schematicMapSelector='.atlas-map,.malo-map,.ehud-map,.eutych-map';
 function enlargedSchematicMap(wrap){
