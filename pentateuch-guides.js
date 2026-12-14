@@ -203,7 +203,7 @@ function pentateuchBibleLink(passage, label, name = label) {
 function pentateuchBookSources(bookName, guide) {
  const source = guide.commentarySource;
  return `<nav class="genesis-book-sources${source?.contentsPage ? ' guide-book-sources-stacked' : ''}" aria-label="Otevřít biblické zdroje">
-  ${pentateuchBibleLink(guide.code + '.1', '📖 Číst ' + bookName + ' od 1. kapitoly')}
+  ${pentateuchBibleLink(guide.code + '.1', '📖 Číst ' + bookName + (guide.code === 'PSA' ? ' od 1. žalmu' : ' od 1. kapitoly'))}
   ${source?.contentsPage ? `<a href="${escapeHtml(source.pageUrl + source.contentsPage)}" target="_blank" rel="noopener noreferrer">📚 Ellen G. Whiteová · Obsah knihy ${escapeHtml(source.title)} (PDF)</a>` : ''}
  </nav>`;
 }
@@ -257,7 +257,8 @@ function showBookJourneyStop(button) {
 }
 
 function pentateuchEnrichment(bookName, guide) {
- const accordion = (icon, title, caption, body) => `
+ const isPsalms = guide.code === 'PSA';
+ const accordion = (icon, title, caption, body, readSection = true) => `
   <details class="genesis-accordion" name="genesis-guide">
    <summary>
     <span class="genesis-accordion-icon" aria-hidden="true">${icon}</span>
@@ -265,7 +266,7 @@ function pentateuchEnrichment(bookName, guide) {
     <span class="genesis-accordion-chevron" aria-hidden="true">⌄</span>
    </summary>
    <div class="genesis-accordion-content">
-    <div class="genesis-read-tools">${readerButton()}</div>
+    ${readSection ? `<div class="genesis-read-tools">${readerButton()}</div>` : ''}
     <div class="genesis-speak-content">${body}</div>
    </div>
   </details>`;
@@ -278,17 +279,26 @@ function pentateuchEnrichment(bookName, guide) {
 
  let chapter = 0;
  const chapterCount = guide.chapters.reduce((count, [, entries]) => count + entries.length, 0);
- const chapters = guide.chapters.map(([group, entries]) => `
-  <div class="genesis-chapter-group">
-   <h3>${escapeHtml(group)} <small>(${chapter + 1}–${chapter + entries.length})</small></h3>
-   ${entries.map(([title, description, question]) => {
-    chapter += 1;
-    return `<div class="genesis-chapter-row">
-     <div class="genesis-chapter-label"><strong>${chapter}. kapitola – ${escapeHtml(title)}</strong><span>${escapeHtml(description)}</span>${question ? `<span class="guide-chapter-question"><b>K zamyšlení</b> ${escapeHtml(question)}</span>` : ''}</div>
-     ${pentateuchBibleLink(guide.code + '.' + chapter, '📖 Číst', 'Číst ' + bookName + ' ' + chapter + ' v Bibli21')}
-    </div>`;
-   }).join('')}
-  </div>`).join('');
+ const chapters = guide.chapters.map(([group, entries]) => {
+  const heading = `<h3>${escapeHtml(group)} <small>(${chapter + 1}–${chapter + entries.length})</small></h3>`;
+  const rows = entries.map(([title, description, question]) => {
+   chapter += 1;
+   const chapterLabel = isPsalms ? `Žalm ${chapter}` : `${chapter}. kapitola`;
+   const linkLabel = `Číst ${isPsalms ? 'Žalm' : bookName} ${chapter} v Bibli21`;
+   return `<div class="genesis-chapter-row">
+    <div class="genesis-chapter-label"><strong>${chapterLabel} – ${escapeHtml(title)}</strong> <span>${escapeHtml(description)}</span> ${question ? `<span class="guide-chapter-question"><b>K zamyšlení</b> ${escapeHtml(question)}</span>` : ''}</div>
+    ${pentateuchBibleLink(guide.code + '.' + chapter, '📖 Číst', linkLabel)}
+   </div>`;
+  }).join('');
+  if(!isPsalms)return `<div class="genesis-chapter-group">${heading}${rows}</div>`;
+  return `<details class="genesis-chapter-group guide-chapter-group readable-block" name="psalm-collections">
+   <summary>${heading}<span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary>
+   <div class="guide-chapter-group-body">
+    <div class="genesis-read-tools">${readerButton()}</div>
+    <div class="readable-content">${rows}</div>
+   </div>
+  </details>`;
+ }).join('');
 
  const interactive = guide.interactive;
  const interactiveItems = interactive.points ? bookJourneyMap(guide) : `<p>${escapeHtml(interactive.intro)}</p>
@@ -329,9 +339,9 @@ function pentateuchEnrichment(bookName, guide) {
  });
  return `<section class="genesis-enrichment pentateuch-enrichment">
   <div class="genesis-section-heading"><h2>✨ Objevuj ${escapeHtml(bookName)} do hloubky</h2><p>${escapeHtml(guide.subtitle)}</p></div>
-  ${accordion('📑', 'Obsah knihy ' + bookName, chapterCount + (chapterCount === 4 ? ' kapitoly' : ' kapitol') + ' s odkazy na Bibli21.', chapters)}
-  ${accordion('👥', 'Hlavní postavy', 'Kdo stojí v popředí vyprávění?', cards(guide.main))}
-  ${accordion('🧑‍🤝‍🧑', 'Další postavy', 'Koho ještě v knize potkáš?', cards(guide.supporting))}
+  ${accordion('📑', 'Obsah knihy ' + bookName, chapterCount + (isPsalms ? ' žalmů' : chapterCount === 4 ? ' kapitoly' : ' kapitol') + ' s odkazy na Bibli21.', chapters, !isPsalms)}
+  ${accordion('👥', isPsalms ? 'Žalmisté a zpěváci' : 'Hlavní postavy', isPsalms ? 'Čí jména najdeš v nadpisech žalmů?' : 'Kdo stojí v popředí vyprávění?', cards(guide.main))}
+  ${accordion('🧑‍🤝‍🧑', 'Další postavy', isPsalms ? 'Kdo další se objevuje v písních?' : 'Koho ještě v knize potkáš?', cards(guide.supporting))}
   ${accordion(interactive.icon, interactive.title, interactive.caption, interactiveItems)}
   ${accordion('📖', 'Hlavní témata', 'Příběhy a myšlenky, které můžeš zkoumat dál.', cards(guide.themes))}
   ${accordion('🏺', 'Doba, zvyky a zajímavosti', 'Jak lidé v příbězích žili.', cards(guide.context))}
