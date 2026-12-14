@@ -1171,7 +1171,7 @@ function renderPlayHub(){
 }
 function kufrGameTile(where){
  const hub=where==='hub';
- return '<button type="button" class="'+(hub?'game-hub-choice':'game-mini-choice')+'" data-page="kufr"><img src="assets/tile-kufr.svg" alt="" loading="lazy"><span'+(hub?' class="game-hub-choice-copy"':'')+'><strong>🧳 Biblický kufr</strong><small>Hádejte biblické postavy na čas</small></span></button>';
+ return '<button type="button" class="'+(hub?'game-hub-choice':'game-mini-choice')+'" data-page="kufr"><img src="assets/tile-kufr.svg" alt="" loading="lazy"><span'+(hub?' class="game-hub-choice-copy"':'')+'><strong>🧳 Biblický kufr</strong><small>Hádejte biblické pojmy na čas</small></span></button>';
 }
 function renderPlayCategory(id){
  const unlocked=stories.filter(st=>state.completed?.[st.id]!==undefined);
