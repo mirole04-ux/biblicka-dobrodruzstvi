@@ -206,7 +206,19 @@ const ebedContent={
     ]
   ]
 };
-const ebedAtlas={file:'ebed-map.svg',title:'Záchrana z bahna: Jeruzalém',ref:'Jeremiáš 38,1–13; 39,15–18',note:'Orientační mapa. Bible popisuje záchranu na strážním nádvoří, ale jeho přesnou polohu ani polohu jímky zde neurčujeme.',points:[[630,517.5,'Jeruzalém','Tady Ebed-melech promluvil s králem a pomohl Jeremiášovi ven z jímky. Hvězdička označuje město, ne samotnou jímku.']]};
+const ebedAtlas={
+ file:'ebed-jerusalem-map.webp',
+ title:'Jeruzalém za Jeremiáše',
+ ref:'Jeremiáš 38,1–13; 39,15–18',
+ note:'Malovaná představa Jeruzaléma za Jeremiáše. Podoba města je přibližná. Bible říká, že jímka byla na strážním nádvoří, ale její přesné místo neznáme.',
+ points:[
+  [336.0, 414.0, "Jeruzalém", "V tomto městě Ebed-melech požádal krále, aby mohl Jeremiáše vytáhnout z jímky. Hvězdička označuje město, ne místo záchrany (Jeremiáš 38,7–13)."],
+  [762.0, 166.5, "Chrámová hora", "Na tomto návrší tehdy stál první jeruzalémský chrám. Jeho podobu vidíš na obrázku jen přibližně."],
+  [684.0, 468.0, "Davidovo město", "Nejstarší část Jeruzaléma vyrostla na úzkém hřebeni jižně od chrámu."],
+  [846.0, 567.0, "Kidronské údolí", "Údolí na východě odděluje starý Jeruzalém od svahů Olivové hory."]
+ ]
+};
+
 let ebedChapter=0;
 function ebedNav(page,label,klass='btn alt'){
  return '<button class="'+klass+'" data-page="'+page+'" data-id="'+ebedAdventure.id+'">'+label+'</button>';
