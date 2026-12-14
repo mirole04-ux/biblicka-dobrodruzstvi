@@ -283,7 +283,7 @@ const themeSections={
 };
 
 /* Biblický atlas – stejná obrazová data jako v příbězích a knihách. */
-const atlasRegistry=[["pavel","Skutky apoštolů","Pavlova plavba a ztroskotání","pavel-map.webp","story",27],["ebed-melech","Jeremjáš","Záchrana z bahna: Jeruzalém","ebed-map.svg","story",38],["genesis","Genesis","Abrahamova cesta","map-genesis.webp","book",0],["ladder","Genesis","Jákobova cesta do Cháranu","ladder-map.webp","story",28],["rachel","Genesis","Jákob a Ráchel u studny","rachel-map.webp","story",29],["wedding","Genesis","Lábanova usedlost a okolí Cháranu","wedding-map.webp","story",29],["family","Genesis","Jákobova rodina a stáda","family-map.webp","story",30],["jabbok","Genesis","Jákob u řeky Jabok","jabbok-map.webp","story",32],["reunion","Genesis","Setkání Jákoba s Ezauem","reunion-map.webp","story",33],["exodus","Exodus","Cesta z Egypta","map-exodus.webp","book",0],["numeri","Numeri","Od Sinaje k Jordánu","map-numeri.webp","book",0],["jozue","Jozue","Mapa Jozuova příběhu","map-jozue.webp","book",0],["ehud","Soudců","Ehúd – levoruký zachránce","ehud-map.webp","story",3],["rut","Rút","Z Moábu do Betléma","map-rut.webp","book",0],["first-samuel","1. Samuelova","Samuel a David","map-first-samuel.webp","book",0],["second-samuel","2. Samuelova","Davidovo království","map-second-samuel.webp","book",0],["mefiboset","2. Samuelova","David a Mefíbóšet","royal-mefiboset-map.webp","story",9],["first-kings","1. Královská","Chrám a rozdělené království","map-first-kings.webp","book",0],["second-kings","2. Královská","Elíšovy příběhy a judští králové","map-second-kings.webp","book",0],["sekera","2. Královská","Plovoucí sekera","sekera-map.webp","story",6],["elisa","2. Královská","Elíša a neviditelné vojsko","elisha-map.webp","story",6],["malomocni","2. Královská","Čtyři malomocní","malo-map.webp","story",6],["josias","2. Královská","Jošijáš a kniha Zákona","royal-josias-map.webp","story",22],["first-chronicles","1. Paralipomenon","Mapa Davidovy vlády","map-first-chronicles.webp","book",0],["ezra","Ezdráš","Návrat z Babylonu","map-ezra.webp","book",0],["nehemiah","Nehemjáš","Hradby Jeruzaléma","map-nehemiah.webp","book",0],["esther","Ester","Palác v Súsách","map-esther.webp","book",0],["eutychos","Skutky apoštolů","Eutychos – večer plný překvapení","eutych-map.webp","story",20]];
+const atlasRegistry=[["pavel","Skutky apoštolů","Pavlova plavba a ztroskotání","pavel-map.webp","story",27],["ebed-melech","Jeremjáš","Záchrana z bahna: Jeruzalém","ebed-map.svg","story",38],["genesis","Genesis","Abrahamova cesta","map-genesis.webp","book",0],["ladder","Genesis","Jákobova cesta do Cháranu","ladder-map.webp","story",28],["rachel","Genesis","Jákob a Ráchel u studny","rachel-map.webp","story",29],["wedding","Genesis","Lábanova usedlost a okolí Cháranu","wedding-map.webp","story",29],["family","Genesis","Jákobova rodina a stáda","family-map.webp","story",30],["jabbok","Genesis","Jákob u řeky Jabok","jabbok-map.webp","story",32],["reunion","Genesis","Setkání Jákoba s Ezauem","reunion-map.webp","story",33],["exodus","Exodus","Cesta z Egypta","map-exodus.webp","book",0],["leviticus","Leviticus","Stan setkávání a jeho vybavení","leviticus-sanctuary.webp","book",0],["numeri","Numeri","Od Sinaje k Jordánu","map-numeri.webp","book",0],["jozue","Jozue","Mapa Jozuova příběhu","map-jozue.webp","book",0],["ehud","Soudců","Ehúd – levoruký zachránce","ehud-map.webp","story",3],["rut","Rút","Z Moábu do Betléma","map-rut.webp","book",0],["first-samuel","1. Samuelova","Samuel a David","map-first-samuel.webp","book",0],["second-samuel","2. Samuelova","Davidovo království","map-second-samuel.webp","book",0],["mefiboset","2. Samuelova","David a Mefíbóšet","royal-mefiboset-map.webp","story",9],["first-kings","1. Královská","Chrám a rozdělené království","map-first-kings.webp","book",0],["second-kings","2. Královská","Elíšovy příběhy a judští králové","map-second-kings.webp","book",0],["sekera","2. Královská","Plovoucí sekera","sekera-map.webp","story",6],["elisa","2. Královská","Elíša a neviditelné vojsko","elisha-map.webp","story",6],["malomocni","2. Královská","Čtyři malomocní","malo-map.webp","story",6],["josias","2. Královská","Jošijáš a kniha Zákona","royal-josias-map.webp","story",22],["first-chronicles","1. Paralipomenon","Mapa Davidovy vlády","map-first-chronicles.webp","book",0],["second-chronicles","2. Paralipomenon","Mapa chrámu a judských králů","map-second-chronicles.webp","book",0],["ezra","Ezdráš","Návrat z Babylonu","map-ezra.webp","book",0],["nehemiah","Nehemjáš","Hradby Jeruzaléma","map-nehemiah.webp","book",0],["esther","Ester","Palác v Súsách","map-esther.webp","book",0],["eutychos","Skutky apoštolů","Eutychos – večer plný překvapení","eutych-map.webp","story",20]];
 const atlasLegacyPoints={"ebed-melech":[[52.5,57.5,"Jeruzalém","Záchrana se odehrála ve městě na strážním nádvoří. Přesné místo jímky zde nevyznačujeme."]],"ladder":[[19,77,"Beer-šeba","Odtud Jákob vyrazil."],[40,51,"Bét-el","Místo snu o žebříku."],[80,14,"Cháran","Cíl jeho putování."]],"jabbok":[[35.3,43.2,"Machanajim","Oblast setkání s Božími posly; poloha nejistá."],[77,48,"Jabok","Řeka, kterou Jákobova rodina překročila."],[62.7,51.7,"Penúel","Místo nočního zápasu, přibližná oblast."],[12,57,"Jordán","Řeka západně od oblasti Jaboku."]],"reunion":[[57.7,26.8,"Penúel / Jabok","Oblast předchozího nočního zápasu."],[37.3,33.6,"Sukót","Jákob tu postavil dům a přístřešky."],[13.8,29.8,"Šekem","Místo zakoupeného pozemku a oltáře."],[85.8,42.4,"Seír","Oblast, kam se vrátil Ezau."]]};
 const atlasDescriptions={
   "pavel":"Mapa sleduje Pavlovu plavbu z Cesareje přes Sidon, Myru a Krétu až na Maltu. Tečky znázorňují jen přibližný směr, kterým loď unášela bouře. Přesná trasa ani místo ztroskotání nejsou známé.",
@@ -296,6 +296,7 @@ const atlasDescriptions={
   "jabbok": "Při návratu do Kanaánu se Jákob obával setkání se svým bratrem Ezauem. V oblasti Machanajim potkal Boží posly a později nechal rodinu překročit řeku Jabok. U této řeky prožil noční zápas a dostal nové jméno Izrael. Na mapě uvidíš Jabok, oblast Penúelu a jejich polohu vzhledem k Jordánu.",
   "reunion": "Po nočním zápase u Jaboku se Jákob konečně setkal s Ezauem a bratři se smířili. Ezau se vrátil do oblasti Seíru, zatímco Jákob zamířil do Sukótu a později k Šekemu, kde koupil pozemek. Mapa pomáhá rozlišit místa spojená se setkáním a další putování obou bratrů. Přesný průběh jejich cest neznáme.",
   "exodus": "Izraelité žili v Egyptě, kde se dostali do otroctví. Pod Mojžíšovým vedením vyšli z Ramesesu přes Sukót, překročili moře a putovali pouští přes místa jako Mara a Elím až k Sinaji, kde přijali Desatero. Mapa ukazuje hlavní zastávky jejich cesty za svobodou. Přesné umístění přechodu přes moře a některých zastávek zůstává nejisté.",
+  "leviticus": "Ilustrovaný řez stanem setkávání ukazuje nádvoří, svatyni a svatyni svatých. Klepnutím na číslo zjistíš, k čemu vybraný předmět sloužil.",
   "numeri": "Po odchodu od hory Sinaj putovali Izraelité přes pouštní oblasti do Kádeše. Po letech putování se přes oblast hory Hor dostali k Moábu a nakonec na Moábské pláně naproti zaslíbené zemi. Mapa ukazuje vybrané zastávky a pomáhá pochopit, že cesta popsaná v knize Numeri nebyla krátkým přímým pochodem.",
   "jozue": "Po Mojžíšově smrti vedl Jozue izraelský lid přes Jordán do Kanaánu. Mapa ukazuje Jericho a Aj, ale také Šílo, kde stál stan setkávání, a Šechem, kde Jozue svolal lid k obnově smlouvy. Díky ní si můžeš představit, jak se příběh posouvá od vstupu do země k životu v ní.",
   "ehud": "Izraelité byli pod nadvládou moábského krále Eglóna. Ehúd přinesl králi poplatek a potom svolal Izraelity v Efrajimském pohoří, aby obsadili brody Jordánu. Mapa ukazuje Moáb na východ od Mrtvého moře, oblast Jericha, Efrajimské pohoří a důležitý přechod přes řeku. Přesné místo králova sídla ani brodů není známo.",
@@ -310,6 +311,7 @@ const atlasDescriptions={
   "malomocni": "Samaří bylo obleženo aramejským vojskem a jeho obyvatelé trpěli hladem. Čtyři malomocní muži se vydali z města do nepřátelského tábora, který našli opuštěný, a vrátili se oznámit dobrou zprávu. Mapa pomáhá představit si vztah mezi městem, jeho branou a táborem. Přesnou polohu tábora ani cestu mužů neznáme.",
   "josias": "Král Jošijáš vládl v Jeruzalémě, kde byla při opravách chrámu nalezena kniha Zákona. Rozhodl se obnovit službu Bohu a odstranil místa modloslužby, mimo jiné v Bét-elu. Mapa ukazuje hlavní místa jeho vlády a také Megido, spojené s jeho posledním tažením. Přibližuje rozsah událostí od Jeruzaléma na sever.",
   "first-chronicles": "Mapa přibližuje počátky Davidovy vlády, od Saulovy poslední bitvy na hoře Gilboa přes Hebron až k Jeruzalému. Gibeon připomíná tehdejší místo bohoslužby a Týr spolupráci při Davidových stavbách a přípravách. Jednotlivá místa pomáhají porozumět tomu, jak kniha vypráví o království a přípravě chrámu.",
+  "second-chronicles": "Pět míst připomíná Šalomounovu modlitbu v Gibeonu, jeruzalémský chrám, Jošafatovu výpravu u Tekoy, asyrské ohrožení z Lachiše a poslední bitvu Jošiáše u Megida.",
   "ezra": "Mapa ukazuje Babylon, odkud se vracely výpravy do Jeruzaléma, a také Samaří a Ekbatanu, které známe z příběhů o královských dopisech. Polohu Ahavy ani přesnou trasu návratu dnes neznáme.",
   "nehemiah": "Plán ukazuje šest bran spojených s opravami hradeb. U Vodní brány Ezdráš veřejně čte Písmo a kolem některých bran vedou děkovné průvody. Rozmístění bran je orientační.",
   "esther": "Kresba přibližuje perský palác v Súsách. Najdeš tu bránu, kde Mordechaj dostával zprávy, vnitřní dvoranu, odkud Ester vstoupila před krále, i místa spojená s hostinami. Rozmístění scén je orientační.",
@@ -328,15 +330,59 @@ function atlasStoryInfo(m){
  return {note,ref:stories.find(s=>s.id===m.id)?.ref||m.book+' '+m.chapter,points:royal?royal.map(p=>[p.x,p.y,p.title,p.detail]):atlasLegacyPoints[m.id]||[]};
 }
 
-const atlasJourneyPoints={genesis:[["ur","Ur","Genesis 11,28–31","Místo spojované s počátkem Abrahamovy rodiny. Jeho přesná identifikace je předmětem historické diskuse.",85,78],["haran","Cháran","Genesis 11,31–12,4","Rodina zde pobývala před Abrahamovou cestou do Kanaánu.",58,17],["sichem","Šekem","Genesis 12,6–7","Jedna z prvních zastávek v Kanaánu. Abraham tu podle Bible vystavěl oltář.",39,43],["betel","Bét-el","Genesis 12,8","Abraham rozložil stan mezi Bét-elem a Ajem a vzýval Hospodina.",38,59],["hebron","Hebron","Genesis 13,18","Oblast Mamre, kde Abraham pobýval a postavil oltář.",34,77],["egypt","Egypt","Genesis 12,10–20","Kvůli hladu Abraham sestoupil do Egypta. Později tam končí i Josefův příběh.",12,86]],exodus:[["gosen","Gošen","Exodus 8,22; 9,26","Oblast v Egyptě spojovaná s pobytem Izraelitů.",17,26],["rameses","Rameses","Exodus 12,37","Biblické výchozí místo při odchodu z Egypta.",24,42],["sukot","Sukót","Exodus 12,37; 13,20","Jedna z prvních uvedených zastávek.",32,58],["more","Přechod moře","Exodus 14","Přesné místo přechodu není známo; umístění na obrázku je ilustrativní.",41,79],["mara","Mara","Exodus 15,23–25","Místo s hořkou vodou. Přesná poloha je nejistá.",66,54],["elim","Elím","Exodus 15,27","Podle Bible dvanáct pramenů a sedmdesát palem.",73,73],["sinaj","Sinaj","Exodus 19–20","Hora přijetí Desatera; její přesná identifikace je sporná.",79,30]]};
-function atlasBookPoints(m){
- const points=atlasJourneyPoints[m.id];
- if(points)return points.map(([key,title,ref,text,x,y])=>({x,y,title,text:ref+' · '+text}));
- const guide=(typeof pentateuchGuides==='undefined'?null:pentateuchGuides[m.book])||(typeof historicalBookGuides==='undefined'?null:historicalBookGuides[m.book]);
- return (guide?.interactive?.points||[]).map(p=>({x:p.x,y:p.y,title:p.name,text:p.text,...(['ezra','nehemiah','esther'].includes(m.id)?{label:p.name,labelOffset:p.labelOffset}:{})}));
+const atlasJourneyPoints={
+ genesis:[
+  ["ur", "Ur", "Genesis 11,28–31", "Začátek rodinného putování. Umístění biblického Uru není mezi badateli zcela jednoznačné.", 85, 78],
+  ["haran", "Cháran", "Genesis 11,31–12,4", "Abraham zde pobýval s rodinou, než se vydal směrem do Kanaánu.", 58, 17],
+  ["sichem", "Šekem", "Genesis 12,6–7", "Bůh podle příběhu Abrahamovi zaslíbil zemi a Abraham postavil oltář.", 39, 43],
+  ["betel", "Bét-el", "Genesis 12,8", "Abraham si rozložil stan mezi Bét-elem a Ajem a vystavěl oltář.", 38, 59],
+  ["hebron", "Hebron", "Genesis 13,18", "V oblasti Mamre Abraham pobýval a postavil oltář.", 34, 77],
+  ["egypt", "Egypt", "Genesis 12,10–20", "Abraham sem odešel kvůli hladu v Kanaánu.", 12, 86]
+ ],
+ exodus:[
+  ["gosen", "Gošen", "Exodus 8,22; 9,26", "Oblast v Egyptě spojená s pobytem Izraelitů.", 17, 26],
+  ["rameses", "Rameses", "Exodus 12,37", "Biblické výchozí místo při odchodu z Egypta.", 24, 42],
+  ["sukot", "Sukót", "Exodus 12,37; 13,20", "Jedna z prvních zastávek na cestě.", 32, 58],
+  ["more", "Přechod moře", "Exodus 14", "Přesná lokalita není známa; obrázek je pouze orientační.", 41, 79, "Přechod přes moře"],
+  ["mara", "Mara", "Exodus 15,23–25", "Voda zde byla hořká; poloha je historicky nejistá.", 66, 54],
+  ["elim", "Elím", "Exodus 15,27", "Bible zmiňuje dvanáct pramenů a sedmdesát palem.", 73, 73],
+  ["sinaj", "Sinaj", "Exodus 19–20", "Místo smlouvy a přijetí Desatera; jeho přesná identifikace je sporná.", 79, 30]
+ ]
+};
+const atlasJourneyRoutes={
+ genesis:'M85 78 Q82 36 58 17 Q44 22 39 43 L38 59 L34 77 Q24 77 12 86',
+ exodus:'M17 26 L24 42 L32 58 Q47 68 41 79 L66 54 L73 73 L79 30'
+};
+
+function atlasBookGuide(m){
+ return pentateuchGuides[m.book]||historicalBookGuides[m.book];
 }
+
+function atlasBookMapItem(m){
+ const src='assets/'+m.file, text=atlasDescriptions[m.id]||'';
+ const legacy=atlasJourneyPoints[m.id], guide=atlasBookGuide(m);
+ let points, route=atlasJourneyRoutes[m.id];
+ if(legacy){
+  points=legacy.map(([,label,ref,description,x,y,title=label])=>({x,y,title,label,text:ref+' · '+description}));
+ }else if(m.id==='leviticus'){
+  points=leviticusSanctuary.map(([title,references,passages,text],index)=>{
+   const [x,y]=leviticusSanctuaryMarkers[index];
+   const labels=references.split(' · ');
+   return {x,y,title,text,label:String(index+1),passages:passages.split(' ').map((passage,i)=>[passage,labels[i]])};
+  });
+ }else{
+  const map=guide.interactive;
+  points=map.points.map(({x,y,name,text,passages,labelOffset})=>({x,y,title:name,label:name,text,passages,labelOffset}));
+  if(map.showRoute!==false)route='M'+points.map(({x,y})=>x+' '+y).join(' L');
+ }
+ return {src,alt:m.title,title:m.title,text,map:true,bookMap:true,points,route};
+}
+
 function atlasGallery(){
- return atlasEntries().map(m=>({src:'assets/'+m.file,alt:m.title,title:m.title,text:atlasDescriptions[m.id]||'',map:true,atlas:true,points:m.kind==='story'?atlasStoryInfo(m).points.map(([x,y,title,text])=>({x,y,title,text})):atlasBookPoints(m)}));
+ return atlasEntries().map(m=>m.kind==='book'?{...atlasBookMapItem(m),atlas:true}:{
+  src:'assets/'+m.file,alt:m.title,title:m.title,text:atlasDescriptions[m.id]||'',map:true,atlas:true,
+  points:atlasStoryInfo(m).points.map(([x,y,title,text])=>({x,y,title,text}))
+ });
 }
 function openAtlasGallery(id){
  const all=atlasEntries(),n=all.findIndex(m=>m.id===id);
@@ -344,11 +390,12 @@ function openAtlasGallery(id){
 }
 
 function atlasBookMap(m){
+ if(m.id==='leviticus')return renderLeviticusSanctuary();
  if(m.id==='genesis'||m.id==='exodus'){
   const t=document.createElement('template');t.innerHTML=m.id==='genesis'?genesisEnrichment():exodusEnrichment();
   return t.content.querySelector('.illustrated-journey-map')?.closest('.genesis-speak-content')?.innerHTML||'';
  }
- const guide=(typeof pentateuchGuides==='undefined'?null:pentateuchGuides[m.book])||(typeof historicalBookGuides==='undefined'?null:historicalBookGuides[m.book]);
+ const guide=atlasBookGuide(m);
  return guide?.interactive?.points?bookJourneyMap(guide):'';
 }
 function renderAtlas(scope){
@@ -673,6 +720,10 @@ const moreAboutBook=(b,guide)=>{
 };
 const bookBookArt={Pentateuch:'🌄',Historické:'🏺','Poezie a moudrost':'🎼',Proroci:'🔥',Evangelia:'🌿','Dějiny církve':'🕊️',Dopisy:'✉️',Proroctví:'🌅'};
 
+function bookMapZoomButton(label='Zvětšit mapu'){
+ return current.page==='book-detail'?'<button type="button" class="btn ghost book-map-zoom" data-book-map-enlarge>⛶ '+escapeHtml(label)+'</button>':'';
+}
+
 function bookMapDistance(text, url, label) {
  return `<p class="book-map-distance"><strong>Jak daleko?</strong> ${escapeHtml(text)}
   <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></p>`;
@@ -734,9 +785,9 @@ function genesisEnrichment(){
  const markerMarkup=mapPlaces.map(([key,title,ref,detail,x,y])=>
   '<button class="genesis-map-point" type="button" data-genesis-place="'+key+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+title+' – otevřít detail" aria-pressed="false"><span class="genesis-map-dot"></span><span>'+title+'</span></button>'
  ).join('');
- const map='<div class="genesis-map illustrated-journey-map" data-journey-book="GEN" role="group" aria-label="Orientační mapa Abrahamovy cesty">'+
+ const map=bookMapZoomButton()+'<div class="genesis-map illustrated-journey-map" data-journey-book="GEN" role="group" aria-label="Orientační mapa Abrahamovy cesty">'+
   '<span class="journey-north" role="img" aria-label="Sever">↑ S</span><span class="historical-map-label genesis-sea-label" aria-hidden="true">Středozemní moře</span>'+
-  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M85 78 Q82 36 58 17 Q44 22 39 43 L38 59 L34 77 Q24 77 12 86" fill="none" stroke="#996739" stroke-width="1.3" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
+  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+atlasJourneyRoutes.genesis+'" fill="none" stroke="#996739" stroke-width="1.3" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
   markerMarkup+'</div>'+
   bookMapDistance('Od Šekemu k místu spojovanému s Bét-elem je zhruba 30 km a odtud do Hebronu asi 45 km vzdušnou čarou. Pěší cesta mohla být delší.', 'https://scriptoria.digital/en/atlas/maps/patriarcas', 'Biblický atlas ↗')+
   '<div class="genesis-map-info" id="genesis-map-info" aria-live="polite"><strong>👆 Klepni na město</strong><p>Otevře se informace, co se zde podle knihy Genesis odehrálo.</p></div>'+
@@ -883,9 +934,9 @@ function exodusEnrichment(){
    '</div><p class="genesis-muted">Některé odkazy vedou přímo na kapitolu, jiné do obsahu knihy, kde je možné kapitolu zvolit.</p>']
  ];
  const mapPoints=atlasJourneyPoints.exodus;
- const map='<div class="genesis-map exodus-map illustrated-journey-map" data-journey-book="EXO" role="group" aria-label="Schématická mapa exodu">'+
+ const map=bookMapZoomButton()+'<div class="genesis-map exodus-map illustrated-journey-map" data-journey-book="EXO" role="group" aria-label="Schématická mapa exodu">'+
   '<span class="journey-north" role="img" aria-label="Sever">↑ S</span><span class="historical-map-label exodus-sea-label" aria-hidden="true">Rudé moře</span>'+
-  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 26 L24 42 L32 58 Q47 68 41 79 L66 54 L73 73 L79 30" fill="none" stroke="#996739" stroke-width="1.25" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
+  '<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+atlasJourneyRoutes.exodus+'" fill="none" stroke="#996739" stroke-width="1.25" stroke-dasharray="2.5 1.7" stroke-linecap="round"/></svg>'+
   mapPoints.map(([id,name,ref,desc,x,y])=>
    '<button class="genesis-map-point exodus-map-point" data-exodus-place="'+id+'" type="button" aria-pressed="false" style="left:'+x+'%;top:'+y+'%" aria-label="'+htmlEscape(name)+' – otevřít detail"><span class="genesis-map-dot"></span><span>'+htmlEscape(name)+'</span></button>'
   ).join('')+'</div>'+
@@ -1348,36 +1399,21 @@ app.addEventListener('click',e=>{
   const journeyPlace=e.target.closest('[data-numeri-place]');
   if(journeyPlace){showBookJourneyStop(journeyPlace);return;}
   const exPlace=e.target.closest('[data-exodus-place]');if(exPlace){
-   const places={
-    gosen:['Gošen','Exodus 8,22; 9,26','Oblast v Egyptě spojená s pobytem Izraelitů.'],
-    rameses:['Rameses','Exodus 12,37','Biblické výchozí místo při odchodu z Egypta.'],
-    sukot:['Sukót','Exodus 12,37; 13,20','Jedna z prvních zastávek na cestě.'],
-    more:['Přechod přes moře','Exodus 14','Přesná lokalita není známa; obrázek je pouze orientační.'],
-    mara:['Mara','Exodus 15,23–25','Voda zde byla hořká; poloha je historicky nejistá.'],
-    elim:['Elím','Exodus 15,27','Bible zmiňuje dvanáct pramenů a sedmdesát palem.'],
-    sinaj:['Sinaj','Exodus 19–20','Místo smlouvy a přijetí Desatera; jeho přesná identifikace je sporná.']
-   };
-   const value=places[exPlace.dataset.exodusPlace];
+   const value=atlasJourneyPoints.exodus.find(([id])=>id===exPlace.dataset.exodusPlace);
    const box=document.getElementById('exodus-map-info');
    if(value&&box){
-    box.innerHTML='<strong>📍 '+escapeHtml(value[0])+' · '+escapeHtml(value[1])+'</strong><p>'+escapeHtml(value[2])+'</p>';
+    const [,label,ref,text,,,title=label]=value;
+    box.innerHTML='<strong>📍 '+escapeHtml(title)+' · '+escapeHtml(ref)+'</strong><p>'+escapeHtml(text)+'</p>';
     app.querySelectorAll('[data-exodus-place]').forEach(p=>p.setAttribute('aria-pressed',String(p===exPlace)));
    }
    return;
   }
   const place=e.target.closest('[data-genesis-place]');if(place){
-   const places={
-    ur:['Ur','Genesis 11,28–31','Začátek rodinného putování. Umístění biblického Uru není mezi badateli zcela jednoznačné.'],
-    haran:['Cháran','Genesis 11,31–12,4','Abraham zde pobýval s rodinou, než se vydal směrem do Kanaánu.'],
-    sichem:['Šekem','Genesis 12,6–7','Bůh podle příběhu Abrahamovi zaslíbil zemi a Abraham postavil oltář.'],
-    betel:['Bét-el','Genesis 12,8','Abraham si rozložil stan mezi Bét-elem a Ajem a vystavěl oltář.'],
-    hebron:['Hebron','Genesis 13,18','V oblasti Mamre Abraham pobýval a postavil oltář.'],
-    egypt:['Egypt','Genesis 12,10–20','Abraham sem odešel kvůli hladu v Kanaánu.']
-   };
-   const value=places[place.dataset.genesisPlace];
+   const value=atlasJourneyPoints.genesis.find(([id])=>id===place.dataset.genesisPlace);
    const info=document.getElementById('genesis-map-info');
    if(value&&info){
-    info.innerHTML='<strong>📍 '+escapeHtml(value[0])+' · '+escapeHtml(value[1])+'</strong><p>'+escapeHtml(value[2])+'</p>';
+    const [,label,ref,text,,,title=label]=value;
+    info.innerHTML='<strong>📍 '+escapeHtml(title)+' · '+escapeHtml(ref)+'</strong><p>'+escapeHtml(text)+'</p>';
     app.querySelectorAll('[data-genesis-place]').forEach(p=>p.setAttribute('aria-pressed',String(p===place)));
    }
    return;
@@ -1637,6 +1673,52 @@ function hideViewerPoint(fromHistory=false){
  else viewerPointClosing=false;
  return true;
 }
+function positionBookMapLabels(layer,item,width,height){
+ // Start at each marked location and move its label only to fit the image or avoid other labels.
+ const placed=[];
+ const svg='http://www.w3.org/2000/svg';
+ const leaders=layer.querySelector('.viewer-map-leaders');
+ leaders.setAttribute('viewBox','0 0 '+width+' '+height);
+ leaders.replaceChildren();
+ const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+ for(const btn of layer.querySelectorAll('[data-view-point]')){
+  const point=item.points[Number(btn.dataset.viewPoint)];
+  const [dx,dy]=point.labelOffset||[0,0];
+  const anchorX=width*point.x/100,anchorY=height*point.y/100;
+  const halfWidth=btn.offsetWidth/2,halfHeight=btn.offsetHeight/2,gap=4;
+  const preferredX=clamp(anchorX+dx,halfWidth,width-halfWidth);
+  const preferredY=clamp(anchorY+dy,halfHeight,height-halfHeight);
+  const xs=[preferredX,halfWidth,width-halfWidth];
+  const ys=[preferredY,halfHeight,height-halfHeight];
+  for(const other of placed){
+   const horizontalGap=halfWidth+other.halfWidth+gap;
+   const verticalGap=halfHeight+other.halfHeight+gap;
+   xs.push(other.x-horizontalGap,other.x+horizontalGap);
+   ys.push(other.y-verticalGap,other.y+verticalGap);
+  }
+  let x=preferredX,y=preferredY,closest=Infinity;
+  for(const candidateX of xs){
+   if(candidateX<halfWidth||candidateX>width-halfWidth)continue;
+   for(const candidateY of ys){
+    if(candidateY<halfHeight||candidateY>height-halfHeight)continue;
+    const distance=Math.hypot(candidateX-preferredX,candidateY-preferredY);
+    if(distance>=closest)continue;
+    const fits=placed.every(other=>Math.abs(candidateX-other.x)>=halfWidth+other.halfWidth+gap||
+     Math.abs(candidateY-other.y)>=halfHeight+other.halfHeight+gap);
+    if(fits){x=candidateX;y=candidateY;closest=distance;}
+   }
+  }
+  placed.push({x,y,halfWidth,halfHeight});
+  btn.style.left=x+'px';btn.style.top=y+'px';
+  if(Math.abs(x-anchorX)>halfWidth||Math.abs(y-anchorY)>halfHeight){
+   const line=document.createElementNS(svg,'line');
+   for(const [name,value] of Object.entries({x1:anchorX,y1:anchorY,x2:x,y2:y}))line.setAttribute(name,String(value));
+   const dot=document.createElementNS(svg,'circle');
+   dot.setAttribute('cx',String(anchorX));dot.setAttribute('cy',String(anchorY));dot.setAttribute('r','3.5');
+   leaders.append(line,dot);
+  }
+ }
+}
 function openImageViewer(images,start=0,comicId=null){
  if(!images.length)return;stopSpeech();let index=Math.max(0,Math.min(start,images.length-1)),touchX=0,touchY=0;
  const d=document.createElement('dialog');d.className='adventure-image-viewer';
@@ -1651,6 +1733,7 @@ function openImageViewer(images,start=0,comicId=null){
   layer.style.left=(rect.left-base.left+stage.scrollLeft+(rect.width-w)/2)+'px';
   layer.style.top=(rect.top-base.top+stage.scrollTop+(rect.height-h)/2)+'px';
   layer.style.width=w+'px';layer.style.height=h+'px';layer.hidden=false;
+  if(images[index].bookMap)positionBookMapLabels(layer,images[index],w,h);
  }
  const resize=new ResizeObserver(positionPoints);resize.observe(stage);resize.observe(img);img.addEventListener('load',positionPoints);img.addEventListener('error',()=>layer.hidden=true);
  d.addEventListener('close',()=>resize.disconnect(),{once:true});
@@ -1658,7 +1741,11 @@ function openImageViewer(images,start=0,comicId=null){
   stage.classList.remove('zoomed');stage.scrollTop=0;stage.scrollLeft=0;
   const item=images[index],caption=d.querySelector('.image-viewer-caption');caption.hidden=!item.title&&!item.text;caption.classList.toggle('chapter-caption',!!item.chapter);d.classList.toggle('map-viewer',!!item.map);d.classList.toggle('atlas-gallery-viewer',!!item.atlas);d.querySelector('[data-view-atlas-speak]').hidden=!item.atlas;
   caption.querySelector('strong').textContent=item.title||'';caption.querySelector('p').textContent=item.text||'';
-  layer.hidden=true;layer.replaceChildren();
+  layer.hidden=true;layer.replaceChildren();d.classList.toggle('book-map-viewer',!!item.bookMap);
+  if(item.bookMap){
+   if(item.route)layer.insertAdjacentHTML('beforeend',`<svg class="viewer-map-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${escapeHtml(item.route)}"></path></svg>`);
+   layer.insertAdjacentHTML('beforeend','<svg class="viewer-map-leaders" aria-hidden="true"></svg>');
+  }
   for(const [i,p] of (item.points||[]).entries()){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const btn=document.createElement('button');btn.type='button';btn.className='scene-hotspot viewer-hotspot'+(item.map?' viewer-map-pin':'');btn.dataset.viewPoint=i;const [dx,dy]=p.labelOffset||[0,0];btn.style.left=`calc(${p.x}% + ${dx}px)`;btn.style.top=`calc(${p.y}% + ${dy}px)`;btn.textContent=p.label||'✦';if(p.label)btn.classList.add('viewer-labelled-pin');btn.setAttribute('aria-label','Vysvětlivka: '+p.title);btn.setAttribute('aria-expanded','false');layer.append(btn);}
   img.src=item.src;img.alt=item.alt||'Ilustrace';d.querySelector('[data-view-count]').textContent=(index+1)+' / '+images.length;d.querySelector('[data-view-prev]').disabled=index===0;d.querySelector('[data-view-next]').disabled=index===images.length-1;
   requestAnimationFrame(positionPoints);
@@ -1667,6 +1754,9 @@ function openImageViewer(images,start=0,comicId=null){
  function showPoint(btn){
   const point=images[index].points?.[Number(btn.dataset.viewPoint)];if(!point||viewerPointClosing)return;
   stopSpeech();panel.querySelector('strong').textContent=(images[index].map?'📍 ':'⭐ ')+point.title;panel.querySelector('p').textContent=point.text;const source=panel.querySelector('[data-view-point-source]');source.replaceChildren();
+  if(point.passages?.length){
+   source.innerHTML=point.passages.map(([passage,label])=>pentateuchBibleLink(passage,label)).join('');
+  }
   if(point.source){const link=document.createElement('a');link.textContent=point.source;try{const u=new URL(point.sourceUrl);if(['https:','http:'].includes(u.protocol)){link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';}}catch{}source.append(link);}
   panel.querySelector('[data-view-point-speak]').textContent='🔊';panel.hidden=false;layer.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(b===btn)));
   if(!viewerPointOpen){history.pushState({...screenSnapshot(),imageViewer:true,imageViewerPoint:true},'',location.href);viewerPointOpen=true;}
@@ -1733,7 +1823,12 @@ document.addEventListener('click',e=>{
  if(target.closest('[data-mark-story-read]')){markAdventure(readingStoryId(),'read');app.querySelector('[data-adventure-progress]')?.remove();decorateAdventure();return;}
  const mark=target.closest('[data-mark-comic-read]');if(mark){markAdventure(mark.dataset.markComicRead,'comic');mark.textContent='✅ Komiks prohlédnut';return;}
  if(target.closest('[data-comic-viewer]')){openImageViewer(comicImages());return;}
- if(current.page==='atlas-map'&&(target.closest('img.royal-history-map')||target.closest('.illustrated-journey-map')&&!target.closest('button,a')||target.closest('[data-atlas-enlarge]'))){e.preventDefault();e.stopImmediatePropagation();openAtlasGallery(current.id);return;}
+ const bookMapTarget=target.closest('.illustrated-journey-map,.leviticus-scene img')&&!target.closest('button,a');
+ if(current.page==='book-detail'&&(bookMapTarget||target.closest('[data-book-map-enlarge]'))){
+  const map=atlasEntries().find(m=>m.kind==='book'&&m.index===Number(current.id));
+  if(map){e.preventDefault();e.stopImmediatePropagation();openImageViewer([atlasBookMapItem(map)]);return;}
+ }
+ if(current.page==='atlas-map'&&(target.closest('img.royal-history-map')||bookMapTarget||target.closest('[data-atlas-enlarge]'))){e.preventDefault();e.stopImmediatePropagation();openAtlasGallery(current.id);return;}
  const schematic=target.closest(schematicMapSelector);if(schematic&&!target.closest('button')){e.preventDefault();e.stopImmediatePropagation();enlargedSchematicMap(schematic);return;}
  if(target.matches('img.scene-img,img.royal-history-map,img.story-map,img.comic-long-image,.malo-comic-panel img,.royal-comic-frame img')){if(!target.naturalWidth)return;if(target.matches('img.royal-history-map,img.story-map')){e.preventDefault();e.stopImmediatePropagation();openImageViewer([enlargedMapItem(target)]);return;}const chapters=target.matches('img.scene-img')?chapterGallery(target):[];const images=chapters.length?chapters:comicImages();e.preventDefault();e.stopImmediatePropagation();openImageViewer(images.length?images:[{src:target.currentSrc||target.src,alt:target.alt}],chapters.length?readingChapterIndex():images.findIndex(x=>x.src===(target.currentSrc||target.src))); }
 },true);
