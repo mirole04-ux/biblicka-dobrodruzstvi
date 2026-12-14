@@ -1,6 +1,6 @@
-const CACHE='biblicka-dobrodruzstvi-v220';
+const CACHE='biblicka-dobrodruzstvi-v221';
 const FILES=[
- './abram-adventure.js?v=1','./assets/abram-chapter-1.webp','./assets/abram-chapter-2.webp','./assets/abram-chapter-3.webp','./assets/abram-chapter-4.webp','./assets/abram-comic-1.webp','./assets/abram-comic-2.webp','./assets/abram-comic-3.webp','./assets/abram-comic-4.webp','./assets/abram-comic-5.webp','./assets/abram-comic-6.webp','./assets/abram-comic-7.webp','./assets/abram-comic-8.webp',
+ './abram-adventure.js?v=2','./assets/abram-chapter-1.webp','./assets/abram-chapter-2.webp','./assets/abram-chapter-3.webp','./assets/abram-chapter-4.webp','./assets/abram-comic-1.webp','./assets/abram-comic-2.webp','./assets/abram-comic-3.webp','./assets/abram-comic-4.webp','./assets/abram-comic-5.webp','./assets/abram-comic-6.webp','./assets/abram-comic-7.webp','./assets/abram-comic-8.webp',
  './babel-adventure.js?v=2','./assets/babel-workshop.webp','./assets/babel-chapter-1.webp','./assets/babel-chapter-2.webp','./assets/babel-chapter-3.webp','./assets/babel-chapter-4.webp','./assets/babel-comic-1.webp','./assets/babel-comic-2.webp','./assets/babel-comic-3.webp','./assets/babel-comic-4.webp','./assets/babel-comic-5.webp','./assets/babel-comic-6.webp','./assets/babel-comic-7.webp','./assets/babel-comic-8.webp',
  './adam-adventure.js?v=1','./assets/adam-chapter-1.webp','./assets/adam-chapter-2.webp','./assets/adam-chapter-3.webp','./assets/adam-chapter-4.webp','./assets/adam-comic-1.webp','./assets/adam-comic-2.webp','./assets/adam-comic-3.webp','./assets/adam-comic-4.webp','./assets/adam-comic-5.webp','./assets/adam-comic-6.webp','./assets/adam-comic-7.webp','./assets/adam-comic-8.webp',
  './kain-adventure.js?v=1','./assets/kain-chapter-1.webp','./assets/kain-chapter-2.webp','./assets/kain-chapter-3.webp','./assets/kain-chapter-4.webp','./assets/kain-comic-1.webp','./assets/kain-comic-2.webp','./assets/kain-comic-3.webp','./assets/kain-comic-4.webp','./assets/kain-comic-5.webp','./assets/kain-comic-6.webp','./assets/kain-comic-7.webp','./assets/kain-comic-8.webp',
@@ -136,7 +136,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=159',
+ './style.css?v=160',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
@@ -203,7 +203,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=173',
+ './app.js?v=174',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',

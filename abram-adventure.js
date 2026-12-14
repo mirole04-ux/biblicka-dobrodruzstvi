@@ -93,7 +93,7 @@ function renderAbram(){
  const d=abramContent, index=abramChapter,c=d.chapters[index],id=abramAdventure.id;
  app.innerHTML=
  '<button class="back" data-page="topic-section" data-id="patriarchove">← Zpět k příběhům</button>'+
- '<div class="adventure-banner eden-adventure-banner"><span class="eyebrow">STARÝ ZÁKON · PATRIARCHOVÉ</span><h1>Abram opouští domov</h1><p>Bůh zve Abrama na cestu. Z Cháranu se vydá do Kanaánu a hlad ho zavede až do Egypta.</p><span class="banner-ref">'+escapeHtml(abramAdventure.ref)+'</span></div>'+
+ '<div class="adventure-banner eden-adventure-banner abram-adventure-banner"><span class="eyebrow">STARÝ ZÁKON · PATRIARCHOVÉ</span><h1>Abram opouští domov</h1><p>Bůh zve Abrama na cestu. Z Cháranu se vydá do Kanaánu a hlad ho zavede až do Egypta.</p><span class="banner-ref">'+escapeHtml(abramAdventure.ref)+'</span></div>'+
  '<div class="tools comic-entry">'+abramNav('abram-comic','📖 Otevřít komiks →','btn comic-entry-button')+'</div>'+
  '<div class="chapter-tabs eden-chapter-tabs">'+d.chapters.map((x,i)=>'<button type="button" class="chapter-tab '+(i===index?'active':'')+'" '+(i===index?'aria-current="step"':'')+' data-abram-chapter="'+i+'">'+(i+1)+'. kapitola</button>').join('')+'</div>'+
  '<article class="paper long-read eden-reading"><div class="reading-heading"><span class="pill">Kapitola '+(index+1)+' ze '+d.chapters.length+'</span><h2>'+escapeHtml(c.title)+'</h2><p class="muted"><a href="'+escapeHtml('https://www.bible.com/cs/bible/15/'+c.passage+'.BIBLE21')+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(c.ref)+' · Bible21 ↗</a></p></div>'+

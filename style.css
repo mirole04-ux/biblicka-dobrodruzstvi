@@ -923,6 +923,15 @@
  background-size:cover;
  min-height:245px;
 }
+.adventure-banner.abram-adventure-banner{
+ background:linear-gradient(92deg,rgba(15,48,40,.92),rgba(15,48,40,.20)),url('assets/abram-chapter-2.webp') 72% 15% / cover;
+}
+@media(max-width:560px){
+ .adventure-banner.abram-adventure-banner{
+  padding-top:clamp(105px,34vw,185px);
+  background:linear-gradient(to bottom,transparent 5%,rgba(23,62,53,.13) 20%,rgba(23,62,53,.91) 52%,#173e35 69%),url('assets/abram-chapter-2.webp') center top / 100% auto no-repeat #173e35;
+ }
+}
 .eden-reading .scene-img{aspect-ratio:4/3;object-fit:cover}
 .eden-comic .creation-comic-frame{background:#e8e4d7}
 .eden-comic .creation-comic-frame img{display:block;width:100%;height:auto;aspect-ratio:8/3;object-fit:contain}

@@ -1672,11 +1672,11 @@ document.addEventListener('click',e=>{
  if(!hotspot){e.preventDefault();e.stopImmediatePropagation();dismissStoryDetail();}
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dismissStoryDetail()){e.preventDefault();e.stopImmediatePropagation();}},true);
-const storyBannerImages={abram:'abram-chapter-2.webp',babel:'babel-chapter-3.webp','adamovi-potomci':'adam-chapter-1.webp',kain:'kain-chapter-1.webp',noe:'noe-chapter-2.webp',daniel:'daniel-chapter-3.webp',pavel:'pavel-chapter-3.webp','ebed-melech':'ebed-chapter-2.webp',family:'family-chapter-1.webp',wedding:'wedding-chapter-3.webp',rachel:'rachel-chapter-3.webp',eden:'eden-hero.webp',fall:'fall-hero.webp',ladder:'ladder-chapter-2.webp',jabbok:'jabbok-chapter-3.webp',reunion:'reunion-chapter-3.webp',josias:'royal-josias-chapter-1.webp',mefiboset:'royal-mefiboset-chapter-3.webp',elisa:'elisha-chariots.webp'};
+const storyBannerImages={babel:'babel-chapter-3.webp','adamovi-potomci':'adam-chapter-1.webp',kain:'kain-chapter-1.webp',noe:'noe-chapter-2.webp',daniel:'daniel-chapter-3.webp',pavel:'pavel-chapter-3.webp','ebed-melech':'ebed-chapter-2.webp',family:'family-chapter-1.webp',wedding:'wedding-chapter-3.webp',rachel:'rachel-chapter-3.webp',eden:'eden-hero.webp',fall:'fall-hero.webp',ladder:'ladder-chapter-2.webp',jabbok:'jabbok-chapter-3.webp',reunion:'reunion-chapter-3.webp',josias:'royal-josias-chapter-1.webp',mefiboset:'royal-mefiboset-chapter-3.webp',elisa:'elisha-chariots.webp'};
 function applyStoryBanner(){
  const id=current.page==='elisha'?'elisa':current.page==='story'?current.id:null;
  const banner=app.querySelector('.adventure-banner');const image=storyBannerImages[id];
- if(banner&&image){banner.style.backgroundImage='linear-gradient(92deg,rgba(15,48,40,.92),rgba(15,48,40,.20)),url("assets/'+image+'")';banner.style.backgroundSize='cover';banner.style.backgroundPosition=id==='abram'?'72% 15%':'center 46%';}
+ if(banner&&image){banner.style.backgroundImage='linear-gradient(92deg,rgba(15,48,40,.92),rgba(15,48,40,.20)),url("assets/'+image+'")';banner.style.backgroundSize='cover';banner.style.backgroundPosition='center 46%';}
 }
 
 /* Story navigation, progress and accessible image viewer. */
