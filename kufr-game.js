@@ -1,0 +1,193 @@
+'use strict';
+
+const kufrCards=[
+ ['SZ',0,'Adam','První člověk; žil v zahradě Eden.','Genesis 2'],
+ ['SZ',0,'Eva','Žila s Adamem v zahradě Eden.','Genesis 2–3'],
+ ['SZ',0,'Noe','Postavil archu, když Bůh varoval před potopou.','Genesis 6–9'],
+ ['SZ',0,'Abraham (Abram)','Opustil domov na Boží výzvu; později měl syna Izáka.','Genesis 12; 21'],
+ ['SZ',0,'Sára (Saraj)','Zasmála se, když uslyšela, že bude mít v pokročilém věku dítě.','Genesis 18; 21'],
+ ['SZ',0,'Izák','Byl synem Abrahama a Sáry.','Genesis 21'],
+ ['SZ',0,'Jákob','Ve snu viděl žebřík spojující zemi s nebem.','Genesis 28'],
+ ['SZ',0,'Josef, Jákobův syn','Bratři ho prodali; v Egyptě vyložil faraonovy sny.','Genesis 37; 41'],
+ ['SZ',0,'Mojžíš','Jako miminko ležel v košíku na vodě. Později vyvedl Izraelity z Egypta.','Exodus 2; 14'],
+ ['SZ',0,'Jozue','Vedl Izraelity, když obcházeli hradby Jericha.','Jozue 6'],
+ ['SZ',0,'Samson','Měl neobyčejnou sílu a prozradil Dalile tajemství svých vlasů.','Soudců 16'],
+ ['SZ',0,'Rút','Doprovodila Noemi do Betléma a sbírala klasy na poli.','Rút 1–2'],
+ ['SZ',0,'Samuel','Ještě jako chlapec v noci uslyšel, že ho někdo volá jménem.','1. Samuelova 3'],
+ ['SZ',0,'David','Jako mladý pastýř se postavil Goliášovi.','1. Samuelova 17'],
+ ['SZ',0,'Goliáš','Bojovník, proti němuž se postavil mladý pastýř s prakem.','1. Samuelova 17'],
+ ['SZ',0,'Šalomoun','Král, který prosil Boha o moudrost a postavil chrám.','1. Královská 3; 6'],
+ ['SZ',0,'Ester','Královna, která se odvážila přimluvit za svůj lid.','Ester 4–7'],
+ ['SZ',0,'Daniel','Modlil se dál, i když kvůli tomu skončil ve lví jámě.','Daniel 6'],
+ ['SZ',0,'Jonáš','Utíkal před úkolem pro Ninive a spolkla ho veliká ryba.','Jonáš 1–3'],
+ ['NZ',0,'Ježíš','Narodil se v Betlémě a utišil bouři na jezeře.','Lukáš 2; Marek 4'],
+ ['NZ',0,'Marie, Ježíšova maminka','Anděl jí oznámil, že se jí narodí syn.','Lukáš 1'],
+ ['NZ',0,'Josef, Mariin manžel','Spolu s Marií pečoval o malého Ježíše; rodina se uchýlila do Egypta.','Matouš 2'],
+ ['NZ',0,'Jan Křtitel','Křtil lidi v řece Jordán, pokřtil i Ježíše.','Matouš 3'],
+ ['NZ',0,'Petr','Rybář, který vystoupil z loďky a šel k Ježíši po vodě.','Matouš 14'],
+ ['NZ',0,'Ondřej','Rybář, který přivedl svého bratra Šimona k Ježíši.','Jan 1'],
+ ['NZ',0,'Zacheus','Vylezl na strom, aby přes zástup uviděl Ježíše.','Lukáš 19'],
+ ['NZ',0,'Marta','Sestra Marie a Lazara; při jedné návštěvě měla plné ruce práce s obsluhou.','Lukáš 10; Jan 11'],
+ ['NZ',0,'Lazar z Betanie','Bratr Marty a Marie, kterého Ježíš zavolal z hrobu.','Jan 11'],
+ ['NZ',0,'Tomáš','Chtěl po vzkříšení vidět Ježíšovy rány, aby uvěřil.','Jan 20'],
+ ['NZ',0,'Pavel (Saul)','Setkal se s Ježíšem na cestě do Damašku a později přežil ztroskotání.','Skutky 9; 27'],
+ ['NZ',0,'Samaritán z podobenství','Zastavil se u zraněného člověka a postaral se o něj.','Lukáš 10'],
+ ['NZ',0,'Chlapec s pěti chleby a dvěma rybami','Učedníci u něj našli malé jídlo, ze kterého Ježíš nasytil zástup.','Jan 6'],
+ ['SZ',1,'Ábel','Kainův bratr, který se staral o ovce.','Genesis 4'],
+ ['SZ',1,'Enoch (Henoch)','Chodil s Bohem a Bůh si ho vzal.','Genesis 5'],
+ ['SZ',1,'Lot','Při rozchodu s Abramem si vybral krajinu kolem Jordánu.','Genesis 13'],
+ ['SZ',1,'Rebeka','U studny napojila poutníka i jeho velbloudy.','Genesis 24'],
+ ['SZ',1,'Ráchel','Přivedla k zakryté studni otcovy ovce a potkala Jákoba.','Genesis 29'],
+ ['SZ',1,'Miriam','Po přechodu moře vedla ženy se zpěvem a bubínky.','Exodus 15'],
+ ['SZ',1,'Rachab','Ukryla dva zvědy v Jerichu a pověsila z okna červenou šňůru.','Jozue 2'],
+ ['SZ',1,'Gedeón','Jeho muži měli uprostřed noci polnice, džbány a pochodně.','Soudců 7'],
+ ['SZ',1,'Jonatan','Syn krále Saula a věrný přítel Davida.','1. Samuelova 18–20'],
+ ['SZ',1,'Elijáš (Eliáš)','Na hoře Karmel se modlil a na oběť sestoupil oheň.','1. Královská 18'],
+ ['SZ',1,'Elíša','Řekl Naamánovi, aby se sedmkrát omyl v Jordánu.','2. Královská 5'],
+ ['SZ',1,'Ebed-melech','S pomocí lan vytáhl Jeremjáše z jímky.','Jeremjáš 38'],
+ ['NZ',1,'Marie Magdaléna','U Ježíšova hrobu si ho nejprve spletla se zahradníkem.','Jan 20'],
+ ['NZ',1,'Alžběta','Byla maminkou Jana Křtitele a navštívila ji Marie.','Lukáš 1'],
+ ['NZ',1,'Simeon','V chrámu vzal do náručí malého Ježíše a chválil Boha.','Lukáš 2'],
+ ['NZ',1,'Nikodém','Přišel za Ježíšem v noci a ptal se, co znamená znovu se narodit.','Jan 3'],
+ ['NZ',1,'Bartimaios','U Jericha volal na Ježíše, který mu vrátil zrak.','Marek 10'],
+ ['NZ',1,'Štěpán','Pomáhal v první církvi a v těžké chvíli se modlil za ty, kdo mu ubližovali.','Skutky 6–7'],
+ ['NZ',1,'Lydie','Prodávala purpur a pozvala Pavla a jeho druhy do svého domu.','Skutky 16'],
+ ['NZ',1,'Silas','Byl s Pavlem ve vězení ve Filipech; o půlnoci spolu zpívali a modlili se.','Skutky 16'],
+ ['NZ',1,'Eutychos','Při dlouhém Pavlově proslovu usnul v okně a vypadl ven.','Skutky 20'],
+ ['NZ',1,'Priscilla','Spolu s Akvilou vysvětlila Apollovi Boží cestu přesněji.','Skutky 18']
+];
+const kufrModes={
+ popis:['💬 Popis','Popiš postavu, ale neříkej její jméno ani jeho část.'],
+ pantomima:['🙌 Pantomima','Předváděj beze slov a zvuků.'],
+ slovo:['💡 Jedno slovo','Ke každé kartičce smíš říct jen jedno slovo. Jméno postavy ani jeho část nesmíš použít.']
+};
+let kufrSettings={team:'two',mode:'popis',deck:'all',level:'easy',seconds:60};
+let kufrGame=null,kufrTimer=0;
+function kufrDeck(settings=kufrSettings){
+ return kufrCards.filter(c=>(settings.deck==='all'||c[0]===settings.deck)&&(settings.level==='mix'||!c[1]));
+}
+function kufrShuffle(cards){
+ const result=cards.slice();
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+ return result;
+}
+function kufrNext(g){
+ if(!g.deck.length){
+  g.deck=kufrShuffle(kufrDeck());
+  if(g.deck.length>1&&g.deck[g.deck.length-1]===g.card){[g.deck[0],g.deck[g.deck.length-1]]=[g.deck[g.deck.length-1],g.deck[0]];}
+ }
+ return g.deck.pop();
+}
+function kufrStopTimer(){clearInterval(kufrTimer);kufrTimer=0;}
+function kufrPause(){
+ const g=kufrGame;
+ if(!g||g.phase!=='play')return;
+ g.remaining=Math.max(0,g.deadline-Date.now());
+ kufrStopTimer();
+ if(!g.remaining)kufrEndTurn(true);
+ else g.phase='pause';
+}
+function kufrTick(){
+ const g=kufrGame;
+ if(!g||g.phase!=='play'||current.page!=='kufr'){kufrPause();kufrStopTimer();return;}
+ const remaining=Math.max(0,g.deadline-Date.now());
+ const clock=document.getElementById('kufr-clock'),meter=document.getElementById('kufr-meter');
+ if(clock)clock.textContent=Math.ceil(remaining/1000)+' s';
+ if(meter)meter.value=remaining/1000;
+ if(remaining<=0)kufrEndTurn(true);
+}
+function kufrEndTurn(timeout=false){
+ const g=kufrGame;if(!g||g.phase!=='play')return;
+ kufrStopTimer();
+ g.phase='turnEnd';g.timeout=timeout;g.card=null;
+ if(current.page==='kufr'){renderKufr();document.getElementById('kufr-heading')?.focus();}
+}
+function kufrButton(action,label,cls='btn'){
+ return '<button type="button" class="'+cls+'" data-kufr="'+action+'">'+label+'</button>';
+}
+function kufrOptions(key,title,values){
+ return '<label class="kufr-field"><span>'+title+'</span><select name="'+key+'">'+values.map(([value,text])=>'<option value="'+value+'"'+(String(kufrSettings[key])===String(value)?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';
+}
+function renderKufr(){
+ const g=kufrGame;
+ const [mode,rule]=kufrModes[kufrSettings.mode];
+ const back='<button type="button" class="back" data-page="play-hub">← Zpět do her</button>';
+ const teams=g?.scores.map((score,i)=>'<div class="kufr-team'+(i===g.team&&g.phase!=='finish'?' kufr-current':'')+'"><span>'+g.names[i]+'</span><strong>'+score+'</strong></div>').join('')||'';
+ const title=(text)=>'<h1 id="kufr-heading" tabindex="-1">'+text+'</h1>';
+ let content='';
+ if(!g){
+  content='<header class="kufr-hero"><div><span class="eyebrow">HRA NA JEDNOM ZAŘÍZENÍ</span>'+title('Biblický kufr')+
+   '<p>Jeden vidí tajnou kartičku a napovídá. Ostatní hádají biblickou postavu!</p></div><img src="assets/tile-kufr.svg" alt="" width="160" height="125"></header>'+
+   '<form class="kufr-form" id="kufr-settings"><div class="kufr-fields">'+
+   kufrOptions('team','Jak hrajete?',[['two','Dva týmy (4 a více hráčů)'],['one','Hrajeme spolu (2 a více hráčů)']])+
+   kufrOptions('mode','Jak napovídat?',Object.entries(kufrModes).map(([k,v])=>[k,v[0]]))+
+   kufrOptions('deck','Které postavy?',[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']])+
+   kufrOptions('level','Obtížnost',[['easy','Známé postavy'],['mix','Známé i méně známé']])+
+   kufrOptions('seconds','Čas na jeden tah',[[30,'30 sekund'],[60,'60 sekund'],[90,'90 sekund']])+
+   '</div><p class="kufr-rule">'+rule+'</p><p class="kufr-note"><span data-kufr-count>'+kufrDeck().length+' kartiček</span> v balíčku · 3 tahy na tým · 1 bod za správný tip</p>'+
+   '<button type="submit" class="btn">Připravit hru →</button></form>';
+ }else if(g.phase==='finish'){
+  const winner=g.scores.length===1?'Máte '+g.scores[0]+' bodů dohromady!':g.scores[0]===g.scores[1]?'Remíza!':'Vyhrává '+g.names[g.scores[0]>g.scores[1]?0:1]+'!';
+  content='<div class="kufr-center"><span class="eyebrow">VÝSLEDEK HRY</span>'+title(winner)+'<p>Všechny tahy jsou za vámi.</p><div class="kufr-scores">'+teams+'</div>'+kufrButton('reset','Nová hra')+'</div>';
+ }else if(g.phase==='play'){
+  const c=g.card;
+  content='<div class="kufr-playhead"><div><span class="eyebrow">TAH '+(g.turn+1)+' / '+g.total+' · '+g.names[g.team]+'</span>'+title(mode)+'</div><strong id="kufr-clock" role="timer">'+Math.ceil((g.deadline-Date.now())/1000)+' s</strong></div>'+
+   '<progress id="kufr-meter" max="'+kufrSettings.seconds+'" value="'+Math.max(0,(g.deadline-Date.now())/1000)+'" aria-label="Zbývající čas"></progress>'+
+   '<p class="kufr-rule">'+rule+'</p><div class="kufr-card"><span class="eyebrow">TAJNÁ KARTIČKA · JEN PRO NAPOVÍDAJÍCÍHO</span><strong>'+escapeHtml(c[2])+'</strong>'+
+   '<details><summary>Potřebuješ připomenout příběh?</summary><p>'+escapeHtml(c[3])+'</p><small>'+escapeHtml(c[4])+'</small></details></div>'+
+   '<div class="kufr-actions">'+kufrButton('correct','✓ Uhodnuto')+kufrButton('skip','↪ Přeskočit','btn alt')+'</div>'+
+   '<div class="kufr-foot"><span>V tomto tahu: <b>'+g.turnScore+'</b></span>'+kufrButton('pause','Pozastavit','btn alt')+kufrButton('stop','Ukončit tah','btn alt')+'</div>';
+ }else if(g.phase==='turnEnd'){
+  content='<div class="kufr-center"><span class="eyebrow">'+g.names[g.team]+' · TAH '+(g.turn+1)+' / '+g.total+'</span>'+title(g.timeout?'Čas vypršel!':'Tah skončil')+
+   '<p>Uhodnuto v tomto tahu: <strong>'+g.turnScore+'</strong></p><div class="kufr-scores">'+teams+'</div>'+
+   (g.turnNames.length?'<details class="kufr-review"><summary>Uhodnuté postavy</summary><ul>'+g.turnNames.map(n=>'<li>'+escapeHtml(n)+'</li>').join('')+'</ul></details>':'')+
+   kufrButton('advance',g.turn+1===g.total?'Zobrazit výsledek':'Předat zařízení →')+'</div>';
+ }else{
+  const paused=g.phase==='pause';
+  content='<div class="kufr-center"><span class="eyebrow">TAH '+(g.turn+1)+' / '+g.total+' · '+mode+'</span>'+title(paused?'Hra je pozastavená':g.names[g.team]+', připravte se!')+
+   '<div class="kufr-scores">'+teams+'</div><p>'+(paused?'Tajná kartička je schovaná. Pokračujete se stejnou kartičkou a zbývajícím časem.':'Dejte zařízení tomu, kdo bude napovídat. Ostatní se na displej nedívají.')+'</p>'+
+   kufrButton('start',paused?'Pokračovat v tahu':'Spustit čas · '+kufrSettings.seconds+' s')+'</div>';
+ }
+ app.innerHTML=back+'<section class="kufr-shell" aria-label="Biblický kufr">'+content+'</section>';
+}
+function kufrReadSettings(form){
+ const values=new FormData(form);
+ kufrSettings={team:values.get('team')==='one'?'one':'two',mode:Object.hasOwn(kufrModes,values.get('mode'))?values.get('mode'):'popis',deck:['SZ','NZ'].includes(values.get('deck'))?values.get('deck'):'all',level:values.get('level')==='mix'?'mix':'easy',seconds:[30,60,90].includes(+values.get('seconds'))?+values.get('seconds'):60};
+}
+document.addEventListener('change',e=>{
+ const form=e.target.closest?.('#kufr-settings');if(!form)return;
+ kufrReadSettings(form);form.querySelector('[data-kufr-count]').textContent=kufrDeck().length+' kartiček';
+ form.querySelector('.kufr-rule').textContent=kufrModes[kufrSettings.mode][1];
+});
+document.addEventListener('submit',e=>{
+ const form=e.target.closest?.('#kufr-settings');if(!form||current.page!=='kufr')return;
+ e.preventDefault();kufrReadSettings(form);
+ const names=kufrSettings.team==='two'?['Tým 1','Tým 2']:['Společný tým'];
+ kufrGame={phase:'ready',turn:0,team:0,total:names.length*3,names,scores:names.map(()=>0),turnScore:0,turnNames:[],remaining:kufrSettings.seconds*1000,card:null,deck:kufrShuffle(kufrDeck())};
+ renderKufr();document.getElementById('kufr-heading')?.focus();
+});
+document.addEventListener('click',e=>{
+ const btn=e.target.closest?.('[data-kufr]'),g=kufrGame;
+ if(!btn||!g||current.page!=='kufr')return;
+ const action=btn.dataset.kufr;
+ if(g.phase==='play'&&Date.now()>=g.deadline){kufrEndTurn(true);return;}
+ if(action==='reset'&&g.phase==='finish')kufrGame=null;
+ else if(action==='start'&&['ready','pause'].includes(g.phase)){
+  g.card??=kufrNext(g);
+  g.deadline=Date.now()+g.remaining;g.phase='play';kufrStopTimer();kufrTimer=setInterval(kufrTick,120);
+ }else if(action==='pause'&&g.phase==='play')kufrPause();
+ else if(action==='stop'&&g.phase==='play'){kufrEndTurn();return;}
+ else if((action==='correct'||action==='skip')&&g.phase==='play'){
+  if(action==='correct'){g.scores[g.team]++;g.turnScore++;g.turnNames.push(g.card[2]);}
+  g.card=kufrNext(g);
+ }else if(action==='advance'&&g.phase==='turnEnd'){
+  if(++g.turn>=g.total)g.phase='finish';
+  else {g.phase='ready';g.team=g.turn%g.names.length;g.turnScore=0;g.turnNames=[];g.remaining=kufrSettings.seconds*1000;}
+ }else return;
+ renderKufr();
+ const restore=['correct','skip'].includes(action)?document.querySelector('[data-kufr="'+action+'"]'):null;
+ (restore||document.getElementById('kufr-heading'))?.focus({preventScroll:!!restore});
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&kufrGame?.phase==='play'){kufrPause();if(current.page==='kufr')renderKufr();}
+});

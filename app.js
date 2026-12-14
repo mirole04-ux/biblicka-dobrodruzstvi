@@ -162,7 +162,7 @@ function routeFromHash(){
     const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
     const [pagePart,query='']=raw.split('?');
     const page=decodeURIComponent(pagePart||'home');
-    if(!['home','atlas','atlas-map','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho','ebed-comic','ebed-detective','ebed-gear','pavel-comic','daniel-comic','noe-comic','kain-comic','adam-comic','babel-comic','abram-comic'].includes(page))return null;
+    if(!['home','atlas','atlas-map','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','kufr','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho','ebed-comic','ebed-detective','ebed-gear','pavel-comic','daniel-comic','noe-comic','kain-comic','adam-comic','babel-comic','abram-comic'].includes(page))return null;
     const params=new URLSearchParams(query);
     if(page==='abram-comic'&&params.get('id')!=='abram')return null;
     if(page==='babel-comic'&&params.get('id')!=='babel')return null;
@@ -245,7 +245,7 @@ function fallbackPage(){
     case 'book-extra':return {page:'book-games',id:bookTestament};
     case 'book-games':return {page:'books'};
     case 'play-quiz':case 'jericho':return {page:'play-hub'};
-    case 'mini-game':return {page:'play-hub'};
+    case 'mini-game':case 'kufr':return {page:'play-hub'};
     case 'play-category':return {page:'play-hub'};
     case 'play-hub':return {page:'home'};
     case 'detective':case 'puzzle':if(['ebed-melech','pavel','daniel','noe','kain','adamovi-potomci','babel','abram'].includes(current.id))return {page:'story',id:current.id};
@@ -286,7 +286,9 @@ function updateBackButton(){
 // Při spuštění z ikony PWA může být URL hlubší než domovská stránka.
 // Vytvoříme nejprve HOME jako počáteční položku a až pak původní stránku.
 function completedCount(){return Object.keys(state.completed||{}).filter(id=>!BIBLE_TRIAL_ONLY||trialStoryIds.has(id)).length}
-function render(){document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
+function render(){
+  if(!BIBLE_TRIAL_ONLY&&typeof renderKufr==='function'){if(current.page==='kufr')renderKufr();else kufrPause();}
+  document.getElementById('profile-name').textContent=state.name||'Host';updateBackButton();
   if(!BIBLE_TRIAL_ONLY&&typeof renderAbramComic==='function'&&current.id==='abram'&&current.page==='abram-comic')renderAbramComic();
   if(!BIBLE_TRIAL_ONLY&&typeof renderBabelComic==='function'&&current.id==='babel'&&current.page==='babel-comic')renderBabelComic();
   if(!BIBLE_TRIAL_ONLY&&typeof renderAdamComic==='function'&&current.id==='adamovi-potomci'&&current.page==='adam-comic')renderAdamComic();
@@ -1157,6 +1159,7 @@ function renderPlayHub(){
   ['quiz','❓','Biblické kvízy','Otázky, hádanky a hledání','tile-quiz.webp'],
   ['records','🏆','Moje rekordy','Nejlepší výsledky','tile-challenge.webp']
  ];
+ const kufrTile=BIBLE_TRIAL_ONLY?'':kufrGameTile('hub');
  app.innerHTML='<section class="game-hub-new">'+
   '<div class="game-hub-kicker">BIBLICKÁ HERNA</div>'+
   '<div class="game-hub-intro"><h1>🎲 Vyber si dobrodružství</h1><p>Co si dnes zahrajeme?</p></div>'+
@@ -1164,7 +1167,11 @@ function renderPlayHub(){
    '<button type="button" class="game-hub-choice" data-page="play-category" data-id="'+id+'">'+
    '<img src="assets/'+art+'" alt="" loading="lazy">'+
    '<span class="game-hub-choice-copy"><strong>'+emoji+' '+title+'</strong><small>'+desc+'</small></span></button>'
-  ).join('')+'</div></section>';
+  ).join('')+kufrTile+'</div></section>';
+}
+function kufrGameTile(where){
+ const hub=where==='hub';
+ return '<button type="button" class="'+(hub?'game-hub-choice':'game-mini-choice')+'" data-page="kufr"><img src="assets/tile-kufr.svg" alt="" loading="lazy"><span'+(hub?' class="game-hub-choice-copy"':'')+'><strong>🧳 Biblický kufr</strong><small>Hádejte biblické postavy na čas</small></span></button>';
 }
 function renderPlayCategory(id){
  const unlocked=stories.filter(st=>state.completed?.[st.id]!==undefined);
@@ -1182,7 +1189,7 @@ function renderPlayCategory(id){
    '<button class="game-mini-choice" type="button" data-mini-start="'+key+'">'+
    '<img src="assets/'+c.art+'" alt="" loading="lazy">'+
    '<span><strong>'+c.icon+' '+escapeHtml(c.title)+'</strong><small>'+(BIBLE_TRIAL_ONLY&&trialUpcomingGames.has(key)?'Připravuje se':escapeHtml(c.intro))+'</small>'+contentCountLabel(counts[key])+'</span></button>'
-  ).join('')+'</div>';
+  ).join('')+(BIBLE_TRIAL_ONLY?'':kufrGameTile('quick'))+'</div>';
  }
  if(id==='stories'){
   const counts={

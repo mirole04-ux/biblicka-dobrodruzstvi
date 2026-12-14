@@ -1,0 +1,52 @@
+.kufr-shell{
+ --kufr-ink:#173f34;--kufr-gold:#f7d17d;
+ width:min(100%,760px);margin:14px auto 24px;color:var(--kufr-ink);
+ border:1px solid #d5dacb;background:#fffcf3;border-radius:22px;overflow:hidden;
+ box-shadow:0 12px 30px #24473a19
+}
+.kufr-shell h1{margin:.25em 0;font:700 clamp(25px,6.5vw,41px)/1.08 Georgia,serif}
+.kufr-shell .eyebrow{font-size:.77rem;line-height:1.45;display:inline-block}
+.kufr-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(16px,4vw,27px);background:#173f34;color:#fff8df}
+.kufr-hero .eyebrow{color:var(--kufr-gold)}
+.kufr-hero p{margin:8px 0 0;max-width:390px}
+.kufr-hero img{width:clamp(64px,23vw,160px);height:auto;flex:none;border-radius:15px}
+.kufr-form,.kufr-center{padding:clamp(16px,4vw,30px)}
+.kufr-center{text-align:center}
+.kufr-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.kufr-field{display:grid;gap:4px;min-width:0;font-weight:750}
+.kufr-field select{box-sizing:border-box;width:100%;font:inherit;font-weight:550;min-height:44px;background:white;color:#193e35;border:1px solid #aebfb3;border-radius:10px;padding:6px 8px}
+.kufr-rule{margin:12px 0 10px;line-height:1.4;border-left:3px solid #be8428;padding-left:9px}
+.kufr-note{line-height:1.35;color:#3e6154;font-size:.92rem}
+.kufr-scores{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto}
+.kufr-team{display:flex;align-items:center;gap:11px;background:#eff2e9;border:1px solid #c9d2c4;border-radius:12px;padding:7px 12px}
+.kufr-current{background:#ffedc5;border-color:#deb23e}
+.kufr-playhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kufr-playhead h1{font-size:clamp(22px,6vw,32px)}
+.kufr-playhead>strong{font-variant-numeric:tabular-nums;white-space:nowrap;border-radius:20px;padding:6px 12px;background:#173f34;color:white}
+.kufr-shell:has(.kufr-card){padding:clamp(12px,3vw,26px)}
+.kufr-shell progress{appearance:none;display:block;width:100%;height:8px;margin:7px 0 10px;border:0;border-radius:8px;overflow:hidden;background:#e1e9dd;accent-color:#28755e}
+.kufr-shell progress::-webkit-progress-bar{background:#e1e9dd}
+.kufr-shell progress::-webkit-progress-value{background:#28755e}
+.kufr-card{text-align:center;padding:clamp(14px,4vw,28px);margin-top:8px;border:2px solid #d4a449;border-radius:18px;background:radial-gradient(ellipse at 60% 7%,#fff5d5,#f9e3ae);color:#293a2d}
+.kufr-card .eyebrow{color:#6b481b}
+.kufr-card>strong{display:block;font:800 clamp(26px,8vw,48px)/1.08 Georgia,serif;overflow-wrap:anywhere;margin:11px 0}
+.kufr-card details{font-size:.9rem;line-height:1.45}
+.kufr-card summary,.kufr-review summary{cursor:pointer;padding:7px;font-weight:750}
+.kufr-card p{margin:6px auto 3px}
+.kufr-review{max-width:24rem;margin:10px auto 18px;text-align:left;background:#f3f4ea;padding:5px 12px;border-radius:12px}
+.kufr-review ul{padding-left:24px}
+.kufr-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.kufr-shell .btn{min-height:44px}
+.kufr-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.9rem}
+.kufr-foot span{margin-right:auto}
+.kufr-foot button{padding:6px 9px}
+.kufr-shell button:focus-visible,.kufr-shell select:focus-visible,.kufr-shell summary:focus-visible{outline:3px solid #256c83;outline-offset:3px}
+@media(max-width:520px){
+ .kufr-fields{grid-template-columns:1fr;gap:9px}
+ .kufr-form .btn{width:100%}
+}
+.kufr-playhead .eyebrow,.kufr-center .eyebrow{color:#755020}
+@media(max-width:400px){
+ .kufr-foot{display:grid;grid-template-columns:1fr 1fr}
+ .kufr-foot span{grid-column:1/-1}
+}
