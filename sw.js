@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v214';
+const CACHE='biblicka-dobrodruzstvi-v215';
 const FILES=[
  './adam-adventure.js?v=1','./assets/adam-chapter-1.webp','./assets/adam-chapter-2.webp','./assets/adam-chapter-3.webp','./assets/adam-chapter-4.webp','./assets/adam-comic-1.webp','./assets/adam-comic-2.webp','./assets/adam-comic-3.webp','./assets/adam-comic-4.webp','./assets/adam-comic-5.webp','./assets/adam-comic-6.webp','./assets/adam-comic-7.webp','./assets/adam-comic-8.webp',
  './kain-adventure.js?v=1','./assets/kain-chapter-1.webp','./assets/kain-chapter-2.webp','./assets/kain-chapter-3.webp','./assets/kain-chapter-4.webp','./assets/kain-comic-1.webp','./assets/kain-comic-2.webp','./assets/kain-comic-3.webp','./assets/kain-comic-4.webp','./assets/kain-comic-5.webp','./assets/kain-comic-6.webp','./assets/kain-comic-7.webp','./assets/kain-comic-8.webp',
@@ -134,7 +134,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=156',
+ './style.css?v=157',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
@@ -169,6 +169,7 @@ const FILES=[
  './wisdom-guides.js?v=1',
  './psalms-guide.js?v=1',
  './proverbs-guide.js?v=1',
+ './ecclesiastes-guide.js?v=1',
  './assets/book-ezra.webp',
  './assets/map-ezra.webp',
  './assets/book-nehemiah.webp',
@@ -181,6 +182,8 @@ const FILES=[
  './assets/map-psalms.webp',
  './assets/book-proverbs.webp',
  './assets/map-proverbs.webp',
+ './assets/book-ecclesiastes.webp',
+ './assets/map-ecclesiastes.webp',
  './assets/book-first-chronicles.webp',
  './assets/map-first-chronicles.webp',
  './assets/book-second-chronicles.webp',
@@ -195,7 +198,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=167',
+ './app.js?v=168',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',
