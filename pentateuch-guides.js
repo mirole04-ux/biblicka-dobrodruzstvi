@@ -211,7 +211,7 @@ function pentateuchBookSources(bookName, guide) {
 function bookJourneyMap(guide) {
  const {points, title, showRoute = true, waterLabel = 'Mrtvé moře', namedPins = false, note} = guide.interactive;
  const route = points.map(({x,y}) => `${x},${y}`).join(' ');
- return `<p>${namedPins ? 'Klepni na název místa a objev jeho příběh v Bibli21.' : 'Klepni na zastávku a otevři její příběh v Bibli21.'}</p>
+ return `${bookMapZoomButton()}<p>${namedPins ? 'Klepni na název místa a objev jeho příběh v Bibli21.' : 'Klepni na zastávku a otevři její příběh v Bibli21.'}</p>
   <div class="genesis-map numeri-map illustrated-journey-map${namedPins ? ' journey-named-map' : ''}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
    <span class="journey-north" role="img" aria-label="Sever">↑ S</span>
    ${waterLabel ? `<span class="historical-map-label" aria-hidden="true">${escapeHtml(waterLabel)}</span>` : ''}

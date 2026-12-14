@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v205';
+const CACHE='biblicka-dobrodruzstvi-v206';
 const FILES=[
  './pavel-adventure.js?v=2','./assets/pavel-map.webp','./assets/pavel-chapter-1.webp','./assets/pavel-chapter-2.webp','./assets/pavel-chapter-3.webp','./assets/pavel-chapter-4.webp','./assets/pavel-comic-1.webp','./assets/pavel-comic-2.webp','./assets/pavel-comic-3.webp','./assets/pavel-comic-4.webp','./assets/pavel-comic-5.webp','./assets/pavel-comic-6.webp','./assets/pavel-comic-7.webp','./assets/pavel-comic-8.webp',
  "./assets/ladder-map.webp",
@@ -130,7 +130,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=152',
+ './style.css?v=153',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
@@ -156,8 +156,8 @@ const FILES=[
  './mini-choices.js?v=1',
  './mini-fill-questions.js?v=1',
  './mini-games.js?v=10',
- './leviticus.js?v=2',
- './pentateuch-guides.js?v=12',
+ './leviticus.js?v=3',
+ './pentateuch-guides.js?v=13',
  './historical-book-guides.js?v=5',
  './kings-guides.js?v=3',
  './chronicles-guides.js?v=2',
@@ -182,7 +182,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=158',
+ './app.js?v=159',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',

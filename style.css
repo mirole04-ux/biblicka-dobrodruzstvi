@@ -2973,6 +2973,19 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .viewer-atlas-speak{margin:6px auto 0}
 .atlas-banner-art img{object-fit:contain!important;width:100%;height:auto}
 .illustrated-journey-map{cursor:zoom-in}
+.leviticus-scene img{cursor:zoom-in}
+.book-map-zoom{margin:0 0 10px}
+.book-map-viewer .viewer-labelled-pin{
+ min-height:34px;
+ max-width:min(164px,100%);
+ white-space:normal;
+}
+.viewer-map-route,.viewer-map-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.viewer-map-route path{stroke:#875730;stroke-width:2.4;stroke-dasharray:4 5;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+.viewer-map-leaders line{stroke:#354c35;stroke-width:1.6}
+.viewer-map-leaders circle{fill:#285d54;stroke:#fff3ce;stroke-width:1.2}
+[data-view-point-source]:not(:empty){display:flex;flex-direction:column;gap:4px;margin-top:8px}
+
 
 /* V196 – mobilní nabídka: vystředěný nadpis a oddělená textová zóna. */
 @media(max-width:650px){
