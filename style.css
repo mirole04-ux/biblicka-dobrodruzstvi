@@ -2896,6 +2896,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 [data-journey-book="EZR"]{--journey-art:url("assets/map-ezra.webp")}
 [data-journey-book="NEH"]{--journey-art:url("assets/map-nehemiah.webp")}
 [data-journey-book="EST"]{--journey-art:url("assets/map-esther.webp")}
+[data-journey-book="JOB"]{--journey-art:url("assets/map-job.webp")}
 .journey-named-map{
  height:clamp(420px,68vw,575px);
  max-width:500px;
@@ -2903,6 +2904,8 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 }
 .journey-named-map .historical-map-label{left:5%;right:auto;top:21%;max-width:29%}
 .journey-named-map[data-journey-book="EZR"]{height:auto;min-height:230px;max-width:690px;aspect-ratio:3/2}
+.journey-named-map[data-journey-book="JOB"]{height:auto;min-height:0;max-width:690px;aspect-ratio:3/2}
+[data-journey-book="JOB"] .journey-north{top:auto;bottom:5px;left:8px}
 [data-journey-book="EZR"] .historical-map-label{left:4%;top:34px;max-width:23%}
 [data-journey-book="1CH"] .historical-map-label,[data-journey-book="2CH"] .historical-map-label{top:15%}
 .journey-named-map .genesis-map-point{

@@ -293,7 +293,7 @@ const themeSections={
 };
 
 /* Biblický atlas – stejná obrazová data jako v příbězích a knihách. */
-const atlasRegistry=[["daniel","Daniel","Babylon za Danielových časů","daniel-babylon-map.webp","story",6],["pavel","Skutky apoštolů","Pavlova plavba a ztroskotání","pavel-map.webp","story",27],["ebed-melech","Jeremjáš","Záchrana z bahna: Jeruzalém","ebed-map.svg","story",38],["genesis","Genesis","Abrahamova cesta","map-genesis.webp","book",0],["ladder","Genesis","Jákobova cesta do Cháranu","ladder-map.webp","story",28],["rachel","Genesis","Jákob a Ráchel u studny","rachel-map.webp","story",29],["wedding","Genesis","Lábanova usedlost a okolí Cháranu","wedding-map.webp","story",29],["family","Genesis","Jákobova rodina a stáda","family-map.webp","story",30],["jabbok","Genesis","Jákob u řeky Jabok","jabbok-map.webp","story",32],["reunion","Genesis","Setkání Jákoba s Ezauem","reunion-map.webp","story",33],["exodus","Exodus","Cesta z Egypta","map-exodus.webp","book",0],["leviticus","Leviticus","Stan setkávání a jeho vybavení","leviticus-sanctuary.webp","book",0],["numeri","Numeri","Od Sinaje k Jordánu","map-numeri.webp","book",0],["jozue","Jozue","Mapa Jozuova příběhu","map-jozue.webp","book",0],["ehud","Soudců","Ehúd – levoruký zachránce","ehud-map.webp","story",3],["rut","Rút","Z Moábu do Betléma","map-rut.webp","book",0],["first-samuel","1. Samuelova","Samuel a David","map-first-samuel.webp","book",0],["second-samuel","2. Samuelova","Davidovo království","map-second-samuel.webp","book",0],["mefiboset","2. Samuelova","David a Mefíbóšet","royal-mefiboset-map.webp","story",9],["first-kings","1. Královská","Chrám a rozdělené království","map-first-kings.webp","book",0],["second-kings","2. Královská","Elíšovy příběhy a judští králové","map-second-kings.webp","book",0],["sekera","2. Královská","Plovoucí sekera","sekera-map.webp","story",6],["elisa","2. Královská","Elíša a neviditelné vojsko","elisha-map.webp","story",6],["malomocni","2. Královská","Čtyři malomocní","malo-map.webp","story",6],["josias","2. Královská","Jošijáš a kniha Zákona","royal-josias-map.webp","story",22],["first-chronicles","1. Paralipomenon","Mapa Davidovy vlády","map-first-chronicles.webp","book",0],["second-chronicles","2. Paralipomenon","Mapa chrámu a judských králů","map-second-chronicles.webp","book",0],["ezra","Ezdráš","Návrat z Babylonu","map-ezra.webp","book",0],["nehemiah","Nehemjáš","Hradby Jeruzaléma","map-nehemiah.webp","book",0],["esther","Ester","Palác v Súsách","map-esther.webp","book",0],["eutychos","Skutky apoštolů","Eutychos – večer plný překvapení","eutych-map.webp","story",20]];
+const atlasRegistry=[["daniel","Daniel","Babylon za Danielových časů","daniel-babylon-map.webp","story",6],["pavel","Skutky apoštolů","Pavlova plavba a ztroskotání","pavel-map.webp","story",27],["ebed-melech","Jeremjáš","Záchrana z bahna: Jeruzalém","ebed-map.svg","story",38],["genesis","Genesis","Abrahamova cesta","map-genesis.webp","book",0],["ladder","Genesis","Jákobova cesta do Cháranu","ladder-map.webp","story",28],["rachel","Genesis","Jákob a Ráchel u studny","rachel-map.webp","story",29],["wedding","Genesis","Lábanova usedlost a okolí Cháranu","wedding-map.webp","story",29],["family","Genesis","Jákobova rodina a stáda","family-map.webp","story",30],["jabbok","Genesis","Jákob u řeky Jabok","jabbok-map.webp","story",32],["reunion","Genesis","Setkání Jákoba s Ezauem","reunion-map.webp","story",33],["exodus","Exodus","Cesta z Egypta","map-exodus.webp","book",0],["leviticus","Leviticus","Stan setkávání a jeho vybavení","leviticus-sanctuary.webp","book",0],["numeri","Numeri","Od Sinaje k Jordánu","map-numeri.webp","book",0],["jozue","Jozue","Mapa Jozuova příběhu","map-jozue.webp","book",0],["ehud","Soudců","Ehúd – levoruký zachránce","ehud-map.webp","story",3],["rut","Rút","Z Moábu do Betléma","map-rut.webp","book",0],["first-samuel","1. Samuelova","Samuel a David","map-first-samuel.webp","book",0],["second-samuel","2. Samuelova","Davidovo království","map-second-samuel.webp","book",0],["mefiboset","2. Samuelova","David a Mefíbóšet","royal-mefiboset-map.webp","story",9],["first-kings","1. Královská","Chrám a rozdělené království","map-first-kings.webp","book",0],["second-kings","2. Královská","Elíšovy příběhy a judští králové","map-second-kings.webp","book",0],["sekera","2. Královská","Plovoucí sekera","sekera-map.webp","story",6],["elisa","2. Královská","Elíša a neviditelné vojsko","elisha-map.webp","story",6],["malomocni","2. Královská","Čtyři malomocní","malo-map.webp","story",6],["josias","2. Královská","Jošijáš a kniha Zákona","royal-josias-map.webp","story",22],["first-chronicles","1. Paralipomenon","Mapa Davidovy vlády","map-first-chronicles.webp","book",0],["second-chronicles","2. Paralipomenon","Mapa chrámu a judských králů","map-second-chronicles.webp","book",0],["ezra","Ezdráš","Návrat z Babylonu","map-ezra.webp","book",0],["nehemiah","Nehemjáš","Hradby Jeruzaléma","map-nehemiah.webp","book",0],["esther","Ester","Palác v Súsách","map-esther.webp","book",0],["job","Jób","Země Úc a okolní krajina","map-job.webp","book",0],["eutychos","Skutky apoštolů","Eutychos – večer plný překvapení","eutych-map.webp","story",20]];
 const atlasLegacyPoints={"ebed-melech":[[52.5,57.5,"Jeruzalém","Záchrana se odehrála ve městě na strážním nádvoří. Přesné místo jímky zde nevyznačujeme."]],"ladder":[[19,77,"Beer-šeba","Odtud Jákob vyrazil."],[40,51,"Bét-el","Místo snu o žebříku."],[80,14,"Cháran","Cíl jeho putování."]],"jabbok":[[35.3,43.2,"Machanajim","Oblast setkání s Božími posly; poloha nejistá."],[77,48,"Jabok","Řeka, kterou Jákobova rodina překročila."],[62.7,51.7,"Penúel","Místo nočního zápasu, přibližná oblast."],[12,57,"Jordán","Řeka západně od oblasti Jaboku."]],"reunion":[[57.7,26.8,"Penúel / Jabok","Oblast předchozího nočního zápasu."],[37.3,33.6,"Sukót","Jákob tu postavil dům a přístřešky."],[13.8,29.8,"Šekem","Místo zakoupeného pozemku a oltáře."],[85.8,42.4,"Seír","Oblast, kam se vrátil Ezau."]]};
 const atlasDescriptions={
   "daniel":"Malovaný pohled na Babylon u Eufratu ukazuje známé stavby, které už tehdy stály ve městě. Přesná poloha lví jámy není známa.",
@@ -326,6 +326,7 @@ const atlasDescriptions={
   "ezra": "Mapa ukazuje Babylon, odkud se vracely výpravy do Jeruzaléma, a také Samaří a Ekbatanu, které známe z příběhů o královských dopisech. Polohu Ahavy ani přesnou trasu návratu dnes neznáme.",
   "nehemiah": "Plán ukazuje šest bran spojených s opravami hradeb. U Vodní brány Ezdráš veřejně čte Písmo a kolem některých bran vedou děkovné průvody. Rozmístění bran je orientační.",
   "esther": "Kresba přibližuje perský palác v Súsách. Najdeš tu bránu, kde Mordechaj dostával zprávy, vnitřní dvoranu, odkud Ester vstoupila před krále, i místa spojená s hostinami. Rozmístění scén je orientační.",
+  "job": "Mapa ukazuje Mrtvé moře, oblast Edomu, možnou širší oblast země Úc a oázu Tema. Přibližuje krajinu, kterou připomínají Jóbovy rozhovory a básně. Přesná poloha Jóbova domova zůstává neznámá.",
   "eutychos": "Při své misijní cestě se apoštol Pavel zastavil v přístavním městě Troada. Tam při večerním setkání mladík Eutychos vypadl z okna a byl zachráněn. Mapa ukazuje Troadu u Egejského moře a nedaleký Assos, kam Pavel později pokračoval. Přesné místo domu, v němž se věřící sešli, není známé."
 };
 // Pouze skutečně dostupné samostatné příběhy související s přehledovou mapou.
@@ -365,13 +366,13 @@ const atlasJourneyRoutes={
  exodus:'M17 26 L24 42 L32 58 Q47 68 41 79 L66 54 L73 73 L79 30'
 };
 
-function atlasBookGuide(m){
- return pentateuchGuides[m.book]||historicalBookGuides[m.book];
+function detailedBookGuide(name){
+ return pentateuchGuides[name]||historicalBookGuides[name]||wisdomBookGuides[name];
 }
 
 function atlasBookMapItem(m){
  const src='assets/'+m.file, text=atlasDescriptions[m.id]||'';
- const legacy=atlasJourneyPoints[m.id], guide=atlasBookGuide(m);
+ const legacy=atlasJourneyPoints[m.id], guide=detailedBookGuide(m.book);
  let points, route=atlasJourneyRoutes[m.id];
  if(legacy){
   points=legacy.map(([,label,ref,description,x,y,title=label])=>({x,y,title,label,text:ref+' · '+description}));
@@ -406,7 +407,7 @@ function atlasBookMap(m){
   const t=document.createElement('template');t.innerHTML=m.id==='genesis'?genesisEnrichment():exodusEnrichment();
   return t.content.querySelector('.illustrated-journey-map')?.closest('.genesis-speak-content')?.innerHTML||'';
  }
- const guide=atlasBookGuide(m);
+ const guide=detailedBookGuide(m.book);
  return guide?.interactive?.points?bookJourneyMap(guide):'';
 }
 function renderAtlas(scope){
@@ -678,7 +679,7 @@ function renderBookList(id,group='all'){
  const entries=shown.map(b=>{
   const idx=bibleBooks.indexOf(b);
   return '<button class="book-list-row" type="button" data-page="book-detail" data-id="'+idx+'">'+
-   '<span class="book-list-art"'+(['Exodus','Jozue','Soudců','Rút','1. Samuelova','1. Královská','2. Královská','1. Paralipomenon','2. Paralipomenon','Ezdráš','Nehemjáš','Ester'].includes(b.name)?' data-art-focus="'+(b.name==='Jozue'?'procession':'face')+'"':'')+'><img src="assets/'+bookArtFile(b)+'" alt="" loading="lazy"></span>'+
+   '<span class="book-list-art"'+(['Exodus','Jozue','Soudců','Rút','1. Samuelova','1. Královská','2. Královská','1. Paralipomenon','2. Paralipomenon','Ezdráš','Nehemjáš','Ester','Jób'].includes(b.name)?' data-art-focus="'+(b.name==='Jozue'?'procession':'face')+'"':'')+'><img src="assets/'+bookArtFile(b)+'" alt="" loading="lazy"></span>'+
    '<span class="book-list-info"><strong>'+escapeHtml(b.name)+'</strong>'+
    '<small>'+(idx+1)+'. kniha Bible · '+escapeHtml(b.group)+'</small>'+
    '<span class="book-list-summary">'+escapeHtml(b.summary)+'</span></span>'+
@@ -695,7 +696,7 @@ function renderBookList(id,group='all'){
 }
 
 const bookArtFile=(b)=>{
- const specialArt={'Genesis':'memory-17.webp','Exodus':'memory-06.webp','Leviticus':'book-leviticus.webp','Numeri':'book-numeri.webp','Deuteronomium':'book-deuteronomium.webp','Jozue':'memory-16.webp','Soudců':'memory-10.webp','Rút':'memory-04.webp','1. Samuelova':'memory-08.webp','2. Samuelova':'book-second-samuel.webp','1. Královská':'book-first-kings.webp','2. Královská':'book-second-kings.webp','1. Paralipomenon':'book-first-chronicles.webp','2. Paralipomenon':'book-second-chronicles.webp','Ester':'book-esther.webp','Ezdráš':'book-ezra.webp','Nehemjáš':'book-nehemiah.webp','Jób':'book-wisdom.webp','Žalmy':'book-wisdom.webp','Přísloví':'book-wisdom.webp','Kazatel':'book-wisdom.webp','Píseň písní':'book-wisdom.webp','Izajáš':'book-wisdom.webp','Jeremjáš':'book-wisdom.webp','Daniel':'memory-02.webp','Jonáš':'memory-07.webp','Matouš':'memory-18.webp','Marek':'memory-12.webp','Lukáš':'memory-13.webp','Jan':'memory-15.webp','Skutky apoštolů':'memory-14.webp','Římanům':'book-apostles.webp','1. Korintským':'book-apostles.webp','2. Korintským':'book-apostles.webp','Galatským':'book-apostles.webp','Efezským':'book-apostles.webp','Filipským':'book-apostles.webp','Koloským':'book-apostles.webp','1. Tesalonickým':'book-apostles.webp','2. Tesalonickým':'book-apostles.webp','Zjevení Janovo':'book-jesus.webp'};
+ const specialArt={'Genesis':'memory-17.webp','Exodus':'memory-06.webp','Leviticus':'book-leviticus.webp','Numeri':'book-numeri.webp','Deuteronomium':'book-deuteronomium.webp','Jozue':'memory-16.webp','Soudců':'memory-10.webp','Rút':'memory-04.webp','1. Samuelova':'memory-08.webp','2. Samuelova':'book-second-samuel.webp','1. Královská':'book-first-kings.webp','2. Královská':'book-second-kings.webp','1. Paralipomenon':'book-first-chronicles.webp','2. Paralipomenon':'book-second-chronicles.webp','Ester':'book-esther.webp','Ezdráš':'book-ezra.webp','Nehemjáš':'book-nehemiah.webp','Jób':'book-job.webp','Žalmy':'book-wisdom.webp','Přísloví':'book-wisdom.webp','Kazatel':'book-wisdom.webp','Píseň písní':'book-wisdom.webp','Izajáš':'book-wisdom.webp','Jeremjáš':'book-wisdom.webp','Daniel':'memory-02.webp','Jonáš':'memory-07.webp','Matouš':'memory-18.webp','Marek':'memory-12.webp','Lukáš':'memory-13.webp','Jan':'memory-15.webp','Skutky apoštolů':'memory-14.webp','Římanům':'book-apostles.webp','1. Korintským':'book-apostles.webp','2. Korintským':'book-apostles.webp','Galatským':'book-apostles.webp','Efezským':'book-apostles.webp','Filipským':'book-apostles.webp','Koloským':'book-apostles.webp','1. Tesalonickým':'book-apostles.webp','2. Tesalonickým':'book-apostles.webp','Zjevení Janovo':'book-jesus.webp'};
  if(specialArt[b.name])return specialArt[b.name];
  if(['Evangelia'].includes(b.group))return 'book-jesus.webp';
  if(['Dějiny církve','Dopisy'].includes(b.group))return 'book-apostles.webp';
@@ -983,8 +984,7 @@ function renderBookDetail(id){
  const idx=Number(id),b=bibleBooks[idx];if(!b)return navigate('books');
  const all=bookTestament==='ALL';
  if(!all)bookTestament=b.testament;
- const bookGuide=(typeof pentateuchGuides==='undefined'?undefined:pentateuchGuides[b.name])
-  || (typeof historicalBookGuides==='undefined'?undefined:historicalBookGuides[b.name]);
+ const bookGuide=detailedBookGuide(b.name);
  const prev=idx>0&&(all||bibleBooks[idx-1].testament===b.testament)?idx-1:null,next=idx+1<bibleBooks.length&&(all||bibleBooks[idx+1].testament===b.testament)?idx+1:null;
  const art=bookBookArt[b.group]||'📖';const artType={'Pentateuch':'desert','Historické':'city','Proroci':'stars','Evangelia':'hills','Poezie a moudrost':'stars','Dopisy':'scroll','Dějiny církve':'sea','Proroctví':'stars'}[b.group]||'hills';
  const pos=idx+1,allOfSame=bibleBooks.filter(x=>x.testament===b.testament),position=allOfSame.indexOf(b)+1;
