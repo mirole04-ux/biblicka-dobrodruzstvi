@@ -2898,6 +2898,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 [data-journey-book="EST"]{--journey-art:url("assets/map-esther.webp")}
 [data-journey-book="JOB"]{--journey-art:url("assets/map-job.webp")}
 [data-journey-book="PSA"]{--journey-art:url("assets/map-psalms.webp")}
+[data-journey-book="PRO"]{--journey-art:url("assets/map-proverbs.webp")}
 .journey-named-map{
  height:clamp(420px,68vw,575px);
  max-width:500px;
@@ -2908,6 +2909,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .journey-named-map[data-journey-book="JOB"]{height:auto;min-height:0;max-width:690px;aspect-ratio:3/2}
 [data-journey-book="JOB"] .journey-north{top:auto;bottom:5px;left:8px}
 .journey-named-map[data-journey-book="PSA"]{height:auto;min-height:148px;max-width:690px;aspect-ratio:3/2}
+.journey-named-map[data-journey-book="PRO"]{height:auto;min-height:156px;max-width:690px;aspect-ratio:3/2}
 [data-journey-book="EZR"] .historical-map-label{left:4%;top:34px;max-width:23%}
 [data-journey-book="1CH"] .historical-map-label,[data-journey-book="2CH"] .historical-map-label{top:15%}
 .journey-named-map .genesis-map-point{
