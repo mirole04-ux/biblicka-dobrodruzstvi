@@ -22,5 +22,10 @@
 - Používat klasické zaoblené komiksové bubliny a jejich špičku směrovat ke správné postavě. Je-li postava sama, zvolit přiměřený typ bubliny (např. myšlenkovou).
 - Před zveřejněním porovnat každý obrázek s titulkem, popisem a bublinami. Prověřit, že se replika nezobrazuje dvakrát, že dialog i postavy odpovídají scéně a že tlačítko **Přečíst** zahrne i repliku. Kontrolu provést i na mobilu.
 
+## Mapy příběhů
+- Jako podklad používat malovanou krajinu nebo město s čitelným reliéfem, ne holé schéma. Děj uvnitř jediného města ukázat v detailu města, ne na mapě celého království.
+- Hvězdičky přidávat v aplikaci, nikoli do obrázku. Umístit je k čitelným orientačním bodům a ověřit vysvětlivky na mobilu i po zvětšení.
+- Odlišit skutečná orientační místa od domyšlených. Když neznáme polohu události nebo průběh trasy, nevyznačovat je jako jisté.
+
 ## Kontrola před zveřejněním
 Zkontrolovat všechny jednotlivé obrázky, včetně náhledů, kapitol, komiksů, puzzlí a detektivek. Porovnat text a časovou návaznost se sousedními příběhy.
