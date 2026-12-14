@@ -1,5 +1,6 @@
-const CACHE='biblicka-dobrodruzstvi-v217';
+const CACHE='biblicka-dobrodruzstvi-v218';
 const FILES=[
+ './abram-adventure.js?v=1','./assets/abram-chapter-1.webp','./assets/abram-chapter-2.webp','./assets/abram-chapter-3.webp','./assets/abram-chapter-4.webp','./assets/abram-comic-1.webp','./assets/abram-comic-2.webp','./assets/abram-comic-3.webp','./assets/abram-comic-4.webp','./assets/abram-comic-5.webp','./assets/abram-comic-6.webp','./assets/abram-comic-7.webp','./assets/abram-comic-8.webp',
  './babel-adventure.js?v=2','./assets/babel-workshop.webp','./assets/babel-chapter-1.webp','./assets/babel-chapter-2.webp','./assets/babel-chapter-3.webp','./assets/babel-chapter-4.webp','./assets/babel-comic-1.webp','./assets/babel-comic-2.webp','./assets/babel-comic-3.webp','./assets/babel-comic-4.webp','./assets/babel-comic-5.webp','./assets/babel-comic-6.webp','./assets/babel-comic-7.webp','./assets/babel-comic-8.webp',
  './adam-adventure.js?v=1','./assets/adam-chapter-1.webp','./assets/adam-chapter-2.webp','./assets/adam-chapter-3.webp','./assets/adam-chapter-4.webp','./assets/adam-comic-1.webp','./assets/adam-comic-2.webp','./assets/adam-comic-3.webp','./assets/adam-comic-4.webp','./assets/adam-comic-5.webp','./assets/adam-comic-6.webp','./assets/adam-comic-7.webp','./assets/adam-comic-8.webp',
  './kain-adventure.js?v=1','./assets/kain-chapter-1.webp','./assets/kain-chapter-2.webp','./assets/kain-chapter-3.webp','./assets/kain-chapter-4.webp','./assets/kain-comic-1.webp','./assets/kain-comic-2.webp','./assets/kain-comic-3.webp','./assets/kain-comic-4.webp','./assets/kain-comic-5.webp','./assets/kain-comic-6.webp','./assets/kain-comic-7.webp','./assets/kain-comic-8.webp',
@@ -142,7 +143,7 @@ const FILES=[
  './stories-v20.js?v=37',
  './comic.js?v=38',
  './book-descriptions.js?v=37',
- './extras.js?v=90',
+ './extras.js?v=91',
  './malomocni-adventure.js?v=51',
  './sekera-adventure.js?v=50',
  './eutych-adventure.js?v=50',
@@ -199,7 +200,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=170',
+ './app.js?v=171',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',
