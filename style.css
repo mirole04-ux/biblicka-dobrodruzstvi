@@ -2895,6 +2895,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 [data-journey-book="2CH"]{--journey-art:url("assets/map-second-chronicles.webp")}
 [data-journey-book="EZR"]{--journey-art:url("assets/map-ezra.webp")}
 [data-journey-book="NEH"]{--journey-art:url("assets/map-nehemiah.webp")}
+[data-journey-book="EST"]{--journey-art:url("assets/map-esther.webp")}
 .journey-named-map{
  height:clamp(420px,68vw,575px);
  max-width:500px;
@@ -2937,14 +2938,17 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  transform:translate(-50%,-50%);
 }
 .genesis-chapter-label .guide-chapter-question{display:block;margin-top:5px;color:#245945}
-.new-cover .illustrated-book[data-cover-focus="face"]{
+.new-cover .illustrated-book:is([data-cover-focus="face"],[data-cover-focus="wide"]){
  background-size:cover;
  background-position:center top;
  background-repeat:no-repeat;
 }
-.new-cover .illustrated-book[data-cover-focus="face"] .cover-emblem{top:auto;bottom:39px}
-.new-cover .illustrated-book[data-cover-focus="face"] .cover-title{top:auto;bottom:54px}
-.new-cover .illustrated-book[data-cover-focus="face"] .cover-tag{top:auto;bottom:31px;left:80px}
+.new-cover .illustrated-book:is([data-cover-focus="face"],[data-cover-focus="wide"]) .cover-emblem{top:auto;bottom:39px}
+.new-cover .illustrated-book:is([data-cover-focus="face"],[data-cover-focus="wide"]) .cover-title{top:auto;bottom:54px}
+.new-cover .illustrated-book:is([data-cover-focus="face"],[data-cover-focus="wide"]) .cover-tag{top:auto;bottom:31px;left:80px}
+@media(max-width:520px){
+ .new-cover .illustrated-book[data-cover-focus="wide"]{height:auto;min-height:0;aspect-ratio:3/2}
+}
 .guide-book-sources-stacked{flex-direction:column;align-items:flex-start}
 
 /* Biblický atlas */

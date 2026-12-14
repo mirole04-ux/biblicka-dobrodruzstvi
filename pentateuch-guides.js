@@ -231,7 +231,7 @@ function bookJourneyMap(guide) {
   <div class="genesis-map-info genesis-person" id="numeri-place-detail" aria-live="polite">
    <strong>Vyber zastávku na mapě</strong>
   </div>
-  ${bookMapDistance(...guide.interactive.distance)}
+  ${guide.interactive.distance ? bookMapDistance(...guide.interactive.distance) : ''}
   <p class="numeri-map-note genesis-muted">${escapeHtml(note ?? (guide.code === 'RUT' ? 'Zastavení v Betlémě a jeho okolí jsou rozmístěna orientačně. Skutečná trasa z Moábu zůstává nejistá.' : !showRoute ? 'Vybraná místa příběhu jsou rozmístěna orientačně. Údaje v kilometrech vycházejí ze zeměpisných poloh.' : 'Mapa zjednodušeně ukazuje pořadí vybraných zastávek. Přesná trasa ani poloha některých míst nejsou jisté.'))}</p>`;
 }
 

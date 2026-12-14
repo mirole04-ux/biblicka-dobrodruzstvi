@@ -146,5 +146,75 @@ Object.assign(historicalBookGuides, {
    ['Péče o sobotní den',211,'NEH.13','Nehemiáš 13,15–22','Autorka si všímá, že se sobotní obchodování stalo běžným zvykem. Nehemiáš proto stanovil konkrétní opatření u městských bran, aby omezil trh a chránil odpočinek.']
   ],
   reflection:['Kdo při obnově hradeb udělal něco důležitého, i když jeho jméno neuslyšíš často?', 'Který úkol ve sboru nebo doma by bylo snazší rozdělit na menší části?', 'Co si můžeš připravit předem, abys v sobotu měl víc času na Boha a na lidi kolem sebe?']
+ },
+ 'Ester': {
+  code:'EST',
+  coverFocus:'wide',
+  subtitle:'Odvaha královny Ester · Příběh, který připomíná svátek Purim',
+  cardIntro:'V perských Súsách se židovská dívka Ester stane královnou. Když Haman prosadí výnos proti Židům, Ester s Mordechajem hledá způsob, jak lid ochránit. Zjisti, proč před návštěvou krále požádala ostatní o půst a co dodnes připomíná svátek Purim.',
+  chapters:[
+   ['Vašti, Ester a nebezpečný výnos',[
+    ['Hostina krále Xerxe','Perský král Xerxes v Súsách pořádá slavnosti. Královna Vašti odmítne přijít, když ji během hostiny zavolá. Rádcové přesvědčí krále, aby jí odebral královské postavení.','Jak poznáš radu, která pomáhá jednat spravedlivě, i když je člověk rozzlobený?'],
+    ['Ester se stává královnou','Osiřelou Ester, které se říkalo také Hadasa, vychoval příbuzný Mordechaj. Xerxes ji vybere za královnu. Mordechaj později odhalí spiknutí proti králi a zpráva o tom je zapsána do kroniky.','Jak může někdo pomoci, i když ho za to nikdo hned neocení?'],
+    ['Haman ohrožuje celý národ','Král povýší Hamana. Když se před ním Mordechaj neklaní, Haman chce potrestat všechny Židy. Los určí datum a poslové roznesou výnos, který je ohrožuje v celé říši.','Proč je nespravedlivé dávat celé skupině vinu za jednání jednoho člověka?']
+   ]],
+   ['Odvaha, hostiny a obrat',[
+    ['Ester se rozhoduje promluvit','Mordechaj Ester pošle zprávu o výnosu a požádá ji, aby promluvila s králem. Přijít bez pozvání je nebezpečné. Ester požádá Židy v Súsách o třídenní půst a rozhodne se ke králi jít.','Kdy ti pomohlo, že tě před těžkým rozhodnutím někdo podpořil?'],
+    ['Zlaté žezlo a pozvání','Xerxes spatří Ester ve vnitřní dvoraně a vztáhne k ní zlaté žezlo. Ester pozve krále a Hamana na hostinu a pak je zve ještě jednou. Haman mezitím chystá smrt Mordechaje.','Kdy je dobré nejprve najít vhodnou chvíli a pak říct něco důležitého?'],
+    ['Kronika o bezesné noci','Král nemůže spát a dá si předčítat z kroniky. Dozví se, že Mordechaj za odhalení spiknutí nedostal odměnu. Haman musí Mordechajovi veřejně vzdát poctu, kterou čekal pro sebe.','Jakou dobrou věc, kterou někdo udělal, by stálo za to připomenout?'],
+    ['Ester prozradí, koho výnos ohrožuje','Při druhé hostině se Ester přizná ke svému lidu a prosí za jeho život. Odhalí Hamanův plán. Král dá Hamana potrestat.','Jak bys popsal nespravedlnost dospělému, který o ní ještě neví?']
+   ]],
+   ['Nový výnos a památka na záchranu',[
+    ['Poslové rozvážejí nový výnos','Ester znovu prosí za svůj lid. Král dá Mordechajovi pečetní prsten a dovolí vydat nový výnos. Židé se smějí shromáždit a bránit. Poslové dopraví zprávu do provincií.','Co může člověk s rozhodovací pravomocí udělat pro lidi, kteří se sami těžko brání?'],
+    ['Purim připomíná záchranu','Židé se brání před útokem. Po těchto těžkých událostech Ester a Mordechaj potvrzují svátek Purim. Dny pokoje a radosti lidé slaví jídlem, vzájemnými dary a pomocí chudým.','Proč je hezké při oslavě myslet také na někoho, kdo má méně?'],
+    ['Mordechaj pečuje o druhé','Mordechaj získá významné postavení u krále. Kniha si na závěr všímá především toho, že hledá dobro svého lidu a stará se o jeho budoucnost.','Kdo u vás používá svou odpovědnost k tomu, aby se ostatním žilo lépe?']
+   ]]
+  ],
+  main:[
+   ['Ester neboli Hadasa','EST.4','Ester 2,5–18; 4–5; 7–8','Židovská dívka, kterou vychoval Mordechaj, se stává perskou královnou. Použije svou možnost mluvit s králem, aby se zastala ohrožených lidí.'],
+   ['Mordechaj','EST.4','Ester 2,5–7.21–23; 4; 10','Ester vychovává a prostřednictvím posla jí předá zprávu o nebezpečí. Později jako králův úředník usiluje o dobro lidu.'],
+   ['Xerxes neboli Achašveroš','EST.1','Ester 1; 5,1–3; 8,7–10','Perský král potvrdí Hamanův výnos. Potom přijme Ester, vyslechne ji a dovolí vydat druhý výnos.'],
+   ['Haman','EST.3','Ester 3; 5,9–14; 7','Vysoký úředník obrátí svůj hněv proti celému židovskému národu. Jeho plán vyjde najevo, když se Ester odváží promluvit.']
+  ],
+  supporting:[
+   ['Vašti','EST.1','Ester 1,9–22','Královna odmítne přijít k hostům na královu hostinu. Ztráta jejího postavení připravuje začátek příběhu Ester.'],
+   ['Hatach','EST.4','Ester 4,5–10','Královnin služebník přenáší zprávy mezi Ester uvnitř paláce a Mordechajem na prostranství u brány.'],
+   ['Hegaj','EST.2','Ester 2,8–9.15','Služebník pověřený péčí o ženy pomáhá Ester po příchodu do paláce. Ester dá na jeho radu, když se má poprvé setkat s králem.'],
+   ['Bigtan a Tereš','EST.2','Ester 2,21–23; 6,1–3','Dva služebníci se spolčí proti králi. Mordechaj jejich záměr odhalí a jeho oznámení zůstane zapsané v kronice.'],
+   ['Královští písaři a poslové','EST.8','Ester 3,12–15; 8,9–14','Písaři sepisují výnosy v jazycích jednotlivých provincií. Poslové je rozvážejí z paláce na koních.']
+  ],
+  interactive:{
+   icon:'🗺️',title:'Kreslený plán paláce v Súsách',caption:'Pět míst z příběhu o královně Ester a královských výnosech.',
+   showRoute:false,namedPins:true,waterLabel:'',
+   note:'Orientační kresba ukazuje prostory, které kniha zmiňuje. Přesné rozmístění jednotlivých scén v paláci z textu neznáme.',
+   points:[
+    {name:'Palácová zahrada',x:27,y:28,labelOffset:[7,-36],text:'Na královském zahradním nádvoří se koná sedmidenní hostina. Později, když Ester odhalí Hamanův plán, Xerxes rozhněvaný odejde do palácové zahrady.',passages:[['EST.1','Hostina v zahradě · Ester 1,5–8'],['EST.7','Král odchází do zahrady · Ester 7,5–8']]},
+    {name:'Královská síň',x:70,y:24,labelOffset:[4,32],text:'Xerxes sedí na trůnu naproti vchodu. Když uvidí Ester ve vnitřní dvoraně, vztáhne k ní žezlo a přijme ji.',passages:[['EST.5','Král přijímá Ester · Ester 5,1–3']]},
+    {name:'Vnitřní dvorana',x:49,y:51,labelOffset:[-16,-12],text:'Ester sem vstoupí, i když ji král nezavolal. Podle pravidel popsaných v knize byla bez výslovného přijetí od krále v nebezpečí.',passages:[['EST.4','Proč měla Ester obavy · Ester 4,10–16'],['EST.5','Ester čeká před královou síní · Ester 5,1–2']]},
+    {name:'Místo hostiny',x:82,y:60,labelOffset:[-22,21],text:'Ester připraví hostinu pro krále a Hamana. Při druhém setkání požádá krále, aby zachránil ji i její lid. Přesnou místnost Bible neuvádí.',passages:[['EST.5','Pozvání · Ester 5,4–8'],['EST.7','Ester promluví · Ester 7,1–6']]},
+    {name:'Královská brána',x:50,y:80,labelOffset:[-8,20],text:'U brány Mordechaj zaznamená přípravu spiknutí. Později si s Hatachovou pomocí posílá s Ester vzkazy mezi palácem a prostranstvím před branou.',passages:[['EST.2','Mordechaj odhalí spiknutí · Ester 2,21–23'],['EST.4','Vzkazy u palácové brány · Ester 4,5–10']]}
+   ]
+  },
+  themes:[
+   ['Odvaha s podporou druhých','EST.4','Ester 4,10–17','Ester se rozhodne pomoci, i když se bojí. Obrátí se na ostatní a prosí je, aby se s ní postili. Věřící v jejím příběhu vidí také důvěru v Boží péči.'],
+   ['Slova mají následky','EST.3','Ester 3,8–15','Haman v řeči před králem představí celou skupinu jako nebezpečí. Jeho tvrzení dostane podobu úředního výnosu. Příběh ukazuje, proč je důležité ověřovat, co o druhých slyšíme.'],
+   ['Moc může někoho chránit','EST.8','Ester 7–8','Ester využije svého postavení, aby mohl král slyšet, co hrozí jejímu lidu. Nakonec se oficiální zpráva o možnosti obrany dostane i do vzdálených měst.'],
+   ['Vděčnost se sdílí','EST.9','Ester 9,20–32','Oslava záchrany zahrnuje dary chudým a výměnu jídla mezi sousedy. Radost se tak dostane i k lidem, kteří si sami hostinu připravit nemohou.']
+  ],
+  context:[
+   ['Súsy v Perské říši','EST.1','Ester 1,1–5','Súsy patřily ke královským sídlům Perské říše. Jejich pozůstatky leží u dnešního města Šúš v Íránu. Bible21 používá jméno Xerxes a uvádí hebrejskou podobu Achašveroš v poznámce.'],
+   ['Život mimo Judsko','EST.2','Ester 2,5–7; 3,8','Část židovských rodin se po skončení babylonského zajetí vrátila do Judska. Jiné dál žily v rozlehlé Perské říši. Příběh Ester pomáhá poznat zkušenost lidí, kteří zůstali mimo Judsko.'],
+   ['Pečeť a královští poslové','EST.8','Ester 3,12–15; 8,8–14','Pečetní prsten potvrzoval, že výnos má královu autoritu. Podle knihy nebylo možné první výnos odvolat. Druhý výnos dovolil ohroženým lidem bránit se.'],
+   ['Proč se svátku říká Purim','EST.9','Ester 9,20–32','Název souvisí se slovem pur, tedy los, kterým Haman vybírá den útoku. Židé si záchranu připomínají v měsíci adaru. K obvyklé oslavě patří čtení knihy Ester, hostina, dary jídla i pomoc potřebným.'],
+   ['Boží jméno a naděje v příběhu','EST.4','Ester 4,13–17','V hebrejském znění, z něhož vychází tento průvodce, Boží jméno přímo nezazní. Věřící přesto hledají stopy Boží péče v načasování událostí, ve vzájemné podpoře a v odvaze Ester.']
+  ],
+  commentarySource:kingsCommentarySource,
+  commentary:[
+   ['Rodiny zůstaly v Perské říši',189,'EST.2','Ester 2,5–7; Ezdráš 1,1–6','Whiteová zasazuje příběh do doby po Kýrově výnosu. Připomíná, že se část rodin vrátila a mnoho dalších zůstalo v zemích Perské říše.'],
+   ['Půst před odvážným rozhodnutím',190,'EST.4','Ester 4,13–17','Whiteová vidí v půstu Ester a jejích blízkých projev důvěry v Boha. Všímá si také toho, že jejich naděje vede ke konkrétnímu kroku.'],
+   ['Zpráva o druhém výnosu',190,'EST.8','Ester 8,7–17','Autorka dává do souvislosti Esterinu prosbu, královo rozhodnutí a práci poslů. Když se lidé v provinciích dozvěděli, že se mohou bránit, měli důvod k radosti.'],
+   ['Odpovědnost po záchraně',191,'EST.10','Ester 10,1–3','Whiteová se zastavuje u toho, co Mordechaj dělal po získání vysokého postavení. Všímá si, že se snažil hájit dobro svého lidu.']
+  ],
+  reflection:['Kdo ti pomáhá najít odvahu, když se potřebuješ někoho zastat?', 'Jak byste mohli společně oslavit dobrou zprávu a pozvat i někoho, kdo bývá sám?', 'Který malý čin v knize Ester přinesl pomoc až po delší době?']
  }
 });
