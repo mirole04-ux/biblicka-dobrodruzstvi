@@ -61,6 +61,7 @@ const babelAdventure={
  verse:{text:'Pojďme, postavme si město a věž, jejíž vrchol dosáhne až k nebi.',ref:'Genesis 11,4 · Bible21 (úryvek)',note:'Tohle si řekli stavitelé. Chtěli si udělat jméno a zůstat pohromadě.'}
 };
 const babelWorkshop={
+ atlas:{book:'Genesis',chapter:11,illustration:true},
  file:'babel-workshop.webp',title:'Jak se stavělo z cihel',heading:'🧱 Prozkoumej cihlářskou dílnu',
  alt:'Malovaná dílna v Mezopotámii: forma s hlínou, pec, hotové cihly a přírodní asfalt u zdi.',ref:'Genesis 11,3',
  viewerHint:'Klepni na hvězdičku. Obrázek můžeš zvětšit klepnutím mimo značky.',

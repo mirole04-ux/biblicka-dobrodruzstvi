@@ -62,7 +62,9 @@ const noeContent={
  reflections:['Která část příběhu podle tebe vyžadovala nejvíc trpělivosti?','Jak by ses na arše zapojil do péče o zvířata?','Jakým znamením by sis mohl připomínat důležitý slib?']
 };
 const noeAtlas={
+ atlas:{book:'Genesis',chapter:6,illustration:true},
  file:'noe-ark-plan.webp',title:'Jak mohla vypadat Noemova archa',heading:'🛶 Prozkoumej archu',
+ viewerHint:'Klepni na hvězdičku. Obrázek můžeš zvětšit klepnutím mimo značky.',
  alt:'Malovaný orientační průřez archou: průzor, tři patra, boční dveře a zásoby',ref:'Genesis 6,14–22',
  note:'Malovaný průřez ukazuje části archy popsané v Genesis. Vnitřní uspořádání je ilustrační a kresba není v měřítku.',
  points:[

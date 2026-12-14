@@ -1,9 +1,9 @@
-const CACHE='biblicka-dobrodruzstvi-v216';
+const CACHE='biblicka-dobrodruzstvi-v217';
 const FILES=[
- './babel-adventure.js?v=1','./assets/babel-workshop.webp','./assets/babel-chapter-1.webp','./assets/babel-chapter-2.webp','./assets/babel-chapter-3.webp','./assets/babel-chapter-4.webp','./assets/babel-comic-1.webp','./assets/babel-comic-2.webp','./assets/babel-comic-3.webp','./assets/babel-comic-4.webp','./assets/babel-comic-5.webp','./assets/babel-comic-6.webp','./assets/babel-comic-7.webp','./assets/babel-comic-8.webp',
+ './babel-adventure.js?v=2','./assets/babel-workshop.webp','./assets/babel-chapter-1.webp','./assets/babel-chapter-2.webp','./assets/babel-chapter-3.webp','./assets/babel-chapter-4.webp','./assets/babel-comic-1.webp','./assets/babel-comic-2.webp','./assets/babel-comic-3.webp','./assets/babel-comic-4.webp','./assets/babel-comic-5.webp','./assets/babel-comic-6.webp','./assets/babel-comic-7.webp','./assets/babel-comic-8.webp',
  './adam-adventure.js?v=1','./assets/adam-chapter-1.webp','./assets/adam-chapter-2.webp','./assets/adam-chapter-3.webp','./assets/adam-chapter-4.webp','./assets/adam-comic-1.webp','./assets/adam-comic-2.webp','./assets/adam-comic-3.webp','./assets/adam-comic-4.webp','./assets/adam-comic-5.webp','./assets/adam-comic-6.webp','./assets/adam-comic-7.webp','./assets/adam-comic-8.webp',
  './kain-adventure.js?v=1','./assets/kain-chapter-1.webp','./assets/kain-chapter-2.webp','./assets/kain-chapter-3.webp','./assets/kain-chapter-4.webp','./assets/kain-comic-1.webp','./assets/kain-comic-2.webp','./assets/kain-comic-3.webp','./assets/kain-comic-4.webp','./assets/kain-comic-5.webp','./assets/kain-comic-6.webp','./assets/kain-comic-7.webp','./assets/kain-comic-8.webp',
- './noe-adventure.js?v=1','./assets/noe-ark-plan.webp','./assets/noe-chapter-1.webp','./assets/noe-chapter-2.webp','./assets/noe-chapter-3.webp','./assets/noe-chapter-4.webp','./assets/noe-comic-1.webp','./assets/noe-comic-2.webp','./assets/noe-comic-3.webp','./assets/noe-comic-4.webp','./assets/noe-comic-5.webp','./assets/noe-comic-6.webp','./assets/noe-comic-7.webp','./assets/noe-comic-8.webp',
+ './noe-adventure.js?v=2','./assets/noe-ark-plan.webp','./assets/noe-chapter-1.webp','./assets/noe-chapter-2.webp','./assets/noe-chapter-3.webp','./assets/noe-chapter-4.webp','./assets/noe-comic-1.webp','./assets/noe-comic-2.webp','./assets/noe-comic-3.webp','./assets/noe-comic-4.webp','./assets/noe-comic-5.webp','./assets/noe-comic-6.webp','./assets/noe-comic-7.webp','./assets/noe-comic-8.webp',
  './daniel-adventure.js?v=1','./assets/daniel-babylon-map.webp','./assets/daniel-chapter-1.webp','./assets/daniel-chapter-2.webp','./assets/daniel-chapter-3.webp','./assets/daniel-chapter-4.webp','./assets/daniel-comic-1.webp','./assets/daniel-comic-2.webp','./assets/daniel-comic-3.webp','./assets/daniel-comic-4.webp','./assets/daniel-comic-5.webp','./assets/daniel-comic-6.webp','./assets/daniel-comic-7.webp','./assets/daniel-comic-8.webp',
  './pavel-adventure.js?v=2','./assets/pavel-map.webp','./assets/pavel-chapter-1.webp','./assets/pavel-chapter-2.webp','./assets/pavel-chapter-3.webp','./assets/pavel-chapter-4.webp','./assets/pavel-comic-1.webp','./assets/pavel-comic-2.webp','./assets/pavel-comic-3.webp','./assets/pavel-comic-4.webp','./assets/pavel-comic-5.webp','./assets/pavel-comic-6.webp','./assets/pavel-comic-7.webp','./assets/pavel-comic-8.webp',
  "./assets/ladder-map.webp",
@@ -199,7 +199,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=169',
+ './app.js?v=170',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',
