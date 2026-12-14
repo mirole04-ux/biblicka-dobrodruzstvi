@@ -104,7 +104,11 @@ if(!BIBLE_TRIAL_ONLY&&typeof danielAtlas!=='undefined')illustratedAtlasData.dani
 if(!BIBLE_TRIAL_ONLY&&typeof pavelAtlas!=='undefined')illustratedAtlasData.pavel=pavelAtlas;
 if(!BIBLE_TRIAL_ONLY&&typeof ebedAtlas!=='undefined')illustratedAtlasData['ebed-melech']=ebedAtlas;
 function atlasAspect(data){return Number.isFinite(data?.ratio)&&data.ratio>0?' style="aspect-ratio:'+data.ratio+'"':'';}
-function atlasRouteOverlay(route){return route?'<svg class="viewer-map-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+escapeHtml(route)+'"></path></svg>':'';}
+function atlasRouteOverlay(route){
+ if(!route)return '';
+ const d=escapeHtml(route);
+ return '<svg class="viewer-map-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="viewer-map-route-outline" d="'+d+'"></path><path class="viewer-map-route-line" d="'+d+'"></path></svg>';
+}
 function renderIllustratedAtlas(id){
  const m=illustratedAtlasData[id];if(!m)return '';
  const atlasLink=atlasEntries().some(entry=>entry.id===id)?'<div class="game-buttons"><button type="button" class="btn alt" data-page="atlas-map" data-id="'+escapeHtml(id)+'">🗺️ Otevřít v Biblickém atlasu</button></div>':'';
@@ -1672,7 +1676,7 @@ const storyBannerImages={abram:'abram-chapter-2.webp',babel:'babel-chapter-3.web
 function applyStoryBanner(){
  const id=current.page==='elisha'?'elisa':current.page==='story'?current.id:null;
  const banner=app.querySelector('.adventure-banner');const image=storyBannerImages[id];
- if(banner&&image){banner.style.backgroundImage='linear-gradient(92deg,rgba(15,48,40,.92),rgba(15,48,40,.20)),url("assets/'+image+'")';banner.style.backgroundSize='cover';banner.style.backgroundPosition='center 46%';}
+ if(banner&&image){banner.style.backgroundImage='linear-gradient(92deg,rgba(15,48,40,.92),rgba(15,48,40,.20)),url("assets/'+image+'")';banner.style.backgroundSize='cover';banner.style.backgroundPosition=id==='abram'?'72% 15%':'center 46%';}
 }
 
 /* Story navigation, progress and accessible image viewer. */
