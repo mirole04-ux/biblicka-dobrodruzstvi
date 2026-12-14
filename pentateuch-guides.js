@@ -237,8 +237,8 @@ function bookJourneyMap(guide) {
 
 function showBookJourneyStop(button) {
  const map = button.closest('.numeri-map');
- const guide = map.dataset.journeyBook === 'NUM' ? pentateuchGuides.Numeri :
-  Object.values(historicalBookGuides).find(book => book.code === map.dataset.journeyBook);
+ const guide = Object.values({...pentateuchGuides, ...historicalBookGuides, ...wisdomBookGuides})
+  .find(book => book.code === map.dataset.journeyBook);
  const stop = guide.interactive.points[Number(button.dataset.numeriPlace)];
  const detail = map.nextElementSibling;
  if(detail.querySelector('[data-read-block][aria-pressed="true"]')) stopSpeech();
