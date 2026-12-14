@@ -673,7 +673,7 @@ function renderBookList(id,group='all'){
  const entries=shown.map(b=>{
   const idx=bibleBooks.indexOf(b);
   return '<button class="book-list-row" type="button" data-page="book-detail" data-id="'+idx+'">'+
-   '<span class="book-list-art"'+(['Jozue','Soudců','Rút','1. Samuelova','1. Královská','2. Královská','1. Paralipomenon','2. Paralipomenon','Ezdráš','Nehemjáš','Ester'].includes(b.name)?' data-art-focus="'+(b.name==='Jozue'?'procession':'face')+'"':'')+'><img src="assets/'+bookArtFile(b)+'" alt="" loading="lazy"></span>'+
+   '<span class="book-list-art"'+(['Exodus','Jozue','Soudců','Rút','1. Samuelova','1. Královská','2. Královská','1. Paralipomenon','2. Paralipomenon','Ezdráš','Nehemjáš','Ester'].includes(b.name)?' data-art-focus="'+(b.name==='Jozue'?'procession':'face')+'"':'')+'><img src="assets/'+bookArtFile(b)+'" alt="" loading="lazy"></span>'+
    '<span class="book-list-info"><strong>'+escapeHtml(b.name)+'</strong>'+
    '<small>'+(idx+1)+'. kniha Bible · '+escapeHtml(b.group)+'</small>'+
    '<span class="book-list-summary">'+escapeHtml(b.summary)+'</span></span>'+

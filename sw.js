@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v207';
+const CACHE='biblicka-dobrodruzstvi-v208';
 const FILES=[
  './daniel-adventure.js?v=1','./assets/daniel-babylon-map.webp','./assets/daniel-chapter-1.webp','./assets/daniel-chapter-2.webp','./assets/daniel-chapter-3.webp','./assets/daniel-chapter-4.webp','./assets/daniel-comic-1.webp','./assets/daniel-comic-2.webp','./assets/daniel-comic-3.webp','./assets/daniel-comic-4.webp','./assets/daniel-comic-5.webp','./assets/daniel-comic-6.webp','./assets/daniel-comic-7.webp','./assets/daniel-comic-8.webp',
  './pavel-adventure.js?v=2','./assets/pavel-map.webp','./assets/pavel-chapter-1.webp','./assets/pavel-chapter-2.webp','./assets/pavel-chapter-3.webp','./assets/pavel-chapter-4.webp','./assets/pavel-comic-1.webp','./assets/pavel-comic-2.webp','./assets/pavel-comic-3.webp','./assets/pavel-comic-4.webp','./assets/pavel-comic-5.webp','./assets/pavel-comic-6.webp','./assets/pavel-comic-7.webp','./assets/pavel-comic-8.webp',
@@ -183,7 +183,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=160',
+ './app.js?v=161',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',
