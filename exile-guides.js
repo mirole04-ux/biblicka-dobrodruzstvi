@@ -69,5 +69,82 @@ Object.assign(historicalBookGuides, {
    ['Modlitba a pečlivá příprava',194,'EZR.8','Ezdráš 8,21–34','Whiteová hodnotí modlitbu za bezpečí společně s opatrností na cestě. Připomíná, že Ezdráš svěřil chrámové dary lidem, kteří za ně převzali odpovědnost.']
   ],
   reflection:['Kteří lidé mohou pomoci, když se obnovuje něco, na čem záleží celé skupině?', 'Jaký příběh z Bible tě v poslední době přivedl k tomu, abys něco udělal jinak?', 'Za koho nebo za co byste se mohli společně modlit před důležitou cestou?']
+ },
+ 'Nehemjáš': {
+  code:'NEH',
+  coverFocus:'face',
+  subtitle:'Nehemiáš v Bibli21 · Obnova hradeb i života v Jeruzalémě',
+  cardIntro:'Nehemjáš se v perském paláci dozví, že Jeruzalém má rozbořené hradby. Po modlitbě požádá krále o pomoc a vydá se do města. Rodiny se pustí do práce, ale obnova zahrnuje i pomoc zadluženým lidem, společné čtení Bible a péči o sobotní odpočinek.',
+  chapters:[
+   ['Od zprávy ze Sús ke stavbě hradeb',[
+    ['Zpráva z Jeruzaléma a modlitba','V perských Súsách přinese Chanani zprávu o těžkostech obyvatel Jeruzaléma a o rozbořených hradbách. Královský číšník Nehemiáš pláče, na čas se vzdá jídla a prosí Boha za svůj lid.','Co můžeš udělat, když tě zpráva o někom, kdo je daleko, zarmoutí?'],
+    ['Královo svolení a noční prohlídka','Artaxerxes dovolí Nehemiášovi odjet a opatří ho dopisy. Po příchodu do Jeruzaléma Nehemiáš v noci prohlédne hradby a pak vyzve obyvatele, aby je společně opravili.','Co je dobré zjistit o problému, než začneš navrhovat řešení?'],
+    ['Každý opravuje svůj úsek','Kněží, řemeslníci, správci a další obyvatelé se rozdělí podél hradeb. K opravě se připojí i Šalum se svými dcerami. Kapitola připomíná lidi, kteří pracovali u jednotlivých bran a domů.','Kterou práci by sis při společné stavbě vybral a koho by sis vzal na pomoc?']
+   ]],
+   ['Odvaha v nesnázích a spravedlnost ve městě',[
+    ['Práce pokračuje i v nebezpečí','Odpůrci plánují útok. Stavitelé se modlí, postaví hlídky a rozdělí práci. Trubač má dát ostatním vědět, kde je zapotřebí pomoc.','Jak se může skupina domluvit, aby si lidé dokázali včas pomoci?'],
+    ['Nehemiáš se zastává zadlužených','Rodiny si kvůli hladu a daním půjčují, přicházejí o pole a jejich děti se dostávají do otroctví. Nehemiáš vyzve věřitele, aby vrátili majetek a přestali z rodin těžit. Sám nežádá od obyvatel příděl jídla, na který by jako správce měl nárok.','Jak bys poznal spravedlivou nabídku pomoci od nabídky, která druhého využívá?'],
+    ['Dopisy, zastrašování a dokončené hradby','Sanbalat, Tobiáš a další zkoušejí Nehemiáše od práce odlákat nebo zastrašit. Nehemiáš zůstane u svého úkolu a hradby jsou dokončeny za 52 dní.','Co ti pomůže držet se důležité práce, když tě někdo odvádí jinam?'],
+    ['Brány, strážní a seznam navrátilců','Po osazení vrat nechá Nehemiáš ustanovit strážné a pověří Chananiho a Chananiáše správou města. Najde seznam prvních navrátilců, který pomáhá připomenout rodiny, jež se vrátily do Judska.','Proč je při společném úkolu užitečné vybrat lidi, na které se ostatní mohou spolehnout?']
+   ]],
+   ['Naslouchání, obnova smlouvy a zasvěcení',[
+    ['Ezdráš čte u Vodní brány','Ezdráš čte z knihy Zákona a levité pomáhají lidem porozumět. Lidé mají slavit a podělit se s těmi, kdo nic nemají připravené. Později si při Slavnosti stánků stavějí přístřešky z větví.','Co by ti pomohlo lépe pochopit těžkou větu v Bibli?'],
+    ['Modlitba připomíná dějiny','Po slavnosti se lidé scházejí k postu a vyznání vin. V modlitbě připomínají stvoření, Abrahama, vysvobození z Egypta i Boží trpělivost v dalších generacích.','Kterou událost bys připomněl v modlitbě, kdybys chtěl poděkovat za Boží pomoc?'],
+    ['Slib, který dostává podobu','Představitelé zpečetí smlouvu a lidé se zavážou dodržovat Boží zákon. Ujednají mimo jiné sobotní odpočinek od obchodu a pravidelné dary na službu v chrámu.','Jaký malý krok ti pomůže dodržet dobrý závazek i po slavnostním dni?'],
+    ['Kdo bude v Jeruzalémě bydlet','V Jeruzalémě se usídlí předáci i lidé vybraní losem. Další se nabídnou dobrovolně. Seznam připomíná obyvatele města i lidi v okolních obcích a jejich rozmanité úkoly.','Co kromě domů potřebuje město, aby se v něm lidem dobře žilo?'],
+    ['Dva průvody na hradbách','Při zasvěcení hradeb jdou dva děkovné průvody v opačných směrech. Doprovázejí je zpěváci i hudebníci a radost Jeruzaléma je slyšet zdaleka.','Za co byste dnes mohli spolu s ostatními poděkovat písní?'],
+    ['K dobrému závazku je potřeba se vracet','Po návratu Nehemiáš zjistí, že se zanedbává chrámová služba a v sobotu se ve městě obchoduje. Odstraní Tobiášovy věci z chrámové komory, obnoví zásobování levitů a dává včas zavírat brány před sobotou. Kapitola popisuje také napětí kolem rodin a smlouvy.','Co ti pomáhá chránit sobotu jako čas odpočinku a setkání s Bohem i s lidmi?']
+   ]]
+  ],
+  main:[
+   ['Nehemiáš','NEH.2','Nehemiáš 1–2; 5–6; 13','Číšník perského krále se stává správcem Judy. Modlí se, zkoumá, co je třeba udělat, vede obnovu hradeb a zasahuje proti nespravedlnosti.'],
+   ['Ezdráš','NEH.8','Nehemiáš 8,1–12; 12,36','Kněz a písař veřejně čte zákon u Vodní brány. Později jde s jedním z děkovných průvodů.'],
+   ['Artaxerxes','NEH.2','Nehemiáš 2,1–9','Perský král vyslechne Nehemiášovu prosbu. Dovolí mu odjet a dá mu dopisy, které mu mají na cestě a při opatřování dřeva pomoci.'],
+   ['Sanbalat, Tobiáš a Gešem','NEH.6','Nehemiáš 2,10.19; 6,1–9','Zpočátku se stavitelům vysmívají. Později se pokoušejí Nehemiáše přimět, aby práci zanechal, nebo ho zastrašit.']
+  ],
+  supporting:[
+   ['Chanani a Chananiáš','NEH.7','Nehemiáš 1,2–3; 7,1–3','Chanani přináší zprávy z Judska. Později se s důvěryhodným velitelem pevnosti Chananiášem stará o bezpečí města.'],
+   ['Eliašib','NEH.3','Nehemiáš 3,1; 13,4–9','Velekněz pracuje s ostatními kněžími na Ovčí bráně. V závěru knihy je zmíněn v souvislosti s komorou, kterou dostal Tobiáš.'],
+   ['Šalum a jeho dcery','NEH.3','Nehemiáš 3,12','Správce Šalum opravuje díl opevnění se svými dcerami. Jsou konkrétním příkladem rodiny, která přispěla k obnově města.'],
+   ['Levité, kteří vysvětlují Písmo','NEH.8','Nehemiáš 8,7–12','Pomáhají posluchačům porozumět smyslu toho, co Ezdráš veřejně čte. Podílejí se také na společné modlitbě.'],
+   ['Zpěváci a strážní','NEH.12','Nehemiáš 12,27–47','Zpěváci přicházejí k zasvěcení hradeb. Kniha si všímá i pravidelné služby strážných a lidí, kteří se starají o její zajištění.']
+  ],
+  interactive:{
+   icon:'🗺️',title:'Kreslený plán hradeb Jeruzaléma',caption:'Šest bran z příběhu o opravách, společném čtení a zasvěcení.',
+   showRoute:false,namedPins:true,waterLabel:'',
+   note:'Orientační plán ukazuje vztahy mezi branami. Podoba hradeb a přesná poloha některých bran v Nehemiášově době nejsou jisté.',
+   distance:['Ze Sús, kde Nehemiáš sloužil u krále, je do Jeruzaléma přibližně 1 230 km vzdušnou čarou. Kniha přesnou trasu neudává.','https://www.openbible.info/geo/preview/neh','Místa v knize Nehemiáš podle OpenBible ↗'],
+   points:[
+    {name:'Rybná brána',x:23,y:16,labelOffset:[1,-22],text:'Na bráně pracovali synové Senaovi. Nasadili trámy, vrata, zámky a závory. Při zasvěcení prochází kolem brány jeden z děkovných průvodů.',passages:[['NEH.3','Oprava brány · Nehemiáš 3,3–5'],['NEH.12','Druhý průvod · Nehemiáš 12,38–39']]},
+    {name:'Ovčí brána',x:73,y:16,labelOffset:[6,21],text:'Nehemiášův přehled prací začíná u Ovčí brány. Opravuje ji velekněz Eliašib s dalšími kněžími.',passages:[['NEH.3','Práce kněží · Nehemiáš 3,1–2']]},
+    {name:'Údolní brána',x:26,y:56,labelOffset:[0,-19],text:'Tudy Nehemiáš v noci vyjíždí prohlédnout poničené opevnění. Později bránu opravují Chanun a obyvatelé Zanoachu.',passages:[['NEH.2','Noční prohlídka · Nehemiáš 2,11–15'],['NEH.3','Oprava brány · Nehemiáš 3,13']]},
+    {name:'Vodní brána',x:66,y:52,labelOffset:[12,-19],text:'Lidé se tu scházejí na prostranství a žádají Ezdráše, aby přinesl knihu Zákona. Z této brány se také stává zastávka jednoho z děkovných průvodů.',passages:[['NEH.8','Čtení Zákona · Nehemiáš 8,1–12'],['NEH.12','Průvod k Vodní bráně · Nehemiáš 12,36–37']]},
+    {name:'Hnojná brána',x:32,y:79,labelOffset:[-12,-30],text:'Bránu na jižní straně zmiňuje Nehemiáš při noční prohlídce. Při obnově na ní pracuje Malkiáš, správce okresu Bet-kerem.',passages:[['NEH.2','Kudy vedla prohlídka · Nehemiáš 2,13'],['NEH.3','Malkiášova práce · Nehemiáš 3,14']]},
+    {name:'Studniční brána',x:58,y:78,labelOffset:[24,22],text:'Šalun a jeho lidé opravují bránu i úsek u rybníka poblíž královské zahrady. Při zasvěcení tudy jde průvod po schodech Města Davidova.',passages:[['NEH.3','Oprava u rybníka · Nehemiáš 3,15'],['NEH.12','Děkovný průvod · Nehemiáš 12,37']]}
+   ]
+  },
+  themes:[
+   ['Modlitba i příprava','NEH.2','Nehemiáš 1–2; 4,2–3','Nehemiáš se modlí před rozhovorem s králem. Zároveň ví, oč požádat, a po příchodu se nejdřív podívá, co je potřeba opravit.'],
+   ['Spravedlnost patří k obnově','NEH.5','Nehemiáš 5,1–13','Při práci na městě Nehemiáš nezapomíná na zadlužené rodiny. Vyslechne je a žádá věřitele o konkrétní nápravu.'],
+   ['Písmo má být srozumitelné','NEH.8','Nehemiáš 8,1–12','Ezdráš čte a levité vysvětlují smysl. Lidé pak prožívají radost a dělí se s těmi, kdo nic nemají připraveného.'],
+   ['Sobotní odpočinek','NEH.13','Nehemiáš 10,32; 13,15–22','Lidé se zavázali, že v sobotu nebudou obchodovat. Nehemiáš později brány zavírá před začátkem soboty. I my můžeme předem připravit čas na odpočinek, bohoslužbu a setkání.']
+  ],
+  context:[
+   ['Od chrámu k hradbám','NEH.2','Ezdráš 6,13–15; Nehemiáš 2,11–18','Za Ezdráše už chrám stojí. Oprava opevnění popsaná v Nehemiášovi následuje až v perské době o několik desítek let po dokončení chrámu. Kniha spojuje stavbu hradeb s událostmi kolem roku 445 př. n. l.'],
+   ['K čemu sloužily městské brány','NEH.7','Nehemiáš 3; 7,1–3','Brány se daly zavřít a chránit hlídkami. Názvy bran i úseků pomáhají sledovat práci jednotlivých skupin podél hradeb.'],
+   ['Proč je tu další seznam navrátilců','NEH.7','Nehemiáš 7,4–7; Ezdráš 2,1–2','Město má po opravě hradeb málo obyvatel. Nehemiáš nachází starší seznam rodin, které se vrátily z Babylonu. Podobný seznam najdeš v Ezdrášovi.'],
+   ['Slavnost stánků','NEH.8','Nehemiáš 8,13–18','Lidé stavějí přístřešky z větví na střechách i na veřejných prostranstvích. Svátek připomínal Boží péči o Izrael během putování pouští.'],
+   ['Smlouva, původ a rodinné vztahy','NEH.13','Nehemiáš 13,23–28','Závěr knihy popisuje těžký spor o smlouvu a zvyky tehdejší obce. Při čtení si všimni, jak závažná rozhodnutí dopadají na jednotlivé rodiny a děti. V jiném biblickém příběhu Izrael přijímá Rút z Moábu.']
+  ],
+  commentarySource:kingsCommentarySource,
+  commentary:[
+   ['Modlitba před rozhovorem s králem',199,'NEH.2','Nehemiáš 1–2','Whiteová připomíná, že Nehemiáš čekal na vhodnou chvíli a mezitím se modlil. I v okamžiku, kdy se ho král zeptal na důvod smutku, se v duchu obrátil k Bohu.'],
+   ['Jak si získat spolupracovníky',201,'NEH.3','Nehemiáš 2,16–18; 3','Autorka zdůrazňuje, že Nehemiáš nespoléhal jen na svůj úřad. Snažil se získat důvěru obyvatel, protože bez jejich ochoty by společnou práci nezvládl.'],
+   ['Dluhy a skutečná pomoc',203,'NEH.5','Nehemiáš 5,1–13','Whiteová se věnuje chudým rodinám zasaženým drahotou, daněmi a vysokými úroky. Jejich situace neměla čekat, až bude stavební práce hotová.'],
+   ['Pozvání, které odvádí od úkolu',206,'NEH.6','Nehemiáš 6,1–9','Podle Whiteové se odpůrci snažili Nehemiáše odradit a odlákat od stavby. Pozvání znělo jako nabídka schůzky, ale Nehemiáš se držel práce ve městě.'],
+   ['Vysvětlovat smysl čteného',208,'NEH.8','Nehemiáš 8,1–12','Whiteová připomíná roli levitů při veřejném čtení. Pomáhali lidem rozumět smyslu slov, aby si je mohli vztáhnout na vlastní život.'],
+   ['Péče o sobotní den',211,'NEH.13','Nehemiáš 13,15–22','Autorka si všímá, že se sobotní obchodování stalo běžným zvykem. Nehemiáš proto stanovil konkrétní opatření u městských bran, aby omezil trh a chránil odpočinek.']
+  ],
+  reflection:['Kdo při obnově hradeb udělal něco důležitého, i když jeho jméno neuslyšíš často?', 'Který úkol ve sboru nebo doma by bylo snazší rozdělit na menší části?', 'Co si můžeš připravit předem, abys v sobotu měl víc času na Boha a na lidi kolem sebe?']
  }
 });

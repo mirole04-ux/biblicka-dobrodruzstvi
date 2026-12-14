@@ -2894,6 +2894,7 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 [data-journey-book="1CH"]{--journey-art:url("assets/map-first-chronicles.webp")}
 [data-journey-book="2CH"]{--journey-art:url("assets/map-second-chronicles.webp")}
 [data-journey-book="EZR"]{--journey-art:url("assets/map-ezra.webp")}
+[data-journey-book="NEH"]{--journey-art:url("assets/map-nehemiah.webp")}
 .journey-named-map{
  height:clamp(420px,68vw,575px);
  max-width:500px;
