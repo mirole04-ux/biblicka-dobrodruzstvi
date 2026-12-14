@@ -209,11 +209,11 @@ function pentateuchBookSources(bookName, guide) {
 }
 
 function bookJourneyMap(guide) {
- const {points, title, showRoute = true, waterLabel = 'Mrtvé moře', namedPins = false, note} = guide.interactive;
+ const {points, title, showRoute = true, showNorth = true, waterLabel = 'Mrtvé moře', namedPins = false, note, instruction} = guide.interactive;
  const route = points.map(({x,y}) => `${x},${y}`).join(' ');
- return `${bookMapZoomButton()}<p>${namedPins ? 'Klepni na název místa a objev jeho příběh v Bibli21.' : 'Klepni na zastávku a otevři její příběh v Bibli21.'}</p>
+ return `${bookMapZoomButton()}<p>${escapeHtml(instruction ?? (namedPins ? 'Klepni na název místa a objev jeho příběh v Bibli21.' : 'Klepni na zastávku a otevři její příběh v Bibli21.'))}</p>
   <div class="genesis-map numeri-map illustrated-journey-map${namedPins ? ' journey-named-map' : ''}" data-journey-book="${guide.code}" role="group" aria-label="${escapeHtml(title)}">
-   <span class="journey-north" role="img" aria-label="Sever">↑ S</span>
+   ${showNorth ? '<span class="journey-north" role="img" aria-label="Sever">↑ S</span>' : ''}
    ${waterLabel ? `<span class="historical-map-label" aria-hidden="true">${escapeHtml(waterLabel)}</span>` : ''}
    ${showRoute ? `<svg class="genesis-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <polyline points="${route}" fill="none" stroke="#875730" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
