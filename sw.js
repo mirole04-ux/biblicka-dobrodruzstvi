@@ -1,5 +1,6 @@
-const CACHE='biblicka-dobrodruzstvi-v212';
+const CACHE='biblicka-dobrodruzstvi-v213';
 const FILES=[
+ './adam-adventure.js?v=1','./assets/adam-chapter-1.webp','./assets/adam-chapter-2.webp','./assets/adam-chapter-3.webp','./assets/adam-chapter-4.webp','./assets/adam-comic-1.webp','./assets/adam-comic-2.webp','./assets/adam-comic-3.webp','./assets/adam-comic-4.webp','./assets/adam-comic-5.webp','./assets/adam-comic-6.webp','./assets/adam-comic-7.webp','./assets/adam-comic-8.webp',
  './kain-adventure.js?v=1','./assets/kain-chapter-1.webp','./assets/kain-chapter-2.webp','./assets/kain-chapter-3.webp','./assets/kain-chapter-4.webp','./assets/kain-comic-1.webp','./assets/kain-comic-2.webp','./assets/kain-comic-3.webp','./assets/kain-comic-4.webp','./assets/kain-comic-5.webp','./assets/kain-comic-6.webp','./assets/kain-comic-7.webp','./assets/kain-comic-8.webp',
  './noe-adventure.js?v=1','./assets/noe-ark-plan.webp','./assets/noe-chapter-1.webp','./assets/noe-chapter-2.webp','./assets/noe-chapter-3.webp','./assets/noe-chapter-4.webp','./assets/noe-comic-1.webp','./assets/noe-comic-2.webp','./assets/noe-comic-3.webp','./assets/noe-comic-4.webp','./assets/noe-comic-5.webp','./assets/noe-comic-6.webp','./assets/noe-comic-7.webp','./assets/noe-comic-8.webp',
  './daniel-adventure.js?v=1','./assets/daniel-babylon-map.webp','./assets/daniel-chapter-1.webp','./assets/daniel-chapter-2.webp','./assets/daniel-chapter-3.webp','./assets/daniel-chapter-4.webp','./assets/daniel-comic-1.webp','./assets/daniel-comic-2.webp','./assets/daniel-comic-3.webp','./assets/daniel-comic-4.webp','./assets/daniel-comic-5.webp','./assets/daniel-comic-6.webp','./assets/daniel-comic-7.webp','./assets/daniel-comic-8.webp',
@@ -140,7 +141,7 @@ const FILES=[
  './stories-v20.js?v=37',
  './comic.js?v=38',
  './book-descriptions.js?v=37',
- './extras.js?v=88',
+ './extras.js?v=89',
  './malomocni-adventure.js?v=51',
  './sekera-adventure.js?v=50',
  './eutych-adventure.js?v=50',
@@ -191,7 +192,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=165',
+ './app.js?v=166',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',
