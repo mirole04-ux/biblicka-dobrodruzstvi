@@ -64,7 +64,7 @@ const kufrModes={
  pantomima:['🙌 Pantomima','Předváděj beze slov a zvuků.'],
  slovo:['💡 Jedno slovo','Ke každé kartičce smíš říct jen jedno slovo. Hledaný pojem ani jeho část nesmíš použít.']
 };
-let kufrSettings={team:'two',mode:'popis',deck:'all',category:'all',level:'easy',seconds:60};
+let kufrSettings={teams:2,names:[],mode:'popis',deck:'all',category:'all',level:'easy',seconds:60};
 let kufrGame=null,kufrTimer=0;
 function kufrDeck(settings=kufrSettings){
  return kufrCards.filter(c=>(settings.deck==='all'||c[0]===settings.deck)&&(settings.category==='all'||c[5]===settings.category)&&(settings.level==='mix'||c[1]===kufrLevels[settings.level]));
@@ -100,10 +100,18 @@ function kufrTick(){
  if(meter)meter.value=remaining/1000;
  if(remaining<=0)kufrEndTurn(true);
 }
+const kufrMissedLabels={skip:'Neuhodnuto',timeout:'Vypršel čas',stop:'Ukončený tah'};
+function kufrRecordCard(g,outcome){
+ if(!g.card)return;
+ g.results[g.team].push({card:g.card,outcome,turn:g.turn});
+ if(outcome==='correct'){g.scores[g.team]++;g.turnScore++;}
+ g.card=null;
+}
 function kufrEndTurn(timeout=false){
  const g=kufrGame;if(!g||g.phase!=='play')return;
  kufrStopTimer();
- g.phase='turnEnd';g.timeout=timeout;g.card=null;g.depleted=!g.deck.length;
+ kufrRecordCard(g,timeout?'timeout':'stop');
+ g.phase='turnEnd';g.timeout=timeout;g.depleted=!g.deck.length;
  if(current.page==='kufr'){renderKufr();document.getElementById('kufr-heading')?.focus();}
 }
 function kufrButton(action,label,cls='btn'){
@@ -112,40 +120,64 @@ function kufrButton(action,label,cls='btn'){
 function kufrOptions(key,title,values){
  return '<label class="kufr-field"><span>'+title+'</span><select name="'+key+'">'+values.map(([value,text])=>'<option value="'+value+'"'+(String(kufrSettings[key])===String(value)?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';
 }
+function kufrTeamFields(){
+ return Array.from({length:kufrSettings.teams},(_,i)=>{
+  const fallback='Tým '+(i+1);
+  return '<label class="kufr-field"><span>Název družstva '+(i+1)+'</span><input type="text" name="kufr-name-'+i+'" maxlength="32" autocomplete="off" placeholder="'+fallback+'" value="'+escapeHtml(kufrSettings.names[i]||'')+'"></label>';
+ }).join('');
+}
+function kufrCardHint(card){
+ return '<p>'+escapeHtml(card[3])+'</p><small>'+escapeHtml(card[4])+'</small>';
+}
+function kufrResultList(entries,correct){
+ const cards=entries.filter(item=>(item.outcome==='correct')===correct);
+ return '<section class="kufr-result-group '+(correct?'kufr-guessed':'kufr-missed')+'"><h3>'+
+  (correct?'✓ Uhádnuté':'○ Neuhádnuté')+' <span>'+cards.length+'</span></h3>'+
+  (cards.length?cards.map(({card,outcome})=>'<details class="kufr-result-card"><summary><strong>'+escapeHtml(card[2])+'</strong>'+
+   (!correct?'<small>'+kufrMissedLabels[outcome]+'</small>':'')+'</summary><div>'+kufrCardHint(card)+'</div></details>').join(''):
+   '<p class="kufr-result-empty">Žádné kartičky.</p>')+'</section>';
+}
+function kufrTeamResults(g){
+ return '<div class="kufr-results"><h2>Přehled podle družstev</h2><p>Klepni na název kartičky. Otevře se nápověda i místo v Bibli.</p>'+
+ g.results.map((entries,i)=>'<details class="kufr-result-team"'+(i===0?' open':'')+'><summary><strong>'+escapeHtml(g.names[i])+
+ '</strong><small>Uhádnuté: '+g.scores[i]+' · Neuhádnuté: '+(entries.length-g.scores[i])+'</small></summary>'+
+ kufrResultList(entries,true)+kufrResultList(entries,false)+'</details>').join('')+'</div>';
+}
 function renderKufr(){
  const g=kufrGame;
  const [mode,rule]=kufrModes[kufrSettings.mode];
  const back='<button type="button" class="back" data-page="play-hub">← Zpět do her</button>';
- const teams=g?.scores.map((score,i)=>'<div class="kufr-team'+(i===g.team&&g.phase!=='finish'?' kufr-current':'')+'"><span>'+g.names[i]+'</span><strong>'+score+'</strong></div>').join('')||'';
- const title=(text)=>'<h1 id="kufr-heading" tabindex="-1">'+text+'</h1>';
+ const teams=g?.scores.map((score,i)=>'<div class="kufr-team'+(i===g.team&&g.phase!=='finish'?' kufr-current':'')+'"><span>'+escapeHtml(g.names[i])+'</span><strong>'+score+'</strong></div>').join('')||'';
+ const title=(text)=>'<h1 id="kufr-heading" tabindex="-1">'+escapeHtml(text)+'</h1>';
  let content='';
  if(!g){
   content='<header class="kufr-hero"><div><span class="eyebrow">HRA NA JEDNOM ZAŘÍZENÍ</span>'+title('Biblický kufr')+
-   '<p>Jeden vidí tajnou kartičku a napovídá. Ostatní hádají biblické postavy, místa, předměty, zvířata a rostliny!</p></div><img src="assets/tile-kufr.svg" alt="" width="160" height="125"></header>'+
+   '<p>Jeden vidí tajnou kartičku a napovídá. Ostatní hádají biblické postavy, místa, předměty, zvířata a rostliny!</p></div><img src="assets/tile-kufr.webp" alt="Děti otevírají hnědý kožený kufr s kartičkami" width="900" height="675"></header>'+
    '<form class="kufr-form" id="kufr-settings"><div class="kufr-fields">'+
-   kufrOptions('team','Jak hrajete?',[['two','Dva týmy (4 a více hráčů)'],['one','Hrajeme spolu (2 a více hráčů)']])+
+   kufrOptions('teams','Počet družstev',[2,3,4,5,6].map(n=>[n,n+(n<5?' družstva':' družstev')]))+
    kufrOptions('mode','Jak napovídat?',Object.entries(kufrModes).map(([k,v])=>[k,v[0]]))+
    kufrOptions('deck','Část Bible',[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']])+
    kufrOptions('category','Kategorie',Object.entries(kufrCategories))+
    kufrOptions('level','Obtížnost',[['easy','Lehká'],['medium','Střední'],['hard','Těžká'],['mix','Všechny obtížnosti']])+
    kufrOptions('seconds','Čas na jeden tah',[[30,'30 sekund'],[60,'60 sekund'],[90,'90 sekund']])+
-   '</div><p class="kufr-rule">'+rule+'</p><p class="kufr-note"><span data-kufr-count>'+kufrCountLabel(kufrDeck().length)+'</span> · 3 tahy na tým · žádná kartička dvakrát</p>'+
+   '</div><fieldset class="kufr-team-fields"><legend>Názvy družstev</legend><div class="kufr-fields" data-kufr-team-fields>'+kufrTeamFields()+'</div></fieldset><p class="kufr-rule">'+rule+'</p><p class="kufr-note"><span data-kufr-count>'+kufrCountLabel(kufrDeck().length)+'</span> · 3 tahy na tým · žádná kartička dvakrát</p>'+
    '<button type="submit" class="btn"'+(kufrDeck().length?'':' disabled')+'>Připravit hru →</button></form>';
  }else if(g.phase==='finish'){
-  const winner=g.depleted?'Balíček je prázdný':g.scores.length===1?'Máte '+g.scores[0]+' bodů dohromady!':g.scores[0]===g.scores[1]?'Remíza!':'Vyhrává '+g.names[g.scores[0]>g.scores[1]?0:1]+'!';
-  content='<div class="kufr-center"><span class="eyebrow">VÝSLEDEK HRY</span>'+title(winner)+(g.depleted?'<p>Došly kartičky. Tady jsou získané body.</p>':'<p>Všechny tahy jsou za vámi.</p>')+'<div class="kufr-scores">'+teams+'</div>'+kufrButton('reset','Nová hra')+'</div>';
+  const best=Math.max(...g.scores), winners=g.names.filter((_,i)=>g.scores[i]===best);
+  const winner=g.depleted?'Balíček je prázdný':winners.length>1?'Remíza!':'Vyhrává '+winners[0]+'!';
+  content='<div class="kufr-center"><span class="eyebrow">VÝSLEDEK HRY</span>'+title(winner)+(g.depleted?'<p>Došly kartičky. Tady jsou získané body.</p>':'<p>Všechny tahy jsou za vámi.</p>')+'<div class="kufr-scores">'+teams+'</div>'+kufrTeamResults(g)+kufrButton('reset','Nová hra')+'</div>';
  }else if(g.phase==='play'){
   const c=g.card;
-  content='<div class="kufr-playhead"><div><span class="eyebrow">TAH '+(g.turn+1)+' / '+g.total+' · '+g.names[g.team]+'</span>'+title(mode)+'</div><strong id="kufr-clock" role="timer">'+Math.ceil((g.deadline-Date.now())/1000)+' s</strong></div>'+
+  content='<div class="kufr-playhead"><div><span class="eyebrow">TAH '+(g.turn+1)+' / '+g.total+' · '+escapeHtml(g.names[g.team])+'</span>'+title(mode)+'</div><strong id="kufr-clock" role="timer">'+Math.ceil((g.deadline-Date.now())/1000)+' s</strong></div>'+
    '<progress id="kufr-meter" max="'+kufrSettings.seconds+'" value="'+Math.max(0,(g.deadline-Date.now())/1000)+'" aria-label="Zbývající čas"></progress>'+
    '<p class="kufr-rule">'+rule+'</p><div class="kufr-card"><span class="eyebrow">TAJNÁ KARTIČKA · '+kufrCategoryNames[c[5]]+'</span><strong>'+escapeHtml(c[2])+'</strong>'+
-   '<details><summary>Potřebuješ připomenout příběh?</summary><p>'+escapeHtml(c[3])+'</p><small>'+escapeHtml(c[4])+'</small></details></div>'+
+   '<details><summary>Potřebuješ připomenout příběh?</summary>'+kufrCardHint(c)+'</details></div>'+
    '<div class="kufr-actions">'+kufrButton('correct','✓ Uhodnuto')+kufrButton('skip','↪ Neuhodnuto','btn alt')+'</div>'+
    '<div class="kufr-foot"><span>V tahu: <b>'+g.turnScore+'</b> · V balíčku: '+g.deck.length+'</span>'+kufrButton('pause','Pozastavit','btn alt')+kufrButton('stop','Ukončit tah','btn alt')+'</div>';
  }else if(g.phase==='turnEnd'){
-  content='<div class="kufr-center"><span class="eyebrow">'+g.names[g.team]+' · TAH '+(g.turn+1)+' / '+g.total+'</span>'+title(g.depleted?'Došly kartičky!':g.timeout?'Čas vypršel!':'Tah skončil')+
+  content='<div class="kufr-center"><span class="eyebrow">'+escapeHtml(g.names[g.team])+' · TAH '+(g.turn+1)+' / '+g.total+'</span>'+title(g.depleted?'Došly kartičky!':g.timeout?'Čas vypršel!':'Tah skončil')+
    '<p>Uhodnuto v tomto tahu: <strong>'+g.turnScore+'</strong></p><div class="kufr-scores">'+teams+'</div>'+
-   (g.turnNames.length?'<details class="kufr-review"><summary>Uhodnuté kartičky</summary><ul>'+g.turnNames.map(n=>'<li>'+escapeHtml(n)+'</li>').join('')+'</ul></details>':'')+
+   '<details class="kufr-review"><summary>Kartičky v tomto tahu</summary>'+kufrResultList(g.results[g.team].filter(entry=>entry.turn===g.turn),true)+kufrResultList(g.results[g.team].filter(entry=>entry.turn===g.turn),false)+'</details>'+
    kufrButton('advance',g.depleted||g.turn+1===g.total?'Zobrazit výsledek':'Předat zařízení →')+'</div>';
  }else{
   const paused=g.phase==='pause';
@@ -161,11 +193,15 @@ function kufrCountLabel(count){
 }
 function kufrReadSettings(form){
  const values=new FormData(form);
- kufrSettings={team:values.get('team')==='one'?'one':'two',mode:Object.hasOwn(kufrModes,values.get('mode'))?values.get('mode'):'popis',deck:['SZ','NZ'].includes(values.get('deck'))?values.get('deck'):'all',category:Object.hasOwn(kufrCategories,values.get('category'))?values.get('category'):'all',level:['easy','medium','hard','mix'].includes(values.get('level'))?values.get('level'):'easy',seconds:[30,60,90].includes(+values.get('seconds'))?+values.get('seconds'):60};
+ const names=kufrSettings.names.slice();
+ for(let i=0;i<6;i++)if(values.has('kufr-name-'+i))names[i]=String(values.get('kufr-name-'+i)).trim().slice(0,32);
+ const teams=+values.get('teams');
+ kufrSettings={teams:[2,3,4,5,6].includes(teams)?teams:2,names,mode:Object.hasOwn(kufrModes,values.get('mode'))?values.get('mode'):'popis',deck:['SZ','NZ'].includes(values.get('deck'))?values.get('deck'):'all',category:Object.hasOwn(kufrCategories,values.get('category'))?values.get('category'):'all',level:['easy','medium','hard','mix'].includes(values.get('level'))?values.get('level'):'easy',seconds:[30,60,90].includes(+values.get('seconds'))?+values.get('seconds'):60};
 }
 document.addEventListener('change',e=>{
  const form=e.target.closest?.('#kufr-settings');if(!form)return;
  kufrReadSettings(form);const count=kufrDeck().length;
+ if(e.target.name==='teams')form.querySelector('[data-kufr-team-fields]').innerHTML=kufrTeamFields();
  form.querySelector('[data-kufr-count]').textContent=kufrCountLabel(count);
  form.querySelector('[type=submit]').disabled=!count;
  form.querySelector('.kufr-rule').textContent=kufrModes[kufrSettings.mode][1];
@@ -174,8 +210,8 @@ document.addEventListener('submit',e=>{
  const form=e.target.closest?.('#kufr-settings');if(!form||current.page!=='kufr')return;
  e.preventDefault();kufrReadSettings(form);
  const cards=kufrDeck();if(!cards.length)return;
- const names=kufrSettings.team==='two'?['Tým 1','Tým 2']:['Společný tým'];
- kufrGame={phase:'ready',turn:0,team:0,total:names.length*3,names,scores:names.map(()=>0),turnScore:0,turnNames:[],remaining:kufrSettings.seconds*1000,card:null,deck:kufrShuffle(cards)};
+ const names=Array.from({length:kufrSettings.teams},(_,i)=>kufrSettings.names[i]||'Tým '+(i+1));
+ kufrGame={phase:'ready',turn:0,team:0,total:names.length*3,names,scores:names.map(()=>0),results:names.map(()=>[]),turnScore:0,remaining:kufrSettings.seconds*1000,card:null,deck:kufrShuffle(cards)};
  renderKufr();document.getElementById('kufr-heading')?.focus();
 });
 document.addEventListener('click',e=>{
@@ -190,11 +226,11 @@ document.addEventListener('click',e=>{
  }else if(action==='pause'&&g.phase==='play')kufrPause();
  else if(action==='stop'&&g.phase==='play'){kufrEndTurn();return;}
  else if((action==='correct'||action==='skip')&&g.phase==='play'){
-  if(action==='correct'){g.scores[g.team]++;g.turnScore++;g.turnNames.push(g.card[2]);}
+  kufrRecordCard(g,action);
   g.card=kufrNext(g);if(!g.card){kufrEndTurn();return;}
  }else if(action==='advance'&&g.phase==='turnEnd'){
   if(g.depleted||++g.turn>=g.total)g.phase='finish';
-  else {g.phase='ready';g.team=g.turn%g.names.length;g.turnScore=0;g.turnNames=[];g.remaining=kufrSettings.seconds*1000;}
+  else {g.phase='ready';g.team=g.turn%g.names.length;g.turnScore=0;g.remaining=kufrSettings.seconds*1000;}
  }else return;
  renderKufr();
  const restore=['correct','skip'].includes(action)?document.querySelector('[data-kufr="'+action+'"]'):null;

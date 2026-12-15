@@ -6,15 +6,16 @@
 }
 .kufr-shell h1{margin:.25em 0;font:700 clamp(25px,6.5vw,41px)/1.08 Georgia,serif}
 .kufr-shell .eyebrow{font-size:.77rem;line-height:1.45;display:inline-block}
-.kufr-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(16px,4vw,27px);background:#173f34;color:#fff8df}
+.kufr-hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch;background:#173f34;color:#fff8df}
+.kufr-hero>div{align-self:center;padding:clamp(16px,4vw,27px)}
 .kufr-hero .eyebrow{color:var(--kufr-gold)}
 .kufr-hero p{margin:8px 0 0;max-width:390px}
-.kufr-hero img{width:clamp(64px,23vw,160px);height:auto;flex:none;border-radius:15px}
+.kufr-hero img{display:block;width:100%;height:100%;max-height:270px;aspect-ratio:4/3;object-fit:cover;min-width:0}
 .kufr-form,.kufr-center{padding:clamp(16px,4vw,30px)}
 .kufr-center{text-align:center}
 .kufr-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .kufr-field{display:grid;gap:4px;min-width:0;font-weight:750}
-.kufr-field select{box-sizing:border-box;width:100%;font:inherit;font-weight:550;min-height:44px;background:white;color:#193e35;border:1px solid #aebfb3;border-radius:10px;padding:6px 8px}
+.kufr-field :is(select,input){box-sizing:border-box;width:100%;font:inherit;font-weight:550;min-height:44px;background:white;color:#193e35;border:1px solid #aebfb3;border-radius:10px;padding:6px 8px}
 .kufr-rule{margin:12px 0 10px;line-height:1.4;border-left:3px solid #be8428;padding-left:9px}
 .kufr-note{line-height:1.35;color:#3e6154;font-size:.92rem}
 .kufr-scores{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto}
@@ -40,7 +41,7 @@
 .kufr-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.9rem}
 .kufr-foot span{margin-right:auto}
 .kufr-foot button{padding:6px 9px}
-.kufr-shell button:focus-visible,.kufr-shell select:focus-visible,.kufr-shell summary:focus-visible{outline:3px solid #256c83;outline-offset:3px}
+.kufr-shell button:focus-visible,.kufr-shell select:focus-visible,.kufr-shell input:focus-visible,.kufr-shell summary:focus-visible{outline:3px solid #256c83;outline-offset:3px}
 @media(max-width:520px){
  .kufr-fields{grid-template-columns:1fr;gap:9px}
  .kufr-form .btn{width:100%}
@@ -49,4 +50,32 @@
 @media(max-width:400px){
  .kufr-foot{display:grid;grid-template-columns:1fr 1fr}
  .kufr-foot span{grid-column:1/-1}
+}
+
+.kufr-team-fields{margin:17px 0 0;padding:13px;border:1px solid #d5dacb;border-radius:13px;min-width:0;background:#f7f6ec}
+.kufr-team-fields legend{font-weight:800;padding:0 6px}
+.kufr-team-fields input::placeholder{color:#5d6f65}
+.kufr-team span,.kufr-playhead .eyebrow,.kufr-center h1,.kufr-result-team strong,.kufr-result-card strong{overflow-wrap:anywhere}
+.kufr-playhead>div{min-width:0}
+.kufr-results{max-width:600px;margin:20px auto;text-align:left}
+.kufr-results h2{margin:0 0 4px;font:700 clamp(21px,5vw,27px)/1.2 Georgia,serif}
+.kufr-results>p{margin:4px 0 12px;color:#405b51}
+.kufr-result-team{margin:8px 0;padding:0 11px 9px;background:#fff;border:1px solid #d4dfd4;border-radius:13px}
+.kufr-result-team:not([open]){padding-bottom:0}
+.kufr-result-team>summary,.kufr-result-card>summary{cursor:pointer;min-height:44px;padding:10px 0}
+.kufr-result-team>summary{font-size:1.05rem}
+.kufr-result-team>summary small,.kufr-result-card>summary small{display:block;margin-left:17px;color:#4a6259;font-weight:600}
+.kufr-result-group{margin:8px 0 10px;padding:0 9px;background:#eef5e9;border-radius:11px}
+.kufr-missed{background:#fff1df}
+.kufr-result-group h3{font-size:.92rem;margin:0;padding:8px 0}
+.kufr-result-group h3 span{margin-left:4px}
+.kufr-result-card{border-top:1px solid #d3ddce}
+.kufr-missed .kufr-result-card{border-color:#e4d3bc}
+.kufr-result-card>div{padding:0 0 11px 17px}
+.kufr-result-card p{margin:0 0 4px}
+.kufr-result-card small{color:#405b51}
+.kufr-result-empty{margin:0;padding:0 0 9px;color:#405b51}
+@media(max-width:520px){
+ .kufr-hero{grid-template-columns:1fr}
+ .kufr-hero img{grid-row:1;aspect-ratio:16/10;height:auto}
 }
