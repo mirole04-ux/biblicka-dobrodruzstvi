@@ -3070,3 +3070,5 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .j-question-counts{padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;background:#142b25b3;color:#fff;margin:12px 0}.j-question-counts>div{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}.bd-sequence-tabs [aria-pressed=true]{outline:2px solid #438577;outline-offset:2px}
 
 .bd-story-intro{margin:12px 0;padding:12px 15px;border:1px solid #bca26f55;border-radius:12px;background:rgba(188,162,111,.09)}.bd-story-intro h2{margin:0 0 5px;font-size:1.35rem}.bd-story-intro p{margin:0 0 8px;line-height:1.5}.bd-story-source{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.bd-story-source .btn{font-size:.9rem}.bd-story-source small{opacity:.8}
+
+.bd-game-study{margin:12px 0;border:1px solid #bca26f70;padding:10px;border-radius:10px}.bd-game-study summary{font-weight:700;cursor:pointer}.j-feedback .bd-story-source{margin:6px 0}.j-feedback .bd-story-source .btn{font-size:.85rem}
