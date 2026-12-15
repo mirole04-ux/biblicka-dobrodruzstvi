@@ -387,12 +387,12 @@ const flightData={
     "status": "planned",
     "chapters": 5,
     "comic": 14,
-    "map": false,
+    "map": true,
     "availableChapters": 0,
     "availableComic": 0
   },
   "map": {
-    "file": "flight-map.webp",
+    "file": "flight-map.svg",
     "title": "Z Cháranu do Gileádu",
     "note": "Orientační mapa biblického putování. Cháran, Eufrat a Gileád jsou doložené geografické oblasti; konkrétní místo přechodu řeky, přesná trasa a poloha mohyly nejsou známy. Čas pronásledování je údaj z Genesis 31,22–23, nikoli údaj o vzdálenosti v kilometrech.",
     "points": [
@@ -442,12 +442,13 @@ const flightData={
     "mapArt": "Malovaná geografická orientační mapa severní Mezopotámie, Eufratu a Gileádu východně od Jordánu. Cháran na severu, Gileád na jihu; naznačit směr putování přerušovanou šipkou, bez vymyšlených vzdáleností, přesných brodů a polohy mohyly."
   }
 };
+const flightAtlas={"file":"flight-map.svg","title":"Z Cháranu do Gileádu","ref":"Genesis 31,17–55","note":"Orientační schéma biblického putování, nikoli mapa v měřítku. Cháran, Eufrat a Gileád jsou doložené geografické oblasti. Přesná cesta, místo přechodu Eufratu ani poloha mohyly nejsou známy. Lában se o odchodu dozvěděl třetí den a pronásledoval Jákoba sedm dní (Gn 31,22–23).","ratio":1.3333333333333333,"route":"M 63 21 Q 57 25 47 30 Q 39 40 34 52 Q 32 59 34 66 Q 36 72 38 77","atlas":{"book":"Genesis","chapter":31},"points":[[754,190,"Cháran a okolí","Oblast Jákobova pobytu u Lábana v severní Mezopotámii (Gn 29; 31)."],[567,300,"Eufrat","Jákob překročil tuto řeku; přesné místo přechodu není známo (Gn 31,21). Značka vyjadřuje pouze přibližnou oblast."],[409,468,"Směr do Kanaánu","Jákob mířil do vlasti svého otce Izáka (Gn 31,18). Trasa je pouze orientační."],[455,689,"Gileád","Hornatá oblast východně od Jordánu. Zde se obě skupiny setkaly (Gn 31,23–25)."],[500,727,"Gal-ed / Mispa","Mohyla svědectví v Gileádu (Gn 31,47–49). Značka není údaj o přesné poloze."]]};
 const flightPanels=flightData.comic;
 const flightQuestions=flightData.questions;
 if(!window.BIBLE_TRIAL_ONLY)additionalStories.push({id:'flight',name:flightData.name,ref:flightData.ref,topic:flightData.topic,emoji:'🐪',text:flightData.chapters.flatMap(c=>c.paras),questions:flightData.questions,background:[['Putování','Rodiny cestovaly se stády a nákladem, často na velbloudech.'],['Smlouva','Kameny mohly sloužit jako trvalá připomínka dohody.']],reflection:flightData.reflection,verse:flightData.verse});
 let flightChapter=0;
 function flightImage(src,alt,cls='scene-img'){
- if(!flightData.illustrations.availableChapters && !flightData.illustrations.availableComic)return '';
+ if(!['flight-chapter-2.webp','flight-comic-summary.webp'].includes(src))return '';
  return '<img class="'+cls+'" src="assets/'+src+'?v=1" alt="'+escapeHtml(alt)+'" loading="eager" decoding="async" style="display:none" hidden>';
 }
 function flightSetupImages(){
@@ -482,6 +483,7 @@ ${flightMapPreview()}
 
 
  flightSetupImages();
+ bindIllustratedAtlas('flight');
  app.querySelectorAll('[data-flight-chapter]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.flightChapter);if(i>=0&&i<flightData.chapters.length){stopSpeech();flightChapter=i;renderFlight();window.scrollTo(0,0);}});
  app.querySelector('[data-flight-read]').onclick=e=>speakCzech(c.title+'. '+c.paras.join(' '),e.currentTarget);
  app.querySelector('[data-flight-stop]').onclick=()=>stopSpeech();
@@ -497,7 +499,7 @@ ${flightMapPreview()}
  });
 }
 function renderFlightComic(){
- app.innerHTML='<button class="back" data-page="story" data-id="flight">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákobův útěk od Lábana</h1><p>14 scén podle Genesis 31. Dialogy jsou volným převyprávěním.</p></section><section class="malo-comic-feed creation-comic eden-comic">'+flightPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+'</div></div><div class="creation-comic-frame eden-comic-frame">'+flightImage('flight-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-flight-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="flight">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="flight">🎯 Vyzkoušet kvíz →</button></div>';
+ app.innerHTML='<button class="back" data-page="story" data-id="flight">← Zpět k příběhu</button><section class="comic-long-header"><h1>Jákobův útěk od Lábana</h1><p>14 scén podle Genesis 31. Dialogy jsou volným převyprávěním.</p></section><section class="detail-box"><h2>Obrazový komiks – stručné převyprávění</h2><div class="creation-comic-frame">'+flightImage('flight-comic-summary.webp','Šest komiksových scén o Jákobově útěku','')+'<p data-flight-image-note class="muted">Obrazový komiks se připravuje.</p></div></section><section class="malo-comic-feed creation-comic eden-comic">'+flightPanels.map((p,i)=>'<article class="malo-comic-panel readable-block"><div class="malo-comic-lead"><div class="readable-head"><h3>Scéna '+(i+1)+' · '+escapeHtml(p[0])+'</h3>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(p[1])+'</p>'+'</div></div><div class="creation-comic-frame eden-comic-frame">'+flightImage('flight-comic-'+String(i+1).padStart(2,'0')+'.webp',p[0],'')+'<p data-flight-image-note class="muted">Ilustrace se připravuje.</p></div></article>').join('')+'</section><div class="comic-long-footer"><button class="btn" data-page="story" data-id="flight">← Zpět k příběhu</button><button class="btn alt" data-page="quiz" data-id="flight">🎯 Vyzkoušet kvíz →</button></div>';
  flightSetupImages();
 }
 
@@ -507,4 +509,6 @@ function renderFlightComic(){
 if(!window.BIBLE_TRIAL_ONLY){royalGames.flight={title:flightData.name,pairs:flightData.memory};detectiveCases.push(flightData.detective);}
 
 
-function flightMapPreview(){return '<section class="detail-box readable-block"><div class="readable-head"><h2>🗺️ Kde se příběh odehrává?</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(flightData.map.note)+'</p><p>Ilustrovaná mapa se připravuje.</p><div class="facts-grid">'+flightData.map.points.map(p=>'<div><h3>📍 '+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.text)+'</p></div>').join('')+'</div></div></section>';}
+function flightMapPreviewLegacy(){return '<section class="detail-box readable-block"><div class="readable-head"><h2>🗺️ Kde se příběh odehrává?</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(flightData.map.note)+'</p><p>Ilustrovaná mapa se připravuje.</p><div class="facts-grid">'+flightData.map.points.map(p=>'<div><h3>📍 '+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.text)+'</p></div>').join('')+'</div></div></section>';}
+
+function flightMapPreview(){return renderIllustratedAtlas('flight');}

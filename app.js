@@ -109,6 +109,7 @@ if(typeof noeAtlas!=='undefined')illustratedAtlasData.noe=noeAtlas;
 if(typeof danielAtlas!=='undefined')illustratedAtlasData.daniel=danielAtlas;
 if(typeof pavelAtlas!=='undefined')illustratedAtlasData.pavel=pavelAtlas;
 if(typeof ebedAtlas!=='undefined')illustratedAtlasData['ebed-melech']=ebedAtlas;
+if(typeof flightAtlas!=='undefined')illustratedAtlasData.flight=flightAtlas;
 function atlasAspect(data){return Number.isFinite(data?.ratio)&&data.ratio>0?' style="aspect-ratio:'+data.ratio+'"':'';}
 function atlasRouteOverlay(route){
  if(!route)return '';

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#f8e6b7"/><stop offset="1" stop-color="#e7c68c"/></linearGradient>
+ <linearGradient id="sea" x2="1" y2="1"><stop stop-color="#92cfda"/><stop offset="1" stop-color="#5a9fac"/></linearGradient>
+ <pattern id="paper" width="33" height="29" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r="1" fill="#9d8254" opacity=".14"/><circle cx="26" cy="22" r=".8" fill="#9d8254" opacity=".15"/></pattern>
+ <g id="hill"><path d="M-25 16L0-21 25 16Z" fill="#b9a170" stroke="#9e8153" stroke-width="2"/><path d="M-13 0 0-21 8-8 0-10-5 0Z" fill="#e9d8b7"/></g>
+ <g id="tree"><path d="M0 9V-7" stroke="#82653f" stroke-width="3"/><ellipse cy="-9" rx="9" ry="12" fill="#879b69" stroke="#687b4c"/></g>
+ <g id="tent"><path d="M-24 13 0-22 26 13Z" fill="#d5aa72" stroke="#825b38" stroke-width="2"/><path d="M-7 13 0-5 8 13Z" fill="#79533a"/><path d="M0-22 13 13" stroke="#a57a4c" stroke-width="2"/></g>
+ <g id="city"><path d="M-22 16V-5H-11V-19H4V-5H14V-12H25V16Z" fill="#d8ae76" stroke="#987149" stroke-width="2"/><path d="M-4 16V4Q3-5 10 4V16" fill="#896343"/></g>
+</defs>
+<rect width="1200" height="900" fill="url(#land)"/><rect width="1200" height="900" fill="url(#paper)"/>
+<path d="M0 0H330Q344 67 310 120Q275 178 252 228Q269 295 235 348Q190 419 186 505Q200 570 159 637L140 700 126 768 100 840 70 900H0Z" fill="url(#sea)" stroke="#82acaa" stroke-width="5"/>
+<g fill="none" stroke="#e0f1eb" stroke-width="3" opacity=".8"><path d="M35 220q42-13 86 0t89 0"/><path d="M10 376q37-12 74 0t74 0"/><path d="M12 600q30-11 60 0t60 0"/></g>
+<path d="M535 122Q570 160 550 193T568 242Q595 276 648 284T729 326Q773 359 805 415T890 485Q945 500 1000 565T1188 660" fill="none" stroke="#a9c5ba" stroke-width="19" stroke-linecap="round"/>
+<path d="M535 122Q570 160 550 193T568 242Q595 276 648 284T729 326Q773 359 805 415T890 485Q945 500 1000 565T1188 660" fill="none" stroke="#428da9" stroke-width="8" stroke-linecap="round"/>
+<path d="M989 140Q940 187 984 245T1040 362Q1056 430 1123 493T1200 550" fill="none" stroke="#5d9bb1" stroke-width="7"/>
+<path d="M342 513Q320 540 343 568Q365 545 342 513Z" fill="#559eaf" stroke="#347f92" stroke-width="3"/>
+<path d="M343 566Q350 605 337 652T348 706" fill="none" stroke="#4a91a7" stroke-width="7"/>
+<path d="M348 706Q378 721 365 766Q357 800 339 782Q321 755 348 706Z" fill="#559eaf" stroke="#347f92" stroke-width="3"/>
+<g opacity=".82"><use href="#hill" transform="translate(407 166)"/><use href="#hill" transform="translate(444 183)"/><use href="#hill" transform="translate(479 153)"/><use href="#hill" transform="translate(717 128)"/><use href="#hill" transform="translate(755 117)"/><use href="#hill" transform="translate(793 133)"/><use href="#hill" transform="translate(837 120)"/><use href="#hill" transform="translate(892 151)"/><use href="#hill" transform="translate(412 390)"/><use href="#hill" transform="translate(446 409)"/><use href="#hill" transform="translate(479 373)"/><use href="#hill" transform="translate(359 466)"/><use href="#hill" transform="translate(403 468)"/><use href="#hill" transform="translate(445 483)"/><use href="#hill" transform="translate(425 586)"/><use href="#hill" transform="translate(465 606)"/><use href="#hill" transform="translate(488 575)"/><use href="#hill" transform="translate(449 643)"/><use href="#hill" transform="translate(487 661)"/><use href="#hill" transform="translate(463 701)"/><use href="#hill" transform="translate(521 695)"/><use href="#hill" transform="translate(404 768)"/><use href="#hill" transform="translate(438 792)"/><use href="#hill" transform="translate(478 797)"/><use href="#hill" transform="translate(548 788)"/></g>
+<g opacity=".85"><use href="#tree" transform="translate(263 288)"/><use href="#tree" transform="translate(273 306)"/><use href="#tree" transform="translate(294 283)"/><use href="#tree" transform="translate(311 312)"/><use href="#tree" transform="translate(241 450)"/><use href="#tree" transform="translate(255 472)"/><use href="#tree" transform="translate(280 460)"/><use href="#tree" transform="translate(300 598)"/><use href="#tree" transform="translate(287 618)"/><use href="#tree" transform="translate(303 638)"/><use href="#tree" transform="translate(400 570)"/><use href="#tree" transform="translate(395 625)"/><use href="#tree" transform="translate(420 666)"/><use href="#tree" transform="translate(518 605)"/><use href="#tree" transform="translate(525 625)"/><use href="#tree" transform="translate(537 647)"/></g>
+<g font-family="Georgia,serif" fill="#725c3d" text-anchor="middle" font-weight="bold">
+ <text x="76" y="350" font-size="26" fill="#235d71" transform="rotate(-78 76 350)">STŘEDOZEMNÍ MOŘE</text>
+ <text x="868" y="234" font-size="30" letter-spacing="3">MEZOPOTÁMIE</text>
+ <text x="670" y="493" font-size="27" letter-spacing="4">SÝRIE</text>
+ <text x="260" y="675" font-size="28" transform="rotate(-78 260 675)">KANAÁN</text>
+ <text x="728" y="700" font-size="26" letter-spacing="2">POUŠŤ</text>
+ <text x="609" y="357" font-size="25" fill="#226b86" transform="rotate(19 609 357)">Eufrat</text>
+ <text x="1082" y="299" font-size="25" fill="#226b86" transform="rotate(50 1082 299)">Tigris</text>
+ <text x="315" y="625" font-size="19" fill="#226b86" transform="rotate(-84 315 625)">Jordán</text>
+ <text x="321" y="805" font-size="18" fill="#226b86">Mrtvé moře</text>
+ <text x="446" y="735" font-size="25">GILEÁD</text>
+</g>
+<use href="#city" transform="translate(735 172) scale(1.3)"/>
+<use href="#tent" transform="translate(796 185)"/><use href="#tent" transform="translate(836 183) scale(.8)"/>
+<use href="#city" transform="translate(448 510)"/><text x="474" y="542" font-family="Georgia,serif" font-size="19" fill="#775d3d">Damašek (orientačně)</text>
+<g font-family="system-ui,sans-serif" fill="#543b21" font-weight="700" font-size="23">
+ <text x="700" y="137">Cháran</text><text x="445" y="251">Překročení řeky</text><text x="445" y="276" font-size="17" font-weight="400">(místo neznámé)</text>
+ <text x="253" y="477">Směr do Kanaánu</text><text x="504" y="777">Mohyla Gal-ed / Mispa</text><text x="504" y="800" font-size="17" font-weight="400">(oblast, nikoli přesné místo)</text>
+</g>
+<path d="M447 691L480 713" fill="none" stroke="#9a7a4c" stroke-width="2" stroke-dasharray="4 5"/>
+<g transform="translate(1087 775)"><circle r="49" fill="#fff3d6" stroke="#b09a6e" stroke-width="2"/><path d="M0-39 9 2 0 11-9 2Z" fill="#84613b"/><path d="M0 39 9-2 0-11-9-2Z" fill="#c3a475"/><text text-anchor="middle" y="-55" font-family="Georgia,serif" font-size="22" fill="#5c482e">S</text></g>
+<rect x="25" y="22" width="1150" height="86" rx="18" fill="#fff4d8" stroke="#b49a68" stroke-width="2"/>
+<text x="600" y="60" font-family="Georgia,serif" text-anchor="middle" font-weight="bold" font-size="35" fill="#65452c">JÁKOBŮV NÁVRAT Z CHÁRANU</text><text x="600" y="89" font-family="system-ui,sans-serif" font-size="18" fill="#826b48" text-anchor="middle">Genesis 31 · orientační schéma, nikoli přesná trasa</text>
+<rect x="22" y="845" width="1156" height="35" rx="8" fill="#fff4da" stroke="#b49a68"/>
+<text x="600" y="868" font-size="17" font-family="system-ui,sans-serif" fill="#6b5234" text-anchor="middle">Mapa není v měřítku. Místo přechodu Eufratu a mohyly není doloženo.</text>
+</svg>
