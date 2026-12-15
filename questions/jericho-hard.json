@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 44,
   "difficulty": 3,
   "questions": [
     {
@@ -976,6 +976,831 @@
       "reference": "Jozue 2,6",
       "category": "Bible",
       "book": "Jozue"
+    },
+    {
+      "id": "v232-3-1",
+      "level": 3,
+      "question": "Který člověk se podle uvedeného rodokmenu dožil 969 let?",
+      "options": [
+        "Noe",
+        "Adam",
+        "Abraham",
+        "Metúšelach"
+      ],
+      "correct": 3,
+      "reference": "Genesis 5,27",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-3-2",
+      "level": 3,
+      "question": "Který král a kněz přinesl Abramovi chléb a víno?",
+      "options": [
+        "Faraon",
+        "Saul",
+        "Melchisedech",
+        "Abímelek"
+      ],
+      "correct": 2,
+      "reference": "Genesis 14,18",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-3-3",
+      "level": 3,
+      "question": "Jak se jmenoval Abrahamův syn narozený Hagaře?",
+      "options": [
+        "Lévi",
+        "Izmael",
+        "Izák",
+        "Ezau"
+      ],
+      "correct": 1,
+      "reference": "Genesis 16,15",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-3-4",
+      "level": 3,
+      "question": "Kde Abraham pohřbil Sáru?",
+      "options": [
+        "V jeskyni Makpela",
+        "Na hoře Sinaj",
+        "U Jordánu",
+        "V Betelu"
+      ],
+      "correct": 0,
+      "reference": "Genesis 23,19",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-3-5",
+      "level": 3,
+      "question": "Jaké jméno dal Jákob nejmladšímu synovi?",
+      "options": [
+        "Dan",
+        "Gád",
+        "Ašer",
+        "Benjamin"
+      ],
+      "correct": 3,
+      "reference": "Genesis 35,18",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-3-6",
+      "level": 3,
+      "question": "Jak se jmenovala Josefova manželka v Egyptě?",
+      "options": [
+        "Lea",
+        "Rebeka",
+        "Asenat",
+        "Ráchel"
+      ],
+      "correct": 2,
+      "reference": "Genesis 41,45",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-3-7",
+      "level": 3,
+      "question": "Na kterého Josefova syna položil Jákob pravici při požehnání?",
+      "options": [
+        "Judu",
+        "Efrajima",
+        "Manasesa",
+        "Rubena"
+      ],
+      "correct": 1,
+      "reference": "Genesis 48,14",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-3-8",
+      "level": 3,
+      "question": "Kdo podpíral Mojžíšovy ruce při boji s Amálekem?",
+      "options": [
+        "Áron a Chúr",
+        "Jozue a Káleb",
+        "Nádab a Abíhú",
+        "Petr a Jan"
+      ],
+      "correct": 0,
+      "reference": "Exodus 17,12",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-3-9",
+      "level": 3,
+      "question": "Který řemeslník byl povolán k práci na svatyni?",
+      "options": [
+        "Bóaz",
+        "Chilkijáš",
+        "Gamaliel",
+        "Besaleel"
+      ],
+      "correct": 3,
+      "reference": "Exodus 31,2–5",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-3-10",
+      "level": 3,
+      "question": "Který rok měl být vyhlášen jako jubilejní po sedmi sedmiletích?",
+      "options": [
+        "Sedmdesátý",
+        "Stý",
+        "Padesátý",
+        "Čtyřicátý"
+      ],
+      "correct": 2,
+      "reference": "Leviticus 25,8–10",
+      "category": "Bible",
+      "book": "Leviticus"
+    },
+    {
+      "id": "v232-3-11",
+      "level": 3,
+      "question": "Co vyrostlo na Áronově holi?",
+      "options": [
+        "Olivy",
+        "Mandle",
+        "Hrozny",
+        "Fíky"
+      ],
+      "correct": 1,
+      "reference": "Numeri 17,23",
+      "category": "Bible",
+      "book": "Numeri"
+    },
+    {
+      "id": "v232-3-12",
+      "level": 3,
+      "question": "Čí dcery žádaly dědický podíl po otci?",
+      "options": [
+        "Selofchadovy",
+        "Jákobovy",
+        "Saulovy",
+        "Jóbovy"
+      ],
+      "correct": 0,
+      "reference": "Numeri 27,1–7",
+      "category": "Bible",
+      "book": "Numeri"
+    },
+    {
+      "id": "v232-3-13",
+      "level": 3,
+      "question": "Kterými slovy začíná známé vyznání v této kapitole?",
+      "options": [
+        "Vstaň, Davide",
+        "Jdi, Jonáši",
+        "Neboj se, Pavle",
+        "Slyš, Izraeli"
+      ],
+      "correct": 3,
+      "reference": "Deuteronomium 6,4",
+      "category": "Bible",
+      "book": "Deuteronomium"
+    },
+    {
+      "id": "v232-3-14",
+      "level": 3,
+      "question": "Na kterém místě domu Rachab ukryla zvědy?",
+      "options": [
+        "Ve sklepě",
+        "V zahradě",
+        "Na střeše",
+        "Ve studni"
+      ],
+      "correct": 2,
+      "reference": "Jozue 2,6",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "v232-3-15",
+      "level": 3,
+      "question": "Co vyslovil Jozue nad budoucím obnovitelem Jericha?",
+      "options": [
+        "Pozvání k hostině",
+        "Kletbu",
+        "Požehnání",
+        "Královský titul"
+      ],
+      "correct": 1,
+      "reference": "Jozue 6,26",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "v232-3-16",
+      "level": 3,
+      "question": "Kdo požádal o horskou krajinu a dostal Hebron?",
+      "options": [
+        "Káleb",
+        "Áron",
+        "Gedeón",
+        "Ehúd"
+      ],
+      "correct": 0,
+      "reference": "Jozue 14,12–13",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "v232-3-17",
+      "level": 3,
+      "question": "Kde Gedeón mlátil pšenici, když k němu přišel posel?",
+      "options": [
+        "Na lodi",
+        "V chrámu",
+        "U královského stolu",
+        "Ve vinném lisu"
+      ],
+      "correct": 3,
+      "reference": "Soudců 6,11",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "v232-3-18",
+      "level": 3,
+      "question": "Který soudce vedl Izrael proti Amónovcům?",
+      "options": [
+        "Samson",
+        "Tóla",
+        "Jefta",
+        "Ehúd"
+      ],
+      "correct": 2,
+      "reference": "Soudců 11,29",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "v232-3-19",
+      "level": 3,
+      "question": "Jak se jmenoval syn Rút a Bóaze?",
+      "options": [
+        "Samuel",
+        "Obéd",
+        "Jíšaj",
+        "Jónatan"
+      ],
+      "correct": 1,
+      "reference": "Rút 4,17",
+      "category": "Bible",
+      "book": "Rút"
+    },
+    {
+      "id": "v232-3-20",
+      "level": 3,
+      "question": "Co ochutnal Jónatan, aniž věděl o Saulově zákazu jíst?",
+      "options": [
+        "Med",
+        "Hrozny",
+        "Sůl",
+        "Mléko"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 14,27",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "v232-3-21",
+      "level": 3,
+      "question": "Která žena přinesla Davidovi zásoby, aby zabránila pomstě?",
+      "options": [
+        "Míkal",
+        "Anna",
+        "Rút",
+        "Abigail"
+      ],
+      "correct": 3,
+      "reference": "1. Samuelova 25,18",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "v232-3-22",
+      "level": 3,
+      "question": "Kolik let bylo Mefíbóšetovi, když při pádu utrpěl zranění nohou?",
+      "options": [
+        "Dvacet",
+        "Dva",
+        "Pět",
+        "Dvanáct"
+      ],
+      "correct": 2,
+      "reference": "2. Samuelova 4,4",
+      "category": "Bible",
+      "book": "2. Samuelova"
+    },
+    {
+      "id": "v232-3-23",
+      "level": 3,
+      "question": "V čím domě zůstala schrána smlouvy tři měsíce?",
+      "options": [
+        "Jónatanově",
+        "Obéd-edómově",
+        "Saulově",
+        "Nátanově"
+      ],
+      "correct": 1,
+      "reference": "2. Samuelova 6,11",
+      "category": "Bible",
+      "book": "2. Samuelova"
+    },
+    {
+      "id": "v232-3-24",
+      "level": 3,
+      "question": "Ve kterých dvou městech umístil Jarobeám zlatá telata?",
+      "options": [
+        "Betel a Dan",
+        "Jericho a Hebron",
+        "Samaří a Ninive",
+        "Betlém a Nazaret"
+      ],
+      "correct": 0,
+      "reference": "1. Královská 12,28–29",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "v232-3-25",
+      "level": 3,
+      "question": "Do kterého města byl Eliáš poslán k vdově?",
+      "options": [
+        "Jericho",
+        "Betel",
+        "Damašek",
+        "Sarepta"
+      ],
+      "correct": 3,
+      "reference": "1. Královská 17,9",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "v232-3-26",
+      "level": 3,
+      "question": "Ve kterém městě připravila žena Elíšovi pokoj?",
+      "options": [
+        "Betlém",
+        "Joppe",
+        "Šúnem",
+        "Ninive"
+      ],
+      "correct": 2,
+      "reference": "2. Královská 4,8",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-3-27",
+      "level": 3,
+      "question": "Ve kterém městě hledalo aramejské vojsko Elíšu?",
+      "options": [
+        "Hebron",
+        "Dótan",
+        "Jeruzalém",
+        "Jericho"
+      ],
+      "correct": 1,
+      "reference": "2. Královská 6,13",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-3-28",
+      "level": 3,
+      "question": "Který muž se měl stát aramejským králem podle Elíšova proroctví?",
+      "options": [
+        "Chazael",
+        "Náman",
+        "Géchazí",
+        "Jehu"
+      ],
+      "correct": 0,
+      "reference": "2. Královská 8,13",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-3-29",
+      "level": 3,
+      "question": "Které prorokyně se dotázali po nalezení knihy Zákona?",
+      "options": [
+        "Debory",
+        "Mirjam",
+        "Anny",
+        "Chuldy"
+      ],
+      "correct": 3,
+      "reference": "2. Královská 22,14",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-3-30",
+      "level": 3,
+      "question": "Kterého svého syna David označil za vyvoleného stavitele chrámu?",
+      "options": [
+        "Amnóna",
+        "Adónijáše",
+        "Šalomouna",
+        "Abšalóma"
+      ],
+      "correct": 2,
+      "reference": "1. Paralipomenon 29,1",
+      "category": "Bible",
+      "book": "1. Paralipomenon"
+    },
+    {
+      "id": "v232-3-31",
+      "level": 3,
+      "question": "Kterého krále postihlo malomocenství, když chtěl pálit kadidlo?",
+      "options": [
+        "Jošijáše",
+        "Uzijáše",
+        "Achaba",
+        "Saula"
+      ],
+      "correct": 1,
+      "reference": "2. Paralipomenon 26,19",
+      "category": "Bible",
+      "book": "2. Paralipomenon"
+    },
+    {
+      "id": "v232-3-32",
+      "level": 3,
+      "question": "Jaké povolání měl Ezdráš podle tohoto verše?",
+      "options": [
+        "Znalec Mojžíšova zákona",
+        "Rybář",
+        "Tesař",
+        "Pastýř"
+      ],
+      "correct": 0,
+      "reference": "Ezdráš 7,6",
+      "category": "Bible",
+      "book": "Ezdráš"
+    },
+    {
+      "id": "v232-3-33",
+      "level": 3,
+      "question": "Kterému králi sloužil Nehemjáš jako číšník?",
+      "options": [
+        "Kýrovi",
+        "Saulovi",
+        "Darejovi",
+        "Artaxerxovi"
+      ],
+      "correct": 3,
+      "reference": "Nehemjáš 2,1",
+      "category": "Bible",
+      "book": "Nehemjáš"
+    },
+    {
+      "id": "v232-3-34",
+      "level": 3,
+      "question": "Jaké hebrejské jméno měla Ester?",
+      "options": [
+        "Chulda",
+        "Noemi",
+        "Hadasa",
+        "Abigail"
+      ],
+      "correct": 2,
+      "reference": "Ester 2,7",
+      "category": "Bible",
+      "book": "Ester"
+    },
+    {
+      "id": "v232-3-35",
+      "level": 3,
+      "question": "Který z těchto mužů patřil ke třem Jóbovým přátelům?",
+      "options": [
+        "Ezdráš",
+        "Elífaz",
+        "Eliáš",
+        "Elíša"
+      ],
+      "correct": 1,
+      "reference": "Jób 2,11",
+      "category": "Bible",
+      "book": "Jób"
+    },
+    {
+      "id": "v232-3-36",
+      "level": 3,
+      "question": "Čím je Boží slovo podle žalmu pro nohy člověka?",
+      "options": [
+        "Lampou",
+        "Štítem",
+        "Chlebem",
+        "Pláštěm"
+      ],
+      "correct": 0,
+      "reference": "Žalmy 119,105",
+      "category": "Bible",
+      "book": "Žalmy"
+    },
+    {
+      "id": "v232-3-37",
+      "level": 3,
+      "question": "Od kterého tvora se má lenoch učit?",
+      "options": [
+        "Od lva",
+        "Od velblouda",
+        "Od orla",
+        "Od mravence"
+      ],
+      "correct": 3,
+      "reference": "Přísloví 6,6",
+      "category": "Bible",
+      "book": "Přísloví"
+    },
+    {
+      "id": "v232-3-38",
+      "level": 3,
+      "question": "Co má podle začátku třetí kapitoly všechno pod nebem?",
+      "options": [
+        "Svou cenu ve zlatě",
+        "Svou loď",
+        "Svůj čas",
+        "Svou korunu"
+      ],
+      "correct": 2,
+      "reference": "Kazatel 3,1",
+      "category": "Bible",
+      "book": "Kazatel"
+    },
+    {
+      "id": "v232-3-39",
+      "level": 3,
+      "question": "Co přinesl seraf k Izajášovým ústům?",
+      "options": [
+        "Stříbrnou minci",
+        "Žhavý uhlík",
+        "Hrozen",
+        "Olivovou větev"
+      ],
+      "correct": 1,
+      "reference": "Izajáš 6,6",
+      "category": "Bible",
+      "book": "Izajáš"
+    },
+    {
+      "id": "v232-3-40",
+      "level": 3,
+      "question": "Kdo pomohl vytáhnout Jeremjáše z cisterny?",
+      "options": [
+        "Ebed-melek a jeho muži",
+        "Géchazí a jeho bratři",
+        "Petr a Jan",
+        "Saul a Jónatan"
+      ],
+      "correct": 0,
+      "reference": "Jeremjáš 38,13",
+      "category": "Bible",
+      "book": "Jeremjáš"
+    },
+    {
+      "id": "v232-3-41",
+      "level": 3,
+      "question": "Co viděl Ezechiel v údolí ve vidění?",
+      "options": [
+        "Zlaté nádoby",
+        "Ovčí stáda",
+        "Hořící keře",
+        "Suché kosti"
+      ],
+      "correct": 3,
+      "reference": "Ezechiel 37,1–2",
+      "category": "Bible",
+      "book": "Ezechiel"
+    },
+    {
+      "id": "v232-3-42",
+      "level": 3,
+      "question": "Jaká slova se objevila na stěně při Belšasarově hostině?",
+      "options": [
+        "Eloi, Eloi",
+        "Maranatha",
+        "Mené, mené, tekel, ú-parsín",
+        "Talitha kum"
+      ],
+      "correct": 2,
+      "reference": "Daniel 5,25",
+      "category": "Bible",
+      "book": "Daniel"
+    },
+    {
+      "id": "v232-3-43",
+      "level": 3,
+      "question": "Které město je spojeno s proroctvím o budoucím vládci Izraele?",
+      "options": [
+        "Damašek",
+        "Betlém",
+        "Ninive",
+        "Řím"
+      ],
+      "correct": 1,
+      "reference": "Micheáš 5,1",
+      "category": "Bible",
+      "book": "Micheáš"
+    },
+    {
+      "id": "v232-3-44",
+      "level": 3,
+      "question": "Na jakém zvířeti má podle proroctví přijet pokorný král?",
+      "options": [
+        "Oslu",
+        "Koni",
+        "Velbloudu",
+        "Mule"
+      ],
+      "correct": 0,
+      "reference": "Zacharjáš 9,9",
+      "category": "Bible",
+      "book": "Zacharjáš"
+    },
+    {
+      "id": "v232-3-45",
+      "level": 3,
+      "question": "Kde měl Petr najít minci na zaplacení chrámové daně?",
+      "options": [
+        "Pod kamenem",
+        "Ve studni",
+        "V chlebu",
+        "V ústech ryby"
+      ],
+      "correct": 3,
+      "reference": "Matouš 17,27",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "v232-3-46",
+      "level": 3,
+      "question": "Komu Ježíš řekl slova Talitha kum?",
+      "options": [
+        "Samařské ženě",
+        "Petrově tchyni",
+        "Jairově dceři",
+        "Marii Magdaléně"
+      ],
+      "correct": 2,
+      "reference": "Marek 5,41",
+      "category": "Bible",
+      "book": "Marek"
+    },
+    {
+      "id": "v232-3-47",
+      "level": 3,
+      "question": "Jakou přezdívku měl Tomáš podle Janova evangelia?",
+      "options": [
+        "Milovaný",
+        "Dvojče",
+        "Skála",
+        "Syn hromu"
+      ],
+      "correct": 1,
+      "reference": "Jan 11,16",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "v232-3-48",
+      "level": 3,
+      "question": "Kteří manželé pracovali s Pavlem při výrobě stanů?",
+      "options": [
+        "Akvila a Priscilla",
+        "Ananiáš a Safira",
+        "Josef a Marie",
+        "Zachariáš a Alžběta"
+      ],
+      "correct": 0,
+      "reference": "Skutky 18,2–3",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-3-49",
+      "level": 3,
+      "question": "Jaké povolání měl efezský Demetrios?",
+      "options": [
+        "Rybář",
+        "Pastýř",
+        "Lékař",
+        "Stříbrník"
+      ],
+      "correct": 3,
+      "reference": "Skutky 19,24",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-3-50",
+      "level": 3,
+      "question": "Kdo se dozvěděl o spiknutí proti Pavlovi a varoval ho?",
+      "options": [
+        "Petrův bratr",
+        "Římský císař",
+        "Syn Pavlovy sestry",
+        "Timoteův otec"
+      ],
+      "correct": 2,
+      "reference": "Skutky 23,16",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-3-51",
+      "level": 3,
+      "question": "Kterou služebnici sboru v Kenchrejích Pavel doporučuje?",
+      "options": [
+        "Marii Magdalénu",
+        "Foibé",
+        "Lydii",
+        "Tabitu"
+      ],
+      "correct": 1,
+      "reference": "Římanům 16,1",
+      "category": "Bible",
+      "book": "Římanům"
+    },
+    {
+      "id": "v232-3-52",
+      "level": 3,
+      "question": "Která ze tří uvedených hodnot je podle Pavla největší?",
+      "options": [
+        "Láska",
+        "Víra",
+        "Naděje",
+        "Moudrost"
+      ],
+      "correct": 0,
+      "reference": "1. Korintským 13,13",
+      "category": "Bible",
+      "book": "1. Korintským"
+    },
+    {
+      "id": "v232-3-53",
+      "level": 3,
+      "question": "Co představuje meč Ducha v obrazu Boží výzbroje?",
+      "options": [
+        "Lidskou sílu",
+        "Bohatství",
+        "Královský úřad",
+        "Boží slovo"
+      ],
+      "correct": 3,
+      "reference": "Efezským 6,17",
+      "category": "Bible",
+      "book": "Efezským"
+    },
+    {
+      "id": "v232-3-54",
+      "level": 3,
+      "question": "Za kterého člověka se Pavel přimlouvá ve svém listu Filemonovi?",
+      "options": [
+        "Tita",
+        "Silase",
+        "Onésima",
+        "Apolla"
+      ],
+      "correct": 2,
+      "reference": "Filemonovi 10",
+      "category": "Bible",
+      "book": "Filemonovi"
+    },
+    {
+      "id": "v232-3-55",
+      "level": 3,
+      "question": "Na kterém ostrově byl Jan, když dostal vidění?",
+      "options": [
+        "Kréta",
+        "Patmos",
+        "Malta",
+        "Kypr"
+      ],
+      "correct": 1,
+      "reference": "Zjevení 1,9",
+      "category": "Bible",
+      "book": "Zjevení"
     }
   ]
 }

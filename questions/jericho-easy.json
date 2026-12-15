@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 44,
   "difficulty": 1,
   "questions": [
     {
@@ -1111,6 +1111,726 @@
       "reference": "Matouš 14,29–30",
       "category": "Bible",
       "book": "Matouš"
+    },
+    {
+      "id": "v232-1-1",
+      "level": 1,
+      "question": "Z čeho Bůh utvořil člověka?",
+      "options": [
+        "Z vody",
+        "Ze zlata",
+        "Ze dřeva",
+        "Z prachu země"
+      ],
+      "correct": 3,
+      "reference": "Genesis 2,7",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-2",
+      "level": 1,
+      "question": "Co vytékalo ze zahrady Eden?",
+      "options": [
+        "Olej",
+        "Mléko",
+        "Řeka",
+        "Láva"
+      ],
+      "correct": 2,
+      "reference": "Genesis 2,10",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-3",
+      "level": 1,
+      "question": "Jakou práci dělal Ábel?",
+      "options": [
+        "Vyráběl stany",
+        "Pásl ovce",
+        "Stavěl lodě",
+        "Chytal ryby"
+      ],
+      "correct": 1,
+      "reference": "Genesis 4,2",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-4",
+      "level": 1,
+      "question": "Jakou práci dělal Kain?",
+      "options": [
+        "Obdělával půdu",
+        "Byl rybářem",
+        "Byl králem",
+        "Pásl velbloudy"
+      ],
+      "correct": 0,
+      "reference": "Genesis 4,2",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-5",
+      "level": 1,
+      "question": "Co chtěli lidé postavit v Bábelu?",
+      "options": [
+        "Archu",
+        "Most",
+        "Studnu",
+        "Věž"
+      ],
+      "correct": 3,
+      "reference": "Genesis 11,4",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-6",
+      "level": 1,
+      "question": "Kdo nabídl Lotovi, aby si vybral krajinu?",
+      "options": [
+        "Josef",
+        "Noe",
+        "Abraham",
+        "Izák"
+      ],
+      "correct": 2,
+      "reference": "Genesis 13,8–9",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-7",
+      "level": 1,
+      "question": "Komu dala Rebeka u studny napít kromě služebníka?",
+      "options": [
+        "Jelenům",
+        "Velbloudům",
+        "Lvům",
+        "Holubicím"
+      ],
+      "correct": 1,
+      "reference": "Genesis 24,19",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-8",
+      "level": 1,
+      "question": "Který z dvojčat se narodil jako první?",
+      "options": [
+        "Ezau",
+        "Jákob",
+        "Josef",
+        "Benjamin"
+      ],
+      "correct": 0,
+      "reference": "Genesis 25,25",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-9",
+      "level": 1,
+      "question": "Co viděl Jákob ve snu?",
+      "options": [
+        "Loď",
+        "Trůn",
+        "Věž",
+        "Žebřík"
+      ],
+      "correct": 3,
+      "reference": "Genesis 28,12",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-10",
+      "level": 1,
+      "question": "Jaká zvířata přivedla Ráchel ke studni?",
+      "options": [
+        "Lvy",
+        "Oslíky",
+        "Ovce",
+        "Koně"
+      ],
+      "correct": 2,
+      "reference": "Genesis 29,9",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-11",
+      "level": 1,
+      "question": "Co udělal Ezau při setkání s Jákobem?",
+      "options": [
+        "Postavil stan",
+        "Objal ho",
+        "Schoval se",
+        "Odešel spát"
+      ],
+      "correct": 1,
+      "reference": "Genesis 33,4",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-12",
+      "level": 1,
+      "question": "Co se Josefovi ve snu klanělo spolu se sluncem a měsícem?",
+      "options": [
+        "Hvězdy",
+        "Stromy",
+        "Hory",
+        "Mraky"
+      ],
+      "correct": 0,
+      "reference": "Genesis 37,9",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-1-13",
+      "level": 1,
+      "question": "Jaké jméno dala faraonova dcera nalezenému dítěti?",
+      "options": [
+        "Áron",
+        "Samuel",
+        "Jozue",
+        "Mojžíš"
+      ],
+      "correct": 3,
+      "reference": "Exodus 2,10",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-1-14",
+      "level": 1,
+      "question": "Jak se jmenoval pokrm, který Izraelité dostávali na poušti?",
+      "options": [
+        "Sýr",
+        "Čočka",
+        "Mana",
+        "Med"
+      ],
+      "correct": 2,
+      "reference": "Exodus 16,31",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-1-15",
+      "level": 1,
+      "question": "Odkud vytryskla voda na poušti, když Mojžíš udeřil holí?",
+      "options": [
+        "Z košíku",
+        "Ze skály",
+        "Z palmy",
+        "Ze stanu"
+      ],
+      "correct": 1,
+      "reference": "Exodus 17,6",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-1-16",
+      "level": 1,
+      "question": "Z jakého kovu měl být vyroben svícen ve svatyni?",
+      "options": [
+        "Ze zlata",
+        "Ze železa",
+        "Z cínu",
+        "Z olova"
+      ],
+      "correct": 0,
+      "reference": "Exodus 25,31",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-1-17",
+      "level": 1,
+      "question": "Jaké zvíře představovala zlatá modla pod horou?",
+      "options": [
+        "Lev",
+        "Orel",
+        "Ovce",
+        "Tele"
+      ],
+      "correct": 3,
+      "reference": "Exodus 32,4",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-1-18",
+      "level": 1,
+      "question": "Jaké ovoce přinesli zvědové z Kanaánu na tyči?",
+      "options": [
+        "Hrušky",
+        "Švestky",
+        "Hrozny",
+        "Jablka"
+      ],
+      "correct": 2,
+      "reference": "Numeri 13,23",
+      "category": "Bible",
+      "book": "Numeri"
+    },
+    {
+      "id": "v232-1-19",
+      "level": 1,
+      "question": "Které zvíře promluvilo k Bileámovi?",
+      "options": [
+        "Lev",
+        "Oslíce",
+        "Velbloud",
+        "Pes"
+      ],
+      "correct": 1,
+      "reference": "Numeri 22,28",
+      "category": "Bible",
+      "book": "Numeri"
+    },
+    {
+      "id": "v232-1-20",
+      "level": 1,
+      "question": "Kterou řeku Izraelité přešli po suchu před Jerichem?",
+      "options": [
+        "Jordán",
+        "Nil",
+        "Eufrat",
+        "Tigris"
+      ],
+      "correct": 0,
+      "reference": "Jozue 3,17",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "v232-1-21",
+      "level": 1,
+      "question": "Co si Samson neměl nechat ostříhat?",
+      "options": [
+        "Nehty",
+        "Vousy",
+        "Obočí",
+        "Vlasy"
+      ],
+      "correct": 3,
+      "reference": "Soudců 16,17",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "v232-1-22",
+      "level": 1,
+      "question": "Jak se jmenoval majitel pole, na kterém sbírala Rút klasy?",
+      "options": [
+        "Saul",
+        "Gedeón",
+        "Bóaz",
+        "Lot"
+      ],
+      "correct": 2,
+      "reference": "Rút 2,8",
+      "category": "Bible",
+      "book": "Rút"
+    },
+    {
+      "id": "v232-1-23",
+      "level": 1,
+      "question": "Jak se jmenoval syn, za kterého se Anna modlila?",
+      "options": [
+        "Josef",
+        "Samuel",
+        "David",
+        "Izák"
+      ],
+      "correct": 1,
+      "reference": "1. Samuelova 1,20",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "v232-1-24",
+      "level": 1,
+      "question": "Kolik hladkých kamenů si David vybral z potoka?",
+      "options": [
+        "Pět",
+        "Dva",
+        "Deset",
+        "Dvanáct"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 17,40",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "v232-1-25",
+      "level": 1,
+      "question": "Kde měl Mefíbóšet pravidelně jíst?",
+      "options": [
+        "Na lodi",
+        "V jeskyni",
+        "U městské brány",
+        "U Davidova stolu"
+      ],
+      "correct": 3,
+      "reference": "2. Samuelova 9,7",
+      "category": "Bible",
+      "book": "2. Samuelova"
+    },
+    {
+      "id": "v232-1-26",
+      "level": 1,
+      "question": "O co prosil Šalomoun Boha na začátku své vlády?",
+      "options": [
+        "O velikou loď",
+        "O dlouhý meč",
+        "O schopnost moudře soudit",
+        "O nejrychlejšího koně"
+      ],
+      "correct": 2,
+      "reference": "1. Královská 3,9",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "v232-1-27",
+      "level": 1,
+      "question": "Kteří ptáci nosili Eliášovi jídlo?",
+      "options": [
+        "Čápi",
+        "Krkavci",
+        "Holubice",
+        "Vrabci"
+      ],
+      "correct": 1,
+      "reference": "1. Královská 17,6",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "v232-1-28",
+      "level": 1,
+      "question": "Ve které řece se omýval Náman?",
+      "options": [
+        "V Jordánu",
+        "V Nilu",
+        "V Eufratu",
+        "V Tigridu"
+      ],
+      "correct": 0,
+      "reference": "2. Královská 5,14",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-1-29",
+      "level": 1,
+      "question": "Co vyplavalo na hladinu po Elíšově zázraku?",
+      "options": [
+        "Zlatá koruna",
+        "Meč",
+        "Džbán",
+        "Železo sekery"
+      ],
+      "correct": 3,
+      "reference": "2. Královská 6,6",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-1-30",
+      "level": 1,
+      "question": "Který muž zůstal známý svou vytrvalostí v utrpení?",
+      "options": [
+        "Pilát",
+        "Herodes",
+        "Jób",
+        "Goliáš"
+      ],
+      "correct": 2,
+      "reference": "Jób 1,1",
+      "category": "Bible",
+      "book": "Jób"
+    },
+    {
+      "id": "v232-1-31",
+      "level": 1,
+      "question": "Ke komu žalm přirovnává Hospodina?",
+      "options": [
+        "K hrnčíři",
+        "K pastýři",
+        "K rybáři",
+        "K pekaři"
+      ],
+      "correct": 1,
+      "reference": "Žalmy 23,1",
+      "category": "Bible",
+      "book": "Žalmy"
+    },
+    {
+      "id": "v232-1-32",
+      "level": 1,
+      "question": "Jak lidé v Ninive reagovali na Jonášovo poselství?",
+      "options": [
+        "Uvěřili Bohu",
+        "Postavili věž",
+        "Odpluli lodí",
+        "Uspořádali závody"
+      ],
+      "correct": 0,
+      "reference": "Jonáš 3,5",
+      "category": "Bible",
+      "book": "Jonáš"
+    },
+    {
+      "id": "v232-1-33",
+      "level": 1,
+      "question": "Kdo v noci hlídal stáda poblíž Betléma?",
+      "options": [
+        "Rybáři",
+        "Celníci",
+        "Pekaři",
+        "Pastýři"
+      ],
+      "correct": 3,
+      "reference": "Lukáš 2,8",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "v232-1-34",
+      "level": 1,
+      "question": "V čem leželo narozené miminko Ježíš?",
+      "options": [
+        "V košíku na řece",
+        "V truhle",
+        "V jeslích",
+        "V arše"
+      ],
+      "correct": 2,
+      "reference": "Lukáš 2,12",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "v232-1-35",
+      "level": 1,
+      "question": "Který kov přinesli mudrci Ježíšovi jako dar?",
+      "options": [
+        "Cín",
+        "Zlato",
+        "Železo",
+        "Měď"
+      ],
+      "correct": 1,
+      "reference": "Matouš 2,11",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "v232-1-36",
+      "level": 1,
+      "question": "Na čem postavil dům moudrý muž z podobenství?",
+      "options": [
+        "Na skále",
+        "Na písku",
+        "Na vodě",
+        "Na listí"
+      ],
+      "correct": 0,
+      "reference": "Matouš 7,24",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "v232-1-37",
+      "level": 1,
+      "question": "Kde byl ukryt poklad z Ježíšova podobenství?",
+      "options": [
+        "V lodi",
+        "V chrámu",
+        "Na stromě",
+        "Na poli"
+      ],
+      "correct": 3,
+      "reference": "Matouš 13,44",
+      "category": "Bible",
+      "book": "Matouš"
+    },
+    {
+      "id": "v232-1-38",
+      "level": 1,
+      "question": "Jaké zvíře se ztratilo pastýři v podobenství?",
+      "options": [
+        "Kočka",
+        "Velbloud",
+        "Ovce",
+        "Kůň"
+      ],
+      "correct": 2,
+      "reference": "Lukáš 15,4",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "v232-1-39",
+      "level": 1,
+      "question": "Co hledala žena v podobenství?",
+      "options": [
+        "Ztracený plášť",
+        "Ztracenou minci",
+        "Ztracenou korunu",
+        "Ztracený džbán"
+      ],
+      "correct": 1,
+      "reference": "Lukáš 15,8",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "v232-1-40",
+      "level": 1,
+      "question": "Kdo pomohl zraněnému člověku na cestě v podobenství?",
+      "options": [
+        "Samařan",
+        "Král",
+        "Rybář",
+        "Celník"
+      ],
+      "correct": 0,
+      "reference": "Lukáš 10,34",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "v232-1-41",
+      "level": 1,
+      "question": "V co Ježíš proměnil vodu na svatbě v Káně?",
+      "options": [
+        "V mléko",
+        "V olej",
+        "V med",
+        "Ve víno"
+      ],
+      "correct": 3,
+      "reference": "Jan 2,9",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "v232-1-42",
+      "level": 1,
+      "question": "Co Ježíš umýval učedníkům při poslední večeři?",
+      "options": [
+        "Pláště",
+        "Sandály",
+        "Nohy",
+        "Vlasy"
+      ],
+      "correct": 2,
+      "reference": "Jan 13,5",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "v232-1-43",
+      "level": 1,
+      "question": "Kam Ježíš vystoupil před zraky učedníků?",
+      "options": [
+        "Do jeskyně",
+        "Do nebe",
+        "Do chrámu",
+        "Na loď"
+      ],
+      "correct": 1,
+      "reference": "Skutky 1,9",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-1-44",
+      "level": 1,
+      "question": "Čemu se podobaly jazyky nad učedníky o Letnicích?",
+      "options": [
+        "Ohni",
+        "Ledu",
+        "Listům",
+        "Kamínkům"
+      ],
+      "correct": 0,
+      "reference": "Skutky 2,3",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-1-45",
+      "level": 1,
+      "question": "Co Saul opět získal po Ananiášově návštěvě?",
+      "options": [
+        "Loď",
+        "Korunu",
+        "Stádo",
+        "Zrak"
+      ],
+      "correct": 3,
+      "reference": "Skutky 9,18",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-1-46",
+      "level": 1,
+      "question": "Co se stalo s dveřmi vězení při zemětřesení?",
+      "options": [
+        "Zmizely pod vodou",
+        "Zamrzly",
+        "Otevřely se",
+        "Proměnily se ve zlato"
+      ],
+      "correct": 2,
+      "reference": "Skutky 16,26",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-1-47",
+      "level": 1,
+      "question": "Jaké zvíře se přichytilo Pavlovi na ruku?",
+      "options": [
+        "Myš",
+        "Zmije",
+        "Holubice",
+        "Žába"
+      ],
+      "correct": 1,
+      "reference": "Skutky 28,3",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-1-48",
+      "level": 1,
+      "question": "Co podle zaslíbení Bůh setře lidem z očí?",
+      "options": [
+        "Slzy",
+        "Prach",
+        "Písek",
+        "Barvu"
+      ],
+      "correct": 0,
+      "reference": "Zjevení 21,4",
+      "category": "Bible",
+      "book": "Zjevení"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 44,
   "difficulty": 2,
   "questions": [
     {
@@ -1141,6 +1141,741 @@
       "reference": "Lukáš 19,1–5",
       "category": "Bible",
       "book": "Lukáš"
+    },
+    {
+      "id": "v232-2-1",
+      "level": 2,
+      "question": "Na kterých horách spočinula Noemova archa?",
+      "options": [
+        "Sinaj",
+        "Karmel",
+        "Hermon",
+        "Ararat"
+      ],
+      "correct": 3,
+      "reference": "Genesis 8,4",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-2",
+      "level": 2,
+      "question": "Kolik let bylo Abramovi, když odešel z Cháranu?",
+      "options": [
+        "Padesát",
+        "Dvanáct",
+        "Sedmdesát pět",
+        "Třicet"
+      ],
+      "correct": 2,
+      "reference": "Genesis 12,1–4",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-3",
+      "level": 2,
+      "question": "Jaké jméno dostal Abram od Boha?",
+      "options": [
+        "Izák",
+        "Abraham",
+        "Izrael",
+        "Edom"
+      ],
+      "correct": 1,
+      "reference": "Genesis 17,5",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-4",
+      "level": 2,
+      "question": "Kdo se zasmál, když slyšel zaslíbení o narození syna ve stáří?",
+      "options": [
+        "Sára",
+        "Ráchel",
+        "Rebeka",
+        "Lea"
+      ],
+      "correct": 0,
+      "reference": "Genesis 18,12",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-5",
+      "level": 2,
+      "question": "Jaké zvíře Abraham našel zachycené v houští?",
+      "options": [
+        "Velblouda",
+        "Lva",
+        "Koně",
+        "Berana"
+      ],
+      "correct": 3,
+      "reference": "Genesis 22,13",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-6",
+      "level": 2,
+      "question": "Koho si Izák vzal za manželku?",
+      "options": [
+        "Leu",
+        "Rút",
+        "Rebeku",
+        "Ráchel"
+      ],
+      "correct": 2,
+      "reference": "Genesis 24,67",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-7",
+      "level": 2,
+      "question": "Čím Rebeka zakryla Jákobovy ruce, aby připomínaly Ezauovy?",
+      "options": [
+        "Palmovými listy",
+        "Kůzlečí kůží",
+        "Lněným plátnem",
+        "Zlatými náramky"
+      ],
+      "correct": 1,
+      "reference": "Genesis 27,16",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-8",
+      "level": 2,
+      "question": "Jak Jákob pojmenoval místo svého snu?",
+      "options": [
+        "Betel",
+        "Betlém",
+        "Jericho",
+        "Ninive"
+      ],
+      "correct": 0,
+      "reference": "Genesis 28,19",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-9",
+      "level": 2,
+      "question": "Kolik let sloužil Jákob za Ráchel před první svatbou?",
+      "options": [
+        "Dva",
+        "Deset",
+        "Dvanáct",
+        "Sedm"
+      ],
+      "correct": 3,
+      "reference": "Genesis 29,20",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-10",
+      "level": 2,
+      "question": "Koho dal Lában Jákobovi při první svatbě?",
+      "options": [
+        "Rebeku",
+        "Sáru",
+        "Leu",
+        "Ráchel"
+      ],
+      "correct": 2,
+      "reference": "Genesis 29,23",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-11",
+      "level": 2,
+      "question": "Který syn se narodil Ráchel před Jákobovým návratem do Kanaánu?",
+      "options": [
+        "Lévi",
+        "Josef",
+        "Ruben",
+        "Juda"
+      ],
+      "correct": 1,
+      "reference": "Genesis 30,25",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-12",
+      "level": 2,
+      "question": "Kterého syna Jákob nejprve neposlal do Egypta pro obilí?",
+      "options": [
+        "Benjamina",
+        "Judu",
+        "Rubena",
+        "Simeona"
+      ],
+      "correct": 0,
+      "reference": "Genesis 42,3–4",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-13",
+      "level": 2,
+      "question": "Co Josef prozradil svým bratrům v Egyptě?",
+      "options": [
+        "Že je faraonův syn",
+        "Že se stane pastýřem",
+        "Že nezná jejich jazyk",
+        "Že je jejich bratr"
+      ],
+      "correct": 3,
+      "reference": "Genesis 45,4",
+      "category": "Bible",
+      "book": "Genesis"
+    },
+    {
+      "id": "v232-2-14",
+      "level": 2,
+      "question": "Kdo měl Mojžíšovi pomáhat mluvit před lidem?",
+      "options": [
+        "Káleb",
+        "Samuel",
+        "Áron",
+        "Jozue"
+      ],
+      "correct": 2,
+      "reference": "Exodus 4,10–16",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-2-15",
+      "level": 2,
+      "question": "Čím měli Izraelité označit veřeje dveří při první velikonoční noci?",
+      "options": [
+        "Zlatem",
+        "Krví beránka",
+        "Olivovým olejem",
+        "Vodou"
+      ],
+      "correct": 1,
+      "reference": "Exodus 12,7",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-2-16",
+      "level": 2,
+      "question": "Jak se jmenovalo místo s hořkou vodou?",
+      "options": [
+        "Mara",
+        "Elím",
+        "Jericho",
+        "Betel"
+      ],
+      "correct": 0,
+      "reference": "Exodus 15,23–25",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-2-17",
+      "level": 2,
+      "question": "Kolik many měli Izraelité nasbírat šestého dne oproti běžnému dni?",
+      "options": [
+        "Polovinu",
+        "Stejné množství",
+        "Nic",
+        "Dvojnásobek"
+      ],
+      "correct": 3,
+      "reference": "Exodus 16,22",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-2-18",
+      "level": 2,
+      "question": "Kdo poradil Mojžíšovi, aby rozdělil soudcovskou práci?",
+      "options": [
+        "Áronův syn",
+        "Gedeón",
+        "Jetro",
+        "Faraon"
+      ],
+      "correct": 2,
+      "reference": "Exodus 18,17–24",
+      "category": "Bible",
+      "book": "Exodus"
+    },
+    {
+      "id": "v232-2-19",
+      "level": 2,
+      "question": "Který den týdne byl určen k odpočinku a shromáždění?",
+      "options": [
+        "Šestý",
+        "Sedmý",
+        "Druhý",
+        "Pátý"
+      ],
+      "correct": 1,
+      "reference": "Leviticus 23,3",
+      "category": "Bible",
+      "book": "Leviticus"
+    },
+    {
+      "id": "v232-2-20",
+      "level": 2,
+      "question": "Kteří dva zvědové povzbuzovali lid k důvěře v Boha?",
+      "options": [
+        "Jozue a Káleb",
+        "Mojžíš a Áron",
+        "Nádab a Abíhú",
+        "David a Jónatan"
+      ],
+      "correct": 0,
+      "reference": "Numeri 14,6–9",
+      "category": "Bible",
+      "book": "Numeri"
+    },
+    {
+      "id": "v232-2-21",
+      "level": 2,
+      "question": "Co Mojžíš zhotovil z bronzu na poušti?",
+      "options": [
+        "Svícen",
+        "Meč",
+        "Korunu",
+        "Hada"
+      ],
+      "correct": 3,
+      "reference": "Numeri 21,9",
+      "category": "Bible",
+      "book": "Numeri"
+    },
+    {
+      "id": "v232-2-22",
+      "level": 2,
+      "question": "Na kterou horu vystoupil Mojžíš před smrtí?",
+      "options": [
+        "Ararat",
+        "Olivovou",
+        "Nebo",
+        "Karmel"
+      ],
+      "correct": 2,
+      "reference": "Deuteronomium 34,1",
+      "category": "Bible",
+      "book": "Deuteronomium"
+    },
+    {
+      "id": "v232-2-23",
+      "level": 2,
+      "question": "Kolik kamenů vzali Izraelité z Jordánu na památku přechodu?",
+      "options": [
+        "Čtyřicet",
+        "Dvanáct",
+        "Sedm",
+        "Tři"
+      ],
+      "correct": 1,
+      "reference": "Jozue 4,3–7",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "v232-2-24",
+      "level": 2,
+      "question": "Co měl Jozue zout před velitelem Hospodinova vojska?",
+      "options": [
+        "Obuv",
+        "Plášť",
+        "Přilbu",
+        "Rukavice"
+      ],
+      "correct": 0,
+      "reference": "Jozue 5,15",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "v232-2-25",
+      "level": 2,
+      "question": "Co měli lidé při prvních obchůzkách Jericha dělat se svým hlasem?",
+      "options": [
+        "Zpívat",
+        "Volat jména",
+        "Počítat nahlas",
+        "Mlčet"
+      ],
+      "correct": 3,
+      "reference": "Jozue 6,10",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "v232-2-26",
+      "level": 2,
+      "question": "Co se stalo s hradbami Jericha po troubení a křiku?",
+      "options": [
+        "Změnily barvu",
+        "Otevřelo se jen okno",
+        "Zřítily se",
+        "Zvýšily se"
+      ],
+      "correct": 2,
+      "reference": "Jozue 6,20",
+      "category": "Bible",
+      "book": "Jozue"
+    },
+    {
+      "id": "v232-2-27",
+      "level": 2,
+      "question": "Pod jakým stromem soudila Debora?",
+      "options": [
+        "Fíkovníkem",
+        "Palmou",
+        "Cedrem",
+        "Dubem"
+      ],
+      "correct": 1,
+      "reference": "Soudců 4,5",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "v232-2-28",
+      "level": 2,
+      "question": "Co měli Gedeónovi bojovníci v džbánech?",
+      "options": [
+        "Pochodně",
+        "Mince",
+        "Obilí",
+        "Kameny"
+      ],
+      "correct": 0,
+      "reference": "Soudců 7,16",
+      "category": "Bible",
+      "book": "Soudců"
+    },
+    {
+      "id": "v232-2-29",
+      "level": 2,
+      "question": "Která z Noeminých snach se vrátila ke svému lidu?",
+      "options": [
+        "Rút",
+        "Ester",
+        "Debora",
+        "Orpa"
+      ],
+      "correct": 3,
+      "reference": "Rút 1,14",
+      "category": "Bible",
+      "book": "Rút"
+    },
+    {
+      "id": "v232-2-30",
+      "level": 2,
+      "question": "Jak měl Samuel podle Élího odpovědět na Boží volání?",
+      "options": [
+        "Nevím, kde jsi",
+        "Zavolej Davida",
+        "Mluv, tvůj služebník slyší",
+        "Přijdu zítra"
+      ],
+      "correct": 2,
+      "reference": "1. Samuelova 3,9",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "v232-2-31",
+      "level": 2,
+      "question": "Kdo pomazal Davida za budoucího krále?",
+      "options": [
+        "Goliáš",
+        "Samuel",
+        "Saul",
+        "Jónatan"
+      ],
+      "correct": 1,
+      "reference": "1. Samuelova 16,13",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "v232-2-32",
+      "level": 2,
+      "question": "Co David odřízl Saulovi v jeskyni?",
+      "options": [
+        "Cíp pláště",
+        "Pramen vlasů",
+        "Řemen sandálu",
+        "Část štítu"
+      ],
+      "correct": 0,
+      "reference": "1. Samuelova 24,5",
+      "category": "Bible",
+      "book": "1. Samuelova"
+    },
+    {
+      "id": "v232-2-33",
+      "level": 2,
+      "question": "Který prorok vyprávěl Davidovi příběh o ovečce?",
+      "options": [
+        "Eliáš",
+        "Jonáš",
+        "Ámos",
+        "Nátan"
+      ],
+      "correct": 3,
+      "reference": "2. Samuelova 12,1",
+      "category": "Bible",
+      "book": "2. Samuelova"
+    },
+    {
+      "id": "v232-2-34",
+      "level": 2,
+      "question": "Která královna přijela vyzkoušet Šalomounovu moudrost?",
+      "options": [
+        "Jezábel",
+        "Atalja",
+        "Královna ze Sáby",
+        "Ester"
+      ],
+      "correct": 2,
+      "reference": "1. Královská 10,1",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "v232-2-35",
+      "level": 2,
+      "question": "Co hodil Eliáš na Elíšu při jeho povolání?",
+      "options": [
+        "Píšťalu",
+        "Plášť",
+        "Korunu",
+        "Provaz"
+      ],
+      "correct": 1,
+      "reference": "1. Královská 19,19",
+      "category": "Bible",
+      "book": "1. Královská"
+    },
+    {
+      "id": "v232-2-36",
+      "level": 2,
+      "question": "Co se rozmnožilo v nádobách chudé vdovy?",
+      "options": [
+        "Olej",
+        "Voda",
+        "Mléko",
+        "Víno"
+      ],
+      "correct": 0,
+      "reference": "2. Královská 4,1–7",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-2-37",
+      "level": 2,
+      "question": "Kolikrát se měl Náman ponořit do Jordánu?",
+      "options": [
+        "Třikrát",
+        "Dvakrát",
+        "Dvanáctkrát",
+        "Sedmkrát"
+      ],
+      "correct": 3,
+      "reference": "2. Královská 5,10",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-2-38",
+      "level": 2,
+      "question": "Kolik mužů s malomocenstvím objevilo prázdný tábor?",
+      "options": [
+        "Sedm",
+        "Deset",
+        "Čtyři",
+        "Dva"
+      ],
+      "correct": 2,
+      "reference": "2. Královská 7,3–8",
+      "category": "Bible",
+      "book": "2. Královská"
+    },
+    {
+      "id": "v232-2-39",
+      "level": 2,
+      "question": "Který perský král dovolil návrat do Jeruzaléma?",
+      "options": [
+        "Achab",
+        "Kýros",
+        "Saul",
+        "Šalomoun"
+      ],
+      "correct": 1,
+      "reference": "Ezdráš 1,1–3",
+      "category": "Bible",
+      "book": "Ezdráš"
+    },
+    {
+      "id": "v232-2-40",
+      "level": 2,
+      "question": "Kolik dní se měli Židé postit před Esteriným příchodem ke králi?",
+      "options": [
+        "Tři",
+        "Sedm",
+        "Čtyřicet",
+        "Dvanáct"
+      ],
+      "correct": 0,
+      "reference": "Ester 4,16",
+      "category": "Bible",
+      "book": "Ester"
+    },
+    {
+      "id": "v232-2-41",
+      "level": 2,
+      "question": "Jaké jídlo si Daniel a jeho přátelé vyžádali při zkoušce?",
+      "options": [
+        "Maso a víno",
+        "Ryby a mléko",
+        "Chléb a med",
+        "Zeleninu a vodu"
+      ],
+      "correct": 3,
+      "reference": "Daniel 1,12",
+      "category": "Bible",
+      "book": "Daniel"
+    },
+    {
+      "id": "v232-2-42",
+      "level": 2,
+      "question": "Kudy spustili přátelé ochrnutého k Ježíšovi?",
+      "options": [
+        "Komínem",
+        "Přes zahradu",
+        "Otvorem ve střeše",
+        "Oknem ve sklepě"
+      ],
+      "correct": 2,
+      "reference": "Marek 2,4",
+      "category": "Bible",
+      "book": "Marek"
+    },
+    {
+      "id": "v232-2-43",
+      "level": 2,
+      "question": "Kolik let bylo Ježíšovi při návštěvě chrámu, kdy zůstal v Jeruzalémě?",
+      "options": [
+        "Patnáct",
+        "Dvanáct",
+        "Sedm",
+        "Deset"
+      ],
+      "correct": 1,
+      "reference": "Lukáš 2,42",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "v232-2-44",
+      "level": 2,
+      "question": "Kolik z deseti uzdravených malomocných se vrátilo poděkovat?",
+      "options": [
+        "Jeden",
+        "Všichni",
+        "Pět",
+        "Tři"
+      ],
+      "correct": 0,
+      "reference": "Lukáš 17,15–16",
+      "category": "Bible",
+      "book": "Lukáš"
+    },
+    {
+      "id": "v232-2-45",
+      "level": 2,
+      "question": "Který muž přišel k Ježíšovi v noci?",
+      "options": [
+        "Lazar",
+        "Bartimaios",
+        "Zacheus",
+        "Nikodém"
+      ],
+      "correct": 3,
+      "reference": "Jan 3,2",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "v232-2-46",
+      "level": 2,
+      "question": "U jakého místa mluvil Ježíš se samařskou ženou?",
+      "options": [
+        "U hrobu",
+        "V paláci",
+        "U studny",
+        "Na lodi"
+      ],
+      "correct": 2,
+      "reference": "Jan 4,6–7",
+      "category": "Bible",
+      "book": "Jan"
+    },
+    {
+      "id": "v232-2-47",
+      "level": 2,
+      "question": "Co udělal Filip, když s etiopským dvořanem dorazili k vodě?",
+      "options": [
+        "Naplnil džbán",
+        "Pokřtil ho",
+        "Postavil most",
+        "Chytil rybu"
+      ],
+      "correct": 1,
+      "reference": "Skutky 8,36–38",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-2-48",
+      "level": 2,
+      "question": "Jaké zboží prodávala Lydie?",
+      "options": [
+        "Purpurové látky",
+        "Olivový olej",
+        "Ryby",
+        "Dřevěné nástroje"
+      ],
+      "correct": 0,
+      "reference": "Skutky 16,14",
+      "category": "Bible",
+      "book": "Skutky"
+    },
+    {
+      "id": "v232-2-49",
+      "level": 2,
+      "question": "Kolik lidí bylo na Pavlově lodi při plavbě do Říma?",
+      "options": [
+        "120",
+        "70",
+        "12",
+        "276"
+      ],
+      "correct": 3,
+      "reference": "Skutky 27,37",
+      "category": "Bible",
+      "book": "Skutky"
     }
   ]
 }

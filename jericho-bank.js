@@ -3,7 +3,7 @@
 window.jerichoBankReady=(async()=>{
   const files=['questions/jericho-easy.json','questions/jericho-medium.json','questions/jericho-hard.json'];
   const packs=await Promise.all(files.map(async file=>{
-    const response=await fetch(file+'?v=43',{cache:'no-store'});
+    const response=await fetch(file+'?v=44',{cache:'no-store'});
     if(!response.ok)throw new Error('Nelze načíst '+file);
     return response.json();
   }));
