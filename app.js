@@ -168,7 +168,7 @@ function routeFromHash(){
     const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
     const [pagePart,query='']=raw.split('?');
     const page=decodeURIComponent(pagePart||'home');
-    if(!['home','atlas','atlas-map','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','kufr','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho','ebed-comic','ebed-detective','ebed-gear','pavel-comic','daniel-comic','noe-comic','kain-comic','adam-comic','babel-comic','abram-comic'].includes(page))return null;
+    if(!['home','atlas','atlas-map','encyclopedia','encyclopedia-entry','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','kufr','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho','ebed-comic','ebed-detective','ebed-gear','pavel-comic','daniel-comic','noe-comic','kain-comic','adam-comic','babel-comic','abram-comic'].includes(page))return null;
     const params=new URLSearchParams(query);
     if(page==='abram-comic'&&params.get('id')!=='abram')return null;
     if(page==='babel-comic'&&params.get('id')!=='babel')return null;
@@ -260,6 +260,8 @@ function fallbackPage(){
     case 'book-detail':return {page:'book-list',id:bookTestament};
     case 'book-list':return {page:'books'};
     case 'testament':return {page:'books'};
+    case 'encyclopedia-entry':return {page:'encyclopedia'};
+    case 'encyclopedia':return {page:'home'};
     case 'atlas-map':return {page:'atlas',id:'all'};
     case 'atlas':case 'books':case 'library':return {page:'home'};
     default:return {page:'home'};
@@ -305,6 +307,7 @@ function render(){
   if(!BIBLE_TRIAL_ONLY&&typeof renderEbedComic==='function'&&current.id==='ebed-melech'&&current.page==='ebed-comic')renderEbedComic();
   if(!BIBLE_TRIAL_ONLY&&typeof renderEbedChallenge==='function'&&current.id==='ebed-melech'&&['ebed-detective','ebed-gear'].includes(current.page))renderEbedChallenge(current.page);
   if(current.page==='atlas')renderAtlas(current.id);if(current.page==='atlas-map')renderAtlasMap(current.id);
+  if(current.page==='encyclopedia')renderEncyclopedia();if(current.page==='encyclopedia-entry')renderEncyclopediaEntry(current.id);
   if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='play-category')renderPlayCategory(current.id);
   if(current.page==='mini-game'){
     if(BIBLE_TRIAL_ONLY&&trialUpcomingGames.has(current.id)){
@@ -511,6 +514,7 @@ function renderHome(){
   </button>
   <button class="home-journey-link" style="--home-art:url(assets/tile-games.webp)" data-page="play-hub"><span class="home-menu-art" aria-hidden="true">🎲</span><span class="home-menu-copy"><strong>Hry a výzvy</strong><small>Detektivky, pexeso, puzzle, bludiště a kvízy</small></span></button>
   <button class="home-journey-link" style="--home-art:url(assets/map-genesis.webp)" data-page="atlas" data-id="all"><span class="home-menu-art" aria-hidden="true">🗺️</span><span class="home-menu-copy"><strong>Biblický atlas</strong><small>Mapy příběhů a knih Bible</small></span></button>
+  ${BIBLE_TRIAL_ONLY?'':`<button class="home-journey-link" style="--home-art:url(assets/babel-workshop.webp)" data-page="encyclopedia"><span class="home-menu-art" aria-hidden="true">📚</span><span class="home-menu-copy"><strong>Biblická encyklopedie</strong><small>Postavy, místa, život v biblické době a další zajímavosti</small></span></button>`}
   <button class="home-journey-link" style="--home-art:url(assets/tile-challenge.webp)" data-page="verses"><span class="home-menu-art" aria-hidden="true">📜</span><span class="home-menu-copy"><strong>Pokladnice veršů</strong><small>Verše z dokončených dobrodružství</small></span></button>
   <button class="home-journey-link" style="--home-art:url(assets/tile-journey.webp)" data-page="profile"><span class="home-menu-art" aria-hidden="true">🧭</span><span class="home-menu-copy"><strong>Moje cesta</strong><small>${completedCount()} dokončených příběhů · ${starsTotal()} hvězdiček</small></span></button>
  </div>
@@ -1743,6 +1747,7 @@ function storyProgressRows(id){
 }
 function decorateAdventure(){
  const id=readingStoryId(),banner=app.querySelector('.adventure-banner');
+ if(id&&!BIBLE_TRIAL_ONLY&&!app.querySelector('[data-enc-story]')){const html=encStoryPanel(id);if(html){const section=document.createElement('section');section.dataset.encStory='';section.className='detail-box enc-story-panel';section.innerHTML=html;app.append(section);}}
  if(id&&banner&&!app.querySelector('[data-adventure-progress]')){
  const rows=storyProgressRows(id),n=rows.filter(x=>x[1]).length;
  const box=document.createElement('section');box.dataset.adventureProgress='';box.className='adventure-progress';
