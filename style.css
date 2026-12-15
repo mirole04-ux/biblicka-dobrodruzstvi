@@ -3079,3 +3079,5 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 /* Continuous treasure-hunt placement: cap both dimensions relative to the field. */
 .mini-find-scene.seek-easy{--seek-size:14%}.mini-find-scene.seek-medium{--seek-size:11%}.mini-find-scene.seek-hard{--seek-size:9%}.mini-find-scene:is(.seek-easy,.seek-medium,.seek-hard) .mini-object{box-sizing:border-box;max-width:var(--seek-size);max-height:var(--seek-size);padding:0;line-height:1}.mini-find-scene.seek-easy .mini-object{font-size:clamp(20px,4vw,36px)}
+
+.seek-time-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;background:#f3f5e9;border:1px solid #b5cda9;border-radius:12px;padding:10px 14px;margin:12px 0;color:#173b3d}.seek-time-bar strong{font-variant-numeric:tabular-nums;font-size:1.2rem}.seek-time-bar small{flex-basis:100%;font-size:.82rem}.seek-new-best{flex-basis:100%;font-weight:750;color:#216b45}
