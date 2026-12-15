@@ -1153,7 +1153,25 @@ function quickGameCounts(){
   daily:'3 úkoly denně'
  };
 }
+function renderExpandedPlayHub(){
+ const counts=quickGameCounts();
+ const cards=[
+ ['puzzle','🧩','Obrázkové puzzle','Slož biblické ilustrace','tile-puzzle.webp','extra-game','puzzle','solo','image',puzzlePictures.length+' obrázků'],
+ ['memory','🃏','Obrázkové pexeso','Najdi stejné obrázky','tile-memory.webp','extra-game','memory','solo group','image',memoryPictures.length+' motivů · 1–6 hráčů'],
+ ['jericho','🏰','Cesta do Jericha','Velká biblická výprava','jericho-land-4.webp','page','jericho','solo group','adventure','1–6 hráčů'],
+ ['kufr','🧳','Biblický kufr','Vysvětluj a hádej pojmy','tile-kufr.webp','page','kufr','team','knowledge','2–6 družstev'],
+ ['detective','🔎','Detektiv 2.0','Pátrej po indiciích','tile-detective.webp','extra-game','detective','solo','knowledge',detectiveCases.length+' případů'],
+ ['maze','🐑','Bludiště','Najdi cestu k ovečce','tile-maze.webp','extra-game','maze','solo','logic','1 hráč'],
+ ['timeline','🕰️','Časová osa','Seřaď události','tile-timeline.webp','extra-game','timeline','solo','knowledge',timelineSets.length+' sad'],
+ ...Object.entries(miniCatalog).map(([key,c])=>[key,c.icon,c.title,c.intro,c.art,'mini-start',key,'solo',key==='diff'||key==='seek'?'image':key==='build'?'logic':'knowledge',counts[key]||'1 hráč'])
+ ];
+ const art=cards.map(([id,emoji,title,desc,img,action,value,players,kind,meta])=>`<button type="button" class="game-mini-choice bd-game-card" data-${action}="${escapeHtml(value)}" data-game-players="${players}" data-game-kind="${kind}" data-game-search="${escapeHtml((title+' '+desc).toLocaleLowerCase('cs'))}"><img src="assets/${img}" alt="" loading="lazy"><span><strong>${emoji} ${escapeHtml(title)}</strong><small>${escapeHtml(desc)}</small><small class="bd-game-meta">${escapeHtml(meta||'1 hráč')}</small></span></button>`).join('');
+ app.innerHTML=`<section class="game-hub-new bd-game-catalog"><div class="game-hub-kicker">BIBLICKÁ HERNA</div><div class="game-hub-intro"><h1>🎲 Vyber si hru</h1><p>Hraj sám, s kamarády nebo v družstvech.</p></div><div class="bd-game-filters"><label>Počet hráčů<select id="bd-game-players"><option value="all">Všechny hry</option><option value="solo">Hraji sám</option><option value="group">Více hráčů na zařízení</option><option value="team">Družstva</option></select></label><label>Typ hry<select id="bd-game-kind"><option value="all">Všechny typy</option><option value="image">Obrázky a paměť</option><option value="knowledge">Biblické znalosti</option><option value="logic">Logika a stavění</option><option value="adventure">Velká dobrodružství</option></select></label><label>Hledat<input id="bd-game-search" type="search" placeholder="Název hry…"></label></div><p id="bd-game-count" role="status">${cards.length} her</p><div class="game-category-grid">${art}</div><div class="bd-game-links"><button class="btn alt" data-page="play-category" data-id="quiz">❓ Biblické kvízy</button><button class="btn alt" data-page="play-category" data-id="stories">🔓 Hry k příběhům</button><button class="btn alt" data-page="play-category" data-id="records">🏆 Moje rekordy</button></div></section>`;
+ const update=()=>{const p=document.getElementById('bd-game-players').value,k=document.getElementById('bd-game-kind').value,q=document.getElementById('bd-game-search').value.trim().toLocaleLowerCase('cs');let n=0;app.querySelectorAll('.bd-game-card').forEach(c=>{const show=(p==='all'||c.dataset.gamePlayers.split(' ').includes(p))&&(k==='all'||c.dataset.gameKind===k)&&(!q||c.dataset.gameSearch.includes(q));c.hidden=!show;if(show)n++;});document.getElementById('bd-game-count').textContent=n?n+' her':'Žádná hra neodpovídá výběru.';};
+ ['bd-game-players','bd-game-kind','bd-game-search'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+}
 function renderPlayHub(){
+ if(window.BD_EXPANDED_GAMES&&!BIBLE_TRIAL_ONLY){renderExpandedPlayHub();return;}
  const cards=[
   ['quick','🎲','Rychlé hry','Krátké hry kdykoliv','tile-games.webp'],
   ['stories','📖','Hry k příběhům','Odemčené hry a velká výprava','tile-stories-new.webp'],
