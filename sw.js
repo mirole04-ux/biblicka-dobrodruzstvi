@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v260';
+const CACHE='biblicka-dobrodruzstvi-v261';
 const FILES=[
  './kufr-cards.js?v=3','./kufr-game.js?v=6','./kufr-game.css?v=3','./assets/tile-kufr.webp',
  './abram-adventure.js?v=2','./assets/abram-chapter-1.webp','./assets/abram-chapter-2.webp','./assets/abram-chapter-3.webp','./assets/abram-chapter-4.webp','./assets/abram-comic-1.webp','./assets/abram-comic-2.webp','./assets/abram-comic-3.webp','./assets/abram-comic-4.webp','./assets/abram-comic-5.webp','./assets/abram-comic-6.webp','./assets/abram-comic-7.webp','./assets/abram-comic-8.webp',
@@ -14,7 +14,8 @@ const FILES=[
  "./assets/royal-mefiboset-map.webp",
  "./assets/royal-josias-map.webp",
 
- './flight-adventure.js?v=2','./assets/flight-map.svg',
+ './flight-adventure.js?v=2','./flight-adventure.js?v=3','./assets/flight-map.svg',
+ './assets/flight-cover.webp','./assets/flight-map-v261.svg','./assets/flight-chapter-1.webp','./assets/flight-chapter-2.webp','./assets/flight-chapter-3.webp','./assets/flight-chapter-4.webp','./assets/flight-chapter-5.webp','./assets/flight-comic-01.webp','./assets/flight-comic-02.webp','./assets/flight-comic-03.webp','./assets/flight-comic-04.webp','./assets/flight-comic-05.webp','./assets/flight-comic-06.webp','./assets/flight-comic-07.webp','./assets/flight-comic-08.webp','./assets/flight-comic-09.webp','./assets/flight-comic-10.webp','./assets/flight-comic-11.webp','./assets/flight-comic-12.webp','./assets/flight-comic-13.webp','./assets/flight-comic-14.webp',
  "./assets/family-chapter-1.webp",
  "./assets/family-chapter-1.webp?v=1",
  "./assets/family-chapter-2.webp",
@@ -144,7 +145,7 @@ const FILES=[
  './stories-v20.js?v=37',
  './comic.js?v=38',
  './book-descriptions.js?v=37',
- './extras.js?v=96',
+ './extras.js?v=97','./extras.js?v=96',
  './malomocni-adventure.js?v=51',
  './sekera-adventure.js?v=50',
  './eutych-adventure.js?v=50',
@@ -204,7 +205,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './encyclopedia.js?v=3','./app.js?v=189',
+ './encyclopedia.js?v=3','./app.js?v=190','./app.js?v=189',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',
