@@ -75,36 +75,5 @@
   <script src="ecclesiastes-guide.js?v=1" defer></script>
   <script src="song-of-songs-guide.js?v=1" defer></script>
   <script src="app.js?v=172" defer></script>
-<!-- Basic aggregate opening counter; no profile or game data. -->
-<div id="bd-analytics-settings" style="text-align:center;padding:8px;font-size:13px">
- <button type="button" id="bd-analytics-open" style="font:inherit;text-decoration:underline;background:transparent;border:0;color:inherit;cursor:pointer">Soukromí a statistiky</button>
- <div id="bd-analytics-panel" hidden style="max-width:640px;margin:8px auto;padding:12px;background:#fff9ed;color:#173b3d;border:1px solid #d5b37b;border-radius:10px">
- <p>Informace pro rodiče: Pro plánování kapacity hostingu počítáme otevření aplikace pomocí GoatCounteru. Odesíláme pouze pevné označení otevření; služba při přijetí požadavku technicky obdrží také IP adresu a běžné HTTP hlavičky. Měření nemá používat identifikaci návštěvníků, údaje o zařízení nebo poloze. Neodesíláme jména, výsledky, příběhy ani herní aktivitu. Nepoužíváme statistické cookies. Měření lze vypnout a aplikace funguje stejně. Vypnutí se uloží pouze v tomto prohlížeči.</p>
- <p><a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Soukromí služby GoatCounter</a></p>
- <button type="button" id="bd-analytics-yes">Povolit počítání</button> <button type="button" id="bd-analytics-no">Vypnout počítání</button>
- <p id="bd-analytics-status" role="status"></p></div>
-</div>
-<script>
-(function(){
- const key='bd-analytics-choice-biblicka-ochutnavka';
- const panel=document.getElementById('bd-analytics-panel');
- const status=document.getElementById('bd-analytics-status');
- let sent=false, choice='';
- try{choice=localStorage.getItem(key)||'';}catch(e){return;}
- function blocked(){return choice==='no'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true;}
- function count(){
-  if(sent||blocked()||!navigator.onLine||navigator.webdriver||location.hostname!=='mirole04-ux.github.io')return;
-  sent=true;
-  fetch('https://biblicka-ochutnavka.goatcounter.com/count?p=%2Fotevreni&t=Otev%C5%99en%C3%AD%20aplikace',
-   {method:'GET',mode:'no-cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
- }
- function showStatus(){status.textContent=blocked()?'Počítání je vypnuté.':'Počítání je zapnuté.';}
- function update(value){choice=value;try{localStorage.setItem(key,value);}catch(e){status.textContent='Volbu nelze trvale uložit v tomto prohlížeči.';return;}showStatus();if(value==='yes')count();}
- document.getElementById('bd-analytics-open').onclick=function(){panel.hidden=!panel.hidden;showStatus();};
- document.getElementById('bd-analytics-yes').onclick=function(){update('yes');};
- document.getElementById('bd-analytics-no').onclick=function(){update('no');};
- count();
-})();
-</script>
 </body>
 </html>
