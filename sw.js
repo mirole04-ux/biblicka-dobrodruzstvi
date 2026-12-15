@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v263';
+const CACHE='biblicka-dobrodruzstvi-v264';
 const FILES=[
  './assets/tile-encyclopedia.webp','./assets/tile-jericho.webp','./assets/tile-game-seek.webp','./assets/tile-game-build.webp','./assets/tile-game-choose.webp','./assets/tile-game-match.webp','./assets/tile-game-diff.webp','./assets/tile-game-fill.webp','./assets/tile-game-daily.webp',
  './kufr-cards.js?v=3','./kufr-game.js?v=6','./kufr-game.css?v=3','./assets/tile-kufr.webp',
@@ -139,7 +139,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=186','./style.css?v=185',
+ './style.css?v=187','./style.css?v=186','./style.css?v=185',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',

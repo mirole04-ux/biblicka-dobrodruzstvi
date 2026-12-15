@@ -3256,10 +3256,19 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .story-detail-overlay .read-chip{margin-top:7px;min-height:36px}
 @media(max-width:700px){.scene-image-wrap>.scene-popover:not([hidden]),.story-detail-anchor>.story-detail-overlay:not([hidden]){width:93%!important;max-width:93%!important;max-height:94%!important;padding:9px 36px 9px 10px!important;border-radius:11px!important}.story-detail-overlay p{font-size:12px}.story-detail-overlay strong,.story-detail-overlay h3{font-size:14px}.story-detail-overlay .scene-popover-close,.story-detail-overlay .royal-map-close,.story-detail-overlay [data-detail-close]{right:4px;top:4px;width:30px;height:30px;min-width:30px;min-height:30px}}
 
-/* Na kartě encyklopedie zůstanou v záběru tváře i otevřená kniha. */
+/* Na počítači mají úvodní karty společnou šířku ilustrace a víc místa pro tváře. */
 @media(min-width:651px){
- .home-redesign .home-journey-link[data-page="encyclopedia"]::before{
-  width:min(41%,355px);
-  background-position:center,right 16%;
+ .home-redesign .home-journey-link:not(.home-bible-link){
+  min-height:126px;
+  --home-art-focus:12%;
  }
+ .home-redesign .home-journey-link:not(.home-bible-link)::before{
+  background-position:center,right var(--home-art-focus);
+ }
+ .home-redesign .home-journey-link[data-page="library"]{--home-art-focus:3%}
+ .home-redesign .home-journey-link[data-page="play-hub"]{--home-art-focus:23%}
+ .home-redesign .home-journey-link[data-page="atlas"]{--home-art-focus:0%}
+ .home-redesign .home-journey-link[data-page="encyclopedia"]{--home-art-focus:3%}
+ .home-redesign .home-journey-link[data-page="verses"]{--home-art-focus:44%}
+ .home-redesign .home-journey-link[data-page="profile"]{--home-art-focus:2%}
 }
