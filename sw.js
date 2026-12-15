@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v229';
+const CACHE='biblicka-dobrodruzstvi-v230';
 const FILES=[
  './kufr-cards.js?v=3','./kufr-game.js?v=6','./kufr-game.css?v=3','./assets/tile-kufr.webp',
  './abram-adventure.js?v=2','./assets/abram-chapter-1.webp','./assets/abram-chapter-2.webp','./assets/abram-chapter-3.webp','./assets/abram-chapter-4.webp','./assets/abram-comic-1.webp','./assets/abram-comic-2.webp','./assets/abram-comic-3.webp','./assets/abram-comic-4.webp','./assets/abram-comic-5.webp','./assets/abram-comic-6.webp','./assets/abram-comic-7.webp','./assets/abram-comic-8.webp',
@@ -137,14 +137,14 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=160',
+ './style.css?v=161',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
  './stories-v20.js?v=37',
  './comic.js?v=38',
  './book-descriptions.js?v=37',
- './extras.js?v=91',
+ './extras.js?v=92',
  './malomocni-adventure.js?v=51',
  './sekera-adventure.js?v=50',
  './eutych-adventure.js?v=50',
@@ -204,7 +204,7 @@ const FILES=[
  './reunion-adventure.js?v=49',
  './rachel-adventure.js?v=3',
  './wedding-adventure.js?v=5',
- './app.js?v=178',
+ './app.js?v=179',
  './ebed-adventure.js?v=3',
  './ebed-adventure.css?v=2',
  './assets/ebed-chapter-1.webp','./assets/ebed-chapter-2.webp','./assets/ebed-chapter-3.webp','./assets/ebed-chapter-4.webp',

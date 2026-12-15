@@ -479,6 +479,7 @@ function renderAtlasMap(id){
  }
 }
 
+if(window.BD_EXPANDED_GAMES){enableExpandedGameArt();document.addEventListener('change',e=>{if(e.target.id==='memory-theme-select'){document.querySelectorAll('[data-memory-name]').forEach(input=>{const i=Number(input.dataset.memoryName);memoryNames[i]=input.value.trim().slice(0,24)||`Hráč ${i+1}`;});memoryTheme=e.target.value;memoryConfigured=false;setupMemory();renderMemory();}if(e.target.id==='puzzle-theme-select'){puzzleTheme=e.target.value;setupPuzzle();puzzleGallery=true;renderPuzzle();}});}
 function renderHome(){
  app.innerHTML=`<div class="home-redesign">
  <div class="home-journey-menu" role="group" aria-label="Hlavní nabídka">
@@ -1160,6 +1161,7 @@ function renderPlayHub(){
   ['records','🏆','Moje rekordy','Nejlepší výsledky','tile-challenge.webp']
  ];
  const kufrTile=BIBLE_TRIAL_ONLY?'':kufrGameTile('hub');
+ const visualTiles=!window.BD_EXPANDED_GAMES?'':`<h2 class="game-category-section-title">Oblíbené hry</h2><div class="game-category-grid expanded-game-shortcuts"><button class="game-mini-choice" data-extra-game="puzzle"><img src="assets/tile-puzzle.webp" alt=""><span><strong>🧩 Puzzle</strong><small>1 hráč · ${puzzlePictures.length} obrázků</small></span></button><button class="game-mini-choice" data-extra-game="memory"><img src="assets/tile-memory.webp" alt=""><span><strong>🃏 Pexeso</strong><small>1–6 hráčů · ${memoryPictures.length} motivů</small></span></button><button class="game-mini-choice" data-page="jericho"><img src="assets/jericho-land-4.webp" alt=""><span><strong>🏰 Cesta do Jericha</strong><small>1–6 hráčů · společná výprava</small></span></button></div>`;
  app.innerHTML='<section class="game-hub-new">'+
   '<div class="game-hub-kicker">BIBLICKÁ HERNA</div>'+
   '<div class="game-hub-intro"><h1>🎲 Vyber si dobrodružství</h1><p>Co si dnes zahrajeme?</p></div>'+
@@ -1167,7 +1169,7 @@ function renderPlayHub(){
    '<button type="button" class="game-hub-choice" data-page="play-category" data-id="'+id+'">'+
    '<img src="assets/'+art+'" alt="" loading="lazy">'+
    '<span class="game-hub-choice-copy"><strong>'+emoji+' '+title+'</strong><small>'+desc+'</small></span></button>'
-  ).join('')+kufrTile+'</div></section>';
+  ) .join('')+kufrTile+'</div>'+visualTiles+'</section>';
 }
 function kufrGameTile(where){
  const hub=where==='hub';
@@ -1195,14 +1197,14 @@ function renderPlayCategory(id){
   const counts={
    detective:contentCount(detectiveCases.length,'případ','případy','případů'),
    memory:contentCount(memoryPictures.length,'motiv','motivy','motivů')+' · '+contentCount(memorySizes.length,'velikost hrací plochy','velikosti hrací plochy','velikostí hrací plochy'),
-   puzzle:contentCount(puzzleDefaultPictureCount,'společný obrázek','společné obrázky','společných obrázků')+' · '+contentCount(puzzlePictures.length-puzzleDefaultPictureCount,'příběhový obrázek','příběhové obrázky','příběhových obrázků'),
+   puzzle:window.BD_EXPANDED_GAMES?contentCount(puzzlePictures.length,'obrázek','obrázky','obrázků'):contentCount(puzzleDefaultPictureCount,'společný obrázek','společné obrázky','společných obrázků')+' · '+contentCount(puzzlePictures.length-puzzleDefaultPictureCount,'příběhový obrázek','příběhové obrázky','příběhových obrázků'),
    maze:'Nová mapa při každé hře',
    timeline:contentCount(timelineSets.length,'časová osa','časové osy','časových os')
   };
   const oldGames=[
    ['detective','🔎','Detektiv 2.0','Indicie z příběhů','tile-detective.webp'],
    ['memory','🃏','Obrázkové pexeso','1 až 6 hráčů','tile-memory.webp'],
-   ['puzzle','🧩','Obrázkové puzzle','3 obtížnosti','tile-puzzle.webp'],
+   ['puzzle','🧩','Obrázkové puzzle',window.BD_EXPANDED_GAMES?'6 obtížností · 1 hráč':'3 obtížnosti','tile-puzzle.webp'],
    ['maze','🐑','Bludiště','Hledej cestu','tile-maze.webp'],
    ['timeline','🕰️','Časová osa','Seřaď události','tile-timeline.webp']
   ];
@@ -1506,8 +1508,11 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-memory-start]')){document.querySelectorAll('[data-memory-name]').forEach(input=>{const i=Number(input.dataset.memoryName);memoryNames[i]=input.value.trim().slice(0,24)||`Hráč ${i+1}`;});memoryConfigured=true;setupMemory(memoryPlayers,memorySize);renderMemory();return;}
   const ms=e.target.closest('[data-memory-size]');if(ms){document.querySelectorAll('[data-memory-name]').forEach(input=>{const i=Number(input.dataset.memoryName);memoryNames[i]=input.value.trim().slice(0,24)||`Hráč ${i+1}`;});memoryConfigured=false;setupMemory(memoryPlayers,ms.dataset.memorySize);renderMemory();return;}
   const mp=e.target.closest('[data-memory-player]');if(mp){document.querySelectorAll('[data-memory-name]').forEach(input=>{memoryNames[Number(input.dataset.memoryName)]=input.value.trim().slice(0,24)||`Hráč ${Number(input.dataset.memoryName)+1}`;});memoryConfigured=false;setupMemory(Number(mp.dataset.memoryPlayer),memorySize);renderMemory();return;}
+  const pg=e.target.closest('[data-puzzle-gallery]');if(pg){puzzleGallery=!puzzleGallery;renderPuzzle();return;}
+  const pp=e.target.closest('[data-puzzle-preview]');if(pp){puzzlePreview=!puzzlePreview;renderPuzzle();return;}
+  const pi=e.target.closest('[data-puzzle-pick]');if(pi){setupPuzzle(puzzleSize,Number(pi.dataset.puzzlePick));renderPuzzle();return;}
   const mt=e.target.closest('[data-memory-theme]');if(mt){setupMemory(memoryPlayers,memorySize);renderMemory();return;}
-  const pz=e.target.closest('[data-puzzle-size]');if(pz){setupPuzzle(Number(pz.dataset.puzzleSize));renderPuzzle();return;}
+  const pz=e.target.closest('[data-puzzle-size]');if(pz){setupPuzzle(Number(pz.dataset.puzzleSize),puzzlePicture);renderPuzzle();return;}
   const pu=e.target.closest('[data-puzzle-piece]');if(pu){selectPuzzlePiece(Number(pu.dataset.puzzlePiece));return;}
   if(e.target.closest('[data-puzzle-reset]')){setupPuzzle();renderPuzzle();return;}
   const mz=e.target.closest('[data-maze-direction]');if(mz){moveMaze(mz.dataset.mazeDirection);return;}
