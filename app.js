@@ -1679,7 +1679,7 @@ let detailHistory=false,detailClosing=false,activeDetail=null;
 function visibleStoryDetails(){return [...app.querySelectorAll(detailSelector)].filter(p=>!p.hidden&&p.getClientRects().length);}
 function clearStoryDetails(except=null){
  for(const p of visibleStoryDetails()){if(p===except)continue;p.hidden=true;
- const scope=p.closest('.scene-image-wrap')||p.closest('section')||app;
+ const scope=p.closest('.scene-image-wrap,.royal-map-interactive')||p.closest('section')||app;
  scope.querySelectorAll('.scene-hotspot,.royal-map-pin,[aria-controls="'+p.id+'"]').forEach(b=>{b.classList.remove('on','selected');b.setAttribute('aria-expanded','false');});}
  if(!except)stopSpeech();
 }
@@ -1689,6 +1689,26 @@ function dismissStoryDetail(){
  clearStoryDetails();activeDetail=null;
  if(detailHistory&&history.state?.storyDetail){detailClosing=true;history.back();}
  else detailHistory=false;
+ return true;
+}
+// Keep the original panel and listeners; older maps place it immediately after their image.
+function anchorStoryDetail(p){
+ let wrap=p.closest('.scene-image-wrap,.royal-map-interactive');
+ if(!wrap&&p.matches('.royal-map-detail')){
+  const prev=p.previousElementSibling;
+  if(prev?.matches('.royal-map-interactive'))wrap=prev;
+  else if(p.id){
+   const scope=p.closest('section')||app;
+   const pin=[...scope.querySelectorAll('.royal-map-pin')].find(b=>b.getAttribute('aria-controls')===p.id);
+   wrap=pin?.closest('.royal-map-interactive')||null;
+  }
+ }
+ if(!wrap)return false;
+ const img=wrap.querySelector('img');
+ if(!img||img.hidden||img.getClientRects().length===0)return false;
+ if(p.parentElement!==wrap)wrap.append(p);
+ wrap.classList.add('story-detail-anchor');
+ p.classList.add('story-detail-overlay');
  return true;
 }
 function decorateStoryDetail(p){
@@ -1704,11 +1724,13 @@ const detailObserver=new MutationObserver(()=>{
  const panels=visibleStoryDetails();
  const p=panels.find(x=>x!==activeDetail)||panels[0];
  if(p){if(activeDetail!==p){clearStoryDetails(p);stopSpeech();activeDetail=p;}
+ anchorStoryDetail(p);
  if(!p.querySelector('[data-detail-speak]'))decorateStoryDetail(p);
  if(!detailHistory&&!detailClosing){history.pushState({...screenSnapshot(),storyDetail:true},'',location.href);detailHistory=true;}
  }else if(activeDetail){activeDetail=null;stopSpeech();if(detailHistory&&!detailClosing&&history.state?.storyDetail){detailClosing=true;history.back();}}
 });
 detailObserver.observe(app,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+app.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&activeDetail)anchorStoryDetail(activeDetail);},true);
 document.addEventListener('click',e=>{
  const target=e.target;if(!(target instanceof Element))return;
  const p=target.closest(detailSelector);
