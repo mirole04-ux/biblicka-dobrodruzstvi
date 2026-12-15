@@ -51,7 +51,7 @@ const encTrees = [
   ]
  },
  {
-  id:'rod-abraham', name:'Abrahamova rodina', short:'Synové Sáry, Hagar a Ketury a další generace Izákovy a Izmaelovy větve.',
+  id:'rod-abraham', name:'Abrahamova rodina', wholeFamily:true, short:'Synové Sáry, Hagar a Ketury a další generace Izákovy a Izmaelovy větve.',
   ref:'Genesis 16; 21; 25', chapter:'GEN.25', art:'abram-chapter-2.webp', stories:['abram','ladder','reunion'],
   sources:[['Hagar a Izmael','GEN.16'],['Sára a Izák','GEN.21'],['Ketura, Izmaelovi synové a dvojčata','GEN.25']],
   note:'Abrahamův rod je rozdělen do větví podle matek. Hagar byla v Sářině domácnosti zotročená. Její místo v této větvi ukazuje, že je Izmaelovou matkou. U Sáry sledujeme ještě Izákova dvojčata.',
@@ -62,7 +62,7 @@ const encTrees = [
   ]
  },
  {
-  id:'rod-jakob', name:'Jákobovy děti', aliases:['Jákob a jeho dvanáct synů'], short:'Všech dvanáct synů, dcera Dína a Josefovi synové.',
+  id:'rod-jakob', name:'Jákobovy děti', wholeFamily:true, aliases:['Jákob a jeho dvanáct synů'], short:'Všech dvanáct synů, dcera Dína a Josefovi synové.',
   ref:'Genesis 29–30; 35; 41', chapter:'GEN.35', art:'family-chapter-1.webp', stories:['ladder','rachel','wedding','family','flight','jabbok','reunion'],
   sources:[['Jákob, Lea a Ráchel','GEN.29'],['Narození dětí včetně Díny','GEN.30'],['Benjamín a přehled synů','GEN.35'],['Josef a Asenat','GEN.41.50']],
   note:'Každá větev spojuje Jákoba s matkou příslušných dětí. Genesis 35 shrnuje dvanáct synů podle matek. Jmenovaná dcera Dína patří k větvi Ley a Josefovi synové pokračují ve větvi Ráchel.',
@@ -166,11 +166,34 @@ function encTreeSummary(nodes) {
   </section>${encTreeSummary(node.children.filter(child => child.children.length || child.parents.length > 1))}`).join('');
 }
 
+function encTreeWholeFamily(branches) {
+ const families = branches.map(branch => branch.roots[0]);
+ const father = families[0].parents[0];
+ return `
+  <div class="enc-tree-all">
+   <div class="enc-tree-all-parent">${encTreePerson(father)}</div>
+   <ul class="enc-tree-all-branches" role="list">${families.map(family => {
+    const mother = family.parents[1];
+    const count = family.children.length;
+    const label = count === 1 ? 'dítě' : count >= 2 && count <= 4 ? 'děti' : 'dětí';
+    return `<li class="enc-tree-all-branch">
+     ${encTreePerson({...mother, note:`${count} ${label}`})}
+     <ul class="enc-tree-all-children" role="list">${family.children.map(child =>
+      `<li>${encTreePerson({...child.parents[0], note:''})}</li>`).join('')}</ul>
+    </li>`;
+   }).join('')}</ul>
+  </div>`;
+}
+
 function encTreeControls(page, tree) {
  const viewport = page.querySelector('.enc-tree-viewport');
  const world = page.querySelector('.enc-tree-world');
  const diagram = page.querySelector('.enc-tree-diagram');
  const overview = page.querySelector('.enc-tree-overview');
+ const wholeFamily = page.querySelector('.enc-tree-whole-family');
+ const branchSelect = page.querySelector('#enc-tree-branch');
+ const branchLabel = branchSelect.closest('label');
+ const help = page.querySelector('#enc-tree-help');
  const zoomTools = page.querySelector('.enc-tree-toolbar');
  const meter = page.querySelector('[data-enc-zoom-value]');
  const zoomIn = page.querySelector('[data-enc-zoom="in"]');
@@ -181,7 +204,7 @@ function encTreeControls(page, tree) {
  const maxZoom = 2;
  let branchIndex = 0;
  let zoom = 1;
- let mode = matchMedia('(max-width: 600px)').matches ? 'overview' : 'diagram';
+ let mode = tree.wholeFamily ? 'family' : (matchMedia('(max-width: 600px)').matches ? 'overview' : 'diagram');
  let diagramLeft = padding;
  let diagramWidth = 0;
  let diagramHeight = 0;
@@ -207,10 +230,19 @@ function encTreeControls(page, tree) {
 
  function show() {
   const showingDiagram = mode === 'diagram';
+  const showingFamily = mode === 'family';
   modeButtons.forEach(button => button.setAttribute('aria-pressed', String(mode === button.dataset.encTreeMode)));
   viewport.hidden = !showingDiagram;
   zoomTools.hidden = !showingDiagram;
-  overview.hidden = showingDiagram;
+  overview.hidden = mode !== 'overview';
+  branchLabel.hidden = showingFamily;
+  if(wholeFamily) wholeFamily.hidden = !showingFamily;
+  help.textContent = showingFamily
+   ? 'Pod jménem každé matky vidíš její děti. V režimu Po rodinách najdeš podrobnosti. Zelená karta otevře heslo.'
+   : showingDiagram
+    ? 'Propojené dvojice jsou na stejné úrovni. Čára dolů vede k dětem. Strom lze posouvat do stran i nahoru a dolů. Zelená karta otevře heslo.'
+    : 'Rodiče jsou nahoře, děti pod nimi. Větve můžeš přepínat v nabídce. Zelená karta otevře heslo.';
+  if(showingFamily) return;
   const {roots} = tree.branches[branchIndex];
   if(showingDiagram) {
    diagram.innerHTML = `<ul class="enc-tree-root">${roots.map(encTreeNode).join('')}</ul>`;
@@ -222,7 +254,7 @@ function encTreeControls(page, tree) {
   }
  }
 
- page.querySelector('#enc-tree-branch')?.addEventListener('change', event => {
+ branchSelect.addEventListener('change', event => {
   branchIndex = Number(event.target.value);
   show();
  });
@@ -283,6 +315,7 @@ function renderEncyclopediaTree(tree) {
    <section class="enc-tree-board" aria-label="Zobrazení rodokmenu">
     <div class="enc-tree-options">
      <div class="enc-tree-modes" role="group" aria-label="Způsob zobrazení">
+      ${tree.wholeFamily ? '<button type="button" data-enc-tree-mode="family" aria-pressed="false">Celá rodina</button>' : ''}
       <button type="button" data-enc-tree-mode="diagram" aria-pressed="false">Strom</button>
       <button type="button" data-enc-tree-mode="overview" aria-pressed="false">Po rodinách</button>
      </div>
@@ -299,7 +332,8 @@ function renderEncyclopediaTree(tree) {
      <div class="enc-tree-world"><div class="enc-tree-diagram"></div></div>
     </div>
     <div class="enc-tree-overview" hidden></div>
-    <p class="enc-tree-legend" id="enc-tree-help">Propojené dvojice jsou na stejné úrovni. Čára dolů vede k dětem. Strom lze posouvat do stran i nahoru a dolů. Zelená karta otevře heslo.</p>
+    ${tree.wholeFamily ? `<div class="enc-tree-whole-family" hidden>${encTreeWholeFamily(tree.branches)}</div>` : ''}
+    <p class="enc-tree-legend" id="enc-tree-help"></p>
    </section>
    ${encReadBlock('Jak rodokmen číst', tree.note)}
    <section class="detail-box enc-links"><h2>Biblické zdroje</h2>${sources}</section>
