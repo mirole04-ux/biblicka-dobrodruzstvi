@@ -112,6 +112,7 @@ function prepareMiniRound(id){
   state.miniNextRound[id]=(miniLevel+roundSize)%roundCount;
   save();
  }
+ if(id==='build'&&window.BD_EXPANDED_GAMES){try{const m=localStorage.getItem('bd-builder-mode-v2');if(builderModes.some(([v])=>v===m))builderMode=m;}catch{}builderReset();}
 }
 function miniStart(id){
  if(!miniCatalog[id])return;
@@ -156,6 +157,7 @@ function miniSeek(){
  return seekVariantHtml()+'<h2>🔍 '+miniEsc(scene.title)+'</h2><p class="muted">Scéna '+(miniLevel%miniSeekScenes.length+1)+' z '+miniSeekScenes.length+' · '+miniEsc(scene.ref||'')+'</p>'+bdSourceLink(scene.story,scene.ref)+seekSettingsHtml()+seekClockHtml(scene,done)+'<div class="mini-seek-prompt">'+(done?'✅ Všechno nalezeno!':'Úkol '+(miniStep+1)+' z '+targets.length+': <strong>'+seekPrompt(item)+'</strong>'+(seekLanguage!=='cs'?' <button type="button" class="btn alt" data-seek-speak>🔊 Poslech</button>':'')+(seekLanguage==='en'?' <button type="button" class="btn alt" data-seek-translate>'+(seekTranslation?'Skrýt překlad':'🇨🇿 Překlad')+'</button>':''))+'</div><div class="mini-find-scene seek-'+seekDifficulty+'" style="background-image:url(assets/'+scene.back+')">'+objects+'</div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Klepni na právě hledaný předmět.')+'</p>'+(done?words+miniCompleteText():'<div class="mini-seek-actions"><span>Omylů u předmětu: '+miniWrong+'</span><button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button></div>')+'<button type="button" class="btn alt" data-mini-next>Další obrázek →</button>';
 }
 function miniBuild(){
+ if(window.BD_EXPANDED_GAMES)return builderRender();
  const set=miniBuildSets[miniLevel%miniBuildSets.length],done=miniStep>=set.parts.length;
  if(done)miniReward();
  const hints=set.hints|| (miniLevel%miniBuildSets.length===0?
@@ -232,7 +234,7 @@ function miniDaily(){
 }
 function renderMiniGame(){
  if(!miniCatalog[current.id]){navigate('play-hub');return;}
- if(miniType!==current.id&&['match','fill','choose'].includes(current.id))prepareMiniRound(current.id);
+ if(miniType!==current.id&&['match','fill','choose','build'].includes(current.id))prepareMiniRound(current.id);
  miniType=current.id;
  const pieces={seek:miniSeek,build:miniBuild,choose:miniChoose,match:miniMatch,diff:miniDiff,fill:miniFill,daily:miniDaily};
  app.innerHTML=miniHeader()+'<div class="mini-content">'+pieces[miniType]()+'</div></section>';
@@ -278,6 +280,7 @@ function miniHandleClick(event){
  }
  const control=event.target.closest('button');
  if(!control||!app.contains(control))return;
+ if(miniType==='build'&&window.BD_EXPANDED_GAMES&&builderRound&&builderAction(control))return;
  if(miniType==='seek'&&window.BD_EXPANDED_GAMES){
  if(control.hasAttribute('data-seek-variant')){const v=control.dataset.seekVariant;if(v!==seekVariant){seekVariant=v;seekSaveSettings();seekResetRound();renderMiniGame();}return;}
  if(control.hasAttribute('data-seek-detail-zoom')){seekDetailZoom=!seekDetailZoom;renderMiniGame();return;}
@@ -435,3 +438,142 @@ function seekClockArm(scene){if(seekClockStart!==null)return;seekClockStart=perf
 function seekClockComplete(scene){if(seekClockFinish!==null||seekClockStart===null)return;seekClockFinish=performance.now();if(seekClockInterval!==null)clearInterval(seekClockInterval);seekClockInterval=null;const key=seekClockKey(scene),elapsed=Math.max(0,Math.round(seekClockElapsed())),best=seekClockRead(key);seekClockRecord=best;if(!seekClockAssisted&&(best===null||elapsed<best)){state.seekTimeRecords??={};state.seekTimeRecords[key]=elapsed;seekClockRecord=elapsed;seekClockNewBest=true;save();}}
 function seekClockHtml(scene,done){const best=seekClockFinish!==null?seekClockRecord:seekClockRead(seekClockKey(scene));return '<div class="seek-time-bar"><span>⏱️ '+(done?'Výsledný čas':'Čas')+': <strong data-seek-clock>'+seekClockFormat(seekClockElapsed())+'</strong></span><span>🏆 Osobní rekord: <strong>'+(best===null?'—':seekClockFormat(best))+'</strong></span>'+(done&&seekClockNewBest?'<span class="seek-new-best">🎉 Nový osobní rekord!</span>':'')+(seekClockAssisted?'<small>Hra s nápovědou – čas se měří, ale nezapočítává do rekordu.</small>':'')+'</div>';}
 function seekClockRenderReady(){if(!window.BD_EXPANDED_GAMES||current.page!=='mini-game'||current.id!=='seek')return;const scene=seekVariant==='detail'?seekDetailCurrent():seekCurrent();if(miniStep>=scene.targets.length)return;if(seekClockStart===null){const img=app.querySelector('.seek-detail-image img');if(img&&!img.complete){const expected=scene;const start=()=>{if(current.page==='mini-game'&&current.id==='seek'&&seekVariant==='detail'&&seekDetailRound===expected&&app.contains(img)){seekClockArm(expected);seekClockUpdate();}};img.addEventListener('load',start,{once:true});img.addEventListener('error',start,{once:true});return;}seekClockArm(scene);}else if(seekClockInterval===null&&seekClockFinish===null)seekClockInterval=setInterval(seekClockUpdate,250);seekClockUpdate();}
+
+
+/* Biblický stavitel 2.0 */
+const builderProjects=[
+ ['Noemova archa','Postav archu na suché zemi. Genesis 6.','noe','Genesis 6',[
+ ['Trup','hull',10,73,80,22,0],['Dřevěné boky','wood',19,43,62,31,1],['Střecha','roof',14,22,72,23,2],['Dveře','door',45,52,12,22,3],['Levý otvor','window',26,48,10,12,3],['Pravý otvor','window',64,48,10,12,3],['Nástupní rampa','ramp',52,78,23,17,4],['Levá výztuha','beam',13,56,7,18,3],['Pravá výztuha','beam',80,56,7,18,3]]],
+ ['Stan setkávání','Rozmísti vybavení v otevřené svatyni. Schrána patří za vnitřní závěs.',null,'Exodus 25–27',[
+ ['Podlaha','floor',9,66,82,25,0],['Levá stěna','cloth',12,25,14,44,1],['Zadní stěna','cloth',26,22,62,24,1],['Vnitřní závěs','curtain',40,37,8,35,2],['Schrána smlouvy','chest',22,48,15,19,3],['Stůl s chleby','table',63,43,17,17,3],['Sedmiramenný svícen','menorah',64,67,13,20,3],['Kadidlový oltář','altar',49,49,11,18,3],['Vstupní závěs','curtain',87,35,8,37,2]]],
+ ['Šalomounův chrám','Sestav průčelí chrámu se dvěma bronzovými sloupy.',null,'1. Královská 6–7',[
+ ['Podstava','floor',14,78,72,17,0],['Chrámové zdi','stone',24,35,52,43,1],['Střecha','roof',18,17,64,22,2],['Vstup','door',44,48,13,29,3],['Levý sloup Jachín','pillar',30,43,10,36,3],['Pravý sloup Boaz','pillar',61,43,10,36,3],['Levý otvor','window',34,35,9,10,3],['Pravý otvor','window',59,35,9,10,3],['Schodiště','steps',40,82,23,14,4]]],
+ ['Babylonská věž','Sestav stupňovitou věž z cihel. Její přesná původní podoba není známa.','babel','Genesis 11',[
+ ['Plošina','floor',10,83,80,12,0],['První patro','brick',13,65,74,20,1],['Druhé patro','brick',23,49,54,18,2],['Třetí patro','brick',33,33,34,18,3],['Čtvrté patro','brick',42,17,16,18,4],['Levé schodiště','steps',14,70,20,22,5],['Pravé schodiště','steps',67,53,18,22,5],['Horní vstup','door',46,21,8,14,5]]],
+ ['Jákobův památník','Postav pamětní kámen u Betelu a připrav cestovní věci.','ladder','Genesis 28,18–19',[
+ ['Podloží','floor',25,78,50,16,0],['Pamětní kámen','rock',41,30,18,50,1],['Džbán s olejem','jar',64,61,12,20,2],['Cestovní hůl','staff',16,38,10,43,2],['Přikrývka','cloth',11,76,17,14,2],['Cestovní vak','bag',77,74,13,17,2]]],
+ ['Noemův oltář','Sestav oltář po potopě. Duha připomíná Boží smlouvu.','noe','Genesis 8,20–9,13',[
+ ['Podstava','floor',27,77,46,16,0],['Spodní kameny','stone',32,62,36,17,1],['Horní kameny','stone',34,46,32,18,2],['Dřevo','wood',37,38,26,10,3],['Oheň','fire',43,20,14,21,4],['Duha','rainbow',13,4,74,36,4]]],
+ ['Hradby Jeruzaléma','Obnov hradby, osaď bránu a dokonči věže.',null,'Nehemjáš 2–6',[
+ ['Základ hradeb','floor',5,81,90,13,0],['Levá věž','tower',7,28,17,55,1],['Pravá věž','tower',76,28,17,55,1],['Levá zeď','stone',24,52,22,31,1],['Pravá zeď','stone',54,52,22,31,1],['Městská brána','gate',42,49,16,34,2],['Levé cimbuří','crest',24,42,22,11,2],['Pravé cimbuří','crest',54,42,22,11,2],['Nadpraží brány','beam',40,40,20,9,2]]],
+ ['Dům na skále','Postav dům na pevném podloží, nikoli na písku.',null,'Matouš 7,24–27',[
+ ['Skála','rock',18,76,64,20,0],['Kamenný základ','floor',24,66,52,13,1],['Stěny','stone',29,35,42,33,2],['Střecha','roof',21,15,58,25,3],['Dveře','door',45,44,11,24,4],['Levé okno','window',33,43,9,12,4],['Pravé okno','window',59,43,9,12,4],['Schod','steps',42,69,16,12,4]]],
+ ['Abrahamův oltář','Připrav oltář a tábor v krajině.','abram','Genesis 12,6–8',[
+ ['Podloží','floor',11,78,34,15,0],['Spodní kameny','stone',15,61,26,19,1],['Horní kameny','stone',17,45,22,17,2],['Dřevo','wood',19,38,18,9,3],['Stan','tent',52,30,39,46,1],['Stanový vstup','curtain',67,49,11,25,2],['Džbán','jar',48,76,10,16,3]]],
+ ['Pokoj pro Elíšu','Zařiď pokoj lůžkem, stolem, židlí a svícnem.',null,'2. Královská 4,8–10',[
+ ['Podlaha','floor',9,73,82,20,0],['Zadní stěna','stone',14,16,72,57,1],['Lůžko','bed',18,48,29,27,2],['Stůl','table',60,43,24,25,2],['Židle','chair',49,61,12,23,2],['Svícen','lamp',68,28,11,17,3],['Dveře','door',36,24,12,25,2]]]
+];
+const builderDecoys=[['Písečný základ','sand'],['Kolo vozu','wheel'],['Slaměná střecha','straw'],['Měděný kotel','jar'],['Dřevěné lešení','staff'],['Kovová mříž','gate'],['Kamenný sloup','pillar'],['Cihlová přepážka','brick']];
+const builderModes=[['easy','Učeň'],['medium','Stavitel'],['hard','Mistr']];
+let builderMode='medium',builderRound=null,builderTimer=null;
+function builderShuffle(a){a=[...a];for(let n=a.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[a[n],a[k]]=[a[k],a[n]];}return a;}
+function builderReset(){
+ if(builderTimer!==null)clearInterval(builderTimer);builderTimer=null;
+ const p=builderProjects[miniLevel%builderProjects.length],parts=p[4],all=parts.map((_,n)=>n),count=builderMode==='easy'?Math.min(5,all.length):builderMode==='medium'?Math.min(7,all.length):all.length;
+ const targets=all.slice(0,count),decoys=builderShuffle(builderDecoys.map((_,n)=>parts.length+n)).slice(0,builderMode==='easy'?0:builderMode==='medium'?3:5),rot={};
+ targets.forEach(n=>rot[n]=builderMode==='hard'&&['roof','door','window','steps','ramp','pillar','curtain','gate','staff','chair','bed','tent','jar','lamp','menorah','beam'].includes(parts[n][1])?Math.floor(Math.random()*4)*90:0);
+ builderRound={p,targets,placed:new Set(),order:builderShuffle([...targets,...decoys]),rot,selected:null,errors:0,hints:0,hint:null,start:null,end:null,best:false};miniDone=false;miniMessage='';miniStep=0;
+}
+function builderArt(type){
+ const stroke='#624b36',wood='#b77f46',gold='#e2b64b',stone='#c1ab88';
+ const r=(x,y,w,h,f,rx=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="1.5"/>';
+ const p=(d,f)=>'<path d="'+d+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="1.5" stroke-linejoin="round"/>';
+ const l=d=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="1.2" opacity=".65"/>';
+ const masonry=color=>r(3,5,94,50,color,2)+l('M3 20H97M3 37H97M25 5V20M70 5V20M14 20V37M52 20V37M85 20V37M35 37V55M72 37V55')+p('M3 5L12 1H97V5Z','#e7d5b6');
+ const art={
+ floor:()=>p('M2 25L19 9H98L81 25V50H2Z','#ad936e')+p('M2 25L19 9H98L81 25Z','#e1c9a0')+l('M2 40H81M30 25V40M63 40V50M81 25L98 9V34L81 50'),
+ wood:()=>r(3,4,94,52,wood)+l('M3 15H97M3 29H97M3 43H97M27 4V15M68 15V29M40 29V43M76 43V56'),
+ brick:()=>masonry('#c5845e'),stone:()=>masonry(stone),
+ hull:()=>p('M3 5H97L84 47Q50 65 16 47Z',wood)+l('M8 17H92M12 30Q50 38 88 30M16 43Q50 54 84 43M32 5L36 51M69 5L65 51'),
+ roof:()=>p('M2 48L50 3L98 48L90 57H10Z','#9b5836')+p('M50 3L98 48L90 57L50 17Z','#75402c')+l('M14 38L86 38M27 25H73M38 14H62'),
+ door:()=>r(15,2,70,56,wood,3)+l('M28 3V57M43 3V57M58 3V57M73 3V57M15 13H85M15 46H85')+'<circle cx="69" cy="31" r="3" fill="#edc76a"/>',
+ window:()=>r(8,5,84,50,'#785334',3)+r(17,12,66,36,'#a5cfdb',2)+l('M50 12V48M17 30H83'),
+ ramp:()=>p('M12 4H67L96 55H2Z','#b88b55')+l('M10 19H77M7 32H84M4 45H91'),
+ beam:()=>r(6,5,88,50,'#95623a',2)+l('M12 17H88M12 43H88M22 5V55M78 5V55'),
+ cloth:()=>p('M3 4H97L91 56H9Z','#d4b68b')+l('M18 5L22 55M35 5L37 55M65 5L63 55M82 5L78 55'),
+ curtain:()=>r(3,2,94,56,'#813f63',1)+l('M14 2V58M28 2V58M42 2V58M58 2V58M72 2V58M86 2V58')+p('M3 3H97V9H3Z',gold),
+ chest:()=>r(15,19,70,35,gold,2)+p('M10 19L25 8H83L92 19Z','#f3d37d')+l('M19 30H81M3 51H97')+r(45,28,10,12,'#b17f27'),
+ table:()=>r(17,18,66,9,wood)+r(22,27,8,30,'#895832')+r(70,27,8,30,'#895832')+r(24,7,20,10,'#e1ba76',5)+r(53,7,20,10,'#e1ba76',5),
+ menorah:()=>'<path d="M50 9V52M18 10V20Q18 41 50 42Q82 41 82 20V10M29 10V22Q29 36 50 37Q71 36 71 22V10M40 10V23Q40 30 50 31Q60 30 60 23V10" fill="none" stroke="#b88c26" stroke-width="5" stroke-linecap="round"/><path d="M35 56H65L58 49H42Z" fill="#d9ad47"/>'+[18,29,40,50,60,71,82].map(x=>'<ellipse cx="'+x+'" cy="6" rx="3" ry="5" fill="#f3a332"/>').join(''),
+ altar:()=>r(18,18,64,39,'#c69a41')+r(13,10,74,10,'#e8c15c')+r(14,3,7,9,'#b3882e')+r(79,3,7,9,'#b3882e'),
+ pillar:()=>r(19,5,62,8,gold)+r(28,12,44,39,'#b58b45')+r(17,50,66,8,gold)+l('M38 15V49M50 15V49M62 15V49'),
+ steps:()=>p('M2 54V43H22V32H42V21H62V10H98V54Z','#c6ab86')+l('M2 43H98M22 32H98M42 21H98'),
+ rock:()=>p('M3 46L15 22L39 4L70 8L96 35L89 55L27 57Z','#9b998d')+p('M15 22L39 4L70 8L55 29Z','#c4c0aa')+l('M55 29L89 55M15 22L27 57'),
+ jar:()=>p('M37 2H63V13Q87 22 83 40Q80 57 50 58Q20 57 17 40Q13 22 37 13Z','#b9764e')+l('M37 13H63M24 28Q50 38 76 28'),
+ staff:()=>p('M45 58L48 7Q56 -1 72 5L70 13Q60 8 56 13L53 58Z','#986237'),
+ bag:()=>p('M36 5H64L60 13Q91 32 77 51Q50 65 23 51Q9 32 40 13Z','#b1915d')+l('M36 14H64M28 44Q50 52 72 44'),
+ fire:()=>p('M20 53Q5 35 33 17Q24 35 47 28Q60 13 54 2Q93 27 80 50Q72 61 47 58Z','#e47a30')+p('M35 55Q30 43 50 28Q72 47 63 55Z','#ffcf54'),
+ rainbow:()=>['#ca6252','#e8a150','#e6ce57','#80a86d','#6d9fc6'].map((col,n)=>'<path d="M'+(4+n*5)+' 56 A'+(46-n*5)+' '+(51-n*6)+' 0 0 1 '+(96-n*5)+' 56" fill="none" stroke="'+col+'" stroke-width="5"/>').join(''),
+ tower:()=>r(8,15,84,42,stone)+l('M8 27H92M8 41H92M32 15V27M62 27V41M25 41V57')+p('M4 3H21V12H33V3H49V12H62V3H78V12H96V18H4Z','#b09b7d')+r(40,22,20,12,'#655545'),
+ gate:()=>p('M8 58V26Q50 -17 92 26V58Z','#986139')+l('M25 19V58M42 10V58M58 10V58M75 19V58M50 5V58M8 41H92'),
+ crest:()=>p('M2 55V7H19V30H33V7H49V30H63V7H79V30H98V55Z',stone),
+ tent:()=>p('M2 57L50 3L98 57Z','#bc9160')+p('M50 3L98 57H64Z','#96704e')+l('M50 3V57M2 57L50 3L98 57'),
+ bed:()=>r(7,31,86,17,wood)+r(9,12,82,22,'#d7c49c',5)+r(13,15,23,15,'#f3e7cc',5)+r(9,47,7,11,wood)+r(84,47,7,11,wood),
+ chair:()=>r(22,5,12,29,wood)+r(22,31,57,9,wood)+r(25,40,8,17,wood)+r(68,40,8,17,wood),
+ lamp:()=>p('M20 31Q30 54 67 47L91 29L67 29Q44 13 20 31Z','#bb8741')+p('M77 26Q68 17 80 5Q91 18 77 26Z','#ef9f32'),
+ sand:()=>p('M2 50Q21 20 50 37Q73 8 98 50Z','#e6c187'),
+ wheel:()=>'<circle cx="50" cy="30" r="25" fill="none" stroke="#9c673c" stroke-width="8"/>'+l('M50 5V55M25 30H75M32 12L68 48M32 48L68 12')+'<circle cx="50" cy="30" r="5" fill="#715035"/>',
+ straw:()=>p('M2 49L50 4L98 49Z','#d1aa55')+l('M50 4L20 49M50 4L35 49M50 4L50 49M50 4L65 49M50 4L80 49')
+ };
+ return '<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">'+(art[type]||art.rock)()+'</svg>';
+}
+function builderKey(){return miniLevel+':'+builderMode;}
+function builderTime(){const r=builderRound;return r&&r.start!==null?(r.end??performance.now())-r.start:0;}
+function builderTick(){const el=app.querySelector('[data-builder-clock]');if(!el||current.page!=='mini-game'||current.id!=='build'||builderRound.end!==null){clearInterval(builderTimer);builderTimer=null;return;}el.textContent=seekClockFormat(builderTime());}
+function builderStart(){const r=builderRound;if(r.start===null)r.start=performance.now();if(builderTimer===null&&r.end===null)builderTimer=setInterval(builderTick,250);}
+function builderStars(){const r=builderRound;return Math.max(1,3-Math.min(2,Math.ceil((r.errors+2*r.hints)/3)));}
+function builderFinish(){
+ const r=builderRound;r.end=performance.now();clearInterval(builderTimer);builderTimer=null;
+ const ms=Math.round(builderTime()),key=builderKey();state.builderProgress??={};state.builderRecords??={};
+ state.builderProgress[key]=Math.max(builderStars(),state.builderProgress[key]||0);
+ if(!r.hints&&!r.errors&&(!Number.isFinite(state.builderRecords[key])||ms<state.builderRecords[key])){state.builderRecords[key]=ms;r.best=true;}
+ miniReward();save();
+}
+function builderStage(){const r=builderRound;return Math.min(...r.targets.filter(n=>!r.placed.has(n)).map(n=>r.p[4][n][6]));}
+function builderSlot(n){
+ const r=builderRound;if(!r||r.end!==null||!r.targets.includes(n)||r.placed.has(n))return;
+ if(r.selected===null){miniMessage='Nejdřív vyber dílek v zásobníku.';renderMiniGame();return;}
+ builderStart();
+ if(r.selected!==n){r.errors++;miniMessage='Tento dílek sem nepatří. Zkus jiné místo.';}
+ else if((r.rot[n]||0)!==0){r.errors++;miniMessage='Dílek je otočený. Otoč jej do správné polohy.';}
+ else if(r.p[4][n][6]!==builderStage()){r.errors++;miniMessage='Nejdřív dokonči předchozí etapu.';}
+ else{r.placed.add(n);r.selected=null;r.hint=null;miniStep=r.placed.size;miniMessage='Správně! '+r.p[4][n][0]+' je na svém místě.';if(r.placed.size===r.targets.length)builderFinish();}
+ renderMiniGame();
+}
+function builderAction(control){
+ const r=builderRound;
+ if(control.hasAttribute('data-builder-project')){miniLevel=Number(control.dataset.builderProject);builderReset();}
+ else if(control.hasAttribute('data-builder-mode')){builderMode=control.dataset.builderMode;try{localStorage.setItem('bd-builder-mode-v2',builderMode);}catch{}builderReset();}
+ else if(control.hasAttribute('data-builder-restart'))builderReset();
+ else if(control.hasAttribute('data-builder-piece')&&r.end===null){builderStart();r.selected=Number(control.dataset.builderPiece);r.hint=null;miniMessage='Vyber místo ve stavbě.';}
+ else if(control.hasAttribute('data-builder-slot')){builderSlot(Number(control.dataset.builderSlot));return true;}
+ else if(control.hasAttribute('data-builder-rotate')&&r.selected!==null&&r.end===null){r.rot[r.selected]=((r.rot[r.selected]||0)+90)%360;}
+ else if(control.hasAttribute('data-builder-hint')&&r.end===null){builderStart();r.hints++;r.hint=r.targets.find(n=>!r.placed.has(n)&&r.p[4][n][6]===builderStage());r.selected=r.hint;r.rot[r.hint]=0;miniMessage='Nápověda: '+r.p[4][r.hint][0]+'. Umísti zvýrazněný dílek na vyznačené místo.';}
+ else if(control.hasAttribute('data-builder-gallery')){const el=app.querySelector('.builder-projects');if(el){el.open=true;el.scrollIntoView({block:'nearest',behavior:'smooth'});}return true;}
+ else return false;
+ renderMiniGame();return true;
+}
+function builderDrag(e){
+ if(current.page!=='mini-game'||current.id!=='build')return;
+ const piece=e.target.closest('[data-builder-piece]'),slot=e.target.closest('[data-builder-slot]');
+ if(e.type==='dragstart'&&piece&&builderRound?.end===null){builderStart();builderRound.selected=Number(piece.dataset.builderPiece);builderRound.hint=null;e.dataTransfer.setData('text/plain',piece.dataset.builderPiece);e.dataTransfer.effectAllowed='move';}
+ if(e.type==='dragover'&&slot){e.preventDefault();e.dataTransfer.dropEffect='move';}
+ if(e.type==='drop'&&slot){e.preventDefault();builderSlot(Number(slot.dataset.builderSlot));}
+}
+document.addEventListener('dragstart',builderDrag);document.addEventListener('dragover',builderDrag);document.addEventListener('drop',builderDrag);
+function builderRender(){
+ if(!builderRound||builderRound.p!==builderProjects[miniLevel%builderProjects.length])builderReset();
+ const r=builderRound,[name,mission,story,ref,parts]=r.p,done=r.end!==null,stage=builderStage(),percent=Math.round(r.placed.size/r.targets.length*100);
+ const positioned=([label,type,x,y,w,h])=>'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;';
+ const fixed=parts.map((part,n)=>r.placed.has(n)||(!r.targets.includes(n)&&(done||part[6]<stage))?'<div class="builder-fixed" style="'+positioned(part)+'">'+builderArt(part[1])+'</div>':'').join('');
+ const slots=parts.map((part,n)=>{
+  if(!r.targets.includes(n)||r.placed.has(n)||part[6]!==stage)return '';
+  const [label,type,x,y,w,h]=part,hard=builderMode==='hard',hint=r.hint===n,sz=Math.min(w,h,12),pos=hard&&!hint?'left:'+(x+w/2-sz/2)+'%;top:'+(y+h/2-sz/2)+'%;width:'+sz+'%;height:'+sz+'%;':positioned(part);
+  return '<button type="button" class="builder-slot '+(hard&&!hint?'marker ':'')+(hint?'hint':'')+'" style="'+pos+'z-index:'+Math.round(1000/(w*h)+20)+'" data-builder-slot="'+n+'" aria-label="'+miniEsc(hard&&!hint?'Stavební místo '+(n+1):label)+'">'+(hard&&!hint?'<span>+</span>':builderArt(type))+(builderMode==='easy'||hint?'<small>'+miniEsc(label)+'</small>':'')+'</button>';
+ }).join('');
+ const pool=r.order.filter(n=>!r.placed.has(n)).map(n=>{const [label,type]=n<parts.length?parts[n]:builderDecoys[n-parts.length];return '<button type="button" draggable="true" data-builder-piece="'+n+'" class="builder-piece '+(r.selected===n?'selected ':'')+(r.hint===n?'hint':'')+'" aria-pressed="'+(r.selected===n)+'"><span class="builder-art" style="transform:rotate('+(r.rot[n]||0)+'deg)">'+builderArt(type)+'</span><strong>'+miniEsc(label)+'</strong></button>';}).join('');
+ const gallery='<details class="builder-projects"><summary>Vybrat stavbu · '+builderProjects.filter((_,n)=>builderModes.some(([m])=>state.builderProgress?.[n+':'+m])).length+' / '+builderProjects.length+' dokončeno</summary><div class="builder-gallery">'+builderProjects.map((pr,n)=>{const stars=Math.max(0,...builderModes.map(([m])=>state.builderProgress?.[n+':'+m]||0));return '<button type="button" data-builder-project="'+n+'" aria-pressed="'+(n===miniLevel)+'"><span>'+builderArt(pr[4][2][1])+'</span><strong>'+miniEsc(pr[0])+'</strong><small>'+(stars?'★'.repeat(stars):'Zahájit stavbu')+'</small></button>';}).join('')+'</div></details>';
+ const best=state.builderRecords?.[builderKey()];
+ const landscape='<svg class="builder-landscape" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="builderSky" x2="0" y2="1"><stop stop-color="#b5d8e5"/><stop offset="1" stop-color="#fff1ce"/></linearGradient><linearGradient id="builderGround" x2="0" y2="1"><stop stop-color="#d5c293"/><stop offset="1" stop-color="#b39a69"/></linearGradient></defs><rect width="800" height="430" fill="url(#builderSky)"/><circle cx="680" cy="70" r="43" fill="#fff1c1"/><path d="M0 204L100 113L220 198L343 120L475 212L622 121L800 210V430H0Z" fill="#c6bd9a"/><path d="M0 260Q200 218 400 258T800 244V430H0Z" fill="url(#builderGround)"/><ellipse cx="400" cy="391" rx="355" ry="30" fill="#8d7b57" opacity=".25"/></svg>';
+ return '<div class="builder-workshop">'+gallery+'<div class="builder-title"><div><span class="builder-kicker">STAVEBNÍ DÍLNA · '+(miniLevel+1)+' / '+builderProjects.length+'</span><h2>'+miniEsc(name)+'</h2><p>'+miniEsc(mission)+'</p></div><div class="builder-mode">'+builderModes.map(([m,l])=>'<button type="button" data-builder-mode="'+m+'" aria-pressed="'+(m===builderMode)+'">'+l+'</button>').join('')+'</div></div>'+bdSourceLink(story,ref)+'<div class="builder-stats"><span>⏱ Čas <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Chyby <strong>'+r.errors+'</strong></span><span>Nápovědy <strong>'+r.hints+'</strong></span><span>Rekord <strong>'+(Number.isFinite(best)?seekClockFormat(best):'—')+'</strong></span></div><div class="builder-progress"><span>Dokončeno '+r.placed.size+' / '+r.targets.length+'</span><div><i style="width:'+percent+'%"></i></div><b>'+percent+' %</b></div><div class="builder-board" aria-label="Staveniště">'+landscape+fixed+slots+'</div><p class="builder-feedback" role="status">'+miniEsc(miniMessage||(done?'Stavba je hotová!':builderMode==='hard'?'Stav po etapách od základů. Díly případně otoč.':'Vyber dílek a klepni na jeho místo, nebo jej přetáhni.'))+'</p>'+(done?'<div class="builder-finish"><strong>Stavba dokončena!</strong><p>'+(r.best?'Nový osobní rekord bez chyb a nápovědy!':'Výsledný čas: '+seekClockFormat(builderTime()))+'</p><p>Hodnocení: '+('★'.repeat(builderStars()))+'</p><button class="btn" data-builder-restart>Postavit znovu</button> <button class="btn alt" data-builder-gallery>Vybrat jinou stavbu</button></div>'+miniCompleteText():'<div class="builder-tray-head"><div><strong>Stavební materiál</strong><small>Etapa '+(stage+1)+' · '+(builderMode==='easy'?'Najdi správnou součást':'Pozor na nadbytečné díly')+'</small></div><div>'+(builderMode==='hard'?'<button type="button" class="btn alt" data-builder-rotate '+(r.selected===null?'disabled':'')+'>↻ Otočit 90°</button>':'')+' <button type="button" class="btn alt" data-builder-hint>💡 Nápověda</button></div></div><div class="builder-tray">'+pool+'</div>')+'</div>';
+}
