@@ -358,9 +358,41 @@ function seekMakeRound(scene,difficulty=seekDifficulty){
  const original=[...new Set(scene.objects.map(x=>x[0]))],extra=seekShuffle(Object.keys(seekVocab).filter(x=>!original.includes(x)));
  const count=difficulty==='hard'?16:difficulty==='medium'?12:original.length;
  const symbols=seekShuffle(original.concat(extra.slice(0,Math.max(0,count-original.length))));
- const cols=difficulty==='hard'?4:difficulty==='medium'?4:3,rows=Math.ceil(symbols.length/cols);
- const cells=seekShuffle(Array.from({length:cols*rows},(_,i)=>i));
- const objects=symbols.map((e,i)=>{const c=cells[i];return [e,Math.round((c%cols+.5)*100/cols+(Math.random()-.5)*8),Math.round((Math.floor(c/cols)+.5)*100/rows+(Math.random()-.5)*8)];});
+ // Continuous random coordinates, no grid. Circle separation uses the
+ // same percentage diameter as CSS so it remains safe on narrow screens.
+ const diameter=difficulty==='hard'?9:difficulty==='medium'?11:14;
+ const margin=diameter/2+2;
+ const minGap=diameter+1.5;
+ let points=[];
+ for(let attempt=0;attempt<80;attempt++){
+   points=[];
+   for(let i=0;i<symbols.length;i++){
+     let chosen=null;
+     for(let k=0;k<400;k++){
+       const x=margin+Math.random()*(100-2*margin),y=margin+Math.random()*(100-2*margin);
+       // Conservative separation in percentage units along both axes.
+       if(points.every(p=>Math.abs(p[0]-x)>=minGap||Math.abs(p[1]-y)>=minGap)){chosen=[x,y];break;}
+     }
+     if(!chosen)break;
+     points.push(chosen);
+   }
+   if(points.length===symbols.length&&Math.max(...points.map(p=>p[0]))-Math.min(...points.map(p=>p[0]))>=60&&Math.max(...points.map(p=>p[1]))-Math.min(...points.map(p=>p[1]))>=60)break;
+ }
+ // Guaranteed non-overlapping fallback: randomly select a full placement
+ // with a smaller diameter rather than reintroduce a regular grid.
+ if(points.length!==symbols.length){
+   points=[];
+   for(let i=0;i<symbols.length;i++){
+     let chosen=null;
+     for(let k=0;k<4000;k++){
+       const x=margin+Math.random()*(100-2*margin),y=margin+Math.random()*(100-2*margin);
+       if(points.every(p=>Math.abs(p[0]-x)>=diameter||Math.abs(p[1]-y)>=diameter)){chosen=[x,y];break;}
+     }
+     if(!chosen)throw new Error('Seek placement failed');
+     points.push(chosen);
+   }
+ }
+ const objects=symbols.map((e,i)=>[e,points[i][0],points[i][1]]);
  const targetCount=difficulty==='hard'?9:difficulty==='medium'?7:scene.targets.length;
  const targets=seekShuffle(symbols).slice(0,targetCount);
  // Keep target order independent from spatial reading order.
