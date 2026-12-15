@@ -477,6 +477,7 @@ function builderReset(){
  builderRound={p,targets,placed:new Set(),order:builderShuffle([...targets,...decoys]),rot,selected:null,errors:0,hints:0,hint:null,start:null,end:null,best:false};miniDone=false;miniMessage='';miniStep=0;
  if(miniLevel===0)arkReset();
  if(miniLevel===babelLevel)babelReset();
+ if(miniLevel===houseLevel)houseReset();
 }
 function builderArt(type){
  const stroke='#624b36',wood='#b77f46',gold='#e2b64b',stone='#c1ab88';
@@ -547,6 +548,9 @@ function builderSlot(n){
  renderMiniGame();
 }
 function builderAction(control){
+ if(control.hasAttribute('data-house-open')){miniLevel=houseLevel;builderReset();renderMiniGame();return true;}
+ if(control.hasAttribute('data-house-mission')){const n=Number(control.dataset.houseMission);if(houseMissions[n]){houseIndex=n;miniLevel=houseLevel;houseMenu=false;builderReset();renderMiniGame();}return true;}
+ if(miniLevel===houseLevel&&houseAction(control))return true;
  if(control.hasAttribute('data-babel-mission')){const n=Number(control.dataset.babelMission);if(babelMissions[n]){babelIndex=n;miniLevel=babelLevel;babelMenuOpen=false;builderReset();renderMiniGame();}return true;}
  if(control.hasAttribute('data-babel-open')){miniLevel=babelLevel;builderReset();renderMiniGame();return true;}
  if(miniLevel===babelLevel&&babelAction(control))return true;
@@ -577,6 +581,7 @@ function builderRender(){
  if(!builderRound||builderRound.p!==builderProjects[miniLevel%builderProjects.length])builderReset();
  if(miniLevel===0)return arkRender();
  if(miniLevel===babelLevel)return babelRender();
+ if(miniLevel===houseLevel)return houseRender();
  const r=builderRound,[name,mission,story,ref,parts]=r.p,done=r.end!==null,stage=builderStage(),percent=Math.round(r.placed.size/r.targets.length*100);
  const positioned=([label,type,x,y,w,h])=>'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;';
  const fixed=parts.map((part,n)=>r.placed.has(n)||(!r.targets.includes(n)&&(done||part[6]<stage))?'<div class="builder-fixed" style="'+positioned(part)+'">'+builderArt(part[1])+'</div>':'').join('');
@@ -791,7 +796,7 @@ let babelIndex=0,babelRound=null,babelMenuOpen=false;
 function babelKey(){return 'babel-logic-v253:'+babelIndex;}
 function babelReset(){babelRound={m:babelMissions[babelIndex],grid:Array.from({length:6},()=>Array(3).fill(null)),selected:null,undo:[],checks:0,hints:0,rulesOpen:!arkNarrowScreen(),finished:false,message:'',tested:false,best:false};}
 function builderAdventureTabs(){
- return '<nav class="builder-adventure-tabs" aria-label="Logická dobrodružství"><button type="button" data-builder-project="0" aria-pressed="'+(miniLevel===0)+'">⚓ Noemova archa</button><button type="button" data-babel-open aria-pressed="'+(miniLevel===babelLevel)+'">🧱 Babylonská věž</button></nav>';
+ return '<nav class="builder-adventure-tabs" aria-label="Logická dobrodružství"><button type="button" data-builder-project="0" aria-pressed="'+(miniLevel===0)+'">⚓ Noemova archa</button><button type="button" data-babel-open aria-pressed="'+(miniLevel===babelLevel)+'">🧱 Babylonská věž</button><button type="button" data-house-open aria-pressed="'+(miniLevel===houseLevel)+'">🏠 Dům na skále</button></nav>';
 }
 
 function babelInfo(r){
@@ -817,7 +822,7 @@ function babelInfo(r){
  const topMasonry=['brick','stone'].includes(g[m.height-1][1]);
  const shapeOK=heights.every((h,x)=>h>=m.profile[x]&&(x===1?h===m.height:h<m.height));
  const rules=[
- ['Postav prostředek do výšky '+m.height+' pater. Vlevo musí být alespoň '+m.profile[0]+', vpravo '+m.profile[2]+'. Oba boky musí být nižší než střed.',shapeOK],
+ ['Prostřední část: přesně '+m.height+' pater. Levá část: alespoň '+m.profile[0]+' '+(m.profile[0]===1?'patro':'patra')+'. Pravá část: alespoň '+m.profile[2]+' '+(m.profile[2]===1?'patro':'patra')+'. Boční části musí být nižší než prostřední část.',shapeOK],
  ['Žádný díl nesmí viset ve vzduchu ani nést větší váhu, než unese.',unsupported===0&&Object.entries(loads).every(([p,n])=>{const [y,x]=p.split(':').map(Number);return n<=babelMaterials[g[y][x]].cap;})],
  ['Půda unese vlevo '+m.ground[0]+', uprostřed '+m.ground[1]+' a vpravo '+m.ground[2]+' bodů. Nepřekroč žádný limit.',columns.every((n,x)=>n<=m.ground[x])],
  ['Věž nesmí být příliš těžká na jednu stranu.',centered],
@@ -879,4 +884,106 @@ function babelRender(){
  const material=Object.entries(babelMaterials).map(([k,a])=>'<button type="button" data-babel-material="'+k+'" class="babel-material '+(r.selected===k?'chosen':'')+'" aria-pressed="'+(r.selected===k)+'" '+(r.finished||m.stock[k]===v.used[k]?'disabled':'')+'>'+babelArt(k)+'<strong>'+a.name+'</strong><small>× '+(m.stock[k]-v.used[k])+'</small><span>Váží '+a.weight+' · unese '+a.cap+'</span></button>').join('');
  const rulePanel='<section class="babel-rules"><button type="button" class="ark-rules-toggle" data-babel-rules aria-expanded="'+r.rulesOpen+'">📜 Pravidla · '+v.rules.length+' <span>'+(r.rulesOpen?'▴':'▾')+'</span></button>'+(r.rulesOpen?'<ol>'+v.rules.map(([label,ok])=>'<li>'+(r.tested?(ok?'✓ ':'○ '):'')+miniEsc(label)+'</li>').join('')+'<li>Na dílu vidíš váhu všech dílů nad ním / jeho nosnost. U země se počítá i váha samotného spodního dílu. Podpěra na boku vedle středu přidává 4 body odolnosti proti větru.</li></ol>':'')+'</section>';
  return '<div class="builder-workshop babel-workshop">'+builderAdventureTabs()+'<section class="ark-mission-menu '+(babelMenuOpen?'is-open':'')+'"><button class="babel-mission-toggle" data-babel-menu aria-expanded="'+babelMenuOpen+'"><span><small>'+done+'/6 splněno · '+m.mode+'</small><strong>Mise '+(babelIndex+1)+' · '+m.name+'</strong></span><b>'+(babelMenuOpen?'▴':'▾')+'</b></button>'+(babelMenuOpen?'<div class="ark-mission-grid">'+cards+'</div>':'')+'</section><div class="babel-stats"><div><small>Nejvyšší zatížení</small><strong class="'+(v.utilization>100?'babel-red':'')+'">'+v.utilization+' %</strong><progress max="100" value="'+Math.min(100,v.utilization)+'" class="'+(v.utilization>100?'bad':'')+'"></progress></div><div><small>Výška</small><strong>'+v.height+' / '+m.height+'</strong></div><div><small>Materiál</small><strong>'+v.blocks+' / '+m.budget+'</strong></div></div><div class="babel-clock"><span>⏱ <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Rekord '+(Number.isFinite(state.builderRecords?.[key])?seekClockFormat(state.builderRecords[key]):'—')+'</span></div>'+rulePanel+babelWindPanel(r,v)+'<div class="babel-yard"><div class="babel-materials">'+material+'</div><div class="babel-small-tools"><button class="btn alt" data-babel-undo '+(!r.undo.length||r.finished?'disabled':'')+'>↶ Zpět</button><button class="btn alt" data-babel-material="erase" aria-pressed="'+(r.selected==='erase')+'" '+(r.finished?'disabled':'')+'>− Odebrat</button><button class="btn alt" data-babel-reset>↻ Znovu</button></div></div><div class="babel-scene '+(r.tested&&m.wind?'wind-test ':'')+(r.tested&&!v.windOK?'sway':'')+'">'+(r.tested&&m.wind?'<div class="babel-gusts" aria-hidden="true"><i>➜</i><i>➜</i><i>➜</i><i>➜</i></div>':'')+'<div class="babel-board">'+board+'<div class="babel-foundation"><small title="Zatížení půdy / nosnost">Zem</small>'+m.ground.map((cap,x)=>'<span class="'+(v.columns[x]>cap?'bad':v.columns[x]===cap?'at-limit':'')+'"><b>'+v.columns[x]+'/'+cap+'</b><i style="width:'+Math.min(100,100*v.columns[x]/cap)+'%"></i></span>').join('')+'<small>⚖</small></div></div></div>'+(r.message?'<p class="babel-feedback" role="status">'+miniEsc(r.message)+'</p>':'')+(r.finished?'<div class="babel-finish"><strong>⭐ Mise dokončena!</strong> '+(babelIndex<5?'<button class="btn" data-babel-mission="'+(babelIndex+1)+'">Další mise →</button>':'')+'</div>':'<div class="ark-actions"><button class="btn alt" data-babel-hint>💡 Nápověda ('+r.hints+')</button><button class="btn ark-check" data-babel-check>'+(m.wind?'🌬️ Otestovat věž':'✓ Zkontrolovat stavbu')+'</button></div>')+bdSourceLink('babel','Genesis 11,1–9')+'<p class="ark-note">Herní model stability, nikoli stavební výpočet. Bible popisuje cihly a asfalt a zastavení stavby po zmatení řeči, nikoli zřícení věže.</p>'+builderClassicGallery()+'</div>';
+}
+
+
+/* V254 — House on the rock: planning and weather challenge */
+const houseLevel=builderProjects.length+7;
+const houseParts=[
+ {id:'site',label:'Místo',options:[
+  {id:'sand',name:'Písčitá rovina',cost:0,ground:1,flood:0,wind:2,desc:'Levný, závětrný pozemek. Slabé podloží a nízko u vody.'},
+  {id:'slope',name:'Mírný svah',cost:2,ground:3,flood:2,wind:1,desc:'Středně pevná půda, nad hladinou řeky.'},
+  {id:'rock',name:'Skalní výšina',cost:4,ground:5,flood:4,wind:0,desc:'Pevný a vysoký pozemek, ale vystavený větru.'}
+ ]},
+ {id:'base',label:'Základy',options:[
+  {id:'shallow',name:'Jednoduché základy',cost:1,ground:1,flood:0,desc:'Levné, ale mají malou rezervu.'},
+  {id:'stone',name:'Pevné základy',cost:3,ground:3,flood:1,desc:'Zpevní podloží a trochu zvýší dům.'},
+  {id:'raised',name:'Vyvýšené základy',cost:4,ground:2,flood:3,desc:'Větší ochrana před stoupající vodou.'}
+ ]},
+ {id:'wall',label:'Stěny',options:[
+  {id:'clay',name:'Hliněné stěny',cost:1,weight:1,wind:1,rain:0,desc:'Lehké a levné, méně odolné.'},
+  {id:'brick',name:'Cihlové stěny',cost:3,weight:2,wind:3,rain:1,desc:'Vyvážená pevnost a hmotnost.'},
+  {id:'stone',name:'Kamenné stěny',cost:4,weight:3,wind:5,rain:2,desc:'Odolné proti větru, ale těžké.'}
+ ]},
+ {id:'roof',label:'Střecha',options:[
+  {id:'flat',name:'Nízká střecha',cost:1,rain:1,wind:3,desc:'Dobrá do větru, slabší při dešti.'},
+  {id:'reed',name:'Šikmá rákosová',cost:2,rain:3,wind:1,desc:'Déšť stéká, vítr ji však více namáhá.'},
+  {id:'tile',name:'Pevná šikmá',cost:4,rain:5,wind:2,desc:'Dobrá ochrana proti dešti, vyšší cena.'}
+ ]},
+ {id:'drain',label:'Odvodnění',options:[
+  {id:'none',name:'Bez odvodnění',cost:0,rain:0,flood:0,desc:'Nic nestojí, voda se ale drží u domu.'},
+  {id:'ditch',name:'Odvodňovací strouha',cost:2,rain:1,flood:2,desc:'Odvede část vody od stavby.'},
+  {id:'channel',name:'Velký odvodňovací kanál',cost:3,rain:2,flood:3,desc:'Nejlepší ochrana proti nahromaděné vodě.'}
+ ]}
+];
+const houseMissions=[
+ {name:'První domek',mode:'Učeň',intro:'Máš málo peněz. Postav bezpečný domek před příchodem běžného deště.',budget:8,ground:2,flood:3,rain:2,wind:2},
+ {name:'Déšť nepřestává',mode:'Učeň',intro:'Čeká nás dlouhý déšť. Zvol střechu a odvodnění, které ho zvládnou.',budget:10,ground:3,flood:3,rain:5,wind:3},
+ {name:'Řeka stoupá',mode:'Stavitel',intro:'Řeka se vylévá z břehů. Dům musí zůstat nad vodou.',budget:11,ground:3,flood:7,rain:3,wind:3},
+ {name:'Vichřice',mode:'Stavitel',intro:'Silný vítr prověří stěny, střechu i místo stavby.',budget:11,ground:3,flood:2,rain:3,wind:7},
+ {name:'Bouřlivá noc',mode:'Mistr',intro:'Déšť, vítr a stoupající voda najednou. Máš přesně omezený rozpočet.',budget:13,ground:4,flood:6,rain:5,wind:5},
+ {name:'Dům, který obstál',mode:'Mistr',intro:'Velká bouře. Uvažuj o všech pěti rozhodnutích a nepromarni peníze.',budget:16,ground:4,flood:8,rain:6,wind:6}
+];
+const houseMetrics=[['ground','Pevnost základů','⛰️'],['rain','Déšť','🌧️'],['flood','Povodeň','🌊'],['wind','Vítr','🌬️']];
+let houseIndex=0,houseRound=null,houseMenu=false;
+function houseKey(){return 'house-weather-v254:'+houseIndex;}
+function houseReset(){houseRound={m:houseMissions[houseIndex],chosen:Array(5).fill(null),stage:0,checks:0,hints:0,finished:false,tested:false,message:'',best:false};}
+function houseInfo(r){
+ const a=houseParts.map((p,n)=>p.options.find(o=>o.id===r.chosen[n])||{}),[s,b,w,roof,d]=a;
+ const v=(o,k)=>o[k]||0;
+ const cost=a.reduce((n,o)=>n+v(o,'cost'),0),complete=r.chosen.every((id,n)=>houseParts[n].options.some(o=>o.id===id));
+ const scores={ground:v(s,'ground')+v(b,'ground')-v(w,'weight'),rain:v(w,'rain')+v(roof,'rain')+v(d,'rain'),flood:v(s,'flood')+v(b,'flood')+v(d,'flood'),wind:v(s,'wind')+v(w,'wind')+v(roof,'wind')};
+ const results=houseMetrics.map(([key,label,icon])=>({key,label,icon,value:scores[key],need:r.m[key],pass:scores[key]>=r.m[key]}));
+ return {cost,complete,scores,results,ok:complete&&cost<=r.m.budget&&results.every(v=>v.pass)};
+}
+function houseEffects(part,o){
+ const names={ground:'pevnost',flood:'povodeň',rain:'déšť',wind:'vítr',weight:'váha'};
+ return ['ground','weight','rain','flood','wind'].filter(k=>Object.hasOwn(o,k)).map(k=>'<span class="'+(k==='weight'?'minus':'')+'">'+names[k]+' '+(k==='weight'?'−':'+')+o[k]+'</span>').join('');
+}
+/* The visible house is assembled from the selected components, not a static screenshot. */
+function houseScene(r,v){
+ const [site,base,wall,roof,drain]=r.chosen;
+ const ground=site==='rock'?'#9c9788':site==='slope'?'#aab77a':'#d8b67e',y=base==='raised'?150:base?165:177;
+ const wallCol=wall==='stone'?'#b9b3a5':wall==='brick'?'#c98150':'#dcb27c';
+ const failed=k=>r.tested&&v.results.some(a=>a.key===k&&!a.pass);
+ const shift=failed('ground')?8:0,tilt=failed('wind')?5:0;
+ const sitePath=site==='rock'?'M0 204 45 183 89 184 121 175 241 175 267 190 320 205V240H0Z':site==='slope'?'M0 216Q80 199 130 184Q220 161 320 200V240H0Z':'M0 195Q83 190 160 193T320 195V240H0Z';
+ let svg='<svg class="house-landscape" viewBox="0 0 320 240" role="img" aria-label="Průběžný pohled na dům"><defs><linearGradient id="houseSky" x2="0" y2="1"><stop stop-color="#6fbdde"/><stop offset="1" stop-color="#eaf4d1"/></linearGradient><linearGradient id="houseWall" x2="1" y2="1"><stop stop-color="'+wallCol+'"/><stop offset="1" stop-color="#9d7450"/></linearGradient><pattern id="houseBrick" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H32M0 8H32M16 0V8M8 8V16M24 8V16" stroke="#75543c" stroke-opacity=".35" fill="none"/></pattern></defs><rect width="320" height="240" fill="url(#houseSky)"/><circle cx="266" cy="35" r="20" fill="#ffdf91"/><path d="M0 132 48 72 94 137 151 92 214 139 260 81 320 134V204H0Z" fill="#92a693"/><path d="M0 161Q65 128 117 165T220 151T320 160V210H0Z" fill="#a5bd87"/><path d="'+sitePath+'" fill="'+ground+'" stroke="#8f805c" stroke-width="2"/><path d="M0 223Q40 208 84 225T164 222T240 222T320 220V240H0Z" fill="#69aebf"/><path d="M0 229Q45 218 90 231T180 228T320 230" fill="none" stroke="#d7f0e9" stroke-width="2"/><g transform="translate(0 '+shift+') rotate('+tilt+' 160 175)">';
+ if(base)svg+='<path d="M98 '+y+'H222V185H98Z" fill="#a7a18e" stroke="#675f50" stroke-width="2"/><path d="M98 '+y+'H222V185H98Z" fill="url(#houseBrick)"/>';
+ if(wall)svg+='<rect x="108" y="'+(y-70)+'" width="104" height="70" rx="2" fill="url(#houseWall)" stroke="#795333" stroke-width="2"/>'+(wall!=='clay'?'<rect x="108" y="'+(y-70)+'" width="104" height="70" fill="url(#houseBrick)"/>':'')+'<path d="M150 '+y+'v-37q10-14 20 0v37" fill="#785032"/><rect x="119" y="'+(y-53)+'" width="17" height="20" rx="3" fill="#517c8c" stroke="#f1d29a" stroke-width="3"/><rect x="185" y="'+(y-53)+'" width="17" height="20" rx="3" fill="#517c8c" stroke="#f1d29a" stroke-width="3"/>';
+ if(roof){const ry=y-70;svg+=roof==='flat'?'<path d="M100 '+(ry-10)+'H220V'+ry+'H100Z" fill="#99653a" stroke="#624323" stroke-width="3"/>':'<path d="M92 '+(ry+4)+' 160 '+(ry-40)+' 228 '+(ry+4)+'Z" fill="'+(roof==='reed'?'#cead5e':'#b8613f')+'" stroke="#794522" stroke-width="3"/><path d="M112 '+(ry-9)+'H207M132 '+(ry-22)+'H188" stroke="#80512d" stroke-width="2"/>';}
+ if(failed('ground'))svg+='<path d="M124 164l-8 9 10 5-7 11" fill="none" stroke="#713e29" stroke-width="3"/>';
+ svg+='</g>';
+ if(drain&&drain!=='none')svg+='<path d="M226 187Q245 204 283 222" stroke="#75593a" stroke-width="'+(drain==='channel'?12:7)+'" fill="none"/><path d="M226 187Q245 204 283 222" stroke="#64a6bd" stroke-width="'+(drain==='channel'?7:3)+'" fill="none"/>';
+ if(r.tested){svg+='<g class="house-rain" stroke="#e9faff" stroke-width="2" opacity=".8">'+Array.from({length:18},(_,i)=>'<path d="M'+(i*19)+' '+(10+i%4*22)+'l-9 19"/>').join('')+'</g><g class="house-wind" fill="none" stroke="#f9ffff" stroke-width="2"><path d="M5 80Q65 65 96 82M240 110Q280 92 318 109M10 145Q49 130 82 143"/></g>';
+ if(failed('flood'))svg+='<path d="M0 178Q45 169 90 179T180 179T270 178L320 181V240H0Z" fill="#58a7c7" opacity=".72"/>';
+ if(failed('rain'))svg+='<g fill="#4a8fad"><path d="M154 104q-8 10 0 13q8-3 0-13M178 125q-8 10 0 13q8-3 0-13"/></g>';
+ }
+ return svg+'</svg>';
+}
+function houseAction(b){
+ const r=houseRound;if(!r)return false;const has=k=>b.hasAttribute(k);
+ if(has('data-house-menu'))houseMenu=!houseMenu;
+ else if(has('data-house-reset'))builderReset();
+ else if(r.finished)return false;
+ else if(has('data-house-stage')){const n=Number(b.dataset.houseStage);if(houseParts[n])r.stage=n;}
+ else if(has('data-house-option')){const part=houseParts[r.stage],id=b.dataset.houseOption;if(!part.options.some(o=>o.id===id))return true;builderStart();r.chosen[r.stage]=id;r.tested=false;r.message='';const next=r.chosen.findIndex((v,n)=>n>r.stage&&!v);if(next>=0)r.stage=next;else{const missing=r.chosen.indexOf(null);if(missing>=0)r.stage=missing;}}
+ else if(has('data-house-hint')){builderStart();r.hints++;const v=houseInfo(r),fail=v.results.find(a=>!a.pass);r.message=!v.complete?'Nejdřív vyber všech pět částí domu.':v.cost>r.m.budget?'Zkus ušetřit na části, kterou počasí tolik neohrozí.':fail?'Zaměř se na '+fail.label.toLowerCase()+'. Porovnej požadavek s body na kartách.':'Dům by měl všechny zkoušky zvládnout.';}
+ else if(has('data-house-check')){
+  const v=houseInfo(r);if(!v.complete){r.message='Chybí část domu. Vyber všech pět stavebních rozhodnutí.';renderMiniGame();return true;}
+  if(v.cost>r.m.budget){r.message='Rozpočet překročen o '+(v.cost-r.m.budget)+' mincí. Uprav svůj plán.';renderMiniGame();return true;}
+  builderStart();r.checks++;r.tested=true;
+  if(v.ok){r.finished=true;builderRound.end=performance.now();clearInterval(builderTimer);builderTimer=null;const key=houseKey(),ms=Math.round(builderTime()),stars=r.hints===0&&r.checks===1?3:r.hints<=1&&r.checks<=3?2:1;state.builderProgress??={};state.builderRecords??={};state.builderProgress[key]=Math.max(stars,state.builderProgress[key]||0);if(!Number.isFinite(state.builderRecords[key])||ms<state.builderRecords[key]){state.builderRecords[key]=ms;r.best=true;}if(!miniDone){miniDone=true;if(typeof grantStars==='function')grantStars('mini:build:house:'+houseIndex,5);}save();r.message='Dům vydržel všechny zkoušky!';}
+  else r.message='Dům zvládl '+v.results.filter(a=>a.pass).length+' ze 4 zkoušek. Podívej se, kde je slabý, a přestav ho.';
+ }else return false;
+ renderMiniGame();return true;
+}
+function houseRender(){
+ if(!houseRound)houseReset();const r=houseRound,m=r.m,v=houseInfo(r),key=houseKey(),part=houseParts[r.stage],done=houseMissions.filter((_,i)=>state.builderProgress?.['house-weather-v254:'+i]).length;
+ const menu=houseMissions.map((a,i)=>'<button type="button" class="ark-mission-card" data-house-mission="'+i+'" aria-pressed="'+(i===houseIndex)+'"><span class="ark-mission-tag">'+(i+1)+' · '+a.mode+'</span><strong>'+a.name+'</strong><small>'+a.intro+'</small><span class="ark-mission-record">'+('★'.repeat(state.builderProgress?.['house-weather-v254:'+i]||0))+'</span></button>').join('');
+ const forecast=houseMetrics.map(([k,label,icon])=>'<div class="house-forecast-cell"><span>'+icon+' '+label+'</span><strong>'+m[k]+'</strong></div>').join('');
+ const steps=houseParts.map((p,n)=>'<button type="button" data-house-stage="'+n+'" aria-pressed="'+(n===r.stage)+'" '+(r.finished?'disabled':'')+'><span>'+ (r.chosen[n]?'✓':n+1)+'</span><strong>'+p.label+'</strong><small>'+miniEsc(p.options.find(o=>o.id===r.chosen[n])?.name||'Vybrat')+'</small></button>').join('');
+ const cards=part.options.map(o=>'<button type="button" class="house-option" data-house-option="'+o.id+'" aria-pressed="'+(r.chosen[r.stage]===o.id)+'" '+(r.finished?'disabled':'')+'><div><strong>'+o.name+'</strong><b>🪙 '+o.cost+'</b></div><small>'+o.desc+'</small><span class="house-effects">'+houseEffects(part,o)+'</span></button>').join('');
+ const results=r.tested?'<section class="house-results"><strong>Výsledek zkoušky počasím</strong>'+v.results.map(a=>'<div class="house-result '+(a.pass?'pass':'fail')+'"><span>'+a.icon+' '+a.label+'</span><b>'+a.value+' / '+a.need+' '+(a.pass?'✓':'✗')+'</b><i style="width:'+Math.max(0,Math.min(100,100*a.value/a.need))+'%"></i></div>').join('')+'<small>Odolnost domu / potřebná odolnost.</small></section>':'';
+ return '<div class="builder-workshop house-workshop">'+builderAdventureTabs()+'<section class="ark-mission-menu"><button type="button" class="babel-mission-toggle" data-house-menu aria-expanded="'+houseMenu+'"><span><small>'+done+'/6 splněno · '+m.mode+'</small><strong>Mise '+(houseIndex+1)+' · '+m.name+'</strong></span><b>'+(houseMenu?'▴':'▾')+'</b></button>'+(houseMenu?'<div class="ark-mission-grid">'+menu+'</div>':'')+'</section><p class="house-intro">'+m.intro+'</p><div class="house-money '+(v.cost>m.budget?'over':'')+'"><span>🪙 Rozpočet <strong>'+v.cost+' / '+m.budget+'</strong></span><span>Zbývá <strong>'+(m.budget-v.cost)+'</strong></span></div><div class="house-forecast"><small>Potřebná odolnost v této misi</small><div>'+forecast+'</div></div><div class="house-scene">'+houseScene(r,v)+'</div><div class="house-steps">'+steps+'</div><section class="house-choices"><strong>'+ (r.stage+1)+'. '+part.label+'</strong><div>'+cards+'</div></section>'+results+(r.message?'<p class="babel-feedback" role="status">'+miniEsc(r.message)+'</p>':'')+'<div class="house-actions">'+(r.finished?'<strong>⭐ Mise dokončena!</strong>'+(houseIndex<5?'<button class="btn" data-house-mission="'+(houseIndex+1)+'">Další mise →</button>':''):'<button class="btn alt" data-house-hint>💡 Nápověda ('+r.hints+')</button><button class="btn ark-check" data-house-check>🌧️ Zkouška počasím</button>')+'<button class="btn alt" data-house-reset>↻ Znovu</button></div><div class="babel-clock"><span>⏱ <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Rekord '+(Number.isFinite(state.builderRecords?.[key])?seekClockFormat(state.builderRecords[key]):'—')+'</span></div>'+bdSourceLink(null,'Matouš 7,24–27')+'<details class="house-lesson"><summary>📖 Co nám připomíná Ježíšovo podobenství?</summary><p>Ježíš přirovnal člověka, který slyší jeho slova a podle nich jedná, k moudrému staviteli na skále. Tato hra používá smyšlené body a různé možnosti stavby, aby sis procvičil plánování. Není skutečným stavebním návodem ani změnou biblického podobenství.</p><p>Pevnost = body pozemku a základů minus váha stěn. Ostatní ochranné body se sčítají. Rozpočet nesmíš překročit.</p></details>'+builderClassicGallery()+'</div>';
 }
