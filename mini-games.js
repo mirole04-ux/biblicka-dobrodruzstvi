@@ -476,6 +476,7 @@ function builderReset(){
  if(builderMode==='hard'&&!targets.some(n=>rot[n])){const k=targets.find(n=>builderRotatable.has(parts[n][1]));if(k!==undefined)rot[k]=90;}
  builderRound={p,targets,placed:new Set(),order:builderShuffle([...targets,...decoys]),rot,selected:null,errors:0,hints:0,hint:null,start:null,end:null,best:false};miniDone=false;miniMessage='';miniStep=0;
  if(miniLevel===0)arkReset();
+ if(miniLevel===babelLevel)babelReset();
 }
 function builderArt(type){
  const stroke='#624b36',wood='#b77f46',gold='#e2b64b',stone='#c1ab88';
@@ -546,6 +547,9 @@ function builderSlot(n){
  renderMiniGame();
 }
 function builderAction(control){
+ if(control.hasAttribute('data-babel-mission')){const n=Number(control.dataset.babelMission);if(babelMissions[n]){babelIndex=n;miniLevel=babelLevel;babelMenuOpen=false;builderReset();renderMiniGame();}return true;}
+ if(control.hasAttribute('data-babel-open')){miniLevel=babelLevel;builderReset();renderMiniGame();return true;}
+ if(miniLevel===babelLevel&&babelAction(control))return true;
  if(control.hasAttribute('data-ark-menu-toggle')){arkMissionMenuOpen=!arkMissionMenuOpen;renderMiniGame();return true;}
  if(control.hasAttribute('data-ark-mission')){if(arkSelectMission(control.dataset.arkMission))renderMiniGame();return true;}
  if(miniLevel===0&&arkAction(control))return true;
@@ -572,6 +576,7 @@ document.addEventListener('dragstart',builderDrag);document.addEventListener('dr
 function builderRender(){
  if(!builderRound||builderRound.p!==builderProjects[miniLevel%builderProjects.length])builderReset();
  if(miniLevel===0)return arkRender();
+ if(miniLevel===babelLevel)return babelRender();
  const r=builderRound,[name,mission,story,ref,parts]=r.p,done=r.end!==null,stage=builderStage(),percent=Math.round(r.placed.size/r.targets.length*100);
  const positioned=([label,type,x,y,w,h])=>'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;';
  const fixed=parts.map((part,n)=>r.placed.has(n)||(!r.targets.includes(n)&&(done||part[6]<stage))?'<div class="builder-fixed" style="'+positioned(part)+'">'+builderArt(part[1])+'</div>':'').join('');
@@ -694,7 +699,7 @@ function builderClassicGallery(){
 function arkGallery(){
  const done=arkMissions.filter(m=>state.builderProgress?.[arkMissionKey(m)]).length;
  const active=arkMissions.find(m=>m.id===arkMissionId),activeLabel=miniLevel===0&&active?'Mise '+(arkMissions.indexOf(active)+1)+' · '+active.name:'Noemova archa';
- return '<section class="ark-mission-menu '+(arkMissionMenuOpen?'is-open':'')+'"><button type="button" class="ark-mobile-missions" data-ark-menu-toggle aria-expanded="'+arkMissionMenuOpen+'" aria-controls="ark-mission-list"><span><small>VYBRAT MISI · '+done+'/6 splněno</small><strong>'+miniEsc(activeLabel)+'</strong></span><b aria-hidden="true">'+(arkMissionMenuOpen?'▴':'▾')+'</b></button><div class="ark-mission-heading"><div><span class="builder-kicker">LOGICKÁ DOBRODRUŽSTVÍ</span><h2>⚓ Noemova archa</h2></div><strong>'+done+' / '+arkMissions.length+' splněno</strong></div><div class="ark-mission-grid" id="ark-mission-list">'+arkMissions.map((m,i)=>{
+ return builderAdventureTabs()+'<section class="ark-mission-menu '+(arkMissionMenuOpen?'is-open':'')+'"><button type="button" class="ark-mobile-missions" data-ark-menu-toggle aria-expanded="'+arkMissionMenuOpen+'" aria-controls="ark-mission-list"><span><small>VYBRAT MISI · '+done+'/6 splněno</small><strong>'+miniEsc(activeLabel)+'</strong></span><b aria-hidden="true">'+(arkMissionMenuOpen?'▴':'▾')+'</b></button><div class="ark-mission-heading"><div><span class="builder-kicker">LOGICKÁ DOBRODRUŽSTVÍ</span><h2>⚓ Noemova archa</h2></div><strong>'+done+' / '+arkMissions.length+' splněno</strong></div><div class="ark-mission-grid" id="ark-mission-list">'+arkMissions.map((m,i)=>{
   const key=arkMissionKey(m),stars=state.builderProgress?.[key]||0,best=state.builderRecords?.[key],active=miniLevel===0&&arkMissionId===m.id,label=builderModes.find(([v])=>v===m.mode)?.[1];
   return '<button type="button" class="ark-mission-card '+m.mode+'" data-ark-mission="'+m.id+'" aria-pressed="'+active+'"><span class="ark-mission-tag">'+(i+1)+' · '+label+'</span><strong>'+miniEsc(m.name)+'</strong><small>'+miniEsc(m.desc)+'</small><span class="ark-mission-record"><span aria-label="'+stars+' ze 3 hvězd">'+('★'.repeat(stars)+'☆'.repeat(3-stars))+'</span><small>'+(Number.isFinite(best)?seekClockFormat(best):stars?'Splněno':'Nová mise')+'</small></span></button>';
  }).join('')+'</div></section>'+builderClassicGallery();
@@ -762,4 +767,104 @@ function arkRender(){
  const selection='<div class="ark-selection"><strong role="status">'+(r.selected?'Vybráno: '+miniEsc(arkCargo[r.selected][1])+' · '+m.weights[r.selected]+' b.':'Vyber kartičku a potom oddíl.')+'</strong><button class="btn alt" type="button" data-ark-remove '+(!r.selected||r.loc[r.selected]===-1||r.finished?'disabled':'')+'>↶ Vrátit na břeh</button></div>';
  const dock='<div class="ark-dock"><div class="ark-dock-title"><h3><span aria-hidden="true">⚓</span> Na břehu</h3><span>'+stock.length+' skupin čeká</span></div><div class="ark-stock">'+stock.map(k=>arkToken(k,r)).join('')+(stock.length?'':'<p>Vše je na palubě. Kartičky můžeš dál přesouvat mezi oddíly.</p>')+'</div></div>';
  return '<div class="builder-workshop ark-workshop '+(arkAtlasReady?'ark-art-ready':'')+'">'+arkGallery()+'<div class="builder-title ark-hero"><div><span class="builder-kicker">LOGICKÁ EXPEDICE · GENESIS 6–7</span><h2>Noemova archa</h2><span class="ark-hero-subtitle">Mise '+(arkMissions.indexOf(m)+1)+' · '+miniEsc(m.name)+'</span><p>'+miniEsc(m.desc)+'</p></div><div class="ark-active-mission">'+miniEsc(builderModes.find(([v])=>v===m.mode)?.[1]||'')+' · '+rules.length+' pravidel</div></div><div class="ark-source">'+bdSourceLink('noe','Genesis 6–7')+'</div><div class="ark-note">Herní model inspirovaný Biblí. Hmotnosti, oddíly a bezpečnostní pravidla jsou vymyšlené pro logickou hru, nikoli biblické údaje.</div><div class="builder-stats"><span>⏱ Čas <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Naloženo <strong>'+loaded+'/'+r.ids.length+'</strong></span><span>Kontroly <strong>'+r.checks+'</strong></span><span>Rekord <strong>'+(Number.isFinite(best)?seekClockFormat(best):'—')+'</strong></span></div>'+arkRulesPanel(r,rules)+'<div class="ark-balance"><div class="ark-balance-heading"><div><small>LEVOBOK</small><strong>'+s.left+' <small>b.</small></strong></div><div class="ark-balance-center"><span>⚖</span><small>Naloženo '+(s.left+s.right)+' / '+total+'</small></div><div><small>PRAVOBOK</small><strong>'+s.right+' <small>b.</small></strong></div></div><div class="ark-scale '+(s.left===s.right&&s.left>0?'balanced':'')+'"><i style="width:'+pct+'%"></i><b></b></div><p>'+(s.left===s.right&&s.left>0?'✓ Obě strany jsou vyvážené.':s.left>s.right?'Levá strana je těžší.':s.right>s.left?'Pravá strana je těžší.':'Archa zatím není naložená.')+(m.zones===4?' · Příď '+s.front+' / záď '+s.back:'')+'</p></div>'+(narrow?dock+scene:scene+selection+dock)+feedback+(r.hintText?'<p class="ark-hint" role="status">'+miniEsc(r.hintText)+'</p>':'')+(r.finished?arkCelebration(r):'<div class="ark-actions"><button type="button" class="btn alt" data-ark-hint>💡 Nápověda ('+r.hints+')</button><button type="button" class="btn ark-check" data-ark-check>✓ Zkontrolovat celou archu</button></div>')+'</div>';
+}
+
+
+/* V251 – Babel construction laboratory. Game units are illustrative, not engineering data. */
+const babelLevel=builderProjects.length+3;
+const babelMaterials={
+ brick:{name:'Cihla',weight:2,cap:9,brace:0},
+ stone:{name:'Kámen',weight:3,cap:16,brace:0},
+ wood:{name:'Dřevo',weight:1,cap:4,brace:0},
+ brace:{name:'Podpěra',weight:1,cap:6,brace:2}
+};
+const babelMissions=[
+ {name:'Pevné základy',desc:'Postav první pevnou věž.',mode:'Učeň',height:3,base:2,stock:{brick:5,stone:3,wood:3,brace:2},ground:[14,14,14],wind:0,budget:10},
+ {name:'Omezený materiál',desc:'S omezeným počtem dílů dosáhni vyššího cíle.',mode:'Učeň',height:4,base:2,stock:{brick:4,stone:2,wood:2,brace:1},ground:[13,13,13],wind:0,budget:6},
+ {name:'Těžká výzva',desc:'Rozlož hmotnost mezi pevné základy.',mode:'Stavitel',height:5,base:3,stock:{brick:5,stone:3,wood:3,brace:2},ground:[12,12,12],wind:0,budget:9},
+ {name:'Vítr přichází',desc:'Připrav věž na vítr zprava i zleva.',mode:'Stavitel',height:5,base:3,stock:{brick:6,stone:3,wood:3,brace:3},ground:[14,14,14],wind:2,budget:10},
+ {name:'Nerovný terén',desc:'Slabé podloží na levé straně unese méně.',mode:'Mistr',height:5,base:3,stock:{brick:5,stone:3,wood:3,brace:3},ground:[4,14,8],wind:1,budget:10},
+ {name:'Mistr stavitel',desc:'Vysoká věž, omezený materiál a silný vítr.',mode:'Mistr',height:6,base:3,stock:{brick:5,stone:3,wood:3,brace:3},ground:[6,16,8],wind:3,budget:11}
+];
+let babelIndex=0,babelRound=null,babelMenuOpen=false;
+function babelKey(){return 'babel-logic-v251:'+babelIndex;}
+function babelReset(){babelRound={m:babelMissions[babelIndex],grid:Array.from({length:6},()=>Array(3).fill(null)),selected:null,undo:[],checks:0,hints:0,rulesOpen:!arkNarrowScreen(),finished:false,message:'',tested:false,best:false};}
+function builderAdventureTabs(){
+ return '<nav class="builder-adventure-tabs" aria-label="Logická dobrodružství"><button type="button" data-builder-project="0" aria-pressed="'+(miniLevel===0)+'">⚓ Noemova archa</button><button type="button" data-babel-open aria-pressed="'+(miniLevel===babelLevel)+'">🧱 Babylonská věž</button></nav>';
+}
+function babelInfo(r){
+ const {m,grid:g}=r,used={brick:0,stone:0,wood:0,brace:0};
+ let height=0,total=0,moment=0,braces=0,blocks=0,unsupported=0,maxRatio=0;
+ const columns=[0,0,0],over=new Set();
+ for(let x=0;x<3;x++){
+  let above=0;
+  for(let y=5;y>=0;y--){
+   const k=g[y][x];if(!k)continue;const a=babelMaterials[k];used[k]++;blocks++;height=Math.max(height,y+1);total+=a.weight;moment+=(x-1)*a.weight;braces+=a.brace;
+   if(y&&!g[y-1][x]){unsupported++;over.add(y+':'+x);}
+   if(above>a.cap)over.add(y+':'+x);
+   maxRatio=Math.max(maxRatio,above/a.cap);above+=a.weight;
+  }
+  columns[x]=above;if(above>m.ground[x])over.add('0:'+x);maxRatio=Math.max(maxRatio,above/m.ground[x]);
+ }
+ const base=g[0].filter(Boolean).length,baseSpan=g[0][0]&&g[0][2]?3:2;
+ // Both wind directions tested. Resistance rises with a wider base and bracing.
+ const windDemand=Math.abs(moment)+m.wind*height;
+ const resistance=total*(baseSpan===3?.65:.42)+braces;
+ const windOK=!m.wind||windDemand<=resistance;
+ const centered=total>0&&Math.abs(moment)<=total*.34;
+ const topMasonry=height>0&&g[height-1].some(k=>k==='brick'||k==='stone');
+ const rules=[
+ ['Dosáhni výšky '+m.height+' vrstev.',height===m.height],
+ ['Základ musí mít alespoň '+m.base+' sousedící díly.',base>=m.base&&!(g[0][0]&&!g[0][1]&&g[0][2])],
+ ['Každý díl musí mít pod sebou oporu. Nepřetěžuj spodní díly ani zem.',unsupported===0&&over.size===0],
+ ['Těžiště musí zůstat blízko středu.',centered],
+ ['Na vrcholu musí být alespoň jedna cihla nebo kámen.',topMasonry],
+ ['Použij nejvýše '+m.budget+' dílů.',blocks<=m.budget&&Object.keys(used).every(k=>used[k]<=m.stock[k])]
+ ];
+ if(m.wind)rules.push(['Odolej větru síly '+m.wind+' z obou stran.',windOK]);
+ const safety=blocks?Math.max(0,Math.min(100,Math.round(100-45*Math.max(0,maxRatio-0.65)-45*(total?Math.abs(moment)/total:0)-25*Math.max(0,windDemand/Math.max(1,resistance)-1)-35*unsupported))):0;
+ return {rules,used,height,blocks,columns,over,safety,windOK,centered,ok:rules.every(x=>x[1])};
+}
+function babelArt(k){
+ const a={
+ brick:'<path d="M7 25 27 9H88L68 25Z" fill="#efb17b"/><path d="M68 25 88 9V43L68 57Z" fill="#9b4c2b"/><rect x="7" y="25" width="61" height="32" rx="3" fill="#cb7144"/><path d="M7 40H68M27 25V40M49 40V57M48 9 28 25M68 40 88 24" fill="none" stroke="#8c462d" stroke-width="2"/><path d="M11 28H63" stroke="#ffd19e" stroke-width="2"/>',
+ stone:'<path d="M7 25 23 10 82 8 94 21 73 35 15 37Z" fill="#e1d7be"/><path d="M73 35 94 21 89 52 72 61Z" fill="#8f8577"/><path d="M7 25 15 37 73 35 72 61 12 58 4 44Z" fill="#b9ac96"/><path d="M20 40 30 47 43 41 50 53M57 15 70 21 77 19" fill="none" stroke="#928675" stroke-width="1.6"/>',
+ wood:'<g stroke="#75471f" stroke-width="2"><path d="M20 26 71 8Q88 5 88 17L87 29 35 48Z" fill="#aa7138"/><path d="M20 47 71 29Q88 26 88 38L87 50 35 69Z" fill="#bd8146"/><ellipse cx="22" cy="36" rx="16" ry="13" fill="#e0b276"/><ellipse cx="22" cy="57" rx="16" ry="11" fill="#e8bf83"/><path d="M13 36Q21 27 29 36T18 42M13 57Q21 50 30 57T18 62M37 34 79 19M37 55 79 40" fill="none" stroke="#946132"/></g>',
+ brace:'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13 62 25 13H80L87 62M14 58H87M24 13 83 60M79 13 18 58" stroke="#7b4928" stroke-width="11"/><path d="M13 59 25 10H80L87 59M14 55H87M24 10 83 57M79 10 18 55" stroke="#c99654" stroke-width="6"/><path d="M20 10 29 18M75 10 84 19M43 32 52 39" stroke="#f4d396" stroke-width="4"/></g>'
+ };
+ return '<svg viewBox="0 0 100 74" aria-hidden="true">'+a[k]+'</svg>';
+}
+function babelAction(b){
+ const r=babelRound;if(!r)return false;
+ const has=k=>b.hasAttribute(k);
+ if(has('data-babel-menu')){babelMenuOpen=!babelMenuOpen;}
+ else if(has('data-babel-rules')){r.rulesOpen=!r.rulesOpen;}
+ else if(has('data-babel-reset')){builderReset();}
+ else if(r.finished)return false;
+ else if(has('data-babel-material')){const k=b.dataset.babelMaterial;if(k!=='erase'&&!Object.hasOwn(babelMaterials,k))return true;r.selected=r.selected===k?null:k;r.message='';}
+ else if(has('data-babel-cell')){
+  const [y,x]=b.dataset.babelCell.split(':').map(Number),k=r.selected,old=r.grid[y]?.[x];if(!Number.isInteger(y)||!Number.isInteger(x)||y<0||y>=6||x<0||x>=3||y>=r.m.height)return true;
+  if(!k){if(old){r.selected='erase';r.message='Vyber díl k odstranění nebo jiný materiál.';}else r.message='Nejprve vyber materiál.';}
+  else if(k==='erase'&&!old)return true;
+  else if(k!=='erase'&&old===k)return true;
+  else if(k!=='erase'&&babelInfo(r).used[k]>=r.m.stock[k]){r.message='Tento materiál už nemáš.';}
+  else if(k!=='erase'&&!old&&y>0&&!r.grid[y-1][x]){r.message='Nejdřív postav oporu přímo pod tímto dílem.';}
+  else if(k==='erase'&&y<5&&r.grid[y+1][x]){r.message='Nejdřív odstraň díl nad ním.';}
+  else{builderStart();r.undo.push([y,x,old]);r.grid[y][x]=k==='erase'?null:k;r.tested=false;r.message='';}
+ }else if(has('data-babel-undo')){const p=r.undo.pop();if(p){r.grid[p[0]][p[1]]=p[2];r.tested=false;r.message='';}}
+ else if(has('data-babel-hint')){builderStart();r.hints++;const info=babelInfo(r);r.message='💡 '+(info.rules.find(x=>!x[1])?.[0]||'Věž je připravená na zkoušku.');}
+ else if(has('data-babel-check')){
+  builderStart();r.checks++;r.tested=true;const info=babelInfo(r);
+  if(info.ok){r.finished=true;builderRound.end=performance.now();clearInterval(builderTimer);builderTimer=null;const key=babelKey(),ms=Math.round(builderTime()),stars=r.hints===0&&r.checks===1?3:r.hints<=1&&r.checks<=3?2:1;state.builderProgress??={};state.builderRecords??={};state.builderProgress[key]=Math.max(stars,state.builderProgress[key]||0);if(!Number.isFinite(state.builderRecords[key])||ms<state.builderRecords[key]){state.builderRecords[key]=ms;r.best=true;}if(!miniDone){miniDone=true;if(typeof grantStars==='function')grantStars('mini:build:babel:'+babelIndex,5);}save();r.message='🎉 Věž obstála ve všech zkouškách!';}
+  else r.message='Splněno '+info.rules.filter(x=>x[1]).length+' z '+info.rules.length+' podmínek. '+(info.over.size?'Pozor na červeně označené přetížené díly.':!info.windOK?'Vítr věž vychyluje. Zkus širší základ a podpěry.':'Uprav stavbu a zkus znovu.');
+ }else return false;
+ renderMiniGame();return true;
+}
+function babelRender(){
+ if(!babelRound)babelReset();const r=babelRound,m=r.m,v=babelInfo(r),key=babelKey(),done=babelMissions.filter((_,i)=>state.builderProgress?.['babel-logic-v251:'+i]).length;
+ const cards=babelMissions.map((a,i)=>'<button type="button" class="ark-mission-card" data-babel-mission="'+i+'" aria-pressed="'+(i===babelIndex)+'"><span class="ark-mission-tag">'+(i+1)+' · '+a.mode+'</span><strong>'+a.name+'</strong><small>'+a.desc+'</small><span class="ark-mission-record">'+('★'.repeat(state.builderProgress?.['babel-logic-v251:'+i]||0))+' '+(Number.isFinite(state.builderRecords?.['babel-logic-v251:'+i])?seekClockFormat(state.builderRecords['babel-logic-v251:'+i]):'')+'</span></button>').join('');
+ const board=Array.from({length:m.height},(_,i)=>m.height-1-i).map(y=>'<div class="babel-layer '+(y===m.height-1?'goal':'')+'"><small>'+ (y+1)+'</small>'+[0,1,2].map(x=>{const k=r.grid[y][x],ready=y===0||r.grid[y-1][x],bad=r.tested&&v.over.has(y+':'+x);return '<button type="button" data-babel-cell="'+y+':'+x+'" class="babel-cell '+(k?'built':'empty')+(bad?' overloaded':'')+(ready&&!k?' supported':'')+'" aria-label="Vrstva '+(y+1)+', sloupec '+(x+1)+(k?', '+babelMaterials[k].name:', volné místo')+'" '+(r.finished?'disabled':'')+'>'+(k?babelArt(k):ready?'<span>＋</span>':'<span class="babel-unready">·</span>')+'</button>';}).join('')+'<small>'+ (y===m.height-1?'🏁':'')+'</small></div>').join('');
+ const material=Object.entries(babelMaterials).map(([k,a])=>'<button type="button" data-babel-material="'+k+'" class="babel-material '+(r.selected===k?'chosen':'')+'" aria-pressed="'+(r.selected===k)+'" '+(r.finished||m.stock[k]===v.used[k]?'disabled':'')+'>'+babelArt(k)+'<strong>'+a.name+'</strong><small>× '+(m.stock[k]-v.used[k])+'</small><span>⚖ '+a.weight+' · nosnost '+a.cap+'</span></button>').join('');
+ const rulePanel='<section class="babel-rules"><button type="button" class="ark-rules-toggle" data-babel-rules aria-expanded="'+r.rulesOpen+'">📜 Pravidla · '+v.rules.length+' <span>'+(r.rulesOpen?'▴':'▾')+'</span></button>'+(r.rulesOpen?'<ol>'+v.rules.map(([label,ok])=>'<li>'+(r.tested?(ok?'✓ ':'○ '):'')+miniEsc(label)+'</li>').join('')+'<li>Hmotnost zatěžuje všechny díly pod ní. Podpěry zlepšují odolnost proti větru.</li></ol>':'')+'</section>';
+ return '<div class="builder-workshop babel-workshop">'+builderAdventureTabs()+'<section class="ark-mission-menu '+(babelMenuOpen?'is-open':'')+'"><button class="babel-mission-toggle" data-babel-menu aria-expanded="'+babelMenuOpen+'"><span><small>'+done+'/6 splněno · '+m.mode+'</small><strong>Mise '+(babelIndex+1)+' · '+m.name+'</strong></span><b>'+(babelMenuOpen?'▴':'▾')+'</b></button>'+(babelMenuOpen?'<div class="ark-mission-grid">'+cards+'</div>':'')+'</section><div class="babel-stats"><div><small>Stabilita</small><strong>'+v.safety+' %</strong><progress max="100" value="'+v.safety+'"></progress></div><div><small>Výška</small><strong>'+v.height+' / '+m.height+'</strong></div><div><small>Materiál</small><strong>'+v.blocks+' / '+m.budget+'</strong></div></div><div class="babel-clock"><span>⏱ <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Rekord '+(Number.isFinite(state.builderRecords?.[key])?seekClockFormat(state.builderRecords[key]):'—')+'</span><span>Vítr '+m.wind+'</span></div>'+rulePanel+'<div class="babel-yard"><div class="babel-materials">'+material+'</div><div class="babel-small-tools"><button class="btn alt" data-babel-undo '+(!r.undo.length||r.finished?'disabled':'')+'>↶ Zpět</button><button class="btn alt" data-babel-material="erase" aria-pressed="'+(r.selected==='erase')+'" '+(r.finished?'disabled':'')+'>− Odebrat</button><button class="btn alt" data-babel-reset>↻ Znovu</button></div></div><div class="babel-scene '+(r.tested&&!v.windOK?'sway':'')+'"><div class="babel-board">'+board+'<div class="babel-foundation"><small>Zem</small>'+m.ground.map((cap,x)=>'<span class="'+(v.columns[x]>cap?'bad':'')+'">'+v.columns[x]+'/'+cap+'</span>').join('')+'<small>⚖</small></div></div></div>'+(r.message?'<p class="babel-feedback" role="status">'+miniEsc(r.message)+'</p>':'')+(r.finished?'<div class="babel-finish"><strong>⭐ Mise dokončena!</strong> '+(babelIndex<5?'<button class="btn" data-babel-mission="'+(babelIndex+1)+'">Další mise →</button>':'')+'</div>':'<div class="ark-actions"><button class="btn alt" data-babel-hint>💡 Nápověda ('+r.hints+')</button><button class="btn ark-check" data-babel-check>✓ Zkontrolovat stavbu</button></div>')+bdSourceLink('babel','Genesis 11,1–9')+'<p class="ark-note">Herní model stability, nikoli stavební výpočet. Bible popisuje cihly a asfalt a zastavení stavby po zmatení řeči, nikoli zřícení věže.</p>'+builderClassicGallery()+'</div>';
 }
