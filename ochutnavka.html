@@ -7,7 +7,8 @@
   <meta name="description" content="Biblická dobrodružství – příběhy a hry pro děti." />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <title>Biblická dobrodružství – Na zkoušku</title>
-  <link rel="stylesheet" href="style.css?v=158" />
+  <link rel="stylesheet" href="style.css?v=175" />
+  <link rel="stylesheet" href="ebed-adventure.css?v=2" />
   <style>
     .trial-app .app-shell { width: 100%; }
     .trial-app main { min-width: 0; }
@@ -26,7 +27,7 @@
       <button id="profile-btn" class="profile-pill" type="button">👤 <span id="profile-name">Host</span></button>
     </header>
     <main id="app" tabindex="-1" aria-live="polite"></main>
-    <footer>Pro radost z objevování Bible · Ochutnávka v1.02</footer>
+    <footer>Pro radost z objevování Bible · Ochutnávka v1.03</footer>
   </div>
   <dialog id="exit-dialog" class="exit-dialog" aria-labelledby="exit-heading" aria-describedby="exit-description">
     <div class="exit-art" aria-hidden="true">📖</div>
@@ -37,14 +38,15 @@
       <button id="leave-app" class="btn" type="button">Odejít</button>
     </div>
   </dialog>
-  <script>window.BIBLE_TRIAL_ONLY=true;</script>
+  <!-- Register shared adventure/game data first; app.js activates the public trial allow-list before routing. -->
+  <script>window.BD_PUBLIC_TRIAL=true;window.BD_EXPANDED_GAMES=true;</script>
   <script src="adventure.js?v=49" defer></script>
   <script src="books.js?v=38" defer></script>
   <script src="stories-extra.js?v=37" defer></script>
   <script src="stories-v20.js?v=37" defer></script>
   <script src="comic.js?v=38" defer></script>
   <script src="book-descriptions.js?v=37" defer></script>
-  <script src="extras.js?v=75" defer></script>
+  <script src="extras.js?v=96" defer></script>
   <script src="malomocni-adventure.js?v=51" defer></script>
   <script src="sekera-adventure.js?v=50" defer></script>
   <script src="eutych-adventure.js?v=50" defer></script>
@@ -52,8 +54,8 @@
   <script src="creation-adventure.js?v=49" defer></script>
   <script src="jericho-questions.js?v=40" defer></script>
   <script src="jericho-kids.js?v=46" defer></script>
-  <script src="jericho-bank.js?v=46" defer></script>
-  <script src="jericho.js?v=47" defer></script>
+  <script src="jericho-bank.js?v=47" defer></script>
+  <script src="jericho.js?v=50" defer></script>
   <script src="book-shelf.js?v=55" defer></script>
   <script src="eden-adventure.js?v=49" defer></script>
   <script src="eden-memory.js?v=71" defer></script>
@@ -62,7 +64,7 @@
   <script src="royal-games.js?v=1" defer></script>
   <script src="mini-choices.js?v=1" defer></script>
   <script src="mini-fill-questions.js?v=1" defer></script>
-  <script src="mini-games.js?v=10" defer></script>
+  <script src="mini-games.js?v=21" defer></script>
   <script src="leviticus.js?v=3" defer></script>
   <script src="pentateuch-guides.js?v=16" defer></script>
   <script src="historical-book-guides.js?v=5" defer></script>
@@ -74,7 +76,23 @@
   <script src="proverbs-guide.js?v=1" defer></script>
   <script src="ecclesiastes-guide.js?v=1" defer></script>
   <script src="song-of-songs-guide.js?v=1" defer></script>
-  <script src="app.js?v=172" defer></script>
+  <script src="fall-adventure.js?v=50" defer></script>
+  <script src="ladder-adventure.js?v=49" defer></script>
+  <script src="jabbok-adventure.js?v=49" defer></script>
+  <script src="reunion-adventure.js?v=49" defer></script>
+  <script src="rachel-adventure.js?v=3" defer></script>
+  <script src="wedding-adventure.js?v=5" defer></script>
+  <script src="family-adventure.js?v=4" defer></script>
+  <script src="flight-adventure.js?v=1" defer></script>
+  <script src="ebed-adventure.js?v=3" defer></script>
+  <script src="pavel-adventure.js?v=2" defer></script>
+  <script src="daniel-adventure.js?v=1" defer></script>
+  <script src="noe-adventure.js?v=2" defer></script>
+  <script src="kain-adventure.js?v=1" defer></script>
+  <script src="adam-adventure.js?v=1" defer></script>
+  <script src="babel-adventure.js?v=2" defer></script>
+  <script src="abram-adventure.js?v=2" defer></script>
+  <script src="app.js?v=185" defer></script>
 <!-- Basic aggregate opening counter; no profile or game data. -->
 <div id="bd-analytics-settings" style="text-align:center;padding:8px;font-size:13px">
  <button type="button" id="bd-analytics-open" style="font:inherit;text-decoration:underline;background:transparent;border:0;color:inherit;cursor:pointer">Soukromí a statistiky</button>
