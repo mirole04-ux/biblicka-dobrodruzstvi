@@ -1174,7 +1174,7 @@ function renderExpandedPlayHub(){
  ['maze','🐑','Bludiště','Najdi cestu k ovečce','tile-maze.webp','extra-game','maze','solo','logic','1 hráč'],
  ['timeline','🕰️','Časová osa','Seřaď události','tile-timeline.webp','extra-game','timeline','solo','knowledge',timelineSets.length+' sad'],
  ['picture-timeline','🖼️','Obrázková časová osa','Seřaď ilustrace příběhu','tile-timeline.webp','extra-game','picture-timeline','solo','image',bdPictureTimeline.length+' příběhů'],
- ['comic-sequence','📚','Slož komiks','Poskládej komiksové scény','tile-stories-new.webp','extra-game','comic-sequence','solo','image',bdComicTimeline.length+' komiksů'],
+ ['comic-sequence','📚','Slož komiks','Poskládej komiksové scény','tile-stories.webp','extra-game','comic-sequence','solo','image',bdComicTimeline.length+' komiksů'],
  ...Object.entries(miniCatalog).map(([key,c])=>[key,c.icon,c.title,c.intro,c.art,'mini-start',key,'solo',key==='diff'||key==='seek'?'image':key==='build'?'logic':'knowledge',counts[key]||'1 hráč'])
  ];
  const visibleCards=BIBLE_TRIAL_ONLY?cards.filter(([id])=>id!=='kufr'&&!trialUpcomingGames.has(id)):cards;
@@ -1187,7 +1187,7 @@ function renderPlayHub(){
  if(window.BD_EXPANDED_GAMES){renderExpandedPlayHub();return;}
  const cards=[
   ['quick','🎲','Rychlé hry','Krátké hry kdykoliv','tile-games.webp'],
-  ['stories','📖','Hry k příběhům','Odemčené hry a velká výprava','tile-stories-new.webp'],
+  ['stories','📖','Hry k příběhům','Odemčené hry a velká výprava','tile-stories.webp'],
   ['quiz','❓','Biblické kvízy','Otázky, hádanky a hledání','tile-quiz.webp'],
   ['records','🏆','Moje rekordy','Nejlepší výsledky','tile-challenge.webp']
  ];
