@@ -3204,3 +3204,6 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .ark-workshop .ark-victory-actions .btn{min-height:44px}
 }
 @media(max-width:370px){.ark-workshop .ark-stock{gap:3px}.ark-workshop .ark-stock .ark-token strong{font-size:.68rem}.ark-workshop .ark-cabin-tokens{grid-template-columns:repeat(2,minmax(0,1fr))}.ark-workshop .ark-cabin-head{flex-direction:column;align-items:flex-start}}
+
+/* V250 — no separator between mobile dock and Ark; contextual return in the selected cabin */
+@media(max-width:700px){.ark-workshop .ark-selection{display:none}.ark-workshop .ark-load.ark-return-inline:not(:disabled){background:linear-gradient(#fff5d8,#edc98e);border-color:#b18450;color:#69421f;font-weight:800}.ark-workshop .ark-cabin.receiving .ark-return-inline{animation:none}}
