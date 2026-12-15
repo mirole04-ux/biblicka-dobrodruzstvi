@@ -64,7 +64,8 @@ const kufrModes={
  pantomima:['🙌 Pantomima','Předváděj beze slov a zvuků.'],
  slovo:['💡 Jedno slovo','Ke každé kartičce smíš říct jen jedno slovo. Hledaný pojem ani jeho část nesmíš použít.']
 };
-let kufrSettings={teams:2,names:[],mode:'popis',deck:'all',category:'all',level:'easy',seconds:60};
+const kufrTurnOptions=Array.from({length:10},(_,i)=>i+1);
+let kufrSettings={teams:2,turns:3,names:[],mode:'popis',deck:'all',category:'all',level:'easy',seconds:60};
 let kufrGame=null,kufrTimer=0;
 function kufrDeck(settings=kufrSettings){
  return kufrCards.filter(c=>(settings.deck==='all'||c[0]===settings.deck)&&(settings.category==='all'||c[5]===settings.category)&&(settings.level==='mix'||c[1]===kufrLevels[settings.level]));
@@ -159,8 +160,9 @@ function renderKufr(){
    kufrOptions('deck','Část Bible',[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']])+
    kufrOptions('category','Kategorie',Object.entries(kufrCategories))+
    kufrOptions('level','Obtížnost',[['easy','Lehká'],['medium','Střední'],['hard','Těžká'],['mix','Všechny obtížnosti']])+
+   kufrOptions('turns','Tahů na družstvo',kufrTurnOptions.map(n=>[n,String(n)]))+
    kufrOptions('seconds','Čas na jeden tah',[[30,'30 sekund'],[60,'60 sekund'],[90,'90 sekund']])+
-   '</div><fieldset class="kufr-team-fields"><legend>Názvy družstev</legend><div class="kufr-fields" data-kufr-team-fields>'+kufrTeamFields()+'</div></fieldset><p class="kufr-rule">'+rule+'</p><p class="kufr-note"><span data-kufr-count>'+kufrCountLabel(kufrDeck().length)+'</span> · 3 tahy na tým · žádná kartička dvakrát</p>'+
+   '</div><fieldset class="kufr-team-fields"><legend>Názvy družstev</legend><div class="kufr-fields" data-kufr-team-fields>'+kufrTeamFields()+'</div></fieldset><p class="kufr-rule">'+rule+'</p><p class="kufr-note"><span data-kufr-count>'+kufrCountLabel(kufrDeck().length)+'</span> · <span data-kufr-total aria-live="polite">'+kufrPlannedTurns()+'</span> · žádná kartička dvakrát</p>'+
    '<button type="submit" class="btn"'+(kufrDeck().length?'':' disabled')+'>Připravit hru →</button></form>';
  }else if(g.phase==='finish'){
   const best=Math.max(...g.scores), winners=g.names.filter((_,i)=>g.scores[i]===best);
@@ -187,6 +189,10 @@ function renderKufr(){
  }
  app.innerHTML=back+'<section class="kufr-shell" aria-label="Biblický kufr">'+content+'</section>';
 }
+function kufrPlannedTurns(){
+ const total=kufrSettings.teams*kufrSettings.turns;
+ return 'Celkem '+total+' '+(total<5?'tahy':'tahů');
+}
 function kufrCountLabel(count){
  if(count===0)return 'Pro tuto kombinaci nejsou kartičky';
  return count+' '+(count===1?'kartička':count>=2&&count<=4?'kartičky':'kartiček')+' v balíčku';
@@ -195,14 +201,15 @@ function kufrReadSettings(form){
  const values=new FormData(form);
  const names=kufrSettings.names.slice();
  for(let i=0;i<6;i++)if(values.has('kufr-name-'+i))names[i]=String(values.get('kufr-name-'+i)).trim().slice(0,32);
- const teams=+values.get('teams');
- kufrSettings={teams:[2,3,4,5,6].includes(teams)?teams:2,names,mode:Object.hasOwn(kufrModes,values.get('mode'))?values.get('mode'):'popis',deck:['SZ','NZ'].includes(values.get('deck'))?values.get('deck'):'all',category:Object.hasOwn(kufrCategories,values.get('category'))?values.get('category'):'all',level:['easy','medium','hard','mix'].includes(values.get('level'))?values.get('level'):'easy',seconds:[30,60,90].includes(+values.get('seconds'))?+values.get('seconds'):60};
+ const teams=+values.get('teams'),turns=+values.get('turns');
+ kufrSettings={teams:[2,3,4,5,6].includes(teams)?teams:2,turns:kufrTurnOptions.includes(turns)?turns:3,names,mode:Object.hasOwn(kufrModes,values.get('mode'))?values.get('mode'):'popis',deck:['SZ','NZ'].includes(values.get('deck'))?values.get('deck'):'all',category:Object.hasOwn(kufrCategories,values.get('category'))?values.get('category'):'all',level:['easy','medium','hard','mix'].includes(values.get('level'))?values.get('level'):'easy',seconds:[30,60,90].includes(+values.get('seconds'))?+values.get('seconds'):60};
 }
 document.addEventListener('change',e=>{
  const form=e.target.closest?.('#kufr-settings');if(!form)return;
  kufrReadSettings(form);const count=kufrDeck().length;
  if(e.target.name==='teams')form.querySelector('[data-kufr-team-fields]').innerHTML=kufrTeamFields();
  form.querySelector('[data-kufr-count]').textContent=kufrCountLabel(count);
+ form.querySelector('[data-kufr-total]').textContent=kufrPlannedTurns();
  form.querySelector('[type=submit]').disabled=!count;
  form.querySelector('.kufr-rule').textContent=kufrModes[kufrSettings.mode][1];
 });
@@ -211,7 +218,7 @@ document.addEventListener('submit',e=>{
  e.preventDefault();kufrReadSettings(form);
  const cards=kufrDeck();if(!cards.length)return;
  const names=Array.from({length:kufrSettings.teams},(_,i)=>kufrSettings.names[i]||'Tým '+(i+1));
- kufrGame={phase:'ready',turn:0,team:0,total:names.length*3,names,scores:names.map(()=>0),results:names.map(()=>[]),turnScore:0,remaining:kufrSettings.seconds*1000,card:null,deck:kufrShuffle(cards)};
+ kufrGame={phase:'ready',turn:0,team:0,total:names.length*kufrSettings.turns,names,scores:names.map(()=>0),results:names.map(()=>[]),turnScore:0,remaining:kufrSettings.seconds*1000,card:null,deck:kufrShuffle(cards)};
  renderKufr();document.getElementById('kufr-heading')?.focus();
 });
 document.addEventListener('click',e=>{
