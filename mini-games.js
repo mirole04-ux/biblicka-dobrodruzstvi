@@ -2,13 +2,13 @@
 /* Šest krátkých her pro děti a dobrovolná denní trojvýzva.
    Bez trestů za vynechání dne; odměny má na starost společný systém hvězdiček. */
 const miniCatalog={
- seek:{icon:'🔍',title:'Hledání pokladů',intro:'Najdi předměty schované na obrázku.',art:'royal-josias-chapter-2.webp'},
- build:{icon:'🏗️',title:'Biblický stavitel',intro:'Poskládej stavbu a objev, k čemu sloužila.',art:'royal-josias-chapter-2.webp'},
- choose:{icon:'🤔',title:'Co bys udělal ty?',intro:'Rozhoduj se v situacích biblických hrdinů.',art:'royal-mefiboset-chapter-4.webp'},
- match:{icon:'🎒',title:'Komu to patří?',intro:'Spoj biblické postavy a jejich věci.',art:'tile-memory.webp'},
- diff:{icon:'🖼️',title:'Najdi rozdíly',intro:'Pozorně porovnej dva obrázky.',art:'creation-chapter-6.webp'},
- fill:{icon:'📜',title:'Doplň příběh',intro:'Vyber chybějící slovo nebo obrázek.',art:'royal-josias-chapter-2.webp'},
- daily:{icon:'🌟',title:'Dnešní tři úkoly',intro:'Tři krátké hry na dnešek. Bez povinné série.',art:'tile-challenge.webp'}
+ seek:{icon:'🔍',title:'Hledání pokladů',intro:'Najdi předměty schované na obrázku.',art:'tile-game-seek.webp'},
+ build:{icon:'🏗️',title:'Biblický stavitel',intro:'Poskládej stavbu a objev, k čemu sloužila.',art:'tile-game-build.webp'},
+ choose:{icon:'🤔',title:'Co bys udělal ty?',intro:'Rozhoduj se v situacích biblických hrdinů.',art:'tile-game-choose.webp'},
+ match:{icon:'🎒',title:'Komu to patří?',intro:'Spoj biblické postavy a jejich věci.',art:'tile-game-match.webp'},
+ diff:{icon:'🖼️',title:'Najdi rozdíly',intro:'Pozorně porovnej dva obrázky.',art:'tile-game-diff.webp'},
+ fill:{icon:'📜',title:'Doplň příběh',intro:'Vyber chybějící slovo nebo obrázek.',art:'tile-game-fill.webp'},
+ daily:{icon:'🌟',title:'Dnešní tři úkoly',intro:'Tři krátké hry na dnešek. Bez povinné série.',art:'tile-game-daily.webp'}
 };
 const miniSeekScenes=[
  {title:'Na návštěvě v chrámu',back:'royal-josias-chapter-2.webp',targets:['📜','🏺','🪔','🧺'],objects:[['📜',17,34],['🏺',73,63],['🪔',54,23],['🧺',29,80],['👑',79,31],['🔔',40,53],['🪙',61,81],['🪶',13,72],['🧱',91,80]]},

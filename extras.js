@@ -217,9 +217,14 @@ function setupTimeline(){
  }else{timelineSet=available[timelineRound%Math.max(1,available.length)]||null;}
  timelineRound++;timelinePicked=[];timelineShuffleOptions();
 }
-function renderTimeline(){if(window.BD_EXPANDED_GAMES&&bdTimelineMode!=='text'){bdRenderSequence();return;}if(!timelineSet){app.innerHTML='<button class="back" data-page="play-hub">← Hry</button><section class="paper"><h1>🔒 Časová osa</h1>'+timelineScopeControls()+'<p>Odemkne se, až dokončíš příběh a kvíz. Otevřená Výzva z celé Bible zpřístupní i nepřečtené příběhy.</p><button class="btn" data-page="library">Vybrat příběh</button></section>';return;}
+function bdTimelineModeTabs(){
+ if(!window.BD_EXPANDED_GAMES)return '';
+ return '<div class="bd-sequence-tabs" role="group" aria-label="Způsob hraní">'+[['text','Textová osa'],['picture','Obrázková osa'],['comic','Slož komiks']].map(([mode,label])=>
+  '<button type="button" class="btn alt" data-bd-sequence-mode="'+mode+'" aria-pressed="'+(mode===bdTimelineMode)+'">'+label+'</button>').join('')+'</div>';
+}
+function renderTimeline(){if(window.BD_EXPANDED_GAMES&&bdTimelineMode!=='text'){bdRenderSequence();return;}if(!timelineSet){app.innerHTML='<button class="back" data-page="play-hub">← Hry</button><section class="paper"><h1>🔒 Časová osa</h1>'+bdTimelineModeTabs()+timelineScopeControls()+'<p>Odemkne se, až dokončíš příběh a kvíz. Otevřená Výzva z celé Bible zpřístupní i nepřečtené příběhy.</p><button class="btn" data-page="library">Vybrat příběh</button></section>';return;}
  const options=timelineOptions.length===timelineSet.items.length?timelineOptions:seededShuffle(timelineSet.items.map((s,i)=>({s,i})),12+timelineRound*37),done=timelinePicked.length===timelineSet.items.length,correct=done&&timelinePicked.every((k,i)=>k===i);
- app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper"><span class="eyebrow dark">${escapeHtml(timelineSet.ref)}</span><h1>🕰️ Skládej časovou osu</h1>${window.BD_EXPANDED_GAMES?'<div class="bd-sequence-tabs"><button class="btn alt" data-bd-sequence-mode="picture">Obrázková osa</button><button class="btn alt" data-bd-sequence-mode="comic">Slož komiks</button></div>':''}${timelineScopeControls()}${window.BD_EXPANDED_GAMES?bdTimelineIntro(timelineSet):''}<p>Klikej na události v pořadí, jak se staly.</p><ol class="timeline-picked">${timelinePicked.map(i=>`<li>${escapeHtml(timelineSet.items[i])}</li>`).join('')||'<li>Zatím žádná událost</li>'}</ol><div class="timeline-options">${options.map(({s,i})=>`<button data-timeline-item="${i}" ${timelinePicked.includes(i)||done?'disabled':''}>${escapeHtml(s)}</button>`).join('')}</div>${done?`<div class="game-success">${correct?'🎉 Správné pořadí! Získáváš 5 hvězdiček při prvním splnění.':'💡 Některé události jsou jinde. Zkus to znovu.'}</div>`:''}<div class="bd-sequence-tabs"><button class="btn" data-timeline-reset>Další zadání →</button><button class="btn alt" data-timeline-retry>↻ Zkusit znovu</button><button class="btn alt" data-timeline-undo ${!timelinePicked.length||correct?'disabled':''}>↶ O krok zpět</button></div></section>`;
+ app.innerHTML=`<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper"><span class="eyebrow dark">${escapeHtml(timelineSet.ref)}</span><h1>🕰️ Skládej časovou osu</h1>${bdTimelineModeTabs()}${timelineScopeControls()}${window.BD_EXPANDED_GAMES?bdTimelineIntro(timelineSet):''}<p>Klikej na události v pořadí, jak se staly.</p><ol class="timeline-picked">${timelinePicked.map(i=>`<li>${escapeHtml(timelineSet.items[i])}</li>`).join('')||'<li>Zatím žádná událost</li>'}</ol><div class="timeline-options">${options.map(({s,i})=>`<button data-timeline-item="${i}" ${timelinePicked.includes(i)||done?'disabled':''}>${escapeHtml(s)}</button>`).join('')}</div>${done?`<div class="game-success">${correct?'🎉 Správné pořadí! Získáváš 5 hvězdiček při prvním splnění.':'💡 Některé události jsou jinde. Zkus to znovu.'}</div>`:''}<div class="bd-sequence-tabs"><button class="btn" data-timeline-reset>Další zadání →</button><button class="btn alt" data-timeline-retry>↻ Zkusit znovu</button><button class="btn alt" data-timeline-undo ${!timelinePicked.length||correct?'disabled':''}>↶ O krok zpět</button></div></section>`;
 }
 function pickTimeline(i){if(timelinePicked.includes(i)||timelinePicked.length===timelineSet.items.length)return;timelinePicked.push(i);if(timelinePicked.length===timelineSet.items.length&&timelinePicked.every((x,j)=>x===j))grantStars('timeline:'+timelineSet.id,5);renderTimeline();}
 
@@ -246,7 +251,7 @@ function bdSequenceStart(id){const pool=bdSequencePool();bdSequenceSet=pool.find
 function bdRenderSequence(){
  const pool=bdSequencePool(),s=bdSequenceSet,comic=bdTimelineMode==='comic';
  const title=comic?'Slož komiks':'Obrázková časová osa';
- const tabs='<div class="bd-sequence-tabs"><button class="btn alt" data-bd-sequence-mode="text">Textová osa</button><button class="btn alt" data-bd-sequence-mode="picture">Obrázková osa</button><button class="btn alt" data-bd-sequence-mode="comic">Slož komiks</button></div>';
+ const tabs=bdTimelineModeTabs();
  let content='';
  if(!s){content='<p>Vyber si příběh. Potom seřaď obrázky tak, jak následují v příběhu.</p><div class="expanded-puzzle-gallery">'+pool.map(p=>'<button type="button" data-bd-sequence-set="'+escapeHtml(p.id)+'"><img loading="lazy" src="assets/'+p.images[0]+'" alt=""><span>'+escapeHtml(p.title)+' · '+p.images.length+' obrázků</span></button>').join('')+'</div>';}
  else{const done=bdSequencePicked.length===s.images.length,correct=done&&bdSequencePicked.every((v,i)=>v===i);
@@ -256,7 +261,15 @@ function bdRenderSequence(){
  app.innerHTML='<button class="back" data-page="play-hub">← Hry a výzvy</button><section class="paper"><h1>'+title+'</h1>'+tabs+content+'</section>';
 }
 function bdSequenceClick(button){
- if(button.hasAttribute('data-bd-sequence-mode')){bdTimelineMode=button.dataset.bdSequenceMode;bdSequenceStart(null);if(bdTimelineMode==='text')setupTimeline();renderTimeline();return true;}
+ if(button.hasAttribute('data-bd-sequence-mode')){
+  const mode=button.dataset.bdSequenceMode;
+  if(!['text','picture','comic'].includes(mode)||mode===bdTimelineMode)return true;
+  bdTimelineMode=mode;bdSequenceStart(null);
+  if(mode==='text')setupTimeline();
+  renderTimeline();
+  app.querySelector('[data-bd-sequence-mode="'+mode+'"]')?.focus({preventScroll:true});
+  return true;
+ }
  if(button.hasAttribute('data-bd-sequence-set')){bdSequenceStart(button.dataset.bdSequenceSet);renderTimeline();return true;}
  if(button.hasAttribute('data-bd-sequence-pick')){let i=Number(button.dataset.bdSequencePick);if(bdSequenceSet&&Number.isInteger(i)&&i>=0&&i<bdSequenceSet.images.length&&!bdSequencePicked.includes(i)){bdSequencePicked.push(i);if(bdSequencePicked.length===bdSequenceSet.images.length&&bdSequencePicked.every((v,k)=>v===k))grantStars('sequence:'+bdTimelineMode+':'+bdSequenceSet.id,5);}renderTimeline();return true;}
  if(button.hasAttribute('data-bd-sequence-undo')){bdSequencePicked.pop();renderTimeline();return true;}
