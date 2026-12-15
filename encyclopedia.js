@@ -36,11 +36,53 @@ function encTreeNames(nodes){return nodes.flatMap(n=>[n.name,n.note,...n.childre
 for(const t of encTrees){
  encyclopediaEntries.push({id:t.id,category:'genealogy',name:t.name,aliases:encTreeNames(t.roots).join(' '),short:t.short,detail:t.note,ref:t.ref,chapter:t.chapter,art:t.art,stories:t.stories,atlas:[],related:[],tree:t});
 }
+
+/* V257 – actual top-down genealogy diagrams. Family groups form parallel branches. */
+function encTreeGroupLabel(g){
+ const labels={
+ 'Děti Ley – 6 synů a Dína':['Lea','6 synů a Dína','lea'],
+ 'Děti Ráchel – 2 synové':['Ráchel','2 synové','rachel'],
+ 'Děti Bilhy – 2 synové':['Bilha','2 synové',''],
+ 'Děti Zilpy – 2 synové':['Zilpa','2 synové',''],
+ 'Dítě se Sárou':['Sára','matka Izáka','sara'],
+ 'S Hagar':['Hagar','matka Izmaela',''],
+ 'S Keturou':['Ketura','6 synů',''],
+ 'S Rebekou – jejich dvojčata':['Rebeka','matka dvojčat','rebeka']
+ };
+ const a=labels[g.label];if(!a)return '<span class="enc-tree-group-label">'+escapeHtml(g.label)+'</span>';
+ const content='<strong>'+escapeHtml(a[0])+'</strong><small>'+escapeHtml(a[1])+'</small>';
+ return a[2]?'<button type="button" class="enc-tree-mother linked" data-page="encyclopedia-entry" data-id="'+a[2]+'">'+content+'</button>':'<div class="enc-tree-mother">'+content+'</div>';
+}
 function encTreeNode(n){
  const person=n.id&&encyclopediaEntries.find(e=>e.id===n.id&&!e.tree);
  const info='<span class="enc-tree-name">'+escapeHtml(n.name)+'</span>'+(n.note?'<small>'+escapeHtml(n.note)+'</small>':'');
  const head=person?'<button type="button" class="enc-tree-person linked" data-page="encyclopedia-entry" data-id="'+escapeHtml(person.id)+'">'+info+'<span class="enc-tree-more">Otevřít heslo →</span></button>':'<div class="enc-tree-person">'+info+'</div>';
- return '<li class="enc-tree-node">'+head+n.children.map(g=>'<div class="enc-tree-branch"><div class="enc-tree-group">'+escapeHtml(g.label)+'</div><ul>'+g.nodes.map(encTreeNode).join('')+'</ul></div>').join('')+'</li>';
+ const groups=n.children,branches=groups.map((g,ix)=>{
+  // Parents with multiple partners get parallel family columns; children in each column are a sibling list.
+  // Single groups with further branches (Noe, Adam) display those siblings across the same row.
+  const horizontal=groups.length===1&&g.nodes.length>1&&g.nodes.some(child=>child.children.length);
+  const layout=g.nodes.length===1?'single':horizontal?'siblings':'stack';
+  return '<li class="enc-tree-family family-'+(ix%4)+'"><div class="enc-tree-family-heading">'+encTreeGroupLabel(g)+'</div><ul class="enc-tree-children '+layout+'">'+g.nodes.map(encTreeNode).join('')+'</ul></li>';
+ }).join('');
+ return '<li class="enc-tree-node">'+head+(groups.length?'<ul class="enc-tree-families">'+branches+'</ul>':'')+'</li>';
+}
+function encTreeControls(){
+ const viewport=app.querySelector('.enc-tree-viewport'),diagram=app.querySelector('.enc-tree-diagram'),status=app.querySelector('[data-enc-zoom-value]');
+ if(!viewport||!diagram||!status)return;
+ let scale=1;
+ const buttons=[...app.querySelectorAll('[data-enc-zoom]')];
+ const set=(n,center=true)=>{
+  const old=scale,mid=(viewport.scrollLeft+viewport.clientWidth/2)/old;
+  scale=Math.max(.35,Math.min(1.6,n));
+  diagram.style.zoom=String(scale);
+  status.textContent=Math.round(scale*100)+' %';
+  buttons.forEach(b=>{if(b.dataset.encZoom==='in')b.disabled=scale>=1.6;if(b.dataset.encZoom==='out')b.disabled=scale<=.35;});
+  if(center)viewport.scrollLeft=Math.max(0,mid*scale-viewport.clientWidth/2);
+ };
+ const fit=()=>{diagram.style.zoom='1';const natural=diagram.offsetWidth;set(Math.min(1,(viewport.clientWidth-16)/Math.max(1,natural)),false);viewport.scrollLeft=0;};
+ buttons.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.encZoom==='fit')fit();else set(scale+(b.dataset.encZoom==='in'?.15:-.15));}));
+ // Mobile starts with a readable overview; all branches remain available via horizontal scrolling.
+ if(viewport.clientWidth>0&&diagram.offsetWidth>viewport.clientWidth){set(Math.max(.65,Math.min(1,(viewport.clientWidth-16)/diagram.offsetWidth)),false);viewport.scrollLeft=0;}
 }
 function encTreeLinks(id){
  const matches=encTrees.filter(t=>{function has(nodes){return nodes.some(n=>n.id===id||n.children.some(g=>has(g.nodes)));}return has(t.roots);});
@@ -49,7 +91,8 @@ function encTreeLinks(id){
 function renderEncyclopediaTree(t){
  const sources=t.sources.map(([label,chapter])=>'<a class="btn alt" href="https://www.bible.com/cs/bible/15/'+chapter+'.B21" target="_blank" rel="noopener noreferrer">📖 '+escapeHtml(label)+'</a>').join('');
  const related=encTrees.filter(x=>x.id!==t.id);
- app.innerHTML='<div class="page-head"><button class="back" data-page="encyclopedia">← Zpět do encyklopedie</button></div><article class="enc-tree-page"><div class="enc-tree-hero"><span class="eyebrow">RODOKMENY · BIBLE</span><h1>🌳 '+escapeHtml(t.name)+'</h1><p>'+escapeHtml(t.short)+'</p><small>'+escapeHtml(t.ref)+'</small></div>'+encReadBlock('Jak rodokmen číst',t.note)+'<p class="enc-tree-legend">Svislá čára spojuje rodiče a uvedené děti. Zelené karty otevírají encyklopedické heslo.</p><div class="enc-tree-board"><ul class="enc-tree-root">'+t.roots.map(encTreeNode).join('')+'</ul></div><section class="detail-box enc-links"><h2>Biblické zdroje</h2>'+sources+'</section><section class="detail-box"><h2>Další rodokmeny</h2><div class="enc-related">'+related.map(x=>'<button type="button" data-page="encyclopedia-entry" data-id="'+x.id+'">'+escapeHtml(x.name)+' →</button>').join('')+'</div></section></article>';
+ app.innerHTML='<div class="page-head"><button class="back" data-page="encyclopedia">← Zpět do encyklopedie</button></div><article class="enc-tree-page"><div class="enc-tree-hero"><span class="eyebrow">RODOKMENY · BIBLE</span><h1>🌳 '+escapeHtml(t.name)+'</h1><p>'+escapeHtml(t.short)+'</p><small>'+escapeHtml(t.ref)+'</small></div>'+encReadBlock('Jak rodokmen číst',t.note)+'<p class="enc-tree-legend">Rodiče jsou nahoře, potomci pod nimi. Barevné větve oddělují rodiny. Zelené karty otevírají encyklopedické heslo. Na mobilu můžeš strom posouvat do stran a přiblížit.</p><div class="enc-tree-board"><div class="enc-tree-toolbar"><button type="button" data-enc-zoom="out" aria-label="Oddálit rodokmen">−</button><span data-enc-zoom-value aria-live="polite">100 %</span><button type="button" data-enc-zoom="in" aria-label="Přiblížit rodokmen">+</button><button type="button" data-enc-zoom="fit">Celý strom</button></div><div class="enc-tree-viewport" tabindex="0" aria-label="Rodokmen – posouvatelný diagram"><div class="enc-tree-stage"><div class="enc-tree-diagram"><ul class="enc-tree-root">'+t.roots.map(encTreeNode).join('')+'</ul></div></div></div></div><section class="detail-box enc-links"><h2>Biblické zdroje</h2>'+sources+'</section><section class="detail-box"><h2>Další rodokmeny</h2><div class="enc-related">'+related.map(x=>'<button type="button" data-page="encyclopedia-entry" data-id="'+x.id+'">'+escapeHtml(x.name)+' →</button>').join('')+'</div></section></article>';
+ encTreeControls();
 }
 
 let encCategory='all',encSearch='';
