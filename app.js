@@ -1163,6 +1163,8 @@ function renderExpandedPlayHub(){
  ['detective','🔎','Detektiv 2.0','Pátrej po indiciích','tile-detective.webp','extra-game','detective','solo','knowledge',detectiveCases.length+' případů'],
  ['maze','🐑','Bludiště','Najdi cestu k ovečce','tile-maze.webp','extra-game','maze','solo','logic','1 hráč'],
  ['timeline','🕰️','Časová osa','Seřaď události','tile-timeline.webp','extra-game','timeline','solo','knowledge',timelineSets.length+' sad'],
+ ['picture-timeline','🖼️','Obrázková časová osa','Seřaď ilustrace příběhu','tile-timeline.webp','extra-game','picture-timeline','solo','image',bdPictureTimeline.length+' příběhů'],
+ ['comic-sequence','📚','Slož komiks','Poskládej komiksové scény','tile-stories-new.webp','extra-game','comic-sequence','solo','image',bdComicTimeline.length+' komiksů'],
  ...Object.entries(miniCatalog).map(([key,c])=>[key,c.icon,c.title,c.intro,c.art,'mini-start',key,'solo',key==='diff'||key==='seek'?'image':key==='build'?'logic':'knowledge',counts[key]||'1 hráč'])
  ];
  const art=cards.map(([id,emoji,title,desc,img,action,value,players,kind,meta])=>`<button type="button" class="game-mini-choice bd-game-card" data-${action}="${escapeHtml(value)}" data-game-players="${players}" data-game-kind="${kind}" data-game-search="${escapeHtml((title+' '+desc).toLocaleLowerCase('cs'))}"><img src="assets/${img}" alt="" loading="lazy"><span><strong>${emoji} ${escapeHtml(title)}</strong><small>${escapeHtml(desc)}</small><small class="bd-game-meta">${escapeHtml(meta||'1 hráč')}</small></span></button>`).join('');
@@ -1535,6 +1537,7 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-puzzle-reset]')){setupPuzzle();renderPuzzle();return;}
   const mz=e.target.closest('[data-maze-direction]');if(mz){moveMaze(mz.dataset.mazeDirection);return;}
   if(e.target.closest('[data-maze-new]')){resetMaze();renderMaze();return;}
+  const seq=e.target.closest('button[data-bd-sequence-mode],button[data-bd-sequence-set],button[data-bd-sequence-pick],button[data-bd-sequence-undo],button[data-bd-sequence-retry],button[data-bd-sequence-choose]');if(seq&&bdSequenceClick(seq))return;
   const tl=e.target.closest('[data-timeline-item]');if(tl){pickTimeline(Number(tl.dataset.timelineItem));return;}
   if(e.target.closest('[data-timeline-reset]')){setupTimeline();renderTimeline();return;}
 

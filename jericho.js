@@ -195,20 +195,32 @@ function jQPool(level){const g=jerichoGame;const source=g?.audience==='kids'?jer
 function jNextQ(level){
  const pool=jQPool(level),g=jerichoGame;if(!pool.length)return null;
  const decks=jDeckRead(),key=[g.audience,g.mode,level].join(':');
- const ids=pool.map(q=>String(q.uid)),valid=new Set(ids);
- let deck=Array.isArray(decks[key])?decks[key].filter(id=>valid.has(String(id))).map(String):[];
- const old=decks[key];const hadDeck=Array.isArray(old);
- if(!hadDeck || old.some(id=>!valid.has(String(id)))){
-   deck=jShuffle(ids.filter(id=>!jRecent().some(oldId=>String(oldId)===id)));
-   if(!deck.length)deck=jShuffle(ids);
+ const ids=[...new Set(pool.map(q=>String(q.uid)))],valid=new Set(ids);
+ const old=decks[key],recent=jRecent().map(String),recentSet=new Set(recent);
+ // Each cycle contains every eligible ID exactly once. New bank entries join
+ // the remaining cycle; old array-only storage is migrated without discarding it.
+ let deck,known;
+ if(Array.isArray(old)){
+   deck=[...new Set(old.map(String).filter(id=>valid.has(id)))];
+   known=new Set(ids.filter(id=>deck.includes(id)||recentSet.has(id)));
+ }else if(old&&Array.isArray(old.remaining)&&Array.isArray(old.known)){
+   deck=[...new Set(old.remaining.map(String).filter(id=>valid.has(id)))];
+   known=new Set(old.known.map(String).filter(id=>valid.has(id)));
+ }else{deck=[];known=new Set();}
+ const additions=ids.filter(id=>!known.has(id));
+ deck=jShuffle(additions.filter(id=>!deck.includes(id))).concat(deck);
+ if(!deck.length){
+   // Recent questions are placed last, not omitted from the new cycle.
+   deck=jShuffle(ids.filter(id=>!recentSet.has(id))).concat(jShuffle(ids.filter(id=>recentSet.has(id))));
  }
- if(deck.length===0){
-   const recent=new Set(jRecent().map(String));
-   deck=jShuffle(ids.filter(id=>!recent.has(id)));
-   if(!deck.length)deck=jShuffle(ids);
- }
- const id=deck.shift();
- decks[key]=deck;jDeckWrite(decks);
+ // Prefer questions not already shown in this match, then avoid the most
+ // recent questions from other modes when the pool permits.
+ const used=new Set([...g.used].map(String));
+ let pick=deck.findIndex(id=>!used.has(id)&&!recentSet.has(id));
+ if(pick<0)pick=deck.findIndex(id=>!used.has(id));
+ if(pick<0)pick=0;
+ const [id]=deck.splice(pick,1);
+ decks[key]={remaining:deck,known:ids};jDeckWrite(decks);
  const source=pool.find(q=>String(q.uid)===id);
  if(!source)return null;
  g.used.add(source.uid);jRemember(source.uid);
