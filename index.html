@@ -122,12 +122,13 @@
 <button type="button" id="bd-stats-open" style="font:inherit;background:transparent;border:0;text-decoration:underline;color:inherit;cursor:pointer">Statistiky provozu</button>
 <div id="bd-stats-panel" hidden style="background:#fff9ed;color:#173b3d;border:1px solid #d5b37b;border-radius:12px;padding:16px;text-align:left">
 <h2 style="margin:0 0 8px">Návštěvnost aplikací</h2>
-<p>Soukromý přehled pro správce. Zadej API klíč GoatCounteru pouze s oprávněním číst statistiky. Pokud jeden klíč nemá přístup ke všem projektům, použij samostatné klíče níže. Klíče se neukládají na GitHub ani do trvalého úložiště.</p>
+<p>Soukromý přehled pro správce. Zadej API klíč GoatCounteru pouze s oprávněním číst statistiky. Pokud jeden klíč nemá přístup ke všem projektům, použij samostatné klíče níže. Klíče se nikdy neukládají na GitHub. Volitelně je lze uložit do tohoto prohlížeče; používej pouze na vlastním zařízení. Uložený klíč může přečíst skript stejného webového původu nebo osoba s přístupem k prohlížeči.</p>
 <div id="bd-stats-keys" style="display:grid;gap:8px">
 <label>Hlavní / společný klíč <input id="bd-stats-key-0" type="password" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box"></label>
 <label>Ochutnávka – volitelný vlastní klíč <input id="bd-stats-key-1" type="password" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box"></label>
 <label>Zkušební – volitelný vlastní klíč <input id="bd-stats-key-2" type="password" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box"></label>
 </div>
+<p><label><input type="checkbox" id="bd-stats-remember"> Zapamatovat klíč v tomto prohlížeči</label></p>
 <p><button type="button" id="bd-stats-refresh">Načíst / aktualizovat</button> <button type="button" id="bd-stats-lock">Zamknout a zapomenout klíče</button></p>
 <p id="bd-stats-status" role="status" aria-live="polite"></p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th style="text-align:left">Aplikace</th><th>Dnes</th><th>7 dní</th><th>30 dní</th><th>365 dní</th></tr></thead><tbody id="bd-stats-rows"></tbody></table></div>
@@ -141,6 +142,11 @@ const el=id=>document.getElementById(id);
 const panel=el('bd-stats-panel'),body=el('bd-stats-rows'),status=el('bd-stats-status'),chart=el('bd-stats-chart');
 const inputs=sites.map((_,i)=>el('bd-stats-key-'+i));
 let generation=0,controller=null;
+const storageKey='bd-admin-stats-readonly-v1';
+const remember=el('bd-stats-remember');
+function forget(){try{localStorage.removeItem(storageKey);}catch(e){}remember.checked=false;}
+function restore(){try{const keys=JSON.parse(localStorage.getItem(storageKey)||'null');if(Array.isArray(keys)&&keys.length===3&&keys.every(k=>typeof k==='string')&&keys.some(Boolean)){inputs.forEach((input,i)=>input.value=keys[i]);remember.checked=true;return true;}}catch(e){}return false;}
+remember.onchange=()=>{if(!remember.checked)forget();};
 function reset(){generation++;if(controller)controller.abort();inputs.forEach(i=>i.value='');body.replaceChildren();chart.replaceChildren();status.textContent='';el('bd-stats-refresh').disabled=false;}
 function draw(rows){
  body.replaceChildren();
@@ -170,10 +176,11 @@ async function load(){
   }catch(e){if(!signal.aborted)errors.push(name+': '+(e.message==='Failed to fetch'?'síť nebo CORS':e.message));return null;}
  }));
  if(run!==generation)return;
- draw(rows);status.textContent=errors.length?'Některá data nelze načíst: '+errors.join('; '):'Aktualizováno '+new Date().toLocaleString('cs-CZ');el('bd-stats-refresh').disabled=false;
+ let storageError=false;if(remember.checked&&rows.some(r=>r!==null)){try{localStorage.setItem(storageKey,JSON.stringify(keys));}catch(e){storageError=true;}}else if(!remember.checked){forget();}
+ draw(rows);status.textContent=errors.length?'Některá data nelze načíst: '+errors.join('; '):'Aktualizováno '+new Date().toLocaleString('cs-CZ');if(storageError)status.textContent+=' · Klíč se nepodařilo uložit.';el('bd-stats-refresh').disabled=false;
 }
-el('bd-stats-open').onclick=()=>{panel.hidden=!panel.hidden;if(panel.hidden)reset();};
-el('bd-stats-refresh').onclick=load;el('bd-stats-lock').onclick=()=>{reset();panel.hidden=true;};
+el('bd-stats-open').onclick=()=>{panel.hidden=!panel.hidden;if(panel.hidden){reset();remember.checked=false;}else if(restore()){load();}};
+el('bd-stats-refresh').onclick=load;el('bd-stats-lock').onclick=()=>{forget();reset();panel.hidden=true;};
 })();
 </script>
 </body>
