@@ -3125,3 +3125,82 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 /* V248 – Ark mission selection and classic construction archive */
 .ark-mission-menu{background:linear-gradient(145deg,#fff8e4,#ecd6aa);border:1px solid #cba66a;border-radius:15px;padding:12px;margin:0 0 10px;color:#593c24;box-shadow:0 3px 8px #73502914}.ark-mission-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ark-mission-heading h2{margin:2px 0;font-family:Georgia,serif;color:#69421f;font-size:1.35rem}.ark-mission-heading>strong{font-size:.77rem;white-space:nowrap;color:#446947}.ark-mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ark-mission-card{min-width:0;display:grid;gap:4px;text-align:left;align-content:start;padding:9px 10px;background:#fffcf0;border:1px solid #d5bd90;border-bottom:3px solid #cfb17d;border-radius:10px;color:#593c24;font:inherit;cursor:pointer}.ark-mission-card[aria-pressed=true]{background:#edf5d9;border-color:#76a25e;outline:2px solid #76a25e;outline-offset:-1px}.ark-mission-card>strong{font-size:.91rem;line-height:1.2}.ark-mission-card>small{font-size:.72rem;line-height:1.35;color:#735d42}.ark-mission-tag{font-size:.65rem;font-weight:800;letter-spacing:.04em;color:#527345}.ark-mission-card.medium .ark-mission-tag{color:#94641d}.ark-mission-card.hard .ark-mission-tag{color:#a44935}.ark-mission-record{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;align-items:center;margin-top:3px}.ark-mission-record>span{color:#a57121;letter-spacing:.05em;font-size:1.04rem}.ark-mission-record>small{font-size:.67rem;color:#755e42}.builder-classic{margin-bottom:10px}.builder-classic>p{font-size:.8rem;margin:8px 0;color:#745a40}.ark-active-mission{background:#ffedc5;border:1px solid #d4ae69;border-radius:9px;padding:7px 10px;color:#62421f;text-shadow:none;font-weight:800;font-size:.81rem}.ark-mission-card:focus-visible{outline:3px solid #346b68;outline-offset:2px}@media(max-width:600px){.ark-mission-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ark-mission-menu{padding:9px}.ark-mission-card{padding:8px 7px}.ark-mission-card>strong{font-size:.83rem}.ark-mission-card>small{font-size:.7rem}}
+
+
+/* V249 — mobile-first Ark: compact mission navigation and touch-sized loading controls */
+.ark-mobile-missions{display:none}
+@media(max-width:700px){
+ .mini-stage:has(.ark-workshop){padding:8px;margin:6px auto 16px;border-radius:12px}
+ .mini-stage:has(.ark-workshop) .mini-head{gap:7px;margin:0 0 5px}
+ .mini-stage:has(.ark-workshop) .mini-head .mini-icon{font-size:1.55rem;width:auto;min-width:0}
+ .mini-stage:has(.ark-workshop) .mini-head h1{font-size:1.25rem;margin:0}
+ .mini-stage:has(.ark-workshop) .mini-head .eyebrow,.mini-stage:has(.ark-workshop) .mini-head p{display:none}
+ .mini-stage:has(.ark-workshop) .mini-toolbar{margin:3px 0;gap:6px}
+ .mini-stage:has(.ark-workshop) .mini-toolbar .btn{font-size:.76rem;padding:6px 9px;min-height:36px}
+ .mini-stage:has(.ark-workshop) .mini-content{margin-top:7px}
+ .ark-workshop{padding:7px!important;border-radius:12px;min-width:0;display:flex;flex-direction:column;gap:6px}
+ .ark-mission-menu{padding:0;margin:0;border-radius:10px;overflow:hidden}
+ .ark-mobile-missions{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:8px 11px;border:0;background:#fff3d4;color:#684522;font:inherit;cursor:pointer;min-height:48px}
+ .ark-mobile-missions>span{display:grid;gap:2px;min-width:0}
+ .ark-mobile-missions small{font-size:.64rem;letter-spacing:.04em;color:#876839;font-weight:800}
+ .ark-mobile-missions strong{font-size:.94rem;line-height:1.2}
+ .ark-mobile-missions>b{font-size:1.3rem}
+ .ark-mission-heading{display:none}
+ .ark-mission-menu .ark-mission-grid{display:none}
+ .ark-mission-menu.is-open .ark-mission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px;gap:6px}
+ .ark-mission-card{min-height:86px}
+ .ark-workshop .builder-classic{order:15;margin:0;padding:7px 9px;font-size:.8rem}
+ .ark-workshop .ark-hero{margin:0;padding:8px 9px;gap:4px;box-shadow:none;border-radius:10px}
+ .ark-workshop .ark-hero .builder-kicker,.ark-workshop .ark-hero h2,.ark-workshop .ark-hero-subtitle{display:none}
+ .ark-workshop .ark-hero p{font-size:.82rem;line-height:1.25;margin:0}
+ .ark-workshop .ark-active-mission{font-size:.72rem;padding:3px 6px}
+ .ark-workshop .ark-source{order:12;font-size:.8rem}
+ .ark-workshop .ark-note{order:13;margin:0;padding:6px 8px;font-size:.7rem;line-height:1.35}
+ .ark-workshop .builder-stats{margin:0;gap:4px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ark-workshop .builder-stats span{padding:4px 2px;font-size:.67rem;border-radius:7px}
+ .ark-workshop .builder-stats strong{font-size:.92rem}
+ .ark-workshop .ark-rules{margin:0;padding:4px;border-radius:9px}
+ .ark-rules-toggle{min-height:44px;padding:5px 8px}
+ .ark-workshop .ark-rules ol{margin:5px 0 0;gap:3px;font-size:.84rem}
+ .ark-workshop .ark-rules li{padding:5px}
+ .ark-workshop .ark-balance{margin:0;padding:5px 8px;border-radius:9px}
+ .ark-balance-heading>div>small{font-size:.61rem}
+ .ark-balance-heading strong{font-size:1.05rem;padding:0 7px}
+ .ark-balance-center span{font-size:1.1rem}
+ .ark-balance-center small{font-size:.65rem!important}
+ .ark-workshop .ark-scale{height:10px;margin:5px 0}
+ .ark-balance p{font-size:.73rem;line-height:1.2}
+ .ark-workshop .ark-dock{padding:6px;border-radius:10px;margin:0;order:5}
+ .ark-workshop .ark-dock-title{margin:0 0 5px}
+ .ark-workshop .ark-dock-title h3{font-size:.88rem;padding:3px 7px}
+ .ark-workshop .ark-dock-title>span{padding:3px 6px;font-size:.7rem}
+ .ark-workshop .ark-stock{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .ark-workshop .ark-stock .ark-token{padding:3px 2px;gap:2px;border-radius:8px;min-height:64px}
+ .ark-workshop .ark-stock .ark-token-icon{width:100%;max-width:53px}
+ .ark-workshop .ark-stock .ark-token strong{font-size:.75rem}
+ .ark-workshop .ark-stock .ark-weight{font-size:.69rem;padding:2px 4px}
+ .ark-workshop .ark-selection{order:6;margin:0;padding:5px 7px;min-height:42px;font-size:.78rem;gap:4px}
+ .ark-workshop .ark-selection .btn{font-size:.73rem;padding:6px;min-height:38px}
+ .ark-workshop .ark-sea{order:7;padding:7px;min-height:0;border-radius:10px}
+ .ark-art-ready .ark-sea{padding:9% 3% 10%}
+ .ark-art-ready .ark-sea::before{background-size:190% 136.486486%;background-position:57% 0}
+ .ark-workshop .ark-cabins{gap:5px}
+ .ark-workshop .ark-cabin,.ark-art-ready .ark-two-zones .ark-cabin{min-height:118px;padding:4px;gap:3px;border-width:2px;border-radius:8px}
+ .ark-workshop .ark-cabin-head{flex-direction:row;align-items:center;gap:2px;padding:3px}
+ .ark-workshop .ark-cabin-head strong{font-size:.73rem;line-height:1.15}
+ .ark-workshop .ark-cabin-head span{font-size:.67rem;line-height:1.15}
+ .ark-workshop .ark-cabin-tokens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-height:42px;align-content:start}
+ .ark-workshop .ark-empty{grid-column:1/-1;min-height:38px;font-size:.68rem}
+ .ark-workshop .ark-empty span{font-size:1.05rem}
+ .ark-workshop .ark-token.compact{width:100%;min-width:0;min-height:44px;padding:2px 1px;gap:2px}
+ .ark-workshop .ark-token.compact .ark-token-icon{max-width:40px}
+ .ark-workshop .ark-token.compact strong{font-size:.65rem;overflow-wrap:anywhere}
+ .ark-workshop .ark-token.compact .ark-weight{font-size:.65rem;padding:1px 3px}
+ .ark-workshop .ark-load{min-height:44px;font-size:.76rem;padding:4px}
+ .ark-workshop .ark-result,.ark-workshop .ark-hint{order:8;margin:0;padding:8px}
+ .ark-workshop .ark-actions,.ark-workshop .ark-victory{order:9;margin:0}
+ .ark-workshop .ark-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px}
+ .ark-workshop .ark-actions .btn{min-width:0;min-height:44px;font-size:.78rem;padding:8px 6px;white-space:normal}
+ .ark-workshop .ark-victory-actions .btn{min-height:44px}
+}
+@media(max-width:370px){.ark-workshop .ark-stock{gap:3px}.ark-workshop .ark-stock .ark-token strong{font-size:.68rem}.ark-workshop .ark-cabin-tokens{grid-template-columns:repeat(2,minmax(0,1fr))}.ark-workshop .ark-cabin-head{flex-direction:column;align-items:flex-start}}
