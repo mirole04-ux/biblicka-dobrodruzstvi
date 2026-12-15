@@ -58,6 +58,20 @@ const kufrCards=[
 ].map(c=>[...c,'person']).concat(kufrExtraCards);
 const kufrCategories={all:'Všechny kategorie',person:'Postavy',place:'Místa',object:'Předměty',animal:'Zvířata',plant:'Rostliny'};
 const kufrCategoryNames={person:'Postava',place:'Místo',object:'Předmět',animal:'Zvíře',plant:'Rostlina'};
+const kufrGlyphs={
+  person:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
+  place:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  object:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+  animal:'<path d="M12 12c-2.6 0-3.1 2.4-5 3.9-2.6 2.1-1 5.2 1.4 5.2 1.3 0 2.5-.8 3.6-.8s2.3.8 3.6.8c2.4 0 4-3.1 1.4-5.2-1.9-1.5-2.4-3.9-5-3.9Z"/><ellipse cx="9" cy="6" rx="1.7" ry="2.5"/><ellipse cx="15" cy="6" rx="1.7" ry="2.5"/><ellipse cx="3.8" cy="10" rx="1.5" ry="2"/><ellipse cx="20.2" cy="10" rx="1.5" ry="2"/>',
+  plant:'<path d="M4 20c0-7 4-10 10-11m-10 11C3 9 9 4 21 3c0 11-5 17-17 17Z"/>',
+  hint:'<path d="M9 18h6m-5 3h4m-5-5v-2a6 6 0 1 1 6 0v2"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  cross:'<path d="m6 6 12 12M18 6 6 18"/>'
+};
+function kufrGlyph(key){
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(kufrGlyphs[key]||'')+'</svg>';
+}
 const kufrLevels={easy:0,medium:1,hard:2};
 const kufrModes={
  popis:['💬 Popis','Popiš pojem, ale neříkej ho ani nepoužij jeho část.'],
@@ -97,7 +111,7 @@ function kufrTick(){
  if(!g||g.phase!=='play'||current.page!=='kufr'){kufrPause();kufrStopTimer();return;}
  const remaining=Math.max(0,g.deadline-Date.now());
  const clock=document.getElementById('kufr-clock'),meter=document.getElementById('kufr-meter');
- if(clock)clock.textContent=Math.ceil(remaining/1000)+' s';
+ if(clock){clock.textContent=Math.ceil(remaining/1000)+' s';clock.classList.toggle('kufr-clock-low',remaining<=10000);}
  if(meter)meter.value=remaining/1000;
  if(remaining<=0)kufrEndTurn(true);
 }
@@ -144,6 +158,9 @@ function kufrTeamResults(g){
  '</strong><small>Uhádnuté: '+g.scores[i]+' · Neuhádnuté: '+(entries.length-g.scores[i])+'</small></summary>'+
  kufrResultList(entries,true)+kufrResultList(entries,false)+'</details>').join('')+'</div>';
 }
+function kufrSetupGroup(number,label,contents){
+ return '<section class="kufr-setup-group"><h2><span>'+number+'</span> '+label+'</h2>'+contents+'</section>';
+}
 function renderKufr(){
  const g=kufrGame;
  const [mode,rule]=kufrModes[kufrSettings.mode];
@@ -154,40 +171,46 @@ function renderKufr(){
  if(!g){
   content='<header class="kufr-hero"><div><span class="eyebrow">HRA NA JEDNOM ZAŘÍZENÍ</span>'+title('Biblický kufr')+
    '<p>Jeden vidí tajnou kartičku a napovídá. Ostatní hádají biblické postavy, místa, předměty, zvířata a rostliny!</p></div><img src="assets/tile-kufr.webp" alt="Děti otevírají hnědý kožený kufr s kartičkami" width="900" height="675"></header>'+
-   '<form class="kufr-form" id="kufr-settings"><div class="kufr-fields">'+
-   kufrOptions('teams','Počet družstev',[2,3,4,5,6].map(n=>[n,n+(n<5?' družstva':' družstev')]))+
-   kufrOptions('mode','Jak napovídat?',Object.entries(kufrModes).map(([k,v])=>[k,v[0]]))+
-   kufrOptions('deck','Část Bible',[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']])+
-   kufrOptions('category','Kategorie',Object.entries(kufrCategories))+
-   kufrOptions('level','Obtížnost',[['easy','Lehká'],['medium','Střední'],['hard','Těžká'],['mix','Všechny obtížnosti']])+
-   kufrOptions('turns','Tahů na družstvo',kufrTurnOptions.map(n=>[n,String(n)]))+
-   kufrOptions('seconds','Čas na jeden tah',[[30,'30 sekund'],[60,'60 sekund'],[90,'90 sekund']])+
-   '</div><fieldset class="kufr-team-fields"><legend>Názvy družstev</legend><div class="kufr-fields" data-kufr-team-fields>'+kufrTeamFields()+'</div></fieldset><p class="kufr-rule">'+rule+'</p><p class="kufr-note"><span data-kufr-count>'+kufrCountLabel(kufrDeck().length)+'</span> · <span data-kufr-total aria-live="polite">'+kufrPlannedTurns()+'</span> · žádná kartička dvakrát</p>'+
-   '<button type="submit" class="btn"'+(kufrDeck().length?'':' disabled')+'>Připravit hru →</button></form>';
+   '<form class="kufr-form" id="kufr-settings">'+
+   kufrSetupGroup('01','Družstva',
+    kufrOptions('teams','Počet družstev',[2,3,4,5,6].map(n=>[n,n+(n<5?' družstva':' družstev')]))+
+    '<fieldset class="kufr-team-fields"><legend>Názvy družstev</legend><div class="kufr-fields" data-kufr-team-fields>'+kufrTeamFields()+'</div></fieldset>')+
+   kufrSetupGroup('02','Pravidla','<div class="kufr-fields kufr-triple">'+
+    kufrOptions('mode','Jak napovídat?',Object.entries(kufrModes).map(([k,v])=>[k,v[0]]))+
+    kufrOptions('turns','Tahů na družstvo',kufrTurnOptions.map(n=>[n,String(n)]))+
+    kufrOptions('seconds','Čas na jeden tah',[[30,'30 sekund'],[60,'60 sekund'],[90,'90 sekund']])+
+    '</div><p class="kufr-rule">'+rule+'</p>')+
+   kufrSetupGroup('03','Balíček kartiček','<div class="kufr-fields kufr-triple">'+
+    kufrOptions('deck','Část Bible',[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']])+
+    kufrOptions('category','Kategorie',Object.entries(kufrCategories).map(([key,label])=>[key,key==='all'?'Všechny':label]))+
+    kufrOptions('level','Obtížnost',[['easy','Lehká'],['medium','Střední'],['hard','Těžká'],['mix','Všechny']])+'</div>')+
+   '<div class="kufr-startbar"><div class="kufr-note"><span data-kufr-count>'+kufrCountLabel(kufrDeck().length)+'</span><span data-kufr-total aria-live="polite">'+kufrPlannedTurns()+'</span></div>'+
+   '<button type="submit" class="btn"'+(kufrDeck().length?'':' disabled')+'>Připravit hru →</button></div></form>';
  }else if(g.phase==='finish'){
   const best=Math.max(...g.scores), winners=g.names.filter((_,i)=>g.scores[i]===best);
   const winner=g.depleted?'Balíček je prázdný':winners.length>1?'Remíza!':'Vyhrává '+winners[0]+'!';
-  content='<div class="kufr-center"><span class="eyebrow">VÝSLEDEK HRY</span>'+title(winner)+(g.depleted?'<p>Došly kartičky. Tady jsou získané body.</p>':'<p>Všechny tahy jsou za vámi.</p>')+'<div class="kufr-scores">'+teams+'</div>'+kufrTeamResults(g)+kufrButton('reset','Nová hra')+'</div>';
+  content='<div class="kufr-center kufr-finish"><div class="kufr-outcome"><span class="eyebrow">VÝSLEDEK HRY</span>'+title(winner)+(g.depleted?'<p>Došly kartičky. Tady jsou získané body.</p>':'<p>Všechny tahy jsou za vámi.</p>')+'<div class="kufr-scores">'+teams+'</div></div>'+kufrTeamResults(g)+kufrButton('reset','Nová hra')+'</div>';
  }else if(g.phase==='play'){
   const c=g.card;
   content='<div class="kufr-playhead"><div><span class="eyebrow">TAH '+(g.turn+1)+' / '+g.total+' · '+escapeHtml(g.names[g.team])+'</span>'+title(mode)+'</div><strong id="kufr-clock" role="timer">'+Math.ceil((g.deadline-Date.now())/1000)+' s</strong></div>'+
    '<progress id="kufr-meter" max="'+kufrSettings.seconds+'" value="'+Math.max(0,(g.deadline-Date.now())/1000)+'" aria-label="Zbývající čas"></progress>'+
-   '<p class="kufr-rule">'+rule+'</p><div class="kufr-card"><span class="eyebrow">TAJNÁ KARTIČKA · '+kufrCategoryNames[c[5]]+'</span><strong>'+escapeHtml(c[2])+'</strong>'+
-   '<details><summary>Potřebuješ připomenout příběh?</summary>'+kufrCardHint(c)+'</details></div>'+
-   '<div class="kufr-actions">'+kufrButton('correct','✓ Uhodnuto')+kufrButton('skip','↪ Neuhodnuto','btn alt')+'</div>'+
+   '<p class="kufr-rule">'+rule+'</p><div class="kufr-card" data-category="'+c[5]+'"><div class="kufr-card-meta"><span class="kufr-category">'+kufrGlyph(c[5])+kufrCategoryNames[c[5]]+'</span><span class="kufr-secret">'+kufrGlyph('lock')+'<span>Tajná kartička</span></span></div>'+
+   '<strong>'+escapeHtml(c[2])+'</strong>'+
+   '<details><summary>'+kufrGlyph('hint')+'<span>Potřebuješ připomenout příběh?</span></summary>'+kufrCardHint(c)+'</details></div>'+
+   '<div class="kufr-actions">'+kufrButton('correct',kufrGlyph('check')+'<span>Uhodnuto</span>','btn kufr-correct')+kufrButton('skip',kufrGlyph('cross')+'<span>Neuhodnuto</span>','btn alt kufr-skip')+'</div>'+
    '<div class="kufr-foot"><span>V tahu: <b>'+g.turnScore+'</b> · V balíčku: '+g.deck.length+'</span>'+kufrButton('pause','Pozastavit','btn alt')+kufrButton('stop','Ukončit tah','btn alt')+'</div>';
  }else if(g.phase==='turnEnd'){
-  content='<div class="kufr-center"><span class="eyebrow">'+escapeHtml(g.names[g.team])+' · TAH '+(g.turn+1)+' / '+g.total+'</span>'+title(g.depleted?'Došly kartičky!':g.timeout?'Čas vypršel!':'Tah skončil')+
+  content='<div class="kufr-center kufr-handoff"><span class="eyebrow">'+escapeHtml(g.names[g.team])+' · TAH '+(g.turn+1)+' / '+g.total+'</span>'+title(g.depleted?'Došly kartičky!':g.timeout?'Čas vypršel!':'Tah skončil')+
    '<p>Uhodnuto v tomto tahu: <strong>'+g.turnScore+'</strong></p><div class="kufr-scores">'+teams+'</div>'+
    '<details class="kufr-review"><summary>Kartičky v tomto tahu</summary>'+kufrResultList(g.results[g.team].filter(entry=>entry.turn===g.turn),true)+kufrResultList(g.results[g.team].filter(entry=>entry.turn===g.turn),false)+'</details>'+
    kufrButton('advance',g.depleted||g.turn+1===g.total?'Zobrazit výsledek':'Předat zařízení →')+'</div>';
  }else{
   const paused=g.phase==='pause';
-  content='<div class="kufr-center"><span class="eyebrow">TAH '+(g.turn+1)+' / '+g.total+' · '+mode+'</span>'+title(paused?'Hra je pozastavená':g.names[g.team]+', připravte se!')+
+  content='<div class="kufr-center kufr-handoff"><div class="kufr-handoff-icon" aria-hidden="true">'+kufrGlyph(paused?'lock':'check')+'</div><span class="eyebrow">TAH '+(g.turn+1)+' / '+g.total+' · '+mode+'</span>'+title(paused?'Hra je pozastavená':g.names[g.team]+', připravte se!')+
    '<div class="kufr-scores">'+teams+'</div><p>'+(paused?'Tajná kartička je schovaná. Pokračujete se stejnou kartičkou a zbývajícím časem.':'Dejte zařízení tomu, kdo bude napovídat. Ostatní se na displej nedívají.')+'</p>'+
    kufrButton('start',paused?'Pokračovat v tahu':'Spustit čas · '+kufrSettings.seconds+' s')+'</div>';
  }
- app.innerHTML=back+'<section class="kufr-shell" aria-label="Biblický kufr">'+content+'</section>';
+ app.innerHTML=back+'<section class="kufr-shell kufr-phase-'+(g?.phase||'setup')+'" aria-label="Biblický kufr">'+content+'</section>';
 }
 function kufrPlannedTurns(){
  const total=kufrSettings.teams*kufrSettings.turns;
