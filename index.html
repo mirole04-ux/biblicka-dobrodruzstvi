@@ -118,5 +118,63 @@
  count();
 })();
 </script>
+<section id="bd-admin-stats" style="max-width:900px;margin:0 auto 18px;padding:8px 12px;text-align:center;font-size:14px">
+<button type="button" id="bd-stats-open" style="font:inherit;background:transparent;border:0;text-decoration:underline;color:inherit;cursor:pointer">Statistiky provozu</button>
+<div id="bd-stats-panel" hidden style="background:#fff9ed;color:#173b3d;border:1px solid #d5b37b;border-radius:12px;padding:16px;text-align:left">
+<h2 style="margin:0 0 8px">Návštěvnost aplikací</h2>
+<p>Soukromý přehled pro správce. Zadej API klíč GoatCounteru pouze s oprávněním číst statistiky. Pokud jeden klíč nemá přístup ke všem projektům, použij samostatné klíče níže. Klíče se neukládají na GitHub ani do trvalého úložiště.</p>
+<div id="bd-stats-keys" style="display:grid;gap:8px">
+<label>Hlavní / společný klíč <input id="bd-stats-key-0" type="password" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box"></label>
+<label>Ochutnávka – volitelný vlastní klíč <input id="bd-stats-key-1" type="password" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box"></label>
+<label>Zkušební – volitelný vlastní klíč <input id="bd-stats-key-2" type="password" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box"></label>
+</div>
+<p><button type="button" id="bd-stats-refresh">Načíst / aktualizovat</button> <button type="button" id="bd-stats-lock">Zamknout a zapomenout klíče</button></p>
+<p id="bd-stats-status" role="status" aria-live="polite"></p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th style="text-align:left">Aplikace</th><th>Dnes</th><th>7 dní</th><th>30 dní</th><th>365 dní</th></tr></thead><tbody id="bd-stats-rows"></tbody></table></div>
+<p style="font-size:12px">Počty otevření, nikoliv unikátní osoby. Období používají kalendářní dny v UTC; 365 dní odpovídá nastavené době uchování. Pomlčka znamená nedostupná data, nikoli nulu.</p>
+<div id="bd-stats-chart"></div>
+</div></section>
+<script>
+(function(){
+const sites=[['Hlavní','biblicka-dobrodruzstvi'],['Ochutnávka','biblicka-ochutnavka'],['Zkušební','biblicka-aplikace-test']];
+const el=id=>document.getElementById(id);
+const panel=el('bd-stats-panel'),body=el('bd-stats-rows'),status=el('bd-stats-status'),chart=el('bd-stats-chart');
+const inputs=sites.map((_,i)=>el('bd-stats-key-'+i));
+let generation=0,controller=null;
+function reset(){generation++;if(controller)controller.abort();inputs.forEach(i=>i.value='');body.replaceChildren();chart.replaceChildren();status.textContent='';el('bd-stats-refresh').disabled=false;}
+function draw(rows){
+ body.replaceChildren();
+ const totals=[0,0,0,0];let valid=0;
+ function row(label,values){const tr=document.createElement('tr');[label,...values].forEach((v,i)=>{const td=document.createElement(i===0?'th':'td');td.textContent=v===null?'—':typeof v==='number'?v.toLocaleString('cs-CZ'):v;td.style.padding='9px 5px';td.style.borderBottom='1px solid #d5b37b';if(!i)td.style.textAlign='left';tr.append(td);});body.append(tr);}
+ rows.forEach((r,i)=>{row(sites[i][0],r||[null,null,null,null]);if(r){valid++;r.forEach((n,j)=>totals[j]+=n);}});
+ row('Celkem',valid===3?totals:[null,null,null,null]);
+ chart.replaceChildren();const h=document.createElement('h3');h.textContent='Posledních 30 dní';chart.append(h);
+ const max=Math.max(1,...rows.map(r=>r?r[2]:0));
+ rows.forEach((r,i)=>{const label=document.createElement('div');label.textContent=sites[i][0]+': '+(r?r[2].toLocaleString('cs-CZ'):'—');chart.append(label);const track=document.createElement('div');track.style.cssText='height:12px;background:#e8dfcb;border-radius:6px;margin:3px 0 9px';const fill=document.createElement('div');fill.style.cssText='height:100%;background:#39796c;border-radius:6px;width:'+(r?r[2]/max*100:0)+'%';track.append(fill);chart.append(track);});
+}
+async function load(){
+ const keys=inputs.map(i=>i.value.trim());if(!keys[0]&&!keys[1]&&!keys[2]){status.textContent='Nejdříve vlož klíč pro čtení statistik.';return;}
+ if(controller)controller.abort();controller=new AbortController();const signal=controller.signal;const run=++generation;
+ el('bd-stats-refresh').disabled=true;status.textContent='Načítám statistiky…';body.replaceChildren();chart.replaceChildren();
+ const now=new Date(),today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()),end=new Date(Math.ceil(now.getTime()/3600000)*3600000).toISOString();
+ const periods=[1,7,30,365],errors=[];
+ const rows=await Promise.all(sites.map(async ([name,code],i)=>{
+  const token=keys[i]||keys[0];if(!token){errors.push(name+': chybí klíč');return null;}
+  try{
+   const data=await Promise.all(periods.map(async days=>{
+    const params=new URLSearchParams({start:new Date(today-(days-1)*86400000).toISOString(),end});
+    const response=await fetch('https://'+code+'.goatcounter.com/api/v0/stats/total?'+params,{headers:{Authorization:'Bearer '+token,Accept:'application/json'},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const json=await response.json();if(!Number.isFinite(json.total)||json.total<0)throw Error('Neočekávaná odpověď');return json.total;
+   }));return data;
+  }catch(e){if(!signal.aborted)errors.push(name+': '+(e.message==='Failed to fetch'?'síť nebo CORS':e.message));return null;}
+ }));
+ if(run!==generation)return;
+ draw(rows);status.textContent=errors.length?'Některá data nelze načíst: '+errors.join('; '):'Aktualizováno '+new Date().toLocaleString('cs-CZ');el('bd-stats-refresh').disabled=false;
+}
+el('bd-stats-open').onclick=()=>{panel.hidden=!panel.hidden;if(panel.hidden)reset();};
+el('bd-stats-refresh').onclick=load;el('bd-stats-lock').onclick=()=>{reset();panel.hidden=true;};
+})();
+</script>
 </body>
 </html>
