@@ -112,7 +112,7 @@ function prepareMiniRound(id){
   state.miniNextRound[id]=(miniLevel+roundSize)%roundCount;
   save();
  }
- if(id==='build'&&window.BD_EXPANDED_GAMES){try{const m=localStorage.getItem('bd-builder-mode-v2');if(builderModes.some(([v])=>v===m))builderMode=m;}catch{}builderReset();}
+ if(id==='build'&&window.BD_EXPANDED_GAMES){miniLevel=0;try{const m=localStorage.getItem('bd-builder-mode-v2');if(builderModes.some(([v])=>v===m))builderMode=m;}catch{}if(!arkMissions.some(m=>m.id===arkMissionId&&m.mode===builderMode))arkMissionId=arkMissions.find(m=>m.mode===builderMode)?.id||'first';builderReset();}
 }
 function miniStart(id){
  if(!miniCatalog[id])return;
@@ -546,6 +546,7 @@ function builderSlot(n){
  renderMiniGame();
 }
 function builderAction(control){
+ if(control.hasAttribute('data-ark-mission')){if(arkSelectMission(control.dataset.arkMission))renderMiniGame();return true;}
  if(miniLevel===0&&arkAction(control))return true;
  const r=builderRound;
  if(control.hasAttribute('data-builder-project')){miniLevel=Number(control.dataset.builderProject);builderReset();}
@@ -583,7 +584,7 @@ function builderRender(){
  const selectedPart=r.selected===null?null:(r.selected<parts.length?parts[r.selected]:builderDecoys[r.selected-parts.length]);
  const guide=done?'': '<div class="builder-guide"><strong>'+(builderMode==='easy'?'Učeň · rozpoznej tvar':builderMode==='medium'?'Stavitel · promysli správný dílek':'Mistr · stav bez obrysů')+'</strong><p>'+(builderMode==='easy'?'Obrysy napoví tvar, ale názvy ve stavbě už nejsou. Pozor na dva dílky navíc.':builderMode==='medium'?'Křížky ukazují pouze místa, nikoli tvar. Rozhodni podle účelu stavby a etapy. Pozor na čtyři dílky navíc.':'Křížky ukazují místa bez obrysů. Některé dílky jsou otočené – vyber je a použij Otočit 90°.')+'</p></div>';
  const rotatePanel=builderMode!=='hard'||done?'':'<div class="builder-rotation"><div class="builder-rotation-art">'+(selectedPart?'<span class="builder-art" style="transform:rotate('+(r.rot[r.selected]||0)+'deg)">'+builderArt(selectedPart[1])+'</span>':'<span aria-hidden="true">↻</span>')+'</div><div><strong>'+(selectedPart?miniEsc(selectedPart[0]):'Otočení dílků')+'</strong><small>'+(selectedPart?(r.rot[r.selected]?'Otočený – uprav polohu před umístěním.':'Dílek je ve výchozí poloze.'):'Vyber dílek v zásobníku. Označené dílky je potřeba otočit.')+'</small></div><button type="button" class="btn builder-rotate-btn" data-builder-rotate '+(r.selected===null?'disabled':'')+'>↻ Otočit 90°</button></div>';
- const gallery='<details class="builder-projects"><summary>Vybrat stavbu · '+builderProjects.filter((_,n)=>builderModes.some(([m])=>state.builderProgress?.[n+':'+m])).length+' / '+builderProjects.length+' dokončeno</summary><div class="builder-gallery">'+builderProjects.map((pr,n)=>{const stars=Math.max(0,...builderModes.map(([m])=>state.builderProgress?.[n+':'+m]||0));return '<button type="button" data-builder-project="'+n+'" aria-pressed="'+(n===miniLevel)+'"><span>'+builderArt(pr[4][2][1])+'</span><strong>'+miniEsc(pr[0])+'</strong><small>'+(stars?'★'.repeat(stars):'Zahájit stavbu')+'</small></button>';}).join('')+'</div></details>';
+ const gallery=arkGallery();
  const best=state.builderRecords?.[builderRecordKey()];
  const landscape='<svg class="builder-landscape" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="builderSky" x2="0" y2="1"><stop stop-color="#b5d8e5"/><stop offset="1" stop-color="#fff1ce"/></linearGradient><linearGradient id="builderGround" x2="0" y2="1"><stop stop-color="#d5c293"/><stop offset="1" stop-color="#b39a69"/></linearGradient></defs><rect width="800" height="430" fill="url(#builderSky)"/><circle cx="680" cy="70" r="43" fill="#fff1c1"/><path d="M0 204L100 113L220 198L343 120L475 212L622 121L800 210V430H0Z" fill="#c6bd9a"/><path d="M0 260Q200 218 400 258T800 244V430H0Z" fill="url(#builderGround)"/><ellipse cx="400" cy="391" rx="355" ry="30" fill="#8d7b57" opacity=".25"/></svg>';
  return '<div class="builder-workshop">'+gallery+'<div class="builder-title"><div><span class="builder-kicker">STAVEBNÍ DÍLNA · '+(miniLevel+1)+' / '+builderProjects.length+'</span><h2>'+miniEsc(name)+'</h2><p>'+miniEsc(mission)+'</p></div><div class="builder-mode">'+builderModes.map(([m,l])=>'<button type="button" data-builder-mode="'+m+'" aria-pressed="'+(m===builderMode)+'">'+l+'</button>').join('')+'</div></div>'+bdSourceLink(story,ref)+'<div class="builder-stats"><span>⏱ Čas <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Chyby <strong>'+r.errors+'</strong></span><span>Nápovědy <strong>'+r.hints+'</strong></span><span>Rekord <strong>'+(Number.isFinite(best)?seekClockFormat(best):'—')+'</strong></span></div><div class="builder-progress"><span>Dokončeno '+r.placed.size+' / '+r.targets.length+'</span><div><i style="width:'+percent+'%"></i></div><b>'+percent+' %</b></div>'+guide+'<div class="builder-board" aria-label="Staveniště">'+landscape+fixed+slots+'</div><p class="builder-feedback" role="status">'+miniEsc(miniMessage||(done?'Stavba je hotová!':builderMode==='hard'?'Stav po etapách od základů. Díly případně otoč.':'Vyber dílek a klepni na jeho místo, nebo jej přetáhni.'))+'</p>'+(done?'<div class="builder-finish"><strong>Stavba dokončena!</strong><p>'+(r.best?'Nový osobní rekord bez chyb a nápovědy!':'Výsledný čas: '+seekClockFormat(builderTime()))+'</p><p>Hodnocení: '+('★'.repeat(builderStars()))+'</p><button class="btn" data-builder-restart>Postavit znovu</button> <button class="btn alt" data-builder-gallery>Vybrat jinou stavbu</button></div>'+miniCompleteText():'<div class="builder-tray-head"><div><strong>Stavební materiál</strong><small>Etapa '+(stage+1)+' · '+(builderMode==='easy'?'Najdi správnou součást':'Pozor na nadbytečné díly')+'</small></div><div>'+' <button type="button" class="btn alt" data-builder-hint>💡 Nápověda</button></div></div>'+rotatePanel+'<div class="builder-tray">'+pool+'</div>')+'</div>';
@@ -594,38 +595,59 @@ function builderRender(){
 const arkCargo={
  elephant:['🐘','Sloni', 'zvířata'],lion:['🦁','Lvi','zvířata'],sheep:['🐑','Ovce','zvířata'],goat:['🐐','Kozy','zvířata'],bird:['🐦','Ptáci','zvířata'],grain:['🌾','Obilí','zásoby'],fruit:['🍎','Ovoce','zásoby'],water:['🛢️','Voda','zásoby']
 };
-const arkMissions={
- easy:{zones:2,cap:5,space:3,weights:{elephant:3,sheep:2,bird:1,grain:2},tolerance:0},
- medium:{zones:4,cap:5,space:3,weights:{elephant:4,lion:3,sheep:2,bird:1,grain:2,water:2},tolerance:0},
- hard:{zones:4,cap:6,space:3,weights:{elephant:4,lion:3,sheep:2,goat:2,bird:1,grain:2,fruit:1,water:3},tolerance:0}
-};
-let arkRound=null;
+
+/* V248: six missions, with legacy records retained for the original three. */
+const arkMissions=[
+ {id:'first',mode:'easy',name:'První nakládka',desc:'Rozděl čtyři skupiny a vyvaž obě strany.',legacy:true,zones:2,cap:5,space:3,weights:{elephant:3,sheep:2,bird:1,grain:2}},
+ {id:'water',mode:'easy',name:'Voda pro zvířata',desc:'Najdi místo pro vodu a potravu.',zones:2,cap:5,space:3,weights:{elephant:3,sheep:2,bird:1,grain:2,water:2}},
+ {id:'quiet',mode:'medium',name:'Klid mezi zvířaty',desc:'Odděl lvy a rozlož zásoby do čtyř oddílů.',legacy:true,zones:4,cap:5,space:3,weights:{elephant:4,lion:3,sheep:2,bird:1,grain:2,water:2}},
+ {id:'supplies',mode:'medium',name:'Zásoby na plavbu',desc:'Rozděl stádo a zásoby podle vzájemných vztahů.',zones:4,cap:5,space:3,weights:{elephant:4,lion:3,sheep:2,goat:2,grain:2,water:3}},
+ {id:'storm',mode:'hard',name:'Bouře se blíží',desc:'Vyvaž celou archu a dodrž devět pravidel.',legacy:true,zones:4,cap:6,space:3,weights:{elephant:4,lion:3,sheep:2,goat:2,bird:1,grain:2,fruit:1,water:3}},
+ {id:'master',mode:'hard',name:'Mistr archy',desc:'Jen dva náklady na oddíl a přesná rovnováha ve všech směrech.',zones:4,cap:5,space:2,weights:{elephant:4,lion:3,sheep:2,goat:2,bird:1,grain:2,fruit:1,water:3}}
+];
+let arkRound=null,arkMissionId='first';
+function arkMissionKey(m){return m.legacy?'ark-logic-v244:'+m.mode:'ark-mission-v248:'+m.id;}
+function arkSelectMission(id){const m=arkMissions.find(x=>x.id===id);if(!m)return false;arkMissionId=m.id;builderMode=m.mode;miniLevel=0;builderReset();return true;}
 function arkReset(){
- const m=arkMissions[builderMode],ids=Object.keys(m.weights);
+ const m=arkMissions.find(x=>x.id===arkMissionId&&x.mode===builderMode)||arkMissions.find(x=>x.mode===builderMode)||arkMissions[0],ids=Object.keys(m.weights);
+ arkMissionId=m.id;builderMode=m.mode;
  arkRound={m,ids:builderShuffle(ids),loc:Object.fromEntries(ids.map(k=>[k,-1])),selected:null,checks:0,hints:0,last:null,hintText:'',finished:false,best:false,rulesOpen:true};
 }
 function arkSide(z){return z<0?-1:z%2;}
 function arkWeights(r){const weights=Array(r.m.zones).fill(0),counts=Array(r.m.zones).fill(0);for(const k of r.ids){const z=r.loc[k];if(z>=0){weights[z]+=r.m.weights[k];counts[z]++;}}return {weights,counts,left:weights.filter((_,z)=>z%2===0).reduce((a,b)=>a+b,0),right:weights.filter((_,z)=>z%2===1).reduce((a,b)=>a+b,0),front:weights.slice(0,2).reduce((a,b)=>a+b,0),back:weights.slice(2).reduce((a,b)=>a+b,0)};}
 function arkRules(r){
  const l=r.loc,m=r.m,{weights,counts,left,right,front,back}=arkWeights(r),placed=k=>l[k]>=0;
+ const same=(a,b)=>placed(a)&&placed(b)&&l[a]===l[b];
+ const apart=(a,b)=>placed(a)&&placed(b)&&l[a]!==l[b];
+ const opposite=(a,b)=>placed(a)&&placed(b)&&arkSide(l[a])!==arkSide(l[b]);
+ const half=(k,h)=>placed(k)&&Math.floor(l[k]/2)===h;
+ const noOtherAnimals=()=>placed('lion')&&r.ids.every(k=>k==='lion'||arkCargo[k][2]!=='zvířata'||l[k]!==l.lion);
  const rules=[
  ['Všechny skupiny zvířat a zásoby musí být na palubě.',r.ids.every(placed)],
  ['Žádný oddíl nesmí překročit nosnost '+m.cap+' bodů ani kapacitu '+m.space+' skupin.',weights.every(w=>w<=m.cap)&&counts.every(n=>n<=m.space)],
- ['Levá a pravá strana musí mít stejnou celkovou hmotnost.',left===right&&left>0],
- ['Obilí ulož do stejného oddílu jako ovce.',placed('sheep')&&placed('grain')&&l.sheep===l.grain]
+ ['Levá a pravá strana musí mít stejnou celkovou hmotnost.',left===right&&left>0]
  ];
- if(m.zones===4)rules.push(
- ['Lvi nesmí sdílet oddíl s jinou skupinou zvířat.',placed('lion')&&r.ids.every(k=>k==='lion'||arkCargo[k][2]!=='zvířata'||l[k]!==l.lion)],
- ['Voda musí být na opačné straně archy než obilí.',placed('water')&&placed('grain')&&arkSide(l.water)!==arkSide(l.grain)]
- );
- if(m===arkMissions.hard)rules.push(
- ['Sloni a ptáci nesmí být ve stejném oddílu.',placed('elephant')&&placed('bird')&&l.elephant!==l.bird],
- ['Příď a záď se mohou lišit nejvýše o 2 body hmotnosti.',Math.abs(front-back)<=2&&front>0&&back>0],
- ['V každé polovině archy (příď a záď) musí být alespoň jedna skupina zásob.',[0,1].every(h=>r.ids.some(k=>arkCargo[k][2]==='zásoby'&&l[k]>=0&&Math.floor(l[k]/2)===h))]
- );
+ if(m.legacy){
+  rules.push(['Obilí ulož do stejného oddílu jako ovce.',same('sheep','grain')]);
+  if(m.zones===4)rules.push(
+   ['Lvi nesmí sdílet oddíl s jinou skupinou zvířat.',noOtherAnimals()],
+   ['Voda musí být na opačné straně archy než obilí.',opposite('water','grain')]
+  );
+  if(m.id==='storm')rules.push(
+   ['Sloni a ptáci nesmí být ve stejném oddílu.',apart('elephant','bird')],
+   ['Příď a záď se mohou lišit nejvýše o 2 body hmotnosti.',Math.abs(front-back)<=2&&front>0&&back>0],
+   ['V každé polovině archy (příď a záď) musí být alespoň jedna skupina zásob.',[0,1].every(h=>r.ids.some(k=>arkCargo[k][2]==='zásoby'&&half(k,h)))]
+  );
+ }else if(m.id==='water'){
+  rules.push(['Sloni musí být ve stejném oddílu jako voda.',same('elephant','water')],['Ovce a obilí patří do stejného oddílu.',same('sheep','grain')]);
+ }else if(m.id==='supplies'){
+  rules.push(['Ovce a kozy musí být spolu.',same('sheep','goat')],['Lvi nesmí sdílet oddíl s jinými zvířaty.',noOtherAnimals()],['Voda musí být na opačné straně než sloni.',opposite('water','elephant')],['Všechny čtyři oddíly musí být obsazené.',counts.every(n=>n>0)],['Příď a záď se mohou lišit nejvýše o 2 body hmotnosti.',Math.abs(front-back)<=2&&front>0&&back>0]);
+ }else if(m.id==='master'){
+  rules.push(['V každém oddílu musí být přesně dvě skupiny.',counts.every(n=>n===2)],['Ovce a kozy musí být spolu na zádi.',same('sheep','goat')&&half('sheep',1)],['Lvi nesmí sdílet oddíl s jinými zvířaty.',noOtherAnimals()],['Sloni a ptáci nesmí být ve stejném oddílu.',apart('elephant','bird')],['Voda musí být v přední polovině a na opačné straně než ovoce.',half('water',0)&&opposite('water','fruit')],['Příď a záď musí mít přesně stejnou hmotnost.',front===back&&front>0],['V každé polovině archy musí být alespoň jedna skupina zásob.',[0,1].every(h=>r.ids.some(k=>arkCargo[k][2]==='zásoby'&&half(k,h)))]);
+ }
  return rules;
 }
-function arkKey(){return 'ark-logic-v244:'+builderMode;}
+function arkKey(){return arkMissionKey(arkRound.m);}
 function arkPlace(z){
  const r=arkRound;if(!r||r.finished||!r.selected||z<0||z>=r.m.zones)return;
  builderStart();r.loc[r.selected]=z;r.selected=null;r.last=null;r.hintText='';renderMiniGame();
@@ -638,7 +660,8 @@ function arkCheck(){
   const ms=Math.round(builderTime()),key=arkKey(),stars=r.hints===0&&r.checks===1?3:r.hints<=1&&r.checks<=3?2:1;
   state.builderProgress??={};state.builderRecords??={};state.builderProgress[key]=Math.max(stars,state.builderProgress[key]||0);
   if(r.hints===0&&r.checks===1&&(!Number.isFinite(state.builderRecords[key])||ms<state.builderRecords[key])){state.builderRecords[key]=ms;r.best=true;}
-  miniReward();save();
+  if(r.m.legacy)miniReward();else if(!miniDone){miniDone=true;if(typeof grantStars==='function')grantStars('mini:build:ark:'+r.m.id,5);}
+  save();
  }
  renderMiniGame();
 }
@@ -661,10 +684,18 @@ function arkDrag(e){
  if(e.type==='drop'&&zone){e.preventDefault();arkPlace(Number(zone.dataset.arkDrop));}
 }
 document.addEventListener('dragstart',arkDrag);document.addEventListener('dragover',arkDrag);document.addEventListener('drop',arkDrag);
-function arkGallery(){
- return '<details class="builder-projects"><summary>Vybrat stavbu · Noemova archa – nová logická výzva</summary><div class="builder-gallery">'+builderProjects.map((p,n)=>'<button type="button" data-builder-project="'+n+'" aria-pressed="'+(n===0)+'"><span>'+builderArt(p[4][2][1])+'</span><strong>'+miniEsc(p[0])+'</strong><small>'+(n===0?'Nová logická hra':'Původní stavební hra')+'</small></button>').join('')+'</div></details>';
-}
 
+function builderClassicGallery(){
+ const items=builderProjects.slice(1),done=items.filter((_,n)=>builderModes.some(([m])=>state.builderProgress?.[(n+1)+':'+m])).length;
+ return '<details class="builder-projects builder-classic"><summary>🧱 Klasické stavby · '+done+' / '+items.length+' dokončeno</summary><p>Původní skládání stavebních dílků. Postupně zde mohou vznikat nové logické výpravy.</p><div class="builder-gallery">'+items.map((pr,i)=>{const n=i+1,stars=Math.max(0,...builderModes.map(([m])=>state.builderProgress?.[n+':'+m]||0));return '<button type="button" data-builder-project="'+n+'" aria-pressed="'+(n===miniLevel)+'"><span>'+builderArt(pr[4][2][1])+'</span><strong>'+miniEsc(pr[0])+'</strong><small>'+(stars?'★'.repeat(stars):'Zahájit stavbu')+'</small></button>';}).join('')+'</div></details>';
+}
+function arkGallery(){
+ const done=arkMissions.filter(m=>state.builderProgress?.[arkMissionKey(m)]).length;
+ return '<section class="ark-mission-menu"><div class="ark-mission-heading"><div><span class="builder-kicker">LOGICKÁ DOBRODRUŽSTVÍ</span><h2>⚓ Noemova archa</h2></div><strong>'+done+' / '+arkMissions.length+' splněno</strong></div><div class="ark-mission-grid">'+arkMissions.map((m,i)=>{
+  const key=arkMissionKey(m),stars=state.builderProgress?.[key]||0,best=state.builderRecords?.[key],active=miniLevel===0&&arkMissionId===m.id,label=builderModes.find(([v])=>v===m.mode)?.[1];
+  return '<button type="button" class="ark-mission-card '+m.mode+'" data-ark-mission="'+m.id+'" aria-pressed="'+active+'"><span class="ark-mission-tag">'+(i+1)+' · '+label+'</span><strong>'+miniEsc(m.name)+'</strong><small>'+miniEsc(m.desc)+'</small><span class="ark-mission-record"><span aria-label="'+stars+' ze 3 hvězd">'+('★'.repeat(stars)+'☆'.repeat(3-stars))+'</span><small>'+(Number.isFinite(best)?seekClockFormat(best):stars?'Splněno':'Nová mise')+'</small></span></button>';
+ }).join('')+'</div></section>'+builderClassicGallery();
+}
 /* V245: hand-drawn vector cargo cards */
 function arkCargoArt(k){
  const a={
@@ -686,7 +717,7 @@ function arkSeaArt(){
 }
 function arkCelebration(r){
  const n=r.hints===0&&r.checks===1?3:r.hints<=1&&r.checks<=3?2:1;
- return '<section class="ark-victory"><div class="ark-victory-kicker">EXPEDICE DOKONČENA</div><div class="ark-victory-stars" aria-label="'+n+' ze 3 hvězd">'+[0,1,2].map(i=>'<span class="'+(i<n?'earned':'')+'">★</span>').join('')+'</div><h2>Archa může vyplout!</h2><p>'+ (r.best?'Nový osobní rekord bez nápovědy!':'Všechny podmínky jsou splněny.')+'</p><div class="ark-victory-stats"><div><small>Výsledný čas</small><strong>'+seekClockFormat(builderTime())+'</strong></div><div><small>Kontroly</small><strong>'+r.checks+'</strong></div><div><small>Nápovědy</small><strong>'+r.hints+'</strong></div></div><div class="ark-victory-actions"><button class="btn" type="button" data-builder-restart>↻ Hrát znovu</button>'+(builderMode!=='hard'?'<button class="btn alt" type="button" data-builder-mode="'+(builderMode==='easy'?'medium':'hard')+'">Vyšší obtížnost →</button>':'')+'<button class="btn alt" type="button" data-builder-gallery>Další stavba</button></div></section>';
+ return '<section class="ark-victory"><div class="ark-victory-kicker">EXPEDICE DOKONČENA</div><div class="ark-victory-stars" aria-label="'+n+' ze 3 hvězd">'+[0,1,2].map(i=>'<span class="'+(i<n?'earned':'')+'">★</span>').join('')+'</div><h2>Archa může vyplout!</h2><p>'+ (r.best?'Nový osobní rekord bez nápovědy!':'Všechny podmínky jsou splněny.')+'</p><div class="ark-victory-stats"><div><small>Výsledný čas</small><strong>'+seekClockFormat(builderTime())+'</strong></div><div><small>Kontroly</small><strong>'+r.checks+'</strong></div><div><small>Nápovědy</small><strong>'+r.hints+'</strong></div></div><div class="ark-victory-actions"><button class="btn" type="button" data-builder-restart>↻ Hrát znovu</button>'+(arkMissions.indexOf(r.m)<arkMissions.length-1?'<button class="btn alt" type="button" data-ark-mission="'+arkMissions[arkMissions.indexOf(r.m)+1].id+'">Další mise →</button>':'')+'<button class="btn alt" type="button" data-builder-gallery>Klasické stavby</button></div></section>';
 }
 
 
@@ -723,5 +754,5 @@ function arkRender(){
  const scene='<div class="ark-sea '+(r.finished?'ark-completed':'')+(m.zones===2?' ark-two-zones':'')+'">'+arkSeaArt()+'<div class="ark-deck '+(m.zones===2?'two':'')+'"><div class="ark-bow">↑ PŘÍĎ</div><div class="ark-cabins">'+zoneHtml+'</div><div class="ark-stern">ZÁĎ ↓</div></div></div>';
  const last=r.last,feedback=last?'<div class="ark-result '+(r.finished?'win':'')+'" role="status"><strong>'+(r.finished?'🎉 Archa je připravena!':'Splněno '+last.passed+' z '+last.total+' podmínek')+'</strong><p>'+(r.finished?'Náklad je správně rozložený a všechna pravidla platí.':builderMode==='easy'?miniEsc(last.failed.join(' ')):'Ještě něco nesedí. Projdi pravidla, přemísti náklad a zkontroluj archu znovu.')+'</p></div>':'';
  const stock=r.ids.filter(k=>r.loc[k]===-1);
- return '<div class="builder-workshop ark-workshop '+(arkAtlasReady?'ark-art-ready':'')+'">'+arkGallery()+'<div class="builder-title ark-hero"><div><span class="builder-kicker">LOGICKÁ EXPEDICE · GENESIS 6–7</span><h2>Noemova archa</h2><span class="ark-hero-subtitle">Nakládací dobrodružství</span><p>Noe potřebuje tvou pomoc. Rozděl skupiny zvířat a zásoby tak, aby archa byla připravená na plavbu.</p></div><div class="builder-mode">'+builderModes.map(([v,label])=>'<button type="button" data-builder-mode="'+v+'" aria-pressed="'+(builderMode===v)+'">'+label+'</button>').join('')+'</div></div>'+bdSourceLink('noe','Genesis 6–7')+'<div class="ark-note">Herní model inspirovaný Biblí. Hmotnosti, oddíly a bezpečnostní pravidla jsou vymyšlené pro logickou hru, nikoli biblické údaje.</div><div class="builder-stats"><span>⏱ Čas <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Naloženo <strong>'+loaded+'/'+r.ids.length+'</strong></span><span>Kontroly <strong>'+r.checks+'</strong></span><span>Rekord <strong>'+(Number.isFinite(best)?seekClockFormat(best):'—')+'</strong></span></div>'+arkRulesPanel(r,rules)+'<div class="ark-balance"><div class="ark-balance-heading"><div><small>LEVOBOK</small><strong>'+s.left+' <small>b.</small></strong></div><div class="ark-balance-center"><span>⚖</span><small>Naloženo '+(s.left+s.right)+' / '+total+'</small></div><div><small>PRAVOBOK</small><strong>'+s.right+' <small>b.</small></strong></div></div><div class="ark-scale '+(s.left===s.right&&s.left>0?'balanced':'')+'"><i style="width:'+pct+'%"></i><b></b></div><p>'+(s.left===s.right&&s.left>0?'✓ Obě strany jsou vyvážené.':s.left>s.right?'Levá strana je těžší.':s.right>s.left?'Pravá strana je těžší.':'Archa zatím není naložená.')+(m.zones===4?' · Příď '+s.front+' / záď '+s.back:'')+'</p></div>'+scene+'<div class="ark-selection"><strong>'+(r.selected?'Vybráno: '+miniEsc(arkCargo[r.selected][1]):'Vyber kartičku a potom oddíl.')+'</strong><button class="btn alt" type="button" data-ark-remove '+(!r.selected||r.loc[r.selected]===-1||r.finished?'disabled':'')+'>↶ Vrátit na břeh</button></div><div class="ark-dock"><div class="ark-dock-title"><h3><span aria-hidden="true">⚓</span> Na břehu</h3><span>'+stock.length+' skupin čeká</span></div><div class="ark-stock">'+stock.map(k=>arkToken(k,r)).join('')+(stock.length?'':'<p>Vše je na palubě. Kartičky můžeš dál přesouvat mezi oddíly.</p>')+'</div></div>'+feedback+(r.hintText?'<p class="ark-hint" role="status">'+miniEsc(r.hintText)+'</p>':'')+(r.finished?arkCelebration(r):'<div class="ark-actions"><button type="button" class="btn alt" data-ark-hint>💡 Nápověda ('+r.hints+')</button><button type="button" class="btn ark-check" data-ark-check>✓ Zkontrolovat celou archu</button></div>')+'</div>';
+ return '<div class="builder-workshop ark-workshop '+(arkAtlasReady?'ark-art-ready':'')+'">'+arkGallery()+'<div class="builder-title ark-hero"><div><span class="builder-kicker">LOGICKÁ EXPEDICE · GENESIS 6–7</span><h2>Noemova archa</h2><span class="ark-hero-subtitle">Mise '+(arkMissions.indexOf(m)+1)+' · '+miniEsc(m.name)+'</span><p>'+miniEsc(m.desc)+'</p></div><div class="ark-active-mission">'+miniEsc(builderModes.find(([v])=>v===m.mode)?.[1]||'')+' · '+rules.length+' pravidel</div></div>'+bdSourceLink('noe','Genesis 6–7')+'<div class="ark-note">Herní model inspirovaný Biblí. Hmotnosti, oddíly a bezpečnostní pravidla jsou vymyšlené pro logickou hru, nikoli biblické údaje.</div><div class="builder-stats"><span>⏱ Čas <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Naloženo <strong>'+loaded+'/'+r.ids.length+'</strong></span><span>Kontroly <strong>'+r.checks+'</strong></span><span>Rekord <strong>'+(Number.isFinite(best)?seekClockFormat(best):'—')+'</strong></span></div>'+arkRulesPanel(r,rules)+'<div class="ark-balance"><div class="ark-balance-heading"><div><small>LEVOBOK</small><strong>'+s.left+' <small>b.</small></strong></div><div class="ark-balance-center"><span>⚖</span><small>Naloženo '+(s.left+s.right)+' / '+total+'</small></div><div><small>PRAVOBOK</small><strong>'+s.right+' <small>b.</small></strong></div></div><div class="ark-scale '+(s.left===s.right&&s.left>0?'balanced':'')+'"><i style="width:'+pct+'%"></i><b></b></div><p>'+(s.left===s.right&&s.left>0?'✓ Obě strany jsou vyvážené.':s.left>s.right?'Levá strana je těžší.':s.right>s.left?'Pravá strana je těžší.':'Archa zatím není naložená.')+(m.zones===4?' · Příď '+s.front+' / záď '+s.back:'')+'</p></div>'+scene+'<div class="ark-selection"><strong>'+(r.selected?'Vybráno: '+miniEsc(arkCargo[r.selected][1]):'Vyber kartičku a potom oddíl.')+'</strong><button class="btn alt" type="button" data-ark-remove '+(!r.selected||r.loc[r.selected]===-1||r.finished?'disabled':'')+'>↶ Vrátit na břeh</button></div><div class="ark-dock"><div class="ark-dock-title"><h3><span aria-hidden="true">⚓</span> Na břehu</h3><span>'+stock.length+' skupin čeká</span></div><div class="ark-stock">'+stock.map(k=>arkToken(k,r)).join('')+(stock.length?'':'<p>Vše je na palubě. Kartičky můžeš dál přesouvat mezi oddíly.</p>')+'</div></div>'+feedback+(r.hintText?'<p class="ark-hint" role="status">'+miniEsc(r.hintText)+'</p>':'')+(r.finished?arkCelebration(r):'<div class="ark-actions"><button type="button" class="btn alt" data-ark-hint>💡 Nápověda ('+r.hints+')</button><button type="button" class="btn ark-check" data-ark-check>✓ Zkontrolovat celou archu</button></div>')+'</div>';
 }
