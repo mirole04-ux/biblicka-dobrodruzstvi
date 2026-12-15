@@ -772,61 +772,70 @@ function arkRender(){
 
 /* V251 – Babel construction laboratory. Game units are illustrative, not engineering data. */
 const babelLevel=builderProjects.length+3;
+
 const babelMaterials={
- brick:{name:'Cihla',weight:2,cap:9,brace:0},
- stone:{name:'Kámen',weight:3,cap:16,brace:0},
- wood:{name:'Dřevo',weight:1,cap:4,brace:0},
- brace:{name:'Podpěra',weight:1,cap:6,brace:2}
+ brick:{name:'Cihla',weight:2,cap:5,brace:0},
+ stone:{name:'Kámen',weight:3,cap:9,brace:0},
+ wood:{name:'Dřevo',weight:1,cap:3,brace:0},
+ brace:{name:'Podpěra',weight:1,cap:4,brace:4}
 };
 const babelMissions=[
- {name:'Pevné základy',desc:'Postav první pevnou věž.',mode:'Učeň',height:3,base:2,stock:{brick:5,stone:3,wood:3,brace:2},ground:[14,14,14],wind:0,budget:10},
- {name:'Omezený materiál',desc:'S omezeným počtem dílů dosáhni vyššího cíle.',mode:'Učeň',height:4,base:2,stock:{brick:4,stone:2,wood:2,brace:1},ground:[13,13,13],wind:0,budget:6},
- {name:'Těžká výzva',desc:'Postav kamenné základy, cihlové zdi a lehčí vrchol.',mode:'Stavitel',height:5,base:3,stock:{brick:5,stone:3,wood:3,brace:2},ground:[12,12,12],wind:0,budget:9,stoneBase:true},
- {name:'Vítr přichází',desc:'Vyztuž věž z obou stran a zvládni silný vítr.',mode:'Stavitel',height:5,base:3,stock:{brick:6,stone:3,wood:3,brace:3},ground:[14,14,14],wind:3,budget:10,sideBraces:true},
- {name:'Nerovný terén',desc:'Měkká půda vlevo unese jen dva body. Najdi rovnováhu.',mode:'Mistr',height:5,base:3,stock:{brick:5,stone:3,wood:3,brace:3},ground:[2,14,6],wind:1,budget:9,uneven:true},
- {name:'Mistr stavitel',desc:'Vysoká věž, omezený materiál a silný vítr.',mode:'Mistr',height:6,base:3,stock:{brick:5,stone:3,wood:3,brace:3},ground:[6,16,8],wind:3,budget:11,sideBraces:true}
+ {name:'Pevné základy',desc:'Půda unese jen málo. Postav věž, která se do ní nezaboří.',mode:'Učeň',height:3,profile:[1,3,1],stock:{brick:3,stone:2,wood:2,brace:0},ground:[3,5,3],wind:0,budget:5},
+ {name:'Omezený materiál',desc:'Čtyři patra, široká základna a pouze sedm dílů.',mode:'Učeň',height:4,profile:[2,4,1],stock:{brick:4,stone:2,wood:2,brace:1},ground:[4,7,3],wind:0,budget:7},
+ {name:'Těžká výzva',desc:'Pevné kameny dole, lehčí díly nahoře. Hlídej každý sloupec.',mode:'Stavitel',height:5,profile:[2,5,2],stock:{brick:4,stone:3,wood:3,brace:1},ground:[5,10,5],wind:0,budget:9,stoneBase:true},
+ {name:'Vítr přichází',desc:'Silný vítr prověří stavbu z obou stran. Vyztuž její boky.',mode:'Stavitel',height:5,profile:[2,5,2],stock:{brick:5,stone:3,wood:3,brace:3},ground:[5,11,5],wind:4,budget:10,sideBraces:true},
+ {name:'Měkká půda',desc:'Vlevo je měkká zem, vpravo pevnější. Věž přesto nesmí být příliš jednostranná.',mode:'Mistr',height:5,profile:[1,5,2],stock:{brick:4,stone:2,wood:3,brace:2},ground:[2,10,5],wind:2,budget:8,uneven:true},
+ {name:'Mistr stavitel',desc:'Šest pater, málo dílů, slabá půda a silný vítr. Každý bod rozhoduje.',mode:'Mistr',height:6,profile:[2,6,2],stock:{brick:5,stone:3,wood:3,brace:3},ground:[4,12,5],wind:4,budget:11,sideBraces:true}
 ];
 let babelIndex=0,babelRound=null,babelMenuOpen=false;
-function babelKey(){return 'babel-logic-v251:'+babelIndex;}
+function babelKey(){return 'babel-logic-v253:'+babelIndex;}
 function babelReset(){babelRound={m:babelMissions[babelIndex],grid:Array.from({length:6},()=>Array(3).fill(null)),selected:null,undo:[],checks:0,hints:0,rulesOpen:!arkNarrowScreen(),finished:false,message:'',tested:false,best:false};}
 function builderAdventureTabs(){
  return '<nav class="builder-adventure-tabs" aria-label="Logická dobrodružství"><button type="button" data-builder-project="0" aria-pressed="'+(miniLevel===0)+'">⚓ Noemova archa</button><button type="button" data-babel-open aria-pressed="'+(miniLevel===babelLevel)+'">🧱 Babylonská věž</button></nav>';
 }
+
 function babelInfo(r){
- const {m,grid:g}=r,used={brick:0,stone:0,wood:0,brace:0};
- let height=0,total=0,moment=0,braces=0,blocks=0,unsupported=0,maxRatio=0;
- const columns=[0,0,0],over=new Set();
+ const {m,grid:g}=r,used={brick:0,stone:0,wood:0,brace:0},loads={},columns=[0,0,0],heights=[0,0,0],over=new Set();
+ let height=0,total=0,blocks=0,unsupported=0,maxRatio=0,baseMass=0,braces=0;
  for(let x=0;x<3;x++){
   let above=0;
   for(let y=5;y>=0;y--){
-   const k=g[y][x];if(!k)continue;const a=babelMaterials[k];used[k]++;blocks++;height=Math.max(height,y+1);total+=a.weight;moment+=(x-1)*a.weight;braces+=a.brace;
+   const k=g[y][x];if(!k)continue;const a=babelMaterials[k];used[k]++;blocks++;height=Math.max(height,y+1);heights[x]=Math.max(heights[x],y+1);total+=a.weight;
+   if(y===0)baseMass+=a.weight;
+   if(x!==1&&k==='brace'&&g[y][1])braces+=a.brace;
    if(y&&!g[y-1][x]){unsupported++;over.add(y+':'+x);}
+   loads[y+':'+x]=above;
    if(above>a.cap)over.add(y+':'+x);
    maxRatio=Math.max(maxRatio,above/a.cap);above+=a.weight;
   }
   columns[x]=above;if(above>m.ground[x])over.add('0:'+x);maxRatio=Math.max(maxRatio,above/m.ground[x]);
  }
- const base=g[0].filter(Boolean).length,baseSpan=g[0][0]&&g[0][2]?3:2;
- // Both wind directions tested. Resistance rises with a wider base and bracing.
- const windDemand=Math.abs(moment)+m.wind*height;
- const resistance=total*(baseSpan===3?.65:.42)+braces;
- const windOK=!m.wind||windDemand<=resistance;
- const centered=total>0&&Math.abs(moment)<=total*.34;
- const topMasonry=height>0&&g[height-1].some(k=>k==='brick'||k==='stone');
+ const moment=columns[2]-columns[0],resistance=baseMass*1.5+braces;
+ const windLeft=Math.max(0,m.wind*height+moment),windRight=Math.max(0,m.wind*height-moment);
+ const windDemand=Math.max(windLeft,windRight),windOK=!m.wind||windDemand<=resistance;
+ const centered=total>0&&Math.abs(moment)<=total*.25;
+ const topMasonry=['brick','stone'].includes(g[m.height-1][1]);
+ const shapeOK=heights.every((h,x)=>h>=m.profile[x]&&(x===1?h===m.height:h<m.height));
  const rules=[
- ['Dosáhni výšky '+m.height+' vrstev.',height===m.height],
- ['Základ musí mít alespoň '+m.base+' sousedící díly.',base>=m.base&&!(g[0][0]&&!g[0][1]&&g[0][2])],
- ['Každý díl musí mít pod sebou oporu. Nepřetěžuj spodní díly ani zem.',unsupported===0&&over.size===0],
- ['Těžiště musí zůstat blízko středu.',centered],
- ['Na vrcholu musí být alespoň jedna cihla nebo kámen.',topMasonry],
- ['Použij nejvýše '+m.budget+' dílů.',blocks<=m.budget&&Object.keys(used).every(k=>used[k]<=m.stock[k])]
+ ['Postav prostředek do výšky '+m.height+' pater. Vlevo musí být alespoň '+m.profile[0]+', vpravo '+m.profile[2]+'. Oba boky musí být nižší než střed.',shapeOK],
+ ['Žádný díl nesmí viset ve vzduchu ani nést větší váhu, než unese.',unsupported===0&&Object.entries(loads).every(([p,n])=>{const [y,x]=p.split(':').map(Number);return n<=babelMaterials[g[y][x]].cap;})],
+ ['Půda unese vlevo '+m.ground[0]+', uprostřed '+m.ground[1]+' a vpravo '+m.ground[2]+' bodů. Nepřekroč žádný limit.',columns.every((n,x)=>n<=m.ground[x])],
+ ['Věž nesmí být příliš těžká na jednu stranu.',centered],
+ ['Na vrchol prostředního sloupce polož cihlu nebo kámen.',topMasonry],
+ ['Vystač si s nejvýše '+m.budget+' díly a s materiálem, který máš.',blocks<=m.budget&&Object.keys(used).every(k=>used[k]<=m.stock[k])]
  ];
- if(m.stoneBase)rules.push(['V základech použij alespoň dva kameny. Kámen nesmí být výše než ve druhé vrstvě.',g[0].filter(k=>k==='stone').length>=2&&g.slice(2).every(row=>!row.includes('stone'))],['Použij alespoň jeden dřevěný díl v horních třech vrstvách.',g.slice(2).some(row=>row.includes('wood'))]);
- if(m.sideBraces)rules.push(['Na levé i pravé straně musí být alespoň jedna podpěra.',g.some(row=>row[0]==='brace')&&g.some(row=>row[2]==='brace')]);
- if(m.uneven)rules.push(['Na slabém levém podloží použij jen lehké dřevo nebo podpěru.',g[0][0]==='wood'||g[0][0]==='brace']);
- if(m.wind)rules.push(['Odolej větru síly '+m.wind+' z obou stran.',windOK]);
- const safety=blocks?Math.max(0,Math.min(100,Math.round(100-45*Math.max(0,maxRatio-0.65)-45*(total?Math.abs(moment)/total:0)-25*Math.max(0,windDemand/Math.max(1,resistance)-1)-35*unsupported))):0;
- return {rules,used,height,blocks,columns,over,safety,windOK,centered,ok:rules.every(x=>x[1])};
+ if(m.stoneBase)rules.push(['Do spodní řady polož alespoň dva kameny. Kameny smí být pouze v prvních dvou patrech.',g[0].filter(k=>k==='stone').length>=2&&g.slice(2).every(row=>!row.includes('stone'))],['Do třetího nebo vyššího patra dej alespoň jeden dřevěný díl.',g.slice(2).some(row=>row.includes('wood'))]);
+ if(m.sideBraces)rules.push(['Přidej alespoň jednu podpěru vlevo a jednu vpravo, vždy vedle prostřední části.',g.some(row=>row[0]==='brace'&&row[1])&&g.some(row=>row[2]==='brace'&&row[1])]);
+ if(m.uneven)rules.push(['Na měkkou půdu vlevo polož dřevo nebo podpěru, ne kámen ani cihlu.',g[0][0]==='wood'||g[0][0]==='brace']);
+ if(m.wind)rules.push(['Věž musí vydržet vítr zleva i zprava. Odolnost musí být alespoň tak velká jako zatížení větrem.',windOK]);
+ const utilization=Math.round(100*maxRatio);
+ return {rules,used,height,heights,blocks,columns,loads,over,utilization,windOK,windDemand,windLeft,windRight,resistance,centered,moment,total,ok:rules.every(x=>x[1])};
+}
+function babelWindPanel(r,v){
+ const m=r.m;if(!m.wind)return '<div class="babel-calm">☀️ Bezvětří · dnes rozhoduje hlavně nosnost.</div>';
+ const fmt=n=>String(n).replace('.',',');
+ const one=(label,demand,arrow)=>'<div class="babel-wind-direction '+(v.blocks&&demand>v.resistance?'bad':'good')+'"><span>'+arrow+' '+label+'</span><strong>'+fmt(demand)+' / '+fmt(v.resistance)+'</strong><div class="babel-wind-track"><i style="width:'+Math.min(100,100*demand/Math.max(1,v.resistance))+'%"></i></div></div>';
+ return '<section class="babel-wind"><div class="babel-wind-head"><strong>🌬️ '+(m.wind>=4?'Silný vítr':'Mírný vítr')+' · '+m.wind+'/5</strong><span class="babel-wind-strength" aria-label="Síla větru '+m.wind+' z 5">'+Array.from({length:5},(_,i)=>'<i class="'+(i<m.wind?'on':'')+'"></i>').join('')+'</span></div><div class="babel-wind-directions">'+one('Zleva',v.windLeft,'→')+one('Zprava',v.windRight,'←')+'</div><small>Zatížení větrem / odolnost. '+(v.blocks?(v.windOK?'✓ Zatím odolává.':'⚠ Věž potřebuje větší odolnost.'):'Postav první díly.')+'</small></section>';
 }
 function babelArt(k){
  const a={
@@ -859,15 +868,15 @@ function babelAction(b){
  else if(has('data-babel-check')){
   builderStart();r.checks++;r.tested=true;const info=babelInfo(r);
   if(info.ok){r.finished=true;builderRound.end=performance.now();clearInterval(builderTimer);builderTimer=null;const key=babelKey(),ms=Math.round(builderTime()),stars=r.hints===0&&r.checks===1?3:r.hints<=1&&r.checks<=3?2:1;state.builderProgress??={};state.builderRecords??={};state.builderProgress[key]=Math.max(stars,state.builderProgress[key]||0);if(!Number.isFinite(state.builderRecords[key])||ms<state.builderRecords[key]){state.builderRecords[key]=ms;r.best=true;}if(!miniDone){miniDone=true;if(typeof grantStars==='function')grantStars('mini:build:babel:'+babelIndex,5);}save();r.message='🎉 Věž obstála ve všech zkouškách!';}
-  else r.message='Splněno '+info.rules.filter(x=>x[1]).length+' z '+info.rules.length+' podmínek. '+(info.over.size?'Pozor na červeně označené přetížené díly.':!info.windOK?'Vítr věž vychyluje. Zkus širší základ a podpěry.':'Uprav stavbu a zkus znovu.');
+  else r.message='Splněno '+info.rules.filter(x=>x[1]).length+' z '+info.rules.length+' úkolů. '+(info.over.size?'Červená místa nesou moc váhy! Odlehči je. ':!info.windOK?'Věž neodolala větru! ': '')+(r.hints||r.m.mode==='Učeň'?info.rules.find(x=>!x[1])?.[0]||'':'Otevři zadání a zkus najít, co ještě chybí.');
  }else return false;
  renderMiniGame();return true;
 }
 function babelRender(){
- if(!babelRound)babelReset();const r=babelRound,m=r.m,v=babelInfo(r),key=babelKey(),done=babelMissions.filter((_,i)=>state.builderProgress?.['babel-logic-v251:'+i]).length;
- const cards=babelMissions.map((a,i)=>'<button type="button" class="ark-mission-card" data-babel-mission="'+i+'" aria-pressed="'+(i===babelIndex)+'"><span class="ark-mission-tag">'+(i+1)+' · '+a.mode+'</span><strong>'+a.name+'</strong><small>'+a.desc+'</small><span class="ark-mission-record">'+('★'.repeat(state.builderProgress?.['babel-logic-v251:'+i]||0))+' '+(Number.isFinite(state.builderRecords?.['babel-logic-v251:'+i])?seekClockFormat(state.builderRecords['babel-logic-v251:'+i]):'')+'</span></button>').join('');
- const board=Array.from({length:m.height},(_,i)=>m.height-1-i).map(y=>'<div class="babel-layer '+(y===m.height-1?'goal':'')+'"><small>'+ (y+1)+'</small>'+[0,1,2].map(x=>{const k=r.grid[y][x],ready=y===0||r.grid[y-1][x],bad=r.tested&&v.over.has(y+':'+x);return '<button type="button" data-babel-cell="'+y+':'+x+'" class="babel-cell '+(k?'built':'empty')+(bad?' overloaded':'')+(ready&&!k?' supported':'')+'" aria-label="Vrstva '+(y+1)+', sloupec '+(x+1)+(k?', '+babelMaterials[k].name:', volné místo')+'" '+(r.finished?'disabled':'')+'>'+(k?babelArt(k):ready?'<span>＋</span>':'<span class="babel-unready">·</span>')+'</button>';}).join('')+'<small>'+ (y===m.height-1?'🏁':'')+'</small></div>').join('');
- const material=Object.entries(babelMaterials).map(([k,a])=>'<button type="button" data-babel-material="'+k+'" class="babel-material '+(r.selected===k?'chosen':'')+'" aria-pressed="'+(r.selected===k)+'" '+(r.finished||m.stock[k]===v.used[k]?'disabled':'')+'>'+babelArt(k)+'<strong>'+a.name+'</strong><small>× '+(m.stock[k]-v.used[k])+'</small><span>⚖ '+a.weight+' · nosnost '+a.cap+'</span></button>').join('');
- const rulePanel='<section class="babel-rules"><button type="button" class="ark-rules-toggle" data-babel-rules aria-expanded="'+r.rulesOpen+'">📜 Pravidla · '+v.rules.length+' <span>'+(r.rulesOpen?'▴':'▾')+'</span></button>'+(r.rulesOpen?'<ol>'+v.rules.map(([label,ok])=>'<li>'+(r.tested?(ok?'✓ ':'○ '):'')+miniEsc(label)+'</li>').join('')+'<li>Hmotnost zatěžuje všechny díly pod ní. Podpěry zlepšují odolnost proti větru. Dole u země vidíš zatížení / nosnost půdy.</li></ol>':'')+'</section>';
- return '<div class="builder-workshop babel-workshop">'+builderAdventureTabs()+'<section class="ark-mission-menu '+(babelMenuOpen?'is-open':'')+'"><button class="babel-mission-toggle" data-babel-menu aria-expanded="'+babelMenuOpen+'"><span><small>'+done+'/6 splněno · '+m.mode+'</small><strong>Mise '+(babelIndex+1)+' · '+m.name+'</strong></span><b>'+(babelMenuOpen?'▴':'▾')+'</b></button>'+(babelMenuOpen?'<div class="ark-mission-grid">'+cards+'</div>':'')+'</section><div class="babel-stats"><div><small>Odhad stability</small><strong>'+v.safety+' %</strong><progress max="100" value="'+v.safety+'"></progress></div><div><small>Výška</small><strong>'+v.height+' / '+m.height+'</strong></div><div><small>Materiál</small><strong>'+v.blocks+' / '+m.budget+'</strong></div></div><div class="babel-clock"><span>⏱ <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Rekord '+(Number.isFinite(state.builderRecords?.[key])?seekClockFormat(state.builderRecords[key]):'—')+'</span><span>Vítr '+m.wind+'</span></div>'+rulePanel+'<div class="babel-yard"><div class="babel-materials">'+material+'</div><div class="babel-small-tools"><button class="btn alt" data-babel-undo '+(!r.undo.length||r.finished?'disabled':'')+'>↶ Zpět</button><button class="btn alt" data-babel-material="erase" aria-pressed="'+(r.selected==='erase')+'" '+(r.finished?'disabled':'')+'>− Odebrat</button><button class="btn alt" data-babel-reset>↻ Znovu</button></div></div><div class="babel-scene '+(r.tested&&!v.windOK?'sway':'')+'"><div class="babel-board">'+board+'<div class="babel-foundation"><small title="Zatížení půdy / nosnost">Zem</small>'+m.ground.map((cap,x)=>'<span class="'+(v.columns[x]>cap?'bad':'')+'">'+v.columns[x]+'/'+cap+'</span>').join('')+'<small>⚖</small></div></div></div>'+(r.message?'<p class="babel-feedback" role="status">'+miniEsc(r.message)+'</p>':'')+(r.finished?'<div class="babel-finish"><strong>⭐ Mise dokončena!</strong> '+(babelIndex<5?'<button class="btn" data-babel-mission="'+(babelIndex+1)+'">Další mise →</button>':'')+'</div>':'<div class="ark-actions"><button class="btn alt" data-babel-hint>💡 Nápověda ('+r.hints+')</button><button class="btn ark-check" data-babel-check>✓ Zkontrolovat stavbu</button></div>')+bdSourceLink('babel','Genesis 11,1–9')+'<p class="ark-note">Herní model stability, nikoli stavební výpočet. Bible popisuje cihly a asfalt a zastavení stavby po zmatení řeči, nikoli zřícení věže.</p>'+builderClassicGallery()+'</div>';
+ if(!babelRound)babelReset();const r=babelRound,m=r.m,v=babelInfo(r),key=babelKey(),done=babelMissions.filter((_,i)=>state.builderProgress?.['babel-logic-v253:'+i]).length;
+ const cards=babelMissions.map((a,i)=>'<button type="button" class="ark-mission-card" data-babel-mission="'+i+'" aria-pressed="'+(i===babelIndex)+'"><span class="ark-mission-tag">'+(i+1)+' · '+a.mode+'</span><strong>'+a.name+'</strong><small>'+a.desc+'</small><span class="ark-mission-record">'+('★'.repeat(state.builderProgress?.['babel-logic-v253:'+i]||0))+' '+(Number.isFinite(state.builderRecords?.['babel-logic-v253:'+i])?seekClockFormat(state.builderRecords['babel-logic-v253:'+i]):'')+'</span></button>').join('');
+ const board=Array.from({length:m.height},(_,i)=>m.height-1-i).map(y=>'<div class="babel-layer '+(y===m.height-1?'goal':'')+'"><small>'+ (y+1)+'</small>'+[0,1,2].map(x=>{const k=r.grid[y][x],ready=y===0||r.grid[y-1][x],bad=v.over.has(y+':'+x);return '<button type="button" data-babel-cell="'+y+':'+x+'" class="babel-cell '+(k?'built':'empty')+(bad?' overloaded':'')+(ready&&!k?' supported':'')+'" aria-label="Vrstva '+(y+1)+', sloupec '+(x+1)+(k?', '+babelMaterials[k].name:', volné místo')+'" '+(r.finished?'disabled':'')+'>'+(k?babelArt(k)+'<span class="babel-cell-load '+(v.loads[y+':'+x]>babelMaterials[k].cap?'bad':'')+'" title="Váha nad dílem / nosnost dílu">'+v.loads[y+':'+x]+'/'+babelMaterials[k].cap+'</span>':ready?'<span>＋</span>':'<span class="babel-unready">·</span>')+'</button>';}).join('')+'<small>'+ (y===m.height-1?'🏁':'')+'</small></div>').join('');
+ const material=Object.entries(babelMaterials).map(([k,a])=>'<button type="button" data-babel-material="'+k+'" class="babel-material '+(r.selected===k?'chosen':'')+'" aria-pressed="'+(r.selected===k)+'" '+(r.finished||m.stock[k]===v.used[k]?'disabled':'')+'>'+babelArt(k)+'<strong>'+a.name+'</strong><small>× '+(m.stock[k]-v.used[k])+'</small><span>Váží '+a.weight+' · unese '+a.cap+'</span></button>').join('');
+ const rulePanel='<section class="babel-rules"><button type="button" class="ark-rules-toggle" data-babel-rules aria-expanded="'+r.rulesOpen+'">📜 Pravidla · '+v.rules.length+' <span>'+(r.rulesOpen?'▴':'▾')+'</span></button>'+(r.rulesOpen?'<ol>'+v.rules.map(([label,ok])=>'<li>'+(r.tested?(ok?'✓ ':'○ '):'')+miniEsc(label)+'</li>').join('')+'<li>Na dílu vidíš váhu všech dílů nad ním / jeho nosnost. U země se počítá i váha samotného spodního dílu. Podpěra na boku vedle středu přidává 4 body odolnosti proti větru.</li></ol>':'')+'</section>';
+ return '<div class="builder-workshop babel-workshop">'+builderAdventureTabs()+'<section class="ark-mission-menu '+(babelMenuOpen?'is-open':'')+'"><button class="babel-mission-toggle" data-babel-menu aria-expanded="'+babelMenuOpen+'"><span><small>'+done+'/6 splněno · '+m.mode+'</small><strong>Mise '+(babelIndex+1)+' · '+m.name+'</strong></span><b>'+(babelMenuOpen?'▴':'▾')+'</b></button>'+(babelMenuOpen?'<div class="ark-mission-grid">'+cards+'</div>':'')+'</section><div class="babel-stats"><div><small>Nejvyšší zatížení</small><strong class="'+(v.utilization>100?'babel-red':'')+'">'+v.utilization+' %</strong><progress max="100" value="'+Math.min(100,v.utilization)+'" class="'+(v.utilization>100?'bad':'')+'"></progress></div><div><small>Výška</small><strong>'+v.height+' / '+m.height+'</strong></div><div><small>Materiál</small><strong>'+v.blocks+' / '+m.budget+'</strong></div></div><div class="babel-clock"><span>⏱ <strong data-builder-clock>'+seekClockFormat(builderTime())+'</strong></span><span>Rekord '+(Number.isFinite(state.builderRecords?.[key])?seekClockFormat(state.builderRecords[key]):'—')+'</span></div>'+rulePanel+babelWindPanel(r,v)+'<div class="babel-yard"><div class="babel-materials">'+material+'</div><div class="babel-small-tools"><button class="btn alt" data-babel-undo '+(!r.undo.length||r.finished?'disabled':'')+'>↶ Zpět</button><button class="btn alt" data-babel-material="erase" aria-pressed="'+(r.selected==='erase')+'" '+(r.finished?'disabled':'')+'>− Odebrat</button><button class="btn alt" data-babel-reset>↻ Znovu</button></div></div><div class="babel-scene '+(r.tested&&m.wind?'wind-test ':'')+(r.tested&&!v.windOK?'sway':'')+'">'+(r.tested&&m.wind?'<div class="babel-gusts" aria-hidden="true"><i>➜</i><i>➜</i><i>➜</i><i>➜</i></div>':'')+'<div class="babel-board">'+board+'<div class="babel-foundation"><small title="Zatížení půdy / nosnost">Zem</small>'+m.ground.map((cap,x)=>'<span class="'+(v.columns[x]>cap?'bad':v.columns[x]===cap?'at-limit':'')+'"><b>'+v.columns[x]+'/'+cap+'</b><i style="width:'+Math.min(100,100*v.columns[x]/cap)+'%"></i></span>').join('')+'<small>⚖</small></div></div></div>'+(r.message?'<p class="babel-feedback" role="status">'+miniEsc(r.message)+'</p>':'')+(r.finished?'<div class="babel-finish"><strong>⭐ Mise dokončena!</strong> '+(babelIndex<5?'<button class="btn" data-babel-mission="'+(babelIndex+1)+'">Další mise →</button>':'')+'</div>':'<div class="ark-actions"><button class="btn alt" data-babel-hint>💡 Nápověda ('+r.hints+')</button><button class="btn ark-check" data-babel-check>'+(m.wind?'🌬️ Otestovat věž':'✓ Zkontrolovat stavbu')+'</button></div>')+bdSourceLink('babel','Genesis 11,1–9')+'<p class="ark-note">Herní model stability, nikoli stavební výpočet. Bible popisuje cihly a asfalt a zastavení stavby po zmatení řeči, nikoli zřícení věže.</p>'+builderClassicGallery()+'</div>';
 }

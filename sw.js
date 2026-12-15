@@ -1,4 +1,4 @@
-const CACHE='biblicka-dobrodruzstvi-v252';
+const CACHE='biblicka-dobrodruzstvi-v253';
 const FILES=[
  './kufr-cards.js?v=3','./kufr-game.js?v=6','./kufr-game.css?v=3','./assets/tile-kufr.webp',
  './abram-adventure.js?v=2','./assets/abram-chapter-1.webp','./assets/abram-chapter-2.webp','./assets/abram-chapter-3.webp','./assets/abram-chapter-4.webp','./assets/abram-comic-1.webp','./assets/abram-comic-2.webp','./assets/abram-comic-3.webp','./assets/abram-comic-4.webp','./assets/abram-comic-5.webp','./assets/abram-comic-6.webp','./assets/abram-comic-7.webp','./assets/abram-comic-8.webp',
@@ -137,7 +137,7 @@ const FILES=[
  './assets/book-numeri.webp',
  './assets/book-deuteronomium.webp',
  './assets/leviticus-sanctuary.webp',
- './style.css?v=179',
+ './style.css?v=180',
  './adventure.js?v=49',
  './books.js?v=38',
  './stories-extra.js?v=37',
@@ -162,7 +162,7 @@ const FILES=[
  './royal-games.js?v=1',
  './mini-choices.js?v=1',
  './mini-fill-questions.js?v=1',
- './mini-games.js?v=26','./assets/ark-expedition-v246.webp',
+ './mini-games.js?v=27','./assets/ark-expedition-v246.webp',
  './leviticus.js?v=3',
  './pentateuch-guides.js?v=16',
  './historical-book-guides.js?v=5',
