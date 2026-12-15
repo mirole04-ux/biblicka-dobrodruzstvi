@@ -102,6 +102,7 @@ function miniEsc(s){return escapeHtml(String(s));}
 function prepareMiniRound(id){
  miniType=id;miniStep=0;miniSelected=null;miniFound=new Set();miniWrong=0;miniMessage='';miniDone=false;miniLevel=0;miniChoice=null;miniShuffle++;
  miniMatchLeft=null;miniMatched=new Set();miniFillAnswered=false;miniDailyDate=miniToday();
+ if(id==='seek'&&window.BD_EXPANDED_GAMES){seekLoadSettings();seekResetRound();}
  if(id==='choose')selectMiniDecision();
  const roundCount=id==='match'?miniMatches.length:id==='fill'?miniFillQuestions.length:window.BD_EXPANDED_GAMES&&id==='seek'?miniSeekScenes.length:window.BD_EXPANDED_GAMES&&id==='build'?miniBuildSets.length:0;
  if(roundCount){
@@ -135,13 +136,23 @@ function miniReward(){
 function miniCompleteText(){
  return '<div class="mini-complete" role="status"><h2>🎉 Výborně!</h2><p>Úkol je splněný. Za první dokončení můžeš získat hvězdičky.</p><div class="mini-actions"><button type="button" class="btn" data-mini-next>Další výzva →</button><button type="button" class="btn alt" data-page="play-hub">Zpět do herny</button></div></div>';
 }
-function miniSeek(){
+function miniSeekLegacy(){
  const scene=miniSeekScenes[miniLevel%miniSeekScenes.length],targets=scene.targets,done=miniStep>=targets.length;
  if(done)miniReward();
  const names={'📜':'svitek','🏺':'džbán','🪔':'olejovou lampu','🧺':'košík','🍞':'chléb','🍇':'hrozny','🥣':'misku','🦋':'motýla','🐇':'králíka','🌸':'květinu','🐦':'ptáčka','🪵':'dřevo','🕊️':'holubici','🌿':'větvičku','🐑':'ovci','🧱':'cihlu','🪢':'provaz','🐪':'velblouda','⛺':'stan','🪨':'kámen','💧':'kapku vody','⭐':'hvězdu','🪓':'sekeru','🪙':'minci','⚓':'kotvu','👑':'korunu'};
  const item=targets[Math.min(miniStep,targets.length-1)];
  const objects=scene.objects.map(([emoji,x,y],i)=>'<button type="button" class="mini-object '+(miniFound.has(emoji)?'found':'')+'" style="left:'+x+'%;top:'+y+'%" data-mini-object="'+i+'" '+(miniFound.has(emoji)?'disabled':'')+' aria-label="Předmět na obrázku">'+miniEsc(emoji)+'</button>').join('');
  return '<h2>🔍 '+miniEsc(scene.title)+'</h2><p class="muted">Scéna '+(miniLevel%miniSeekScenes.length+1)+' z '+miniSeekScenes.length+' · '+miniEsc(scene.ref||'')+'</p><p>Hledej věci <strong>jednu po druhé</strong>. Nejdřív si přečti, co máš najít. U každého předmětu je více možností.</p><div class="mini-seek-prompt">'+(done?'✅ Všechno nalezeno!':'Úkol '+(miniStep+1)+' ze '+targets.length+': <strong>Najdi '+miniEsc(names[item]||item)+'</strong>')+'</div><div class="mini-find-scene" style="background-image:linear-gradient(#fff2,#fff1),url(assets/'+scene.back+')">'+objects+'</div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Klepni na právě hledaný předmět.')+'</p>'+(done?bdSourceLink(scene.story,scene.ref)+miniCompleteText():'<div class="mini-seek-actions"><span>Omylů: '+miniWrong+'</span><button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button></div>');
+}
+
+function miniSeek(){
+ if(!window.BD_EXPANDED_GAMES)return miniSeekLegacy();
+ const scene=seekCurrent(),targets=scene.targets,done=miniStep>=targets.length;
+ if(done)miniReward();
+ const item=targets[Math.min(miniStep,targets.length-1)];
+ const objects=scene.objects.map(([emoji,x,y],i)=>'<button type="button" class="mini-object '+(miniFound.has(emoji)?'found':'')+(seekLocationHint&&!done&&emoji===item?' seek-highlight':'')+'" style="left:'+x+'%;top:'+y+'%" data-mini-object="'+i+'" '+(miniFound.has(emoji)?'disabled':'')+' aria-label="'+miniEsc((seekVocab[emoji]||[emoji])[0])+'">'+miniEsc(emoji)+'</button>').join('');
+ const words=done?'<details class="bd-game-study"><summary>📚 Slovíčka z této hry</summary><div class="seek-vocab">'+targets.map(e=>{const [cs,en]=seekVocab[e]||[e,e];return '<div>'+miniEsc(e)+' <strong lang="en">'+miniEsc(en)+'</strong> – '+miniEsc(cs)+' <button type="button" data-seek-speak-word="'+miniEsc(en)+'" aria-label="Přehrát anglické slovo">🔊</button></div>';}).join('')+'</div></details>':'';
+ return '<h2>🔍 '+miniEsc(scene.title)+'</h2><p class="muted">Scéna '+(miniLevel%miniSeekScenes.length+1)+' z '+miniSeekScenes.length+' · '+miniEsc(scene.ref||'')+'</p>'+bdSourceLink(scene.story,scene.ref)+seekSettingsHtml()+'<div class="mini-seek-prompt">'+(done?'✅ Všechno nalezeno!':'Úkol '+(miniStep+1)+' z '+targets.length+': <strong>'+seekPrompt(item)+'</strong>'+(seekLanguage!=='cs'?' <button type="button" class="btn alt" data-seek-speak>🔊 Poslech</button>':'')+(seekLanguage==='en'?' <button type="button" class="btn alt" data-seek-translate>'+(seekTranslation?'Skrýt překlad':'🇨🇿 Překlad')+'</button>':''))+'</div><div class="mini-find-scene seek-'+seekDifficulty+'" style="background-image:url(assets/'+scene.back+')">'+objects+'</div><p class="mini-feedback" role="status">'+miniEsc(miniMessage||'Klepni na právě hledaný předmět.')+'</p>'+(done?words+miniCompleteText():'<div class="mini-seek-actions"><span>Omylů u předmětu: '+miniWrong+'</span><button type="button" class="btn alt" data-mini-hint>💡 Nápověda</button></div>')+'<button type="button" class="btn alt" data-mini-next>Další obrázek →</button>';
 }
 function miniBuild(){
  const set=miniBuildSets[miniLevel%miniBuildSets.length],done=miniStep>=set.parts.length;
@@ -264,6 +275,13 @@ function miniHandleClick(event){
  }
  const control=event.target.closest('button');
  if(!control||!app.contains(control))return;
+ if(miniType==='seek'&&window.BD_EXPANDED_GAMES){
+ if(control.hasAttribute('data-seek-language')){seekLanguage=control.dataset.seekLanguage;seekTranslation=false;seekSaveSettings();renderMiniGame();return;}
+ if(control.hasAttribute('data-seek-difficulty')){const d=control.dataset.seekDifficulty;if(d!==seekDifficulty){seekDifficulty=d;seekSaveSettings();seekResetRound();renderMiniGame();}return;}
+ if(control.hasAttribute('data-seek-translate')){seekTranslation=!seekTranslation;renderMiniGame();return;}
+ if(control.hasAttribute('data-seek-speak')){const item=seekCurrent().targets[miniStep];if(item)seekSpeakEnglish((seekVocab[item]||[item,item])[1]);return;}
+ if(control.hasAttribute('data-seek-speak-word')){seekSpeakEnglish(control.dataset.seekSpeakWord);return;}
+ }
  if(control.hasAttribute('data-mini-reset')){miniStart(miniType);return;}
  if(control.hasAttribute('data-mini-next')){miniNext();return;}
  if(control.hasAttribute('data-mini-revisit')&&miniDecisionQuestion&&miniChoice!==null){
@@ -278,14 +296,14 @@ function miniHandleClick(event){
   miniSpeech((miniCatalog[miniType]?.title||'')+'. '+(p?.innerText||p?.textContent||'').slice(0,600),control);return;
  }
  if(control.hasAttribute('data-mini-hint')){
-  if(miniType==='seek'){const scene=miniSeekScenes[miniLevel%miniSeekScenes.length];const t=scene.targets[miniStep],p=scene.objects.find(o=>o[0]===t);miniMessage='Hledej '+(p[2]<40?'nahoře':p[2]>65?'dole':'uprostřed')+' '+(p[1]<40?'vlevo':p[1]>65?'vpravo':'ve středu')+'.';}
+  if(miniType==='seek'){const scene=seekCurrent();const t=scene.targets[miniStep],p=scene.objects.find(o=>o[0]===t);if(!p)return;if(window.BD_EXPANDED_GAMES)seekLocationHint=true;miniMessage='Hledej '+(p[2]<40?'nahoře':p[2]>65?'dole':'uprostřed')+' '+(p[1]<40?'vlevo':p[1]>65?'vpravo':'ve středu')+'.';}
   if(miniType==='diff'){const messages=['Zkus porovnat motýly.','Kolik uší má větší králík?','Prohlédni si květiny úplně dole vlevo.'];const n=[0,1,2].find(i=>!miniFound.has(i));miniMessage=messages[n]||'Výborně!';}
   renderMiniGame();return;
  }
  if(control.hasAttribute('data-mini-object')){
-  const scene=miniSeekScenes[miniLevel%miniSeekScenes.length],o=scene.objects[Number(control.dataset.miniObject)];
+  const scene=seekCurrent(),o=scene.objects[Number(control.dataset.miniObject)];
   if(!o)return;
-  if(o[0]===scene.targets[miniStep]){miniFound.add(o[0]);miniStep++;miniWrong=0;miniMessage='✅ Správně! Teď hledej další věc.';}
+  if(o[0]===scene.targets[miniStep]){miniFound.add(o[0]);miniStep++;miniWrong=0;seekTranslation=false;seekLocationHint=false;miniMessage='✅ Správně! '+(window.BD_EXPANDED_GAMES&&seekLanguage!=='cs'?(seekVocab[o[0]]||[o[0],o[0]])[1]+' = '+(seekVocab[o[0]]||[o[0],o[0]])[0]+'. ':'')+'Teď hledej další věc.';}
   else{miniWrong++;miniMessage=miniWrong>1?'To není hledaná věc. Zkus nápovědu.':'Podívej se na zadání a hledej konkrétní předmět.';}
   renderMiniGame();return;
  }
@@ -324,3 +342,29 @@ function miniHandleClick(event){
 document.addEventListener('click',miniHandleClick);
 
 function miniMatchSources(pack){if(!window.BD_EXPANDED_GAMES)return '';const links=[...new Set(pack.pairs.filter(p=>p[3]).map(p=>bdArtSource(p[3],null)).filter(Boolean))];return links.length?'<details class="bd-game-study"><summary>📚 Příběhy a knihy k této sadě</summary>'+links.join('')+'</details>':'';}
+
+const seekVocab={"📜":["svitek","scroll"],"🏺":["džbán","jug"],"🪔":["olejovou lampu","oil lamp"],"🧺":["košík","basket"],"🍞":["chléb","bread"],"🍇":["hrozny","grapes"],"🥣":["misku","bowl"],"🦋":["motýla","butterfly"],"🐇":["králíka","rabbit"],"🌸":["květinu","flower"],"🐦":["ptáčka","bird"],"🪵":["dřevo","wood"],"🕊️":["holubici","dove"],"🌿":["větvičku","branch"],"🐑":["ovci","sheep"],"🧱":["cihlu","brick"],"🪢":["provaz","rope"],"🐪":["velblouda","camel"],"⛺":["stan","tent"],"🪨":["kámen","stone"],"💧":["kapku vody","water drop"],"⭐":["hvězdu","star"],"🪓":["sekeru","axe"],"🪙":["minci","coin"],"⚓":["kotvu","anchor"],"👑":["korunu","crown"],"🔔":["zvonek","bell"],"🪶":["pírko","feather"],"🕯️":["svíčku","candle"],"🍎":["jablko","apple"],"🐢":["želvu","turtle"],"🐠":["rybu","fish"],"🦌":["jelena","deer"],"🐝":["včelu","bee"],"🦎":["ještěrku","lizard"],"🌻":["slunečnici","sunflower"],"🍐":["hrušku","pear"],"🦗":["cvrčka","cricket"],"🧶":["klubko příze","ball of yarn"],"🧹":["koště","broom"],"🪜":["žebřík","ladder"],"🐌":["šneka","snail"],"🌰":["kaštan","chestnut"]};
+
+let seekLanguage='cs',seekDifficulty='easy',seekRound=null,seekTranslation=false,seekLocationHint=false;
+function seekShuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function seekLoadSettings(){try{const s=JSON.parse(localStorage.getItem('bd-seek-settings-v1')||'{}');if(['cs','both','en'].includes(s.lang))seekLanguage=s.lang;if(['easy','medium','hard'].includes(s.difficulty))seekDifficulty=s.difficulty;}catch{}}
+function seekSaveSettings(){try{localStorage.setItem('bd-seek-settings-v1',JSON.stringify({lang:seekLanguage,difficulty:seekDifficulty}));}catch{}}
+function seekMakeRound(scene,difficulty=seekDifficulty){
+ const original=[...new Set(scene.objects.map(x=>x[0]))],extra=seekShuffle(Object.keys(seekVocab).filter(x=>!original.includes(x)));
+ const count=difficulty==='hard'?16:difficulty==='medium'?12:original.length;
+ const symbols=seekShuffle(original.concat(extra.slice(0,Math.max(0,count-original.length))));
+ const cols=difficulty==='hard'?4:difficulty==='medium'?4:3,rows=Math.ceil(symbols.length/cols);
+ const cells=seekShuffle(Array.from({length:cols*rows},(_,i)=>i));
+ const objects=symbols.map((e,i)=>{const c=cells[i];return [e,Math.round((c%cols+.5)*100/cols+(Math.random()-.5)*8),Math.round((Math.floor(c/cols)+.5)*100/rows+(Math.random()-.5)*8)];});
+ const targetCount=difficulty==='hard'?9:difficulty==='medium'?7:scene.targets.length;
+ const targets=seekShuffle(symbols).slice(0,targetCount);
+ // Keep target order independent from spatial reading order.
+ const spatial=objects.slice().sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(o=>o[0]).filter(e=>targets.includes(e));
+ if(targets.length>1&&targets.every((e,i)=>e===spatial[i]))[targets[0],targets[1]]=[targets[1],targets[0]];
+ return {...scene,objects,targets};
+}
+function seekCurrent(){const s=miniSeekScenes[miniLevel%miniSeekScenes.length];if(!window.BD_EXPANDED_GAMES)return s;if(!seekRound)seekRound=seekMakeRound(s);return seekRound;}
+function seekResetRound(){seekRound=null;seekTranslation=false;seekLocationHint=false;miniStep=0;miniFound=new Set();miniWrong=0;miniMessage='';miniDone=false;}
+function seekSpeakEnglish(word){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.8;const voices=window.speechSynthesis.getVoices();const v=voices.find(v=>v.lang==='en-GB')||voices.find(v=>v.lang.startsWith('en'));if(v)u.voice=v;window.speechSynthesis.speak(u);}catch{}}
+function seekSettingsHtml(){return '<div class="seek-settings"><div><strong>Obtížnost</strong><div class="seek-choice-row">'+[['easy','🌱 Lehká'],['medium','🧭 Střední'],['hard','🔎 Těžká']].map(([v,l])=>'<button type="button" data-seek-difficulty="'+v+'" aria-pressed="'+(v===seekDifficulty)+'">'+l+'</button>').join('')+'</div></div><div><strong>Jazyk hledaných slov</strong><div class="seek-choice-row">'+[['cs','🇨🇿 Česky'],['both','🇨🇿 + 🇬🇧 Oba jazyky'],['en','🇬🇧 English']].map(([v,l])=>'<button type="button" data-seek-language="'+v+'" aria-pressed="'+(v===seekLanguage)+'">'+l+'</button>').join('')+'</div></div></div>';}
+function seekPrompt(item){const [cs,en]=seekVocab[item]||[item,item];return seekLanguage==='cs'?'Najdi '+miniEsc(cs):seekLanguage==='both'?'Find: <span lang="en">'+miniEsc(en)+'</span> <small>('+miniEsc(cs)+')</small>':'Find: <span lang="en">'+miniEsc(en)+'</span>'+(seekTranslation?' <small>('+miniEsc(cs)+')</small>':'');}
