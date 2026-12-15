@@ -1539,6 +1539,9 @@ app.addEventListener('click',e=>{
   if(e.target.closest('[data-maze-new]')){resetMaze();renderMaze();return;}
   const seq=e.target.closest('button[data-bd-sequence-mode],button[data-bd-sequence-set],button[data-bd-sequence-pick],button[data-bd-sequence-undo],button[data-bd-sequence-retry],button[data-bd-sequence-choose]');if(seq&&bdSequenceClick(seq))return;
   const tl=e.target.closest('[data-timeline-item]');if(tl){pickTimeline(Number(tl.dataset.timelineItem));return;}
+  const ts=e.target.closest('[data-timeline-scope]');if(ts){bdTimelineScope=ts.dataset.timelineScope;setupTimeline();renderTimeline();return;}
+  if(e.target.closest('[data-timeline-retry]')){timelinePicked=[];timelineShuffleOptions();renderTimeline();return;}
+  if(e.target.closest('[data-timeline-undo]')){timelinePicked.pop();renderTimeline();return;}
   if(e.target.closest('[data-timeline-reset]')){setupTimeline();renderTimeline();return;}
 
   if(e.target.closest('[data-stop-read]')){stopSpeech();return;}
