@@ -9,39 +9,6 @@ const encAnimalGroups = [
  ['obrazy', 'Tvorové v biblických obrazech']
 ];
 
-const encAnimalBookNames = {
- "GEN": "Genesis",
- "EXO": "Exodus",
- "LEV": "Leviticus",
- "NUM": "Numeri",
- "DEU": "Deuteronomium",
- "JOS": "Jozue",
- "JDG": "Soudců",
- "1SA": "1. Samuelova",
- "2SA": "2. Samuelova",
- "1KI": "1. Královská",
- "1CH": "1. Paralipomenon",
- "2CH": "2. Paralipomenon",
- "JOB": "Jób",
- "PSA": "Žalm",
- "PRO": "Přísloví",
- "ECC": "Kazatel",
- "SNG": "Píseň písní",
- "ISA": "Izajáš",
- "JER": "Jeremjáš",
- "EZK": "Ezechiel",
- "DAN": "Daniel",
- "JOL": "Joel",
- "JON": "Jonáš",
- "ZEC": "Zacharjáš",
- "MAT": "Matouš",
- "MRK": "Marek",
- "LUK": "Lukáš",
- "JHN": "Jan",
- "ACT": "Skutky apoštolů",
- "REV": "Zjevení",
-};
-
 // Hesla jsou v pořadí podle prvního uvedeného místa v Bibli.
 const encAnimalProfiles = [
  ["ptaci", "Ptáci", "ptaci", "🐦", "pták ptactvo okřídlení",
@@ -501,23 +468,4 @@ const encAnimalConnections = {
  'selma-zjeveni': {related:['drak','leopard','medved','lev']}
 };
 
-function encAnimalVerseLabel(reference) {
- const [book,chapter,verse] = reference.split('.');
- return `${encAnimalBookNames[book]} ${chapter},${verse}`;
-}
-
-for(const [biblicalOrder,[id,name,animalGroup,icon,aliases,references,short,detail]] of encAnimalProfiles.entries()) {
- const existing = encyclopediaEntries.find(entry => entry.id === id);
- const connections = encAnimalConnections[id];
- const chapter = references[0];
- const profile = {
-  id, name, category:'animals', animalGroup, icon, biblicalOrder, short, detail, chapter,
-  ref:encAnimalVerseLabel(chapter), aliases:[aliases,existing?.aliases].filter(Boolean).join(' '),
-  sources:references.map(reference => [encAnimalVerseLabel(reference),reference]),
-  art:`encyclopedia-animals/${id}.webp`, atlas:existing?.atlas ?? [],
-  related:[...new Set([...(existing?.related ?? []),...(connections?.related ?? [])])],
-  stories:[...new Set([...(existing?.stories ?? []),...(connections?.stories ?? [])])]
- };
- if(existing) Object.assign(existing,profile);
- else encyclopediaEntries.push(profile);
-}
+encRegisterNature('animals',encAnimalGroups,encAnimalProfiles,encAnimalConnections);
