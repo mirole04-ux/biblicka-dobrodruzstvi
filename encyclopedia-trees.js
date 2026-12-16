@@ -31,11 +31,11 @@ const encTrees = [
    {title:'Kainova větev', roots:[
     encLine(encFamily([encPerson('Kain','kain'), encPerson('Kainova žena','','Jméno neznáme')]), ...encNames('Chanoch','Irad','Mechujael','Metušael'), encSingle('Lemech','','Kainova linie')),
     encFamily([encPerson('Lemech'),encPerson('Ada')],encNames('Jábal','Jubal')),
-    encFamily([encPerson('Lemech'),encPerson('Cila')],encNames('Tubal-kain','Naama'))
+    encFamily([encPerson('Lemech'),encPerson('Cila')],[encSingle('Tubal-kain','tubal-kain'),encSingle('Naama','naama')])
    ]},
-   {title:'Setova větev', roots:[encLine(encFamily([encAdam, encEva]), encSingle('Set','set','912 let'), encSingle('Enoš','','905 let'),
-    encSingle('Kénan','','910 let'), encSingle('Mahalalel','','895 let'), encSingle('Járed','','962 let'), encSingle('Enoch','','365 let, žil s Bohem'),
-    encSingle('Metuzalém','','969 let'), encSingle('Lámech','','777 let, otec Noema'), encNoe)]}
+   {title:'Setova větev', roots:[encLine(encFamily([encAdam, encEva]), encSingle('Set','set','912 let'), encSingle('Enoš','enos','905 let'),
+    encSingle('Kénan','','910 let'), encSingle('Mahalalel','','895 let'), encSingle('Járed','','962 let'), encSingle('Enoch','enoch','365 let, žil s Bohem'),
+    encSingle('Metuzalém','metuzalem','969 let'), encSingle('Lámech','lamech-set','777 let, otec Noema'), encNoe)]}
   ]
  },
  {
@@ -44,10 +44,10 @@ const encTrees = [
   sources:[['Noemova rodina v arše','GEN.7.13'],['Noemovi synové po potopě','GEN.9.18'],['Přehled rodů','GEN.10']],
   note:'Genesis 10 představuje rodiny a starověké rody v jazyce rodokmenu. Přehled ukazuje Noemovy syny a jejich první generaci potomků. Biblické názvy některých rodů se shodují se jmény krajů.',
   branches:[
-   {title:'Noemova rodina', roots:[encFamily([encPerson('Noe','noe'),encPerson('Noemova žena','','Jméno neznáme')],encNames('Sem','Chám','Jáfet'))]},
-   {title:'Sem', roots:[encFamily([encPerson('Sem','','Také Šém')],encNames('Elam','Ašur','Arpakšad','Lud','Aram'))]},
-   {title:'Chám', roots:[encFamily([encPerson('Chám')],encNames('Habeš (Kúš)','Egypt','Put','Kanaán'))]},
-   {title:'Jáfet', roots:[encFamily([encPerson('Jáfet')],encNames('Gomer','Magog','Madaj','Javan','Tubal','Mešek','Tiras'))]}
+   {title:'Noemova rodina', roots:[encFamily([encPerson('Noe','noe'),encPerson('Noemova žena','noemova-zena','Jméno neznáme')],[encSingle('Sem','sem'),encSingle('Chám','cham'),encSingle('Jáfet','jafet')])]},
+   {title:'Sem', roots:[encFamily([encPerson('Sem','sem','Také Šém')],encNames('Elam','Ašur','Arpakšad','Lud','Aram'))]},
+   {title:'Chám', roots:[encFamily([encPerson('Chám','cham')],encNames('Habeš (Kúš)','Egypt','Put','Kanaán'))]},
+   {title:'Jáfet', roots:[encFamily([encPerson('Jáfet','jafet')],encNames('Gomer','Magog','Madaj','Javan','Tubal','Mešek','Tiras'))]}
   ]
  },
  {
@@ -67,10 +67,10 @@ const encTrees = [
   sources:[['Jákob, Lea a Ráchel','GEN.29'],['Narození dětí včetně Díny','GEN.30'],['Benjamín a přehled synů','GEN.35'],['Josef a Asenat','GEN.41.50']],
   note:'Každá větev spojuje Jákoba s matkou příslušných dětí. Genesis 35 shrnuje dvanáct synů podle matek. Jmenovaná dcera Dína patří k větvi Ley a Josefovi synové pokračují ve větvi Ráchel.',
   branches:[
-   {title:'Lea', roots:[encFamily([encJakob,encPerson('Lea','lea','V Bible21 také Léa')],[encSingle('Ruben','','Prvorozený'),...encNames('Šimeon','Levi','Juda','Isachar','Zabulon'),encSingle('Dína','dina','Dcera Ley a Jákoba')])]},
-   {title:'Ráchel', roots:[encFamily([encJakob,encPerson('Ráchel','rachel')],[encFamily([encPerson('Josef','josef'),encPerson('Asenat','asenat')],[encSingle('Manases','','Prvorozený'),encSingle('Efraim')]),encSingle('Benjamín','','Nejmladší Jákobův syn')])]},
-   {title:'Bilha', roots:[encFamily([encJakob,encPerson('Bilha','bilha','Ráchelina služebnice')],encNames('Dan','Neftalí'))]},
-   {title:'Zilpa', roots:[encFamily([encJakob,encPerson('Zilpa','zilpa','Leina služebnice')],encNames('Gád','Ašer'))]}
+   {title:'Lea', roots:[encFamily([encJakob,encPerson('Lea','lea','V Bible21 také Léa')],[encSingle('Ruben','ruben','Prvorozený'),encSingle('Šimeon','simeon'),encSingle('Levi','levi'),encSingle('Juda','juda'),encSingle('Isachar','isachar'),encSingle('Zabulon','zabulon'),encSingle('Dína','dina','Dcera Ley a Jákoba')])]},
+   {title:'Ráchel', roots:[encFamily([encJakob,encPerson('Ráchel','rachel')],[encFamily([encPerson('Josef','josef'),encPerson('Asenat','asenat')],[encSingle('Manases','manases','Prvorozený'),encSingle('Efraim','efraim')]),encSingle('Benjamín','benjamin','Nejmladší Jákobův syn')])]},
+   {title:'Bilha', roots:[encFamily([encJakob,encPerson('Bilha','bilha','Ráchelina služebnice')],[encSingle('Dan','dan'),encSingle('Neftalí','neftali')])]},
+   {title:'Zilpa', roots:[encFamily([encJakob,encPerson('Zilpa','zilpa','Leina služebnice')],[encSingle('Gád','gad'),encSingle('Ašer','aser')])]}
   ]
  },
  {
@@ -115,7 +115,7 @@ const encTrees = [
   note:encMatthewNote + ' Josef je zobrazen jako Mariin manžel. Svislá větev vedoucí k Ježíši vychází od Marie podle Matouše 1,16. Lukáš sleduje samostatný rodokmen a u Davida pokračuje přes Nátana.',
   branches:[
    {title:'Od Abrahama k Davidovi', roots:[encLine(encFamily([encAbraham,encSara]),encFamily([encIzak,encRebeka]),encFamily([encJakob]),
-    encFamily([encPerson('Juda'),encPerson('Támar')],[encLine(...encNames('Peres','Checron','Ram','Aminadab','Nachšon'),
+    encFamily([encPerson('Juda','juda'),encPerson('Támar','tamar')],[encLine(...encNames('Peres','Checron','Ram','Aminadab','Nachšon'),
      encFamily([encPerson('Salmon'),encPerson('Rachab')]),encFamily([encBoaz,encRut]),...encNames('Obéd','Jišaj'),encFamily([encDavid])),encSingle('Zerach')],
      'Matouš u Judy připomíná také jeho bratry.'))]},
    {title:'Od Davida k vyhnanství', roots:[encLine(encFamily([encDavid,{...encBatseba,note:'V Matouši Uriášova žena'}]),encSingle('Šalomoun','salomoun'),

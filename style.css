@@ -3228,17 +3228,17 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 
 
 /* Show the whole portrait in the illustrated encyclopedia categories. */
-:is(.enc-card-animal,.enc-card-plant) .enc-card-image{width:clamp(78px,11vw,100px);background:#f1e7d0}
-:is(.enc-card-animal,.enc-card-plant) .enc-card-image img,:is(.enc-entry-animal,.enc-entry-plant) .enc-entry-art img{object-fit:contain}
-:is(.enc-entry-animal,.enc-entry-plant) .enc-entry-art{padding:clamp(8px,2vw,16px);background:#f1e7d0}
-:is(.enc-entry-animal,.enc-entry-plant) .enc-entry-art img{width:min(100%,320px);height:auto;max-height:none;border-radius:11px}
+:is(.enc-card-animal,.enc-card-plant,.enc-card-person) .enc-card-image{width:clamp(78px,11vw,100px);background:#f1e7d0}
+:is(.enc-card-animal,.enc-card-plant,.enc-card-person) .enc-card-image img,:is(.enc-entry-animal,.enc-entry-plant,.enc-entry-person) .enc-entry-art img{object-fit:contain}
+:is(.enc-entry-animal,.enc-entry-plant,.enc-entry-person) .enc-entry-art{padding:clamp(8px,2vw,16px);background:#f1e7d0}
+:is(.enc-entry-animal,.enc-entry-plant,.enc-entry-person) .enc-entry-art img{width:min(100%,320px);height:auto;max-height:none;border-radius:11px}
 
 /* Encyclopedia search and family trees */
-.enc-nature-options{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;padding:12px;border:1px solid #d5c292;border-radius:14px;background:#fffaf0;color:#23483d}
-.enc-nature-options[hidden],.enc-nature-options label[hidden]{display:none}
-.enc-nature-options label{display:grid;flex:2 1 105px;gap:4px;min-width:0;font:700 14px/1.3 system-ui,sans-serif}
-.enc-nature-options label:first-child{flex:3 1 175px}
-.enc-nature-options select{width:100%;min-height:44px;padding:6px 9px;border:1px solid #bca774;border-radius:8px;background:#fffdf7;color:inherit;font:inherit}
+.enc-catalogue-options{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;padding:12px;border:1px solid #d5c292;border-radius:14px;background:#fffaf0;color:#23483d}
+.enc-catalogue-options[hidden],.enc-catalogue-options label[hidden]{display:none}
+.enc-catalogue-options label{display:grid;flex:2 1 105px;gap:4px;min-width:0;font:700 14px/1.3 system-ui,sans-serif}
+.enc-catalogue-options label:first-child{flex:3 1 175px}
+.enc-catalogue-options select{width:100%;min-height:44px;padding:6px 9px;border:1px solid #bca774;border-radius:8px;background:#fffdf7;color:inherit;font:inherit}
 
 
 .enc-search-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}

@@ -387,4 +387,4 @@ const encPlantConnections = {
  'plany-fikovnik': {related:['figovnik','moruse']}
 };
 
-encRegisterNature('plants',encPlantGroups,encPlantProfiles,encPlantConnections);
+encRegisterIllustrated('plants',encPlantGroups,encPlantProfiles,encPlantConnections);

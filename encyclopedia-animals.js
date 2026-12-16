@@ -468,4 +468,4 @@ const encAnimalConnections = {
  'selma-zjeveni': {related:['drak','leopard','medved','lev']}
 };
 
-encRegisterNature('animals',encAnimalGroups,encAnimalProfiles,encAnimalConnections);
+encRegisterIllustrated('animals',encAnimalGroups,encAnimalProfiles,encAnimalConnections);

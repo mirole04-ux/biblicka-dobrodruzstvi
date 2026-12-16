@@ -73,9 +73,10 @@ const encBookNames = {
  "HEB": "Židům",
 };
 
-const encNatureCatalogues = {
+const encIllustratedCatalogues = {
  animals: {slug:'animal',all:'Všechna zvířata',counter:'zvířecích hesel',example:'Např. lev, hrdlička, kobylka…',group:'',order:'bible'},
- plants: {slug:'plant',all:'Všechny rostliny',counter:'rostlinných hesel',example:'Např. fíkovník, cedr, máta…',group:'',order:'bible'}
+ plants: {slug:'plant',all:'Všechny rostliny',counter:'rostlinných hesel',example:'Např. fíkovník, cedr, máta…',group:'',order:'bible'},
+ people: {slug:'person',all:'Všechny postavy',counter:'hesel o postavách',example:'Např. Jákob, Dína, Asenat…',groupLabel:'Období',bibleOrderLabel:'Od Genesis',group:'',order:'bible'}
 };
 
 function encVerseLabel(reference){
@@ -83,16 +84,15 @@ function encVerseLabel(reference){
  return `${encBookNames[book]} ${chapter},${verse}`;
 }
 
-function encRegisterNature(category,groups,profiles,connections){
- const catalogue=encNatureCatalogues[category];
+function encRegisterIllustrated(category,groups,profiles,connections){
+ const catalogue=encIllustratedCatalogues[category];
  catalogue.groups=groups;
- catalogue.total=profiles.length;
- for(const [biblicalOrder,[id,name,natureGroup,icon,aliases,references,short,detail]] of profiles.entries()){
+ for(const [biblicalOrder,[id,name,illustratedGroup,icon,aliases,references,short,detail]] of profiles.entries()){
   const existing=encyclopediaEntries.find(entry=>entry.id===id);
   const links=connections[id];
   const chapter=references[0];
   const profile={
-   id,name,category,natureGroup,icon,biblicalOrder,short,detail,chapter,
+   id,name,category,illustratedGroup,icon,biblicalOrder,short,detail,chapter,
    ref:encVerseLabel(chapter),aliases:[aliases,existing?.aliases].filter(Boolean).join(' '),
    sources:references.map(reference=>[encVerseLabel(reference),reference]),
    art:`encyclopedia-${category}/${encNorm(id)}.webp`,atlas:existing?.atlas??[],
@@ -122,9 +122,9 @@ function encFiltered(query){
 }
 function encImage(e){return e.art?'<img src="assets/'+escapeHtml(e.art)+'" alt="" loading="lazy" decoding="async">':'<span class="enc-placeholder" aria-hidden="true">'+(e.icon||encCategoryInfo(e.category)[1])+'</span>';}
 function encCard(e){
- const catalogue=encNatureCatalogues[e.category];
- const label=encNatureCatalogues[encCategory]?e.ref:encCategoryInfo(e.category)[2];
- return `<button type="button" class="enc-card${catalogue?' enc-card-'+catalogue.slug:''}" data-page="encyclopedia-entry" data-id="${escapeHtml(e.id)}">
+ const catalogue=encIllustratedCatalogues[e.category];
+ const label=encIllustratedCatalogues[encCategory]?e.ref:encCategoryInfo(e.category)[2];
+ return `<button type="button" class="enc-card${e.illustratedGroup?' enc-card-'+catalogue.slug:''}" data-page="encyclopedia-entry" data-id="${escapeHtml(e.id)}">
   <span class="enc-card-image">${encImage(e)}</span>
   <span class="enc-card-body"><small>${escapeHtml(label)}</small><strong>${escapeHtml(e.name)}</strong><span>${escapeHtml(e.short)}</span></span>
   <b aria-hidden="true">→</b></button>`;
@@ -133,17 +133,20 @@ function encRenderResults(){
  const matches=encFiltered(encSearch);
  const counts=new Map();
  for(const entry of matches) counts.set(entry.category,(counts.get(entry.category)||0)+1);
- const catalogue=encNatureCatalogues[encCategory];
+ const catalogue=encIllustratedCatalogues[encCategory];
  const searching=!!encSearch.trim();
  const items=encCategory==='all'?matches:matches.filter(entry=>
-  entry.category===encCategory&&(!catalogue?.group||entry.natureGroup===catalogue.group));
- for(const options of app.querySelectorAll('[data-enc-nature-category]')){
-  options.hidden=options.dataset.encNatureCategory!==encCategory;
-  options.querySelector('[data-enc-nature-order]').hidden=searching;
+  entry.category===encCategory&&(!catalogue?.group||(entry.illustratedGroup??'ostatni')===catalogue.group));
+ for(const options of app.querySelectorAll('[data-enc-catalogue-category]')){
+  options.hidden=options.dataset.encCatalogueCategory!==encCategory;
+  options.querySelector('[data-enc-catalogue-order]').hidden=searching;
  }
  app.querySelector('#enc-search').placeholder=catalogue?.example??'Např. Jákob, studna, smlouva…';
- if(catalogue&&!searching&&catalogue.order==='bible') items.sort((a,b)=>a.biblicalOrder-b.biblicalOrder);
- const total=catalogue?.total??encyclopediaEntries.length;
+ if(catalogue&&!searching&&catalogue.order==='bible'){
+  const last=Number.MAX_SAFE_INTEGER;
+  items.sort((a,b)=>(a.biblicalOrder??last)-(b.biblicalOrder??last));
+ }
+ const total=catalogue?encyclopediaEntries.filter(entry=>entry.category===encCategory).length:encyclopediaEntries.length;
  app.querySelector('#enc-result-count').textContent=`${items.length} z ${total} ${catalogue?.counter??'hesel'}`;
  app.querySelector('#enc-results').innerHTML=items.length?items.map(encCard).join(''):'<p class="empty-card">Nic jsme nenašli. Zkus jiné slovo nebo všechny kategorie.</p>';
  app.querySelector('#enc-clear').disabled=!encSearch;
@@ -153,15 +156,15 @@ function encRenderResults(){
   button.querySelector('small').textContent=id==='all'?matches.length:counts.get(id)||0;
  });
 }
-function encNatureOptions(category,catalogue){
- const {slug,all,group,order,groups}=catalogue;
- return `<div class="enc-nature-options" data-enc-nature-category="${category}" hidden>
-  <label for="enc-${slug}-group">Skupina
+function encCatalogueOptions(category,catalogue){
+ const {slug,all,group,groupLabel='Skupina',bibleOrderLabel='Podle Bible',order,groups}=catalogue;
+ return `<div class="enc-catalogue-options" data-enc-catalogue-category="${category}" hidden>
+  <label for="enc-${slug}-group">${groupLabel}
    <select id="enc-${slug}-group"><option value="">${all}</option>${groups.map(([id,label])=>
     `<option value="${id}"${group===id?' selected':''}>${escapeHtml(label)}</option>`).join('')}</select>
   </label>
-  <label for="enc-${slug}-order" data-enc-nature-order>Seřadit
-   <select id="enc-${slug}-order"><option value="bible">Podle Bible</option><option value="name"${order==='name'?' selected':''}>Abecedně</option></select>
+  <label for="enc-${slug}-order" data-enc-catalogue-order>Seřadit
+   <select id="enc-${slug}-order"><option value="bible">${bibleOrderLabel}</option><option value="name"${order==='name'?' selected':''}>Abecedně</option></select>
   </label>
  </div>`;
 }
@@ -175,7 +178,7 @@ function renderEncyclopedia(){
   <button type="button" class="btn alt" id="enc-clear" aria-label="Vymazat hledání">Vymazat</button></div></div>
  <div class="enc-categories" aria-label="Kategorie encyklopedie">${categories.map(([id,icon,label])=>
   `<button type="button" data-enc-category="${id}" aria-pressed="false"><span aria-hidden="true">${icon}</span><strong>${escapeHtml(label)}</strong><small></small></button>`).join('')}</div>
- ${Object.entries(encNatureCatalogues).map(([category,catalogue])=>encNatureOptions(category,catalogue)).join('')}
+ ${Object.entries(encIllustratedCatalogues).map(([category,catalogue])=>encCatalogueOptions(category,catalogue)).join('')}
  <p class="enc-count" id="enc-result-count" role="status"></p><div class="enc-grid" id="enc-results"></div>`;
  const search=app.querySelector('#enc-search');
  search.addEventListener('input',()=>{encSearch=search.value;encRenderResults();});
@@ -184,7 +187,7 @@ function renderEncyclopedia(){
   search.focus();
   encRenderResults();
  });
- for(const catalogue of Object.values(encNatureCatalogues)){
+ for(const catalogue of Object.values(encIllustratedCatalogues)){
   app.querySelector(`#enc-${catalogue.slug}-group`).addEventListener('change',event=>{
    catalogue.group=event.target.value;
    encRenderResults();
@@ -214,10 +217,10 @@ function renderEncyclopediaEntry(id){
  const st=e.stories.map(k=>stories.find(s=>s.id===k)).filter(Boolean);
  const maps=e.atlas.length?atlasEntries().filter(m=>e.atlas.includes(m.id)):[];
  const chapterURL=encBibleUrl(e.chapter);
- const catalogue=encNatureCatalogues[e.category];
- const artCaption=e.natureGroup==='obrazy'?'Výtvarné ztvárnění biblického obrazu.':
-  e.art&&!catalogue?'Ilustrace z biblického příběhu nebo mapy, nikoli vždy samostatný portrét hesla.':'';
- app.innerHTML='<div class="page-head"><button class="back" data-page="encyclopedia">← Zpět do encyklopedie</button></div><article class="enc-entry'+(catalogue?' enc-entry-'+catalogue.slug:'')+'"><div class="enc-entry-art">'+encImage(e)+'</div><div class="enc-entry-title"><span class="eyebrow dark">'+escapeHtml(encCategoryInfo(e.category)[2])+'</span><h1>'+escapeHtml(e.name)+'</h1><p>'+escapeHtml(e.ref)+'</p><a class="btn alt" href="'+chapterURL+'" target="_blank" rel="noopener noreferrer">📖 Číst '+(e.sources?'verš v Bibli21':'příslušnou kapitolu Bible21')+'</a>'+(artCaption?'<small>'+artCaption+'</small>':'')+'</div></article>'+encReadBlock('Co to je / kdo to je?',e.short) +encReadBlock('Objev více',e.detail)+encMoreVerseSources(e.sources)+encTreeLinks(e.id)+(st.length?'<section class="detail-box enc-links"><h2>📚 Související dobrodružství</h2>'+st.map(s=>'<button class="btn alt" data-page="'+(s.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(s.id)+'">'+escapeHtml(s.name)+' →</button>').join('')+'</section>':'')+(maps.length?'<section class="detail-box enc-links"><h2>🗺️ Podívej se na mapu</h2>'+maps.map(m=>'<button class="btn alt" data-page="atlas-map" data-id="'+escapeHtml(m.id)+'">'+escapeHtml(m.title)+' →</button>').join('')+'</section>':'')+(related.length?'<section class="detail-box"><h2>🔎 Související hesla</h2><div class="enc-related">'+related.map(x=>'<button type="button" data-page="encyclopedia-entry" data-id="'+escapeHtml(x.id)+'">'+encCategoryInfo(x.category)[1]+' '+escapeHtml(x.name)+' →</button>').join('')+'</div></section>':'');
+ const catalogue=encIllustratedCatalogues[e.category];
+ const artCaption=e.illustratedGroup==='obrazy'?'Výtvarné ztvárnění biblického obrazu.':
+  e.art&&!e.illustratedGroup?'Ilustrace z biblického příběhu nebo mapy, nikoli vždy samostatný portrét hesla.':'';
+ app.innerHTML='<div class="page-head"><button class="back" data-page="encyclopedia">← Zpět do encyklopedie</button></div><article class="enc-entry'+(e.illustratedGroup?' enc-entry-'+catalogue.slug:'')+'"><div class="enc-entry-art">'+encImage(e)+'</div><div class="enc-entry-title"><span class="eyebrow dark">'+escapeHtml(encCategoryInfo(e.category)[2])+'</span><h1>'+escapeHtml(e.name)+'</h1><p>'+escapeHtml(e.ref)+'</p><a class="btn alt" href="'+chapterURL+'" target="_blank" rel="noopener noreferrer">📖 Číst '+(e.sources?'verš v Bibli21':'příslušnou kapitolu Bible21')+'</a>'+(artCaption?'<small>'+artCaption+'</small>':'')+'</div></article>'+encReadBlock('Co to je / kdo to je?',e.short) +encReadBlock('Objev více',e.detail)+encMoreVerseSources(e.sources)+encTreeLinks(e.id)+(st.length?'<section class="detail-box enc-links"><h2>📚 Související dobrodružství</h2>'+st.map(s=>'<button class="btn alt" data-page="'+(s.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(s.id)+'">'+escapeHtml(s.name)+' →</button>').join('')+'</section>':'')+(maps.length?'<section class="detail-box enc-links"><h2>🗺️ Podívej se na mapu</h2>'+maps.map(m=>'<button class="btn alt" data-page="atlas-map" data-id="'+escapeHtml(m.id)+'">'+escapeHtml(m.title)+' →</button>').join('')+'</section>':'')+(related.length?'<section class="detail-box"><h2>🔎 Související hesla</h2><div class="enc-related">'+related.map(x=>'<button type="button" data-page="encyclopedia-entry" data-id="'+escapeHtml(x.id)+'">'+encCategoryInfo(x.category)[1]+' '+escapeHtml(x.name)+' →</button>').join('')+'</div></section>':'');
 }
 function encStoryPanel(id){
  const entries=encyclopediaEntries.filter(e=>e.stories.includes(id));
