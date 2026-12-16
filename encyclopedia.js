@@ -32,7 +32,7 @@ for(const [id,name,aliases,short,detail,ref,chapter,related,stories,atlas=[]] of
  encyclopediaEntries.push({id,category:'people',name,aliases,short,detail,ref,chapter,related,stories,atlas,art:null});
 }
 
-let encCategory='all',encSearch='';
+let encCategory='all',encSearch='',encAnimalGroup='',encAnimalOrder='bible';
 function encNorm(s){return String(s).toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function encCategoryInfo(id){return encyclopediaCategories.find(c=>c[0]===id)||['all','📚','Všechna hesla'];}
 function encFiltered(query){
@@ -41,20 +41,30 @@ function encFiltered(query){
  const matches=encyclopediaEntries.map(entry=>{
   const name=encNorm(entry.name);
   const title=name+' '+encNorm(entry.aliases);
-  const text=title+' '+encNorm(entry.short+' '+entry.detail+' '+entry.ref);
+  const sourceNames=entry.sources?.map(([label])=>label).join(' ')||entry.ref;
+  const text=title+' '+encNorm(entry.short+' '+entry.detail+' '+sourceNames);
   const rank=!normalized?0:name===normalized?4:name.startsWith(normalized)?3:words.every(word=>title.includes(word))?2:1;
   return {entry,rank,found:words.every(word=>text.includes(word))};
  });
  return matches.filter(match=>match.found).sort((a,b)=>b.rank-a.rank||a.entry.name.localeCompare(b.entry.name,'cs')).map(match=>match.entry);
 }
-function encImage(e){return e.art?'<img src="assets/'+escapeHtml(e.art)+'" alt="" loading="lazy" decoding="async">':'<span class="enc-placeholder" aria-hidden="true">'+encCategoryInfo(e.category)[1]+'</span>';}
-function encCard(e){return '<button type="button" class="enc-card" data-page="encyclopedia-entry" data-id="'+escapeHtml(e.id)+'"><span class="enc-card-image">'+encImage(e)+'</span><span class="enc-card-body"><small>'+escapeHtml(encCategoryInfo(e.category)[2])+'</small><strong>'+escapeHtml(e.name)+'</strong><span>'+escapeHtml(e.short)+'</span></span><b aria-hidden="true">→</b></button>';}
+function encImage(e){return e.art?'<img src="assets/'+escapeHtml(e.art)+'" alt="" loading="lazy" decoding="async">':'<span class="enc-placeholder" aria-hidden="true">'+(e.icon||encCategoryInfo(e.category)[1])+'</span>';}
+function encCard(e){return '<button type="button" class="enc-card" data-page="encyclopedia-entry" data-id="'+escapeHtml(e.id)+'"><span class="enc-card-image">'+encImage(e)+'</span><span class="enc-card-body"><small>'+escapeHtml(encCategory==='animals'?e.ref:encCategoryInfo(e.category)[2])+'</small><strong>'+escapeHtml(e.name)+'</strong><span>'+escapeHtml(e.short)+'</span></span><b aria-hidden="true">→</b></button>';}
 function encRenderResults(){
  const matches=encFiltered(encSearch);
  const counts=new Map();
  for(const entry of matches) counts.set(entry.category,(counts.get(entry.category)||0)+1);
- const items=encCategory==='all'?matches:matches.filter(entry=>entry.category===encCategory);
- app.querySelector('#enc-result-count').textContent=items.length+' z '+encyclopediaEntries.length+' hesel';
+ const inAnimals=encCategory==='animals';
+ const searching=!!encSearch.trim();
+ const items=encCategory==='all'?matches:matches.filter(entry=>
+  entry.category===encCategory&&(!inAnimals||!encAnimalGroup||entry.animalGroup===encAnimalGroup));
+ const animalOptions=app.querySelector('.enc-animal-options');
+ animalOptions.hidden=!inAnimals;
+ app.querySelector('#enc-search').placeholder=inAnimals?'Např. lev, hrdlička, kobylka…':'Např. Jákob, studna, smlouva…';
+ animalOptions.querySelector('[for="enc-animal-order"]').hidden=searching;
+ if(inAnimals&&!searching&&encAnimalOrder==='bible') items.sort((a,b)=>a.biblicalOrder-b.biblicalOrder);
+ const total=inAnimals?encAnimalProfiles.length:encyclopediaEntries.length;
+ app.querySelector('#enc-result-count').textContent=items.length+' z '+total+(inAnimals?' zvířecích hesel':' hesel');
  app.querySelector('#enc-results').innerHTML=items.length?items.map(encCard).join(''):'<p class="empty-card">Nic jsme nenašli. Zkus jiné slovo nebo všechny kategorie.</p>';
  app.querySelector('#enc-clear').disabled=!encSearch;
  app.querySelectorAll('[data-enc-category]').forEach(button=>{
@@ -73,12 +83,29 @@ function renderEncyclopedia(){
   <button type="button" class="btn alt" id="enc-clear" aria-label="Vymazat hledání">Vymazat</button></div></div>
  <div class="enc-categories" aria-label="Kategorie encyklopedie">${categories.map(([id,icon,label])=>
   `<button type="button" data-enc-category="${id}" aria-pressed="false"><span aria-hidden="true">${icon}</span><strong>${escapeHtml(label)}</strong><small></small></button>`).join('')}</div>
+ <div class="enc-animal-options" hidden>
+  <label for="enc-animal-group">Skupina
+   <select id="enc-animal-group"><option value="">Všechna zvířata</option>${encAnimalGroups.map(([id,label])=>
+    `<option value="${id}"${encAnimalGroup===id?' selected':''}>${escapeHtml(label)}</option>`).join('')}</select>
+  </label>
+  <label for="enc-animal-order">Seřadit
+   <select id="enc-animal-order"><option value="bible">Podle Bible</option><option value="name"${encAnimalOrder==='name'?' selected':''}>Abecedně</option></select>
+  </label>
+ </div>
  <p class="enc-count" id="enc-result-count" role="status"></p><div class="enc-grid" id="enc-results"></div>`;
  const search=app.querySelector('#enc-search');
  search.addEventListener('input',()=>{encSearch=search.value;encRenderResults();});
  app.querySelector('#enc-clear').addEventListener('click',()=>{
   encSearch=search.value='';
   search.focus();
+  encRenderResults();
+ });
+ app.querySelector('#enc-animal-group').addEventListener('change',event=>{
+  encAnimalGroup=event.target.value;
+  encRenderResults();
+ });
+ app.querySelector('#enc-animal-order').addEventListener('change',event=>{
+  encAnimalOrder=event.target.value;
   encRenderResults();
  });
  app.querySelectorAll('[data-enc-category]').forEach(button=>button.addEventListener('click',()=>{
@@ -89,13 +116,19 @@ function renderEncyclopedia(){
 }
 function encBibleUrl(reference){return 'https://www.bible.com/cs/bible/15/'+reference+'.B21';}
 function encReadBlock(title,copy){return '<section class="detail-box readable-block enc-read"><div class="readable-head"><h2>'+escapeHtml(title)+'</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(copy)+'</p></div></section>';}
+function encMoreAnimalSources(sources=[]){
+ const extra=sources.slice(1);
+ if(!extra.length)return '';
+ return `<section class="detail-box enc-links"><h2>Další zmínky v Bibli21</h2>${extra.map(([label,reference])=>
+  `<a class="btn alt" href="${encBibleUrl(reference)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`).join('')}</section>`;
+}
 function renderEncyclopediaEntry(id){
  const e=encyclopediaEntries.find(x=>x.id===id);if(!e){renderEncyclopedia();return;}if(e.tree){renderEncyclopediaTree(e.tree);return;}
  const related=e.related.map(k=>encyclopediaEntries.find(x=>x.id===k)).filter(Boolean);
  const st=e.stories.map(k=>stories.find(s=>s.id===k)).filter(Boolean);
  const maps=e.atlas.length?atlasEntries().filter(m=>e.atlas.includes(m.id)):[];
  const chapterURL=encBibleUrl(e.chapter);
- app.innerHTML='<div class="page-head"><button class="back" data-page="encyclopedia">← Zpět do encyklopedie</button></div><article class="enc-entry"><div class="enc-entry-art">'+encImage(e)+'</div><div class="enc-entry-title"><span class="eyebrow dark">'+escapeHtml(encCategoryInfo(e.category)[2])+'</span><h1>'+escapeHtml(e.name)+'</h1><p>'+escapeHtml(e.ref)+'</p><a class="btn alt" href="'+chapterURL+'" target="_blank" rel="noopener noreferrer">📖 Číst příslušnou kapitolu Bible21</a>'+(e.art?'<small>Ilustrace z biblického příběhu nebo mapy, nikoli vždy samostatný portrét hesla.</small>':'')+'</div></article>'+encReadBlock('Co to je / kdo to je?',e.short) +encReadBlock('Objev více',e.detail)+encTreeLinks(e.id)+(st.length?'<section class="detail-box enc-links"><h2>📚 Související dobrodružství</h2>'+st.map(s=>'<button class="btn alt" data-page="'+(s.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(s.id)+'">'+escapeHtml(s.name)+' →</button>').join('')+'</section>':'')+(maps.length?'<section class="detail-box enc-links"><h2>🗺️ Podívej se na mapu</h2>'+maps.map(m=>'<button class="btn alt" data-page="atlas-map" data-id="'+escapeHtml(m.id)+'">'+escapeHtml(m.title)+' →</button>').join('')+'</section>':'')+(related.length?'<section class="detail-box"><h2>🔎 Související hesla</h2><div class="enc-related">'+related.map(x=>'<button type="button" data-page="encyclopedia-entry" data-id="'+escapeHtml(x.id)+'">'+encCategoryInfo(x.category)[1]+' '+escapeHtml(x.name)+' →</button>').join('')+'</div></section>':'');
+ app.innerHTML='<div class="page-head"><button class="back" data-page="encyclopedia">← Zpět do encyklopedie</button></div><article class="enc-entry"><div class="enc-entry-art">'+encImage(e)+'</div><div class="enc-entry-title"><span class="eyebrow dark">'+escapeHtml(encCategoryInfo(e.category)[2])+'</span><h1>'+escapeHtml(e.name)+'</h1><p>'+escapeHtml(e.ref)+'</p><a class="btn alt" href="'+chapterURL+'" target="_blank" rel="noopener noreferrer">📖 Číst '+(e.sources?'verš v Bibli21':'příslušnou kapitolu Bible21')+'</a>'+(e.art?'<small>Ilustrace z biblického příběhu nebo mapy, nikoli vždy samostatný portrét hesla.</small>':'')+'</div></article>'+encReadBlock('Co to je / kdo to je?',e.short) +encReadBlock('Objev více',e.detail)+encMoreAnimalSources(e.sources)+encTreeLinks(e.id)+(st.length?'<section class="detail-box enc-links"><h2>📚 Související dobrodružství</h2>'+st.map(s=>'<button class="btn alt" data-page="'+(s.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(s.id)+'">'+escapeHtml(s.name)+' →</button>').join('')+'</section>':'')+(maps.length?'<section class="detail-box enc-links"><h2>🗺️ Podívej se na mapu</h2>'+maps.map(m=>'<button class="btn alt" data-page="atlas-map" data-id="'+escapeHtml(m.id)+'">'+escapeHtml(m.title)+' →</button>').join('')+'</section>':'')+(related.length?'<section class="detail-box"><h2>🔎 Související hesla</h2><div class="enc-related">'+related.map(x=>'<button type="button" data-page="encyclopedia-entry" data-id="'+escapeHtml(x.id)+'">'+encCategoryInfo(x.category)[1]+' '+escapeHtml(x.name)+' →</button>').join('')+'</div></section>':'');
 }
 function encStoryPanel(id){
  const entries=encyclopediaEntries.filter(e=>e.stories.includes(id));
