@@ -514,7 +514,7 @@ for(const [biblicalOrder,[id,name,animalGroup,icon,aliases,references,short,deta
   id, name, category:'animals', animalGroup, icon, biblicalOrder, short, detail, chapter,
   ref:encAnimalVerseLabel(chapter), aliases:[aliases,existing?.aliases].filter(Boolean).join(' '),
   sources:references.map(reference => [encAnimalVerseLabel(reference),reference]),
-  art:existing?.art ?? null, atlas:existing?.atlas ?? [],
+  art:`encyclopedia-animals/${id}.webp`, atlas:existing?.atlas ?? [],
   related:[...new Set([...(existing?.related ?? []),...(connections?.related ?? [])])],
   stories:[...new Set([...(existing?.stories ?? []),...(connections?.stories ?? [])])]
  };
