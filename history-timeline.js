@@ -16,11 +16,11 @@ const bdHistoryPeriods=[
 ].map(([id,testament,title,subtitle,art,color])=>({id,testament,title,subtitle,art,color}));
 // id | titul | kapitola Bible21 | přesnější odkaz | dětský popis | příběh | hesla encyklopedie | ilustrace
 const bdHistoryRows={
-beginnings:`creation|Bůh tvoří svět|GEN.1|Genesis 1–2|Bůh stvořil nebe, zemi a živé tvory. Sedmý den odpočinul a požehnal mu.|creation|stvoreni|creation-cover.webp
-eden|Adam a Eva v ráji|GEN.2|Genesis 2,7–25|První lidé dostali zahradu a úkol pečovat o ni. Bůh jim dal svobodu i odpovědnost.|eden|adam,eva,eden|eden-chapter-1.webp
-fall|Ztracený ráj|GEN.3|Genesis 3|Adam a Eva nedůvěřovali Bohu a porušili jeho příkaz. Bůh je však nenechal bez naděje.|fall|adam,eva
+beginnings:`creation|Bůh tvoří svět|GEN.1|Genesis 1,1–2,3|Bůh stvořil nebe, zemi a živé tvory. Sedmý den odpočinul a požehnal mu.|creation|stvoreni|creation-cover.webp
+eden|Adam a Eva v ráji|GEN.2|Genesis 2,4–25|První lidé dostali zahradu a úkol pečovat o ni. Bůh jim dal svobodu i odpovědnost.|eden|adam,eva,eden|eden-chapter-4.webp
+fall|Ztracený ráj|GEN.3|Genesis 3|Adam a Eva nedůvěřovali Bohu a porušili jeho příkaz. Bůh je však nenechal bez naděje.|fall|adam,eva|fall-chapter-1.webp?v=5
 kain|Kain a Ábel|GEN.4|Genesis 4,1–16|Kain podlehl závisti a zabil svého bratra. Příběh varuje před hněvem a ukazuje důsledky jeho rozhodnutí.|kain|kain,abel|kain-chapter-1.webp
-enoch|Enoch chodí s Bohem|GEN.5|Genesis 5,21–24|Enoch žil ve společenství s Bohem. Bible říká, že si ho Bůh vzal.|adamovi-potomci|enoch
+enoch|Adamovi potomci a Enoch|GEN.5|Genesis 5|Bible představuje generace od Adama k Noemovi. Enoch žil s Bohem a Bible říká, že si ho Bůh vzal.|adamovi-potomci|enoch|adam-chapter-3.webp
 flood|Noe a potopa|GEN.6|Genesis 6–9|Noe podle Božího pokynu postavil archu. Po potopě Bůh dal duhu jako znamení smlouvy.|noe|noe|noe-chapter-1.webp
 babel|Babylonská věž|GEN.11|Genesis 11,1–9|Lidé chtěli postavit město a věž, aby se proslavili. Jejich jazyky se zmátly a rozešli se do různých krajin.|babel||babel-chapter-1.webp`,
 patriarchs:`abram|Abraham vyráží na cestu|GEN.12|Genesis 12,1–9|Bůh zavolal Abrama z jeho domova. Abram se vydal do neznámé země a učil se důvěřovat Božímu slibu.|abram|abraham,sara|abram-chapter-1.webp
@@ -32,13 +32,13 @@ isaac|Narodil se Izák|GEN.21|Genesis 21,1–7|Abrahamovi a Sáře se ve stář�
 moriah|Abrahamova zkouška|GEN.22|Genesis 22,1–19|Abraham prošel těžkou zkouškou důvěry. Bůh zastavil obětování Izáka a poskytl berana.||abraham,izak
 rebeka|Izák a Rebeka|GEN.24|Genesis 24|Abrahamův služebník u studny potkal Rebeku, která ochotně pomohla i jeho velbloudům. Rebeka se stala Izákovou ženou.||izak,rebeka
 birthright|Ezau a Jákob|GEN.25|Genesis 25,19–34; 27|Dvojčata se lišila povahou. Ezau prodal prvorozenství a Jákob později podvodem získal otcovo požehnání.||ezau,jakob
-ladder|Jákobův sen o žebříku|GEN.28|Genesis 28,10–22|Jákob utíkal z domova. Ve snu uviděl spojení nebe a země a dostal Boží zaslíbení.|ladder|jakob
+ladder|Jákobův sen o žebříku|GEN.28|Genesis 28,10–22|Jákob utíkal z domova. Ve snu uviděl spojení nebe a země a dostal Boží zaslíbení.|ladder|jakob|ladder-chapter-3.webp
 rachel|Jákob potkává Ráchel|GEN.29|Genesis 29,1–14|U studny v cizí zemi pomohl Jákob napojit ovce a našel příbuzné své matky.|rachel|jakob,rachel,laban|rachel-chapter-1.webp
 wedding|Dvě svatby a dlouhá služba|GEN.29|Genesis 29,15–30|Lában oklamal Jákoba. Jákob dostal Ráchel po svatebním týdnu s Leou, ale zavázal se pracovat dalších sedm let.|wedding|jakob,rachel,lea,laban|wedding-chapter-1.webp
 family|Jákobova velká rodina|GEN.30|Genesis 29,31–30,43|Rodina se rozrůstala, ale soupeření přinášelo smutek. Bůh nezapomínal ani na ty, kteří se cítili přehlížení.|family|jakob,lea,rachel|family-chapter-1.webp
 flight|Odchod od Lábana|GEN.31|Genesis 31|Jákob se s rodinou vydal zpět do své země. Lában jej dostihl a nakonec spolu uzavřeli dohodu.|flight|jakob,laban|flight-cover.webp
-jabbok|Zápas u Jaboku|GEN.32|Genesis 32,23–33|Jákob celou noc zápasil a dostal nové jméno Izrael. Učil se spoléhat na Boha.|jabbok|jakob
-reunion|Jákob se setkává s Ezauem|GEN.33|Genesis 33|Bratři, kteří byli dlouho odloučeni, se setkali. Ezau Jákoba objal a jejich setkání přineslo smíření.|reunion|jakob,ezau
+jabbok|Zápas u Jaboku|GEN.32|Genesis 32,2–33|Jákob celou noc zápasil a dostal nové jméno Izrael. Učil se spoléhat na Boha.|jabbok|jakob|jabbok-chapter-3.webp
+reunion|Jákob se setkává s Ezauem|GEN.33|Genesis 33,1–20|Bratři, kteří byli dlouho odloučeni, se setkali. Ezau Jákoba objal a jejich setkání přineslo smíření.|reunion|jakob,ezau|reunion-chapter-3.webp
 joseph|Josef prodán do Egypta|GEN.37|Genesis 37|Bratři na Josefa žárlili a prodali jej. Josef se ocitl daleko od domova.||josef
 joseph-prison|Josef ve vězení|GEN.39|Genesis 39–40|Josef odmítl udělat zlo, přesto byl nespravedlivě uvězněn. Ani tam nepřestal být věrný Bohu.||josef
 joseph-ruler|Josef a faraonovy sny|GEN.41|Genesis 41|Bůh pomohl Josefovi vysvětlit faraonovy sny. Josef připravil Egypt na sedm let hladu.||josef
@@ -69,7 +69,7 @@ david-anoint|David je pomazán|1SA.16|1. Samuelova 16|Bůh vybral Davida, nejmla
 goliath|David a Goliáš|1SA.17|1. Samuelova 17|Mladý David se postavil obrovi s důvěrou v Boha, nikoli ve vlastní sílu.
 david-saul|David šetří Saula|1SA.24|1. Samuelova 18–26|Saul na Davida žárlil. David odmítl využít příležitost k pomstě.
 david-king|Davidovo království|2SA.5|2. Samuelova 5–7|David se stal králem nad celým Izraelem a Jeruzalém jeho hlavním městem.
-mefiboset|David a Mefíbóšet|2SA.9|2. Samuelova 9|David projevil laskavost synovi svého přítele Jonatana a pozval ho ke svému stolu.|mefiboset
+mefiboset|David a Mefíbóšet|2SA.9|2. Samuelova 9|David projevil laskavost synovi svého přítele Jonatana a pozval ho ke svému stolu.|mefiboset||royal-mefiboset-chapter-4.webp
 david-error|Davidovo selhání|2SA.12|2. Samuelova 11–12|David vážně zhřešil. Prorok Nátan mu pomohl poznat pravdu a David činil pokání.
 solomon|Šalomoun prosí o moudrost|1KI.3|1. Královská 3|Mladý král si přál rozumné srdce, aby dokázal spravedlivě vládnout.
 temple|Šalomounův chrám|1KI.8|1. Královská 6–8|V Jeruzalémě byl postaven chrám. Při jeho zasvěcení se Šalomoun modlil za celý lid.`,
@@ -81,13 +81,13 @@ elisha-call|Elíša přebírá úkol|2KI.2|2. Královská 2|Elijáš byl vzat do
 widow-oil|Olej pro vdovu|2KI.4|2. Královská 4,1–7|Vdova potřebovala pomoc s dluhy. Bůh rozmnožil její malou zásobu oleje.
 naaman|Naamánovo uzdravení|2KI.5|2. Královská 5|Malá služebná ukázala Naamánovi cestu k prorokovi. Naamán se učil pokoře a poslušnosti.
 sekera|Plovoucí sekera|2KI.6|2. Královská 6,1–7|Když se ztratila půjčená sekera, Elíša pomohl svému žákovi.|sekera||sekera-chapter-1.webp
-elisa|Neviditelné vojsko|2KI.6|2. Královská 6,8–23|Elíšův služebník se bál, ale Bůh mu otevřel oči, aby viděl Boží ochranu.|elisa
+elisa|Neviditelné vojsko|2KI.6|2. Královská 6,8–23|Elíšův služebník se bál, ale Bůh mu otevřel oči, aby viděl Boží ochranu.|elisa||elisha-chariots.webp
 malomocni|Čtyři malomocní|2KI.7|2. Královská 6,24–7,20|Čtyři muži našli opuštěný tábor a přinesli hladovějícímu městu dobrou zprávu.|malomocni||malo-chapter-1.webp
 jonah|Jonáš a Ninive|JON.1|Jonáš 1–4|Jonáš utíkal před úkolem. Bůh jej vedl zpět a ukázal mu své milosrdenství k obyvatelům Ninive.
 amos|Amos volá po spravedlnosti|AMO.5|Amos 5|Prorok Amos připomněl, že bohoslužba nemá být oddělena od spravedlivého jednání.
 samaria|Pád Samaří|2KI.17|2. Královská 17|Asýrie dobyla severní království. Jeho obyvatelé byli odváděni do vyhnanství.
 hezekiah|Chizkijáš a obléhání|2KI.19|2. Královská 18–19; Izajáš 36–37|Judský král se v nebezpečí modlil a spoléhal na Boží pomoc.
-josias|Jošijáš a nalezená kniha|2KI.22|2. Královská 22–23|Při opravě chrámu byla nalezena kniha Zákona. Král se rozhodl obnovit věrnost Bohu.|josias`,
+josias|Jošijáš a nalezená kniha|2KI.22|2. Královská 22–23|Při opravě chrámu byla nalezena kniha Zákona. Král se rozhodl obnovit věrnost Bohu.|josias||royal-josias-chapter-2.webp`,
 exile:`daniel-food|Daniel v Babyloně|DAN.1|Daniel 1|Daniel a jeho přátelé byli odvlečeni do Babylonu. I v cizím prostředí zůstali věrní svému přesvědčení.
 statue|Sen o velké soše|DAN.2|Daniel 2|Bůh Danielovi odhalil sen krále a jeho význam. Sen ukazoval, že lidská království netrvají věčně.
 jeremiah|Jeremjáš a Ebed-melek|JER.38|Jeremjáš 38|Odvážný Ebed-melek pomohl zachránit proroka Jeremjáše z cisterny plné bahna.|ebed-melech||ebed-chapter-1.webp
@@ -161,11 +161,13 @@ function bdHistoryNorm(s){return String(s||'').normalize('NFD').replace(/[\u0300
 function bdHistoryEsc(s){return escapeHtml(String(s??''));}
 function bdHistoryBookIndex(e){return bdHistoryBookCodes.indexOf(e.chapter.split('.')[0]);}
 function bdHistoryPeriod(id){return bdHistoryPeriods.find(p=>p.id===id);}
+function bdHistoryStory(e){return typeof stories!=='undefined'&&e.story?stories.find(s=>s.id===e.story):null;}
+function bdHistoryStoryPage(e){return e.story==='elisa'?'elisha':'story';}
 function bdHistoryFiltered(){
  const q=bdHistoryNorm(bdHistoryState.query).trim().split(/\s+/).filter(Boolean);
  return bdHistoryEvents.filter(e=>{
   const p=bdHistoryPeriod(e.period);
-  const hay=bdHistoryNorm([e.title,e.description,e.ref,bdHistoryDates[e.id],p.title,e.people.join(' '),e.story].join(' '));
+  const hay=bdHistoryNorm([e.title,e.description,e.ref,bdHistoryDates[e.id],p.title,e.people.join(' '),e.story,bdHistoryStory(e)?.name].join(' '));
   return (bdHistoryState.scope==='all'||p.testament===bdHistoryState.scope)&&q.every(word=>hay.includes(word));
  });
 }
@@ -174,15 +176,22 @@ function bdHistoryLives(){
  return '<details class="bdh-lives"><summary>Jak se překrývaly životy praotců?</summary><p>Začátek stupnice = narození Abrahama, nikoli kalendářní letopočet. Údaje vycházejí z věků uvedených v Genesis.</p><div class="bdh-life-grid"><div></div><div class="bdh-life-axis">'+[0,100,200,300,361].map(n=>'<span style="left:'+(n/361*100)+'%">'+n+'</span>').join('')+'</div>'+people.map(([name,start,end,color])=>'<strong>'+name+'</strong><div class="bdh-life-track" aria-label="'+name+', relativní roky '+start+' až '+end+'"><span style="left:'+(start/361*100)+'%;width:'+((end-start)/361*100)+'%;background:'+color+'">'+(end-start)+' let</span></div>').join('')+'</div><small>Genesis 21,5; 25,7.26; 35,28; 41,46; 45,6; 47,9.28; 50,26. Izák se narodil, když bylo Abrahamovi 100 let. Izák a Josef se podle těchto údajů mohli setkat; Abraham žil ještě prvních 15 let Jákobova života.</small></details>';
 }
 function bdHistoryButton(page,id,label){return '<button type="button" class="btn alt" data-page="'+page+'" data-id="'+bdHistoryEsc(id)+'">'+bdHistoryEsc(label)+'</button>';}
+function bdHistoryCard(e){
+ const story=bdHistoryStory(e);
+ const art=e.art?'<img loading="lazy" decoding="async" src="assets/'+bdHistoryEsc(e.art)+'" alt="">':'';
+ const main='<button type="button" class="bdh-event-main" data-page="history-event" data-id="'+e.id+'">'+art+'<span class="bdh-event-text"><strong>'+bdHistoryEsc(e.title)+'</strong><small>'+bdHistoryEsc(e.ref||'Historické pozadí')+'</small>'+(bdHistoryDates[e.id]?'<small class="bdh-date">'+bdHistoryEsc(bdHistoryDates[e.id])+'</small>':'')+'<span>'+bdHistoryEsc(e.description)+'</span></span><span class="bdh-open">'+(story?'Podrobnosti →':'Prozkoumat →')+'</span></button>';
+ const link=story?'<button type="button" class="bdh-story-link" data-page="'+bdHistoryStoryPage(e)+'" data-id="'+bdHistoryEsc(e.story)+'" aria-label="'+bdHistoryEsc('Celý příběh: '+story.name)+'">📖 Celý příběh →</button>':'';
+ return '<article class="bdh-event">'+main+link+'</article>';
+}
 function renderHistoryTimeline(periodId){
- app.innerHTML='<section class="bdh"><header class="bdh-hero"><div><div class="bdh-kicker">BIBLICKÁ DOBRODRUŽSTVÍ</div><h1>Biblická časová osa</h1><p>Od stvoření světa až po první křesťany. Cestuj dějinami Bible a objevuj příběhy, které spolu souvisejí.</p><span class="bdh-hero-count">'+bdHistoryPeriods.length+' období · '+bdHistoryEvents.length+' událostí</span></div><img src="assets/book-creation.webp" alt=""></header><div class="bdh-tools"><label class="bdh-search-label" for="bdh-search">Najdi příběh nebo postavu</label><input id="bdh-search" type="search" placeholder="Např. Jákob, Mojžíš, David…" value="'+bdHistoryEsc(bdHistoryState.query)+'"><div class="bdh-controls"><div role="group" aria-label="Část Bible" class="bdh-filters">'+[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']].map(([id,label])=>'<button type="button" data-bdh-filter="'+id+'" aria-pressed="'+(bdHistoryState.scope===id)+'">'+label+'</button>').join('')+'</div><div class="bdh-zoom" role="group" aria-label="Velikost karet"><button type="button" id="bdh-zoom-out" aria-label="Zmenšit karty">−</button><button type="button" id="bdh-zoom-in" aria-label="Zvětšit karty">+</button></div></div></div><p class="bdh-hint">Osa znázorňuje pořadí biblického vyprávění, nikoli měřítko let. Některé příběhy a služby proroků se časově překrývají. Přesná data nejstarších událostí neuvádíme.</p>'+bdHistorySources+'<nav class="bdh-strip" aria-label="Přejít na období"></nav><div class="bdh-results" role="status" aria-live="polite"></div><div class="bdh-lanes"></div></section>';
+ app.innerHTML='<section class="bdh"><header class="bdh-hero"><div><div class="bdh-kicker">BIBLICKÁ DOBRODRUŽSTVÍ</div><h1>Biblická časová osa</h1><p>Od stvoření světa až po první křesťany. Cestuj dějinami Bible a objevuj příběhy, které spolu souvisejí.</p><span class="bdh-hero-count">'+bdHistoryPeriods.length+' období · '+bdHistoryEvents.length+' událostí</span></div><img src="assets/tile-history-timeline.webp" alt=""></header><div class="bdh-tools"><label class="bdh-search-label" for="bdh-search">Najdi příběh nebo postavu</label><input id="bdh-search" type="search" placeholder="Např. Jákob, Mojžíš, David…" value="'+bdHistoryEsc(bdHistoryState.query)+'"><div class="bdh-controls"><div role="group" aria-label="Část Bible" class="bdh-filters">'+[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']].map(([id,label])=>'<button type="button" data-bdh-filter="'+id+'" aria-pressed="'+(bdHistoryState.scope===id)+'">'+label+'</button>').join('')+'</div><div class="bdh-zoom" role="group" aria-label="Velikost karet"><button type="button" id="bdh-zoom-out" aria-label="Zmenšit karty">−</button><button type="button" id="bdh-zoom-in" aria-label="Zvětšit karty">+</button></div></div></div><p class="bdh-hint">Osa znázorňuje pořadí biblického vyprávění, nikoli měřítko let. Některé příběhy a služby proroků se časově překrývají. Přesná data nejstarších událostí neuvádíme.</p>'+bdHistorySources+'<nav class="bdh-strip" aria-label="Přejít na období"></nav><div class="bdh-results" role="status" aria-live="polite"></div><div class="bdh-lanes"></div></section>';
  const root=app.querySelector('.bdh'), input=root.querySelector('#bdh-search');
  function refresh(){
   const events=bdHistoryFiltered(), visible=bdHistoryPeriods.filter(p=>events.some(e=>e.period===p.id));
   root.style.setProperty('--bdh-width',Math.round(235*bdHistoryState.zoom)+'px');
   root.querySelector('.bdh-strip').innerHTML=visible.map(p=>'<button type="button" data-bdh-jump="'+p.id+'" style="--era:'+p.color+'"><img src="assets/'+p.art+'" alt="" loading="lazy"><span>'+bdHistoryEsc(p.title)+'</span></button>').join('');
   root.querySelector('.bdh-results').textContent=events.length===0?'Žádná událost neodpovídá hledání.':events.length+' událostí · '+visible.length+' období';
-  root.querySelector('.bdh-lanes').innerHTML=visible.map(p=>'<section class="bdh-era" id="bdh-'+p.id+'" style="--era:'+p.color+'"><header><span class="bdh-era-dot"></span><div><h2>'+bdHistoryEsc(p.title)+'</h2><p>'+bdHistoryEsc(p.subtitle)+'</p></div><span class="bdh-era-label">'+(p.id==='between'?'Historické pozadí':p.testament==='SZ'?'Starý zákon':'Nový zákon')+'</span><div class="bdh-arrows"><button type="button" data-bdh-pan="-1" aria-label="Předchozí události">‹</button><button type="button" data-bdh-pan="1" aria-label="Další události">›</button></div></header><div class="bdh-event-track" tabindex="0" aria-label="'+bdHistoryEsc(p.title)+' – posouvat vodorovně">'+events.filter(e=>e.period===p.id).map(e=>'<button type="button" class="bdh-event" data-page="history-event" data-id="'+e.id+'">'+(e.art?'<img loading="lazy" src="assets/'+e.art+'" alt="">':'')+'<span class="bdh-event-text"><strong>'+bdHistoryEsc(e.title)+'</strong><small>'+bdHistoryEsc(e.ref||'Historické pozadí')+'</small>'+(bdHistoryDates[e.id]?'<small class="bdh-date">'+bdHistoryEsc(bdHistoryDates[e.id])+'</small>':'')+'<span>'+bdHistoryEsc(e.description)+'</span></span><span class="bdh-open">Prozkoumat →</span></button>').join('')+'</div>'+(p.id==='patriarchs'&&!bdHistoryState.query?bdHistoryLives():'')+'</section>').join('');
+  root.querySelector('.bdh-lanes').innerHTML=visible.map(p=>'<section class="bdh-era" id="bdh-'+p.id+'" style="--era:'+p.color+'"><header><span class="bdh-era-dot"></span><div><h2>'+bdHistoryEsc(p.title)+'</h2><p>'+bdHistoryEsc(p.subtitle)+'</p></div><span class="bdh-era-label">'+(p.id==='between'?'Historické pozadí':p.testament==='SZ'?'Starý zákon':'Nový zákon')+'</span><div class="bdh-arrows"><button type="button" data-bdh-pan="-1" aria-label="Předchozí události">‹</button><button type="button" data-bdh-pan="1" aria-label="Další události">›</button></div></header><div class="bdh-event-track" tabindex="0" aria-label="'+bdHistoryEsc(p.title)+' – posouvat vodorovně">'+events.filter(e=>e.period===p.id).map(bdHistoryCard).join('')+'</div>'+(p.id==='patriarchs'&&!bdHistoryState.query?bdHistoryLives():'')+'</section>').join('');
   root.querySelector('#bdh-zoom-out').disabled=bdHistoryState.zoom<=.8;
   root.querySelector('#bdh-zoom-in').disabled=bdHistoryState.zoom>=1.4;
  }
@@ -202,12 +211,12 @@ function renderHistoryEvent(id){
  const i=bdHistoryEvents.findIndex(e=>e.id===id);
  if(i<0){renderHistoryTimeline();return;}
  const e=bdHistoryEvents[i],p=bdHistoryPeriod(e.period),index=bdHistoryBookIndex(e);
- const story=typeof stories!=='undefined'&&stories.find(s=>s.id===e.story);
+ const story=bdHistoryStory(e);
  const book=typeof bibleBooks!=='undefined'&&index>=0?bibleBooks[index]:null;
  const registry=typeof encyclopediaEntries!=='undefined'?encyclopediaEntries:[];
  const people=registry.filter(x=>e.people.includes(x.id));
  const maps=typeof atlasEntries==='function'?atlasEntries():[];
  const map=maps.find(m=>e.story&&m.id===e.story)||maps.find(m=>book&&m.book===book.name&&m.kind==='book');
- const links=[story?bdHistoryButton(e.story==='elisa'?'elisha':'story',e.story,'📖 Celý příběh'):'' ,book?bdHistoryButton('book-detail',index,'📚 '+book.name):'',map?bdHistoryButton('atlas-map',map.id,'🗺️ '+(map.id===e.story?'Mapa příběhu':'Mapa knihy')):'',...people.map(x=>bdHistoryButton('encyclopedia-entry',x.id,'👤 '+x.name))].filter(Boolean).join('');
+ const links=[story?bdHistoryButton(bdHistoryStoryPage(e),e.story,'📖 Celý příběh'):'' ,book?bdHistoryButton('book-detail',index,'📚 '+book.name):'',map?bdHistoryButton('atlas-map',map.id,'🗺️ '+(map.id===e.story?'Mapa příběhu':'Mapa knihy')):'',...people.map(x=>bdHistoryButton('encyclopedia-entry',x.id,'👤 '+x.name))].filter(Boolean).join('');
  app.innerHTML='<article class="bdh bdh-detail" style="--era:'+p.color+'"><button class="btn alt bdh-back" data-page="history-timeline" data-id="'+p.id+'">← Celá časová osa</button><header class="bdh-detail-hero"><div><p class="bdh-kicker">'+bdHistoryEsc(p.title)+'</p><h1>'+bdHistoryEsc(e.title)+'</h1><p>'+bdHistoryEsc(e.ref||'Historické pozadí')+'</p>'+(bdHistoryDates[e.id]?'<p class="bdh-detail-date">'+bdHistoryEsc(bdHistoryDates[e.id])+' · historické datování</p>':'')+'</div><img src="assets/'+(e.art||p.art)+'" alt=""></header>'+(!e.art?'<p class="bdh-art-note">Ilustrace období</p>':'')+readableBlock('Co se stalo?',e.description)+'<div class="bdh-links">'+(e.chapter?'<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.bible.com/cs/bible/15/'+e.chapter+'.BIBLE21">Otevřít Bibli21 ↗</a>':'')+links+'</div><div class="bdh-neighbors">'+(i>0?bdHistoryButton('history-event',bdHistoryEvents[i-1].id,'← '+bdHistoryEvents[i-1].title):'<span></span>')+(i<bdHistoryEvents.length-1?bdHistoryButton('history-event',bdHistoryEvents[i+1].id,bdHistoryEvents[i+1].title+' →'):'')+'</div>'+bdHistorySources+'</article>';
 }

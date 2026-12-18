@@ -1,5 +1,6 @@
-const CACHE='biblicka-dobrodruzstvi-v271';
+const CACHE='biblicka-dobrodruzstvi-v272';
 const FILES=[
+ './history-timeline.js?v=2','./history-timeline.css?v=2','./assets/fall-chapter-1.webp?v=5','./assets/ladder-chapter-3.webp','./assets/jabbok-chapter-3.webp','./assets/reunion-chapter-3.webp','./assets/royal-mefiboset-chapter-4.webp','./assets/royal-josias-chapter-2.webp','./assets/fall-chapter-1.webp',
  './assets/tile-history-timeline.webp','./app.js?v=194',
  './history-timeline.js','./history-timeline.js?v=1','./history-timeline.css','./history-timeline.css?v=1','./app.js?v=193',
  './assets/encyclopedia-people/adam.webp','./assets/encyclopedia-people/eva.webp','./assets/encyclopedia-people/kain.webp','./assets/encyclopedia-people/abel.webp',

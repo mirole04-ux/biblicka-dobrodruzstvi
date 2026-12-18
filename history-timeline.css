@@ -80,3 +80,11 @@
 .bdh-arrows button{width:34px;height:34px;border-radius:8px;background:#f4ead7;border:1px solid #d6c6a9;color:#433d32;font-size:1.4rem;line-height:1;cursor:pointer}
 .bdh-era-label+.bdh-arrows{margin-left:0}
 @media(max-width:600px){.bdh-era-label+.bdh-arrows{margin-left:auto}}
+
+/* Každá hotová událost nabízí samostatnou cestu přímo do příběhu. */
+.bdh-event{cursor:default}
+.bdh-event-main{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0;width:100%;padding:0;border:0;border-radius:0;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.bdh-event-main:focus-visible,.bdh-story-link:focus-visible{outline:3px solid #285e99;outline-offset:-3px}
+.bdh-event-main .bdh-open:hover{background:#f4efe4}
+.bdh-story-link{border:0;border-top:1px solid #d5e0d1;background:#e6f0e2;color:#315b3b;font:inherit;font-size:.86rem;font-weight:750;text-align:left;padding:10px 12px;min-height:44px;cursor:pointer;width:100%}
+.bdh-story-link:hover{background:#d6e8d1}
