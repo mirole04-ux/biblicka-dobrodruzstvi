@@ -1,5 +1,6 @@
-const CACHE='biblicka-dobrodruzstvi-v269';
+const CACHE='biblicka-dobrodruzstvi-v270';
 const FILES=[
+ './history-timeline.js','./history-timeline.js?v=1','./history-timeline.css','./history-timeline.css?v=1','./app.js?v=193',
  './assets/encyclopedia-people/adam.webp','./assets/encyclopedia-people/eva.webp','./assets/encyclopedia-people/kain.webp','./assets/encyclopedia-people/abel.webp',
  './assets/encyclopedia-people/tubal-kain.webp','./assets/encyclopedia-people/naama.webp','./assets/encyclopedia-people/set.webp','./assets/encyclopedia-people/enos.webp',
  './assets/encyclopedia-people/enoch.webp','./assets/encyclopedia-people/metuzalem.webp','./assets/encyclopedia-people/lamech-set.webp','./assets/encyclopedia-people/noe.webp',
