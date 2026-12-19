@@ -3375,3 +3375,25 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
  .home-redesign .home-journey-link[data-page="verses"]{--home-art-focus:44%}
  .home-redesign .home-journey-link[data-page="profile"]{--home-art-focus:2%}
 }
+
+/* V275 – samostatný katalog budoucích her (nejde o aktivní herní tlačítka). */
+.bd-planned-games{margin:24px 0 10px;border:1px solid #d5c196;border-radius:20px;background:#fffbef;overflow:hidden}
+.bd-planned-games[hidden],.bd-planned-card[hidden]{display:none!important}
+.bd-planned-games>summary{list-style:none;padding:17px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;color:#274d3d}
+.bd-planned-games>summary::-webkit-details-marker{display:none}
+.bd-planned-games>summary:focus-visible{outline:3px solid #d8aa4f;outline-offset:-3px}
+.bd-planned-games>summary>span:first-child{min-width:0;flex:1}
+.bd-planned-games>summary strong{font:700 clamp(18px,3vw,24px)/1.2 Georgia,serif;display:block}
+.bd-planned-games>summary small{display:block;color:#637665;font-size:13px;margin-top:5px}
+.bd-planned-count{font-size:12px;white-space:nowrap;padding:6px 9px;border-radius:20px;border:1px solid #d4c194;background:#f6ead0;color:#6b542b;font-weight:700}
+.bd-planned-arrow{font-size:24px;line-height:1;transition:transform .15s}
+.bd-planned-games[open] .bd-planned-arrow{transform:rotate(180deg)}
+.bd-planned-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px;padding:0 14px 14px}
+.bd-planned-card{border:1px solid #d9cfb7;border-radius:15px;overflow:hidden;background:#fffdf6;display:flex;flex-direction:column;min-width:0;margin:0}
+.bd-planned-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.bd-planned-copy{padding:12px;display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:7px}
+.bd-planned-copy h3{margin:0;color:#254d3f;font:700 clamp(15px,2.4vw,20px)/1.2 Georgia,serif}
+.bd-planned-copy p{margin:0;font-size:clamp(12px,1.8vw,14px);line-height:1.35;color:#52675a;flex:1}
+.bd-planned-badge{display:inline-block;font-size:11px;font-weight:700;background:#f4e7c7;color:#665328;border:1px solid #e4d3a6;padding:4px 8px;border-radius:999px}
+@media(max-width:600px){.bd-planned-games>summary{padding:13px 10px;gap:7px}.bd-planned-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px 8px;gap:8px}.bd-planned-copy{padding:9px;gap:6px}.bd-planned-games>summary small{font-size:12px}.bd-planned-count{padding:4px 6px}}
+@media(max-width:320px){.bd-planned-grid{grid-template-columns:1fr}}

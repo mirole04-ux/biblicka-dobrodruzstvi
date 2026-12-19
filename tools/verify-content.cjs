@@ -34,6 +34,28 @@ assert.throws(()=>bdValidateBackup({format:'invalid'}));
 assert.throws(()=>bdValidateBackup({format:'biblicka-dobrodruzstvi-progress',version:1,progress:{name:'Test',completed:{ladder:-3}}}));
 for(let i=0;i<bibleBooks.length;i++){renderBookDetail(String(i));assert(app.innerHTML.includes(bibleBooks[i].name));}
 for(const e of bdHistoryEvents){renderHistoryEvent(e.id);assert(app.innerHTML.includes(e.title));}
+assert.equal(bdPlannedGames.length,16);
+assert.equal(new Set(bdPlannedGames.map(g=>g[0])).size,bdPlannedGames.length);
+const plannedHtml=bdPlannedGamesHtml();assert.equal((plannedHtml.match(/<article class="bd-planned-card"/g)||[]).length,16);
+assert(!plannedHtml.includes('data-page=')&&!plannedHtml.includes('data-mini-start=')&&!plannedHtml.includes('data-extra-game='));
+// Exercise the catalog filters with lightweight DOM fixtures.
+const gameCards=[{dataset:{gamePlayers:'solo',gameKind:'image',gameSearch:'obrazkove puzzle'},hidden:false}];
+const draftCards=bdPlannedGames.map(([id,emoji,title,desc,players,kind])=>({dataset:{gamePlayers:players,gameKind:kind,gameSearch:gameSearchText(title+' '+desc)},hidden:false}));
+const gameFilterFields=['bd-game-players','bd-game-kind','bd-game-search'].map(id=>document.getElementById(id));
+const draftSection=document.getElementById('bd-planned-games');
+const listeners=[];
+for(const field of gameFilterFields)field.addEventListener=(event,callback)=>listeners.push(callback);
+app.querySelectorAll=()=>gameCards;
+draftSection.querySelectorAll=()=>draftCards;
+renderExpandedPlayHub();
+assert(app.innerHTML.includes('14 her'));
+assert(app.innerHTML.includes('Připravujeme další hry'));
+gameFilterFields[0].value='all';gameFilterFields[1].value='all';gameFilterFields[2].value='archeolog';listeners[0]();
+assert(gameCards[0].hidden);assert.equal(draftCards.filter(c=>!c.hidden).length,1);assert(draftSection.open);
+gameFilterFields[2].value='';gameFilterFields[0].value='team';listeners[0]();
+assert.equal(draftCards.filter(c=>!c.hidden).length,3);
+gameFilterFields[2].value='nonexistent';listeners[0]();assert(draftSection.hidden);
+
 console.log('PASS:',stories.length,'stories,',bibleBooks.length,'books,',encyclopediaEntries.length,'entries,',bdHistoryEvents.length,'events,',atlasEntries().length,'maps, links, quizzes, search, backup');
 `,ctx);
 // Check all primary HTML core references locally.
@@ -42,6 +64,6 @@ for(const m of html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))(?:\?[^"]*)?"/g))
 const manifest=JSON.parse(fs.readFileSync('offline-manifest.json','utf8'));assert(manifest.files.length>0);assert.equal(new Set(manifest.files.map(x=>x.path)).size,manifest.files.length);
 {
  const imageRefs=vm.runInContext(`[...encyclopediaEntries.map(e=>e.art),...bdHistoryEvents.map(e=>e.art),...bdHistoryPeriods.map(e=>e.art),...atlasEntries().map(e=>e.file),...stories.map(e=>e.image?.startsWith('assets/')?e.image.slice(7):e.image)].filter(Boolean).map(s=>s.split('?')[0])`,ctx);
- const known=new Set(manifest.files.map(f=>f.path));if(fs.existsSync('assets'))for(const item of manifest.files)assert(fs.existsSync(item.path),item.path+' missing');const missing=[...new Set(imageRefs)].filter(p=>!known.has('assets/'+p));if(missing.length)throw Error('Missing referenced illustrations: '+missing.join(', '));
+ const known=new Set(manifest.files.map(f=>f.path));for(const id of vm.runInContext('bdPlannedGames.map(g=>g[0])',ctx))assert(known.has('assets/planned-game-'+id+'.webp'),'Planned game artwork missing: '+id);if(fs.existsSync('assets/tile-games.webp'))for(const item of manifest.files)assert(fs.existsSync(item.path),item.path+' missing');const missing=[...new Set(imageRefs)].filter(p=>!known.has('assets/'+p));if(missing.length)throw Error('Missing referenced illustrations: '+missing.join(', '));
 }
 console.log('PASS: core files and offline manifest');
