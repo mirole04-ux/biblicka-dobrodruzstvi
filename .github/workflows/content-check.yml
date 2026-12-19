@@ -1,0 +1,25 @@
+name: Kontrola biblického obsahu
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntaxe všech modulů
+        run: |
+          for f in *.js; do node --check "$f"; done
+      - name: Existující kontrola příběhů
+        run: node scripts/check-content.mjs
+      - name: Propojení obsahu, kvízy, obrázky, vyhledávání a záloha
+        run: node tools/verify-content.cjs
+      - name: Automatické vytvoření a kontrola offline katalogu
+        run: |
+          node tools/build-offline.cjs
+          git diff --exit-code -- offline-manifest.json

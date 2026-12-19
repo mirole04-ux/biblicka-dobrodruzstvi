@@ -156,7 +156,7 @@ const bdHistoryDates={
  'nativity':'přibližně 6–4 př. n. l.', 'cross':'přibližně 29–34 n. l.'
 };
 const bdHistorySources='<details class="bdh-sources"><summary>Jak je osa datovaná? Zdroje</summary><p>Starší biblické události neuvádíme s přesnými letopočty; historické datování se liší. U vybraných pozdějších událostí jsou orientační historické údaje. Evangelia také nevyprávějí všechny události ve stejném pořadí.</p><p><a href="https://www.sbl-site.org/wp-content/uploads/2024/10/IntrotoHebrewBible_FP.pdf#page=27" target="_blank" rel="noopener noreferrer">Introduction to the Hebrew Bible – historická chronologie</a> · <a href="https://www.cambridge.org/core/journals/new-testament-studies/article/dating-the-death-of-jesus-memory-and-the-religious-imagination/0458FC0CA55BEF810BCC411AC2765860" target="_blank" rel="noopener noreferrer">New Testament Studies – datování Ježíšovy smrti</a> · <a href="https://www.smp.org/dynamicmedia/files/88beb1487f1f5e68ee511259beb52d5e/JesusInTheGospelsSampler.pdf" target="_blank" rel="noopener noreferrer">Jesus in the Gospels – historické pozadí</a></p></details>';
-const bdHistoryState={query:'',scope:'all',zoom:1};
+const bdHistoryState={query:'',scope:'all',zoom:1,onlyReady:false};
 function bdHistoryNorm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function bdHistoryEsc(s){return escapeHtml(String(s??''));}
 function bdHistoryBookIndex(e){return bdHistoryBookCodes.indexOf(e.chapter.split('.')[0]);}
@@ -168,7 +168,7 @@ function bdHistoryFiltered(){
  return bdHistoryEvents.filter(e=>{
   const p=bdHistoryPeriod(e.period);
   const hay=bdHistoryNorm([e.title,e.description,e.ref,bdHistoryDates[e.id],p.title,e.people.join(' '),e.story,bdHistoryStory(e)?.name].join(' '));
-  return (bdHistoryState.scope==='all'||p.testament===bdHistoryState.scope)&&q.every(word=>hay.includes(word));
+  return (!bdHistoryState.onlyReady||!!bdHistoryStory(e))&&(bdHistoryState.scope==='all'||p.testament===bdHistoryState.scope)&&q.every(word=>hay.includes(word));
  });
 }
 function bdHistoryLives(){
@@ -181,10 +181,11 @@ function bdHistoryCard(e){
  const art=e.art?'<img loading="lazy" decoding="async" src="assets/'+bdHistoryEsc(e.art)+'" alt="">':'';
  const main='<button type="button" class="bdh-event-main" data-page="history-event" data-id="'+e.id+'">'+art+'<span class="bdh-event-text"><strong>'+bdHistoryEsc(e.title)+'</strong><small>'+bdHistoryEsc(e.ref||'Historické pozadí')+'</small>'+(bdHistoryDates[e.id]?'<small class="bdh-date">'+bdHistoryEsc(bdHistoryDates[e.id])+'</small>':'')+'<span>'+bdHistoryEsc(e.description)+'</span></span><span class="bdh-open">'+(story?'Podrobnosti →':'Prozkoumat →')+'</span></button>';
  const link=story?'<button type="button" class="bdh-story-link" data-page="'+bdHistoryStoryPage(e)+'" data-id="'+bdHistoryEsc(e.story)+'" aria-label="'+bdHistoryEsc('Celý příběh: '+story.name)+'">📖 Celý příběh →</button>':'';
- return '<article class="bdh-event">'+main+link+'</article>';
+ const read=story&&typeof state!=='undefined'&&(state.completed?.[story.id]!==undefined||state.adventureProgress?.[story.id]?.read);
+ return '<article class="bdh-event">'+main+(read?'<span class="bdh-read-badge">✓ Již objeveno</span>':'')+link+'</article>';
 }
 function renderHistoryTimeline(periodId){
- app.innerHTML='<section class="bdh"><header class="bdh-hero"><div><div class="bdh-kicker">BIBLICKÁ DOBRODRUŽSTVÍ</div><h1>Biblická časová osa</h1><p>Od stvoření světa až po první křesťany. Cestuj dějinami Bible a objevuj příběhy, které spolu souvisejí.</p><span class="bdh-hero-count">'+bdHistoryPeriods.length+' období · '+bdHistoryEvents.length+' událostí</span></div><img src="assets/tile-history-timeline.webp" alt=""></header><div class="bdh-tools"><label class="bdh-search-label" for="bdh-search">Najdi příběh nebo postavu</label><input id="bdh-search" type="search" placeholder="Např. Jákob, Mojžíš, David…" value="'+bdHistoryEsc(bdHistoryState.query)+'"><div class="bdh-controls"><div role="group" aria-label="Část Bible" class="bdh-filters">'+[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']].map(([id,label])=>'<button type="button" data-bdh-filter="'+id+'" aria-pressed="'+(bdHistoryState.scope===id)+'">'+label+'</button>').join('')+'</div><div class="bdh-zoom" role="group" aria-label="Velikost karet"><button type="button" id="bdh-zoom-out" aria-label="Zmenšit karty">−</button><button type="button" id="bdh-zoom-in" aria-label="Zvětšit karty">+</button></div></div></div><p class="bdh-hint">Osa znázorňuje pořadí biblického vyprávění, nikoli měřítko let. Některé příběhy a služby proroků se časově překrývají. Přesná data nejstarších událostí neuvádíme.</p>'+bdHistorySources+'<nav class="bdh-strip" aria-label="Přejít na období"></nav><div class="bdh-results" role="status" aria-live="polite"></div><div class="bdh-lanes"></div></section>';
+ app.innerHTML='<section class="bdh"><header class="bdh-hero"><div><div class="bdh-kicker">BIBLICKÁ DOBRODRUŽSTVÍ</div><h1>Biblická časová osa</h1><p>Od stvoření světa až po první křesťany. Cestuj dějinami Bible a objevuj příběhy, které spolu souvisejí.</p><span class="bdh-hero-count">'+bdHistoryPeriods.length+' období · '+bdHistoryEvents.length+' událostí</span></div><img src="assets/tile-history-timeline.webp" alt=""></header><div class="bdh-tools"><label class="bdh-search-label" for="bdh-search">Najdi příběh nebo postavu</label><input id="bdh-search" type="search" placeholder="Např. Jákob, Mojžíš, David…" value="'+bdHistoryEsc(bdHistoryState.query)+'"><div class="bdh-controls"><div role="group" aria-label="Část Bible" class="bdh-filters">'+[['all','Celá Bible'],['SZ','Starý zákon'],['NZ','Nový zákon']].map(([id,label])=>'<button type="button" data-bdh-filter="'+id+'" aria-pressed="'+(bdHistoryState.scope===id)+'">'+label+'</button>').join('')+'</div><div class="bdh-zoom" role="group" aria-label="Velikost karet"><button type="button" id="bdh-zoom-out" aria-label="Zmenšit karty">−</button><button type="button" id="bdh-zoom-in" aria-label="Zvětšit karty">+</button></div></div><label class="bdh-only"><input type="checkbox" id="bdh-ready" '+(bdHistoryState.onlyReady?'checked':'')+'> Pouze hotové příběhy</label></div><p class="bdh-hint">Osa znázorňuje pořadí biblického vyprávění, nikoli měřítko let. Některé příběhy a služby proroků se časově překrývají. Přesná data nejstarších událostí neuvádíme.</p>'+bdHistorySources+'<nav class="bdh-strip" aria-label="Přejít na období"></nav><div class="bdh-results" role="status" aria-live="polite"></div><div class="bdh-lanes"></div></section>';
  const root=app.querySelector('.bdh'), input=root.querySelector('#bdh-search');
  function refresh(){
   const events=bdHistoryFiltered(), visible=bdHistoryPeriods.filter(p=>events.some(e=>e.period===p.id));
@@ -196,6 +197,7 @@ function renderHistoryTimeline(periodId){
   root.querySelector('#bdh-zoom-in').disabled=bdHistoryState.zoom>=1.4;
  }
  input.addEventListener('input',()=>{bdHistoryState.query=input.value;refresh();});
+ root.querySelector('#bdh-ready')?.addEventListener('change',ev=>{bdHistoryState.onlyReady=ev.target.checked;refresh();});
  root.addEventListener('click',ev=>{
   const button=ev.target.closest('button');
   if(!button)return;
@@ -214,9 +216,18 @@ function renderHistoryEvent(id){
  const story=bdHistoryStory(e);
  const book=typeof bibleBooks!=='undefined'&&index>=0?bibleBooks[index]:null;
  const registry=typeof encyclopediaEntries!=='undefined'?encyclopediaEntries:[];
- const people=registry.filter(x=>e.people.includes(x.id));
+ const named=bdHistoryEventPeople(e);
+ const people=registry.filter(x=>named.includes(x.id));
  const maps=typeof atlasEntries==='function'?atlasEntries():[];
- const map=maps.find(m=>e.story&&m.id===e.story)||maps.find(m=>book&&m.book===book.name&&m.kind==='book');
- const links=[story?bdHistoryButton(bdHistoryStoryPage(e),e.story,'📖 Celý příběh'):'' ,book?bdHistoryButton('book-detail',index,'📚 '+book.name):'',map?bdHistoryButton('atlas-map',map.id,'🗺️ '+(map.id===e.story?'Mapa příběhu':'Mapa knihy')):'',...people.map(x=>bdHistoryButton('encyclopedia-entry',x.id,'👤 '+x.name))].filter(Boolean).join('');
+ const map=maps.find(m=>e.story&&m.id===e.story)||(!['creation','eden','fall','kain','enoch','flood','babel'].includes(e.id)?maps.find(m=>book&&m.book===book.name&&m.kind==='book'):null);
+ const links=[story?bdHistoryButton(bdHistoryStoryPage(e),e.story,'📖 Celý příběh'):'' ,book?bdHistoryButton('book-detail',index,'📚 '+book.name):'',map?bdHistoryButton('atlas-map',map.id,'🗺️ '+(map.id===e.story?'Mapa příběhu':'Mapa knihy')):'',...people.map(x=>bdHistoryButton('encyclopedia-entry',x.id,(x.category==='genealogy'?'🌳 ':'👤 ')+x.name))].filter(Boolean).join('');
  app.innerHTML='<article class="bdh bdh-detail" style="--era:'+p.color+'"><button class="btn alt bdh-back" data-page="history-timeline" data-id="'+p.id+'">← Celá časová osa</button><header class="bdh-detail-hero"><div><p class="bdh-kicker">'+bdHistoryEsc(p.title)+'</p><h1>'+bdHistoryEsc(e.title)+'</h1><p>'+bdHistoryEsc(e.ref||'Historické pozadí')+'</p>'+(bdHistoryDates[e.id]?'<p class="bdh-detail-date">'+bdHistoryEsc(bdHistoryDates[e.id])+' · historické datování</p>':'')+'</div><img src="assets/'+(e.art||p.art)+'" alt=""></header>'+(!e.art?'<p class="bdh-art-note">Ilustrace období</p>':'')+readableBlock('Co se stalo?',e.description)+'<div class="bdh-links">'+(e.chapter?'<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.bible.com/cs/bible/15/'+e.chapter+'.BIBLE21">Otevřít Bibli21 ↗</a>':'')+links+'</div><div class="bdh-neighbors">'+(i>0?bdHistoryButton('history-event',bdHistoryEvents[i-1].id,'← '+bdHistoryEvents[i-1].title):'<span></span>')+(i<bdHistoryEvents.length-1?bdHistoryButton('history-event',bdHistoryEvents[i+1].id,bdHistoryEvents[i+1].title+' →'):'')+'</div>'+bdHistorySources+'</article>';
+}
+
+function bdHistoryEventPeople(e){
+ const extra={
+ 'moses-birth':['mojzis','miriam'],'bush':['mojzis'],'plagues':['mojzis','aron'],'passover':['mojzis','aron'],'sea':['mojzis','aron','miriam'],'manna':['mojzis'],'sinai':['mojzis'],'calf':['mojzis','aron'],'sanctuary':['mojzis','aron'],'spies':['mojzis'],'serpent':['mojzis'],'moses-end':['mojzis'],'daniel-food':['daniel'],'statue':['daniel'],'belshazzar':['daniel'],'lions':['daniel'],'josias':['josias'],'ehud':['ehud'],'jeremiah':['ebed-melech','jeremias'],'eutychos':['pavel','eutychos'],'shipwreck':['pavel']
+ };
+ const people=typeof encyclopediaEntries==='undefined'?[]:encyclopediaEntries.filter(x=>['people','genealogy'].includes(x.category)&&e.story&&x.stories.includes(e.story)).map(x=>x.id);
+ return [...new Set([...e.people,...(extra[e.id]||[]),...people])];
 }

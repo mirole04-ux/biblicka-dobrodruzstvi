@@ -168,9 +168,13 @@ function routeFromHash(){
   try {
     const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
     const [pagePart,query='']=raw.split('?');
-    const page=decodeURIComponent(pagePart||'home');
-    if(!['home','atlas','atlas-map','encyclopedia','encyclopedia-entry','history-timeline','history-event','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','kufr','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho','ebed-comic','ebed-detective','ebed-gear','pavel-comic','daniel-comic','noe-comic','kain-comic','adam-comic','babel-comic','abram-comic'].includes(page))return null;
+    let page=decodeURIComponent(pagePart||'home');
+    if(!['home','atlas','atlas-map','encyclopedia','encyclopedia-entry','history-timeline','history-event','global-search','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','kufr','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho','ebed-comic','ebed-detective','ebed-gear','pavel-comic','daniel-comic','noe-comic','kain-comic','adam-comic','babel-comic','abram-comic'].includes(page))return null;
     const params=new URLSearchParams(query);
+    if(page==='story'&&params.get('id')==='elisa')page='elisha';
+    if(!BIBLE_TRIAL_ONLY&&page==='topic'&&params.get('id')==='patriarchove')page='topic-section';
+    if(['story','quiz','finish'].includes(page)&&!stories.some(s=>s.id===params.get('id')))return null;
+    if(page==='book-detail'&&(!params.has('id')||!/^\d+$/.test(params.get('id'))||Number(params.get('id'))>=bibleBooks.length))return null;
     if(page==='abram-comic'&&params.get('id')!=='abram')return null;
     if(page==='babel-comic'&&params.get('id')!=='babel')return null;
     if(page==='adam-comic'&&params.get('id')!=='adamovi-potomci')return null;
@@ -188,16 +192,17 @@ function restoreScreen(route){
   isRestoring=true;
   stopSpeech();selected=null;
   routeDepth=Math.max(0,Number(route.depth)||0);
-  current={page:route.page||'home',id:route.id??undefined};
+  current={page:route.page==='story'&&route.id==='elisa'?'elisha':route.page||'home',id:route.id??undefined};
   if(trialRouteAllowed('story',current.id)&&['fall','ladder','rachel','wedding','family','flight','jabbok','reunion','ebed-melech','pavel','daniel','noe','kain','adamovi-potomci','babel','abram'].includes(current.id)&&['detective','puzzle','royal-memory'].includes(current.page)){
     if(state.completed?.[current.id]===undefined){current={page:'story',id:current.id};}
     else if(current.page==='detective'){playScope='unlocked';detectiveIndex=Math.max(0,detectiveAvailable().findIndex(c=>c.story===current.id));detectiveHints=1;detectiveGuess=null;}
     else if(current.page==='puzzle'){puzzleStoryMode=current.id;setupPuzzle(3);}
   }
   if(current.page==='play-quiz'&&playModes.some(m=>m[0]===current.id)){playMode=current.id;if(!activePlayQuestions.length)activePlayQuestions=taggedPlaySet();}
-  elishaChapter=Number(route.chapter)||0;
+  elishaChapter=Math.max(0,Math.min(elishaAdventure.chapters.length-1,Number(route.chapter)||0));
   if(current.page==='story')restoreChapterBookmark(current.id);
-  currentQuestion=Number(route.question)||0;
+  if(!BIBLE_TRIAL_ONLY&&['story','elisha'].includes(current.page)){const sid=current.page==='elisha'?'elisa':current.id;if(stories.some(s=>s.id===sid)){state.lastStoryId=sid;save();}}
+  currentQuestion=Math.max(0,Math.min((stories.find(s=>s.id===current.id)?.questions?.length||1)-1,Number(route.question)||0));
   quizCorrect=Number(route.correct)||0;
   if(route.bookTestament)bookTestament=route.bookTestament;if(route.bookMode)bookMode=route.bookMode;if(Number.isInteger(route.bookLevel))bookLevel=route.bookLevel;if(Array.isArray(route.bookPicked))bookPicked=route.bookPicked.slice();bookFeedback=route.bookFeedback||'';
   render();window.scrollTo(0,0);
@@ -210,10 +215,12 @@ function rememberScreen(replace=false){
   updateBackButton();
 }
 function navigate(page,id,record=true){
+  if(page==='story'&&id==='elisa')page='elisha';
+  if(page==='topic'&&id==='patriarchove')page='topic-section';
   if(!trialRouteAllowed(page,id)){page='home';id=undefined;}
   stopSpeech();selected=null;
   current={page,id};
-  if(page==='story'||page==='elisha')restoreChapterBookmark(page==='elisha'?'elisa':id);
+  if(page==='story'||page==='elisha'){const sid=page==='elisha'?'elisa':id;if(sid==='elisa'&&Number.isInteger(state.chapterBookmarks?.elisa))elishaChapter=Math.max(0,Math.min(elishaAdventure.chapters.length-1,state.chapterBookmarks.elisa));restoreChapterBookmark(sid);if(!BIBLE_TRIAL_ONLY&&stories.some(s=>s.id===sid)){state.lastStoryId=sid;save();}}
   if(record)rememberScreen();
   render();window.scrollTo(0,0);
 }
@@ -263,7 +270,7 @@ function fallbackPage(){
     case 'testament':return {page:'books'};
     case 'encyclopedia-entry':return {page:'encyclopedia'};
     case 'history-event':return {page:'history-timeline'};
-    case 'history-timeline':case 'encyclopedia':return {page:'home'};
+    case 'global-search':case 'history-timeline':case 'encyclopedia':return {page:'home'};
     case 'atlas-map':return {page:'atlas',id:'all'};
     case 'atlas':case 'books':case 'library':return {page:'home'};
     default:return {page:'home'};
@@ -309,6 +316,7 @@ function render(){
   if(!BIBLE_TRIAL_ONLY&&typeof renderEbedComic==='function'&&current.id==='ebed-melech'&&current.page==='ebed-comic')renderEbedComic();
   if(!BIBLE_TRIAL_ONLY&&typeof renderEbedChallenge==='function'&&current.id==='ebed-melech'&&['ebed-detective','ebed-gear'].includes(current.page))renderEbedChallenge(current.page);
   if(current.page==='atlas')renderAtlas(current.id);if(current.page==='atlas-map')renderAtlasMap(current.id);
+  if(current.page==='global-search'&&!BIBLE_TRIAL_ONLY&&typeof bdRenderSearch==='function')bdRenderSearch();
   if(current.page==='history-timeline')renderHistoryTimeline(current.id);if(current.page==='history-event')renderHistoryEvent(current.id);
   if(current.page==='encyclopedia')renderEncyclopedia();if(current.page==='encyclopedia-entry')renderEncyclopediaEntry(current.id);
   if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='play-category')renderPlayCategory(current.id);
@@ -319,6 +327,7 @@ function render(){
     }else renderMiniGame();
   }
   if(current.page==='detective')renderDetective();if(current.page==='memory')renderMemory();if(current.page==='puzzle')renderPuzzle();if(current.page==='maze')renderMaze();if(current.page==='timeline')renderTimeline();if(current.page==='play-quiz')renderPlayQuiz();if(current.page==='library')renderLibrary();if(current.page==='books')renderBooks();if(current.page==='book-games')renderBookGames(current.id);if(current.page==='book-game')renderBookGame();if(current.page==='book-shelf')renderBookShelf();if(current.page==='book-extra')renderBookExtra();if(current.page==='testament')renderTestament(current.id);if(current.page==='topic-section')renderTopicSection(current.id);if(current.page==='book-list')renderBookList(current.id);if(current.page==='book-detail')renderBookDetail(current.id);if(current.page==='elisha')renderElisha();if(current.page==='comic')renderComic();if(current.page==='malo-comic')renderMaloComic();if(current.page==='sekera-comic')renderSekeraComic();if(current.page==='eutych-comic')renderEutychComic();if(current.page==='ehud-comic')renderEhudComic();if(current.page==='creation-comic')renderCreationComic();if(current.page==='eden-comic')renderEdenComic();if(current.page==='fall-comic')renderFallComic();if(current.page==='ladder-comic'&&trialRouteAllowed('story','ladder'))renderLadderComic();if(current.page==='jabbok-comic'&&trialRouteAllowed('story','jabbok'))renderJabbokComic();if(current.page==='reunion-comic'&&trialRouteAllowed('story','reunion'))renderReunionComic();if(current.page==='rachel-comic'&&trialRouteAllowed('story','rachel'))renderRachelComic();if(current.page==='wedding-comic'&&trialRouteAllowed('story','wedding'))renderWeddingComic();if(current.page==='family-comic'&&trialRouteAllowed('story','family'))renderFamilyComic();if(current.page==='flight-comic'&&trialRouteAllowed('story','flight'))renderFlightComic();if(current.page==='eden-memory')renderEdenMemory();if(current.page==='royal-memory'){if(current.id&&royalGames[current.id]&&royalMemoryId!==current.id){royalMemoryConfigured=false;royalMemoryPrepare(current.id);}renderRoyalMemory();}if(current.page==='verses')renderVerses();if(current.page==='home')renderHome();if(current.page==='topic')renderTopic(current.id);if(current.page==='story')renderStory(current.id);if(current.page==='quiz')renderQuiz(current.id);if(current.page==='finish')renderFinish(current.id);if(current.page==='profile')renderProfile();
+  if(typeof bdDecorateScreen==='function')bdDecorateScreen();
   if(['play-hub','play-quiz','books','book-games','book-shelf','book-extra','book-list','book-detail','book-game','testament','topic-section','profile','verses','quiz','finish'].includes(current.page))app.insertAdjacentHTML('afterbegin',speakButtons());
   if(BIBLE_TRIAL_ONLY){
     app.querySelectorAll('[data-page]').forEach(el=>{
@@ -472,7 +481,7 @@ function renderAtlas(scope){
 }
 
 function atlasInternalLinks(m){
- const ids=m.kind==='story'?[m.id]:(atlasRelatedStories[m.id]||[]);
+ const ids=m.kind==='story'?[m.id]:(typeof bdStoriesForBook==='function'?bdStoriesForBook(m.index).map(s=>s.id):(atlasRelatedStories[m.id]||[]));
  const related=ids.map(id=>stories.find(s=>s.id===id)).filter(Boolean);
  const storyLinks=related.map(s=>'<button type="button" class="btn" data-page="'+(s.id==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(s.id)+'">📚 '+(m.kind==='story'?'Otevřít příběh: ':'Související příběh: ')+escapeHtml(s.name)+'</button>').join('');
  return '<div class="atlas-source-links"><button type="button" class="btn alt" data-page="book-detail" data-id="'+m.index+'">📖 Otevřít knihu v knihovně: '+escapeHtml(m.book)+'</button>'+storyLinks+'</div>';
@@ -512,8 +521,8 @@ function renderHome(){
     </div>
    </details>
   </div>
-  <button class="home-journey-link home-search-link" type="button" style="--home-art:url(assets/tile-find.webp)" data-page="library" data-story-search="focus">
-   <span class="home-search-icon" aria-hidden="true"><span></span></span><span class="home-menu-copy"><strong>Hledat příběh</strong><small>Podle názvu nebo biblického odkazu</small></span>
+  <button class="home-journey-link home-search-link" type="button" style="--home-art:url(assets/tile-find.webp)" data-page="${BIBLE_TRIAL_ONLY?'library':'global-search'}" ${BIBLE_TRIAL_ONLY?'data-story-search="focus"':''}>
+   <span class="home-search-icon" aria-hidden="true"><span></span></span><span class="home-menu-copy"><strong>${BIBLE_TRIAL_ONLY?'Hledat příběh':'Hledat v celé Bibli'}</strong><small>${BIBLE_TRIAL_ONLY?'Podle názvu nebo biblického odkazu':'Příběhy, knihy, postavy, mapy a události'}</small></span>
   </button>
   <button class="home-journey-link" style="--home-art:url(assets/tile-games.webp)" data-page="play-hub"><span class="home-menu-art" aria-hidden="true">🎲</span><span class="home-menu-copy"><strong>Hry a výzvy</strong><small>Detektivky, pexeso, puzzle, bludiště a kvízy</small></span></button>
   <button class="home-journey-link" style="--home-art:url(assets/map-genesis.webp)" data-page="atlas" data-id="all"><span class="home-menu-art" aria-hidden="true">🗺️</span><span class="home-menu-copy"><strong>Biblický atlas</strong><small>Mapy příběhů a knih Bible</small></span></button>
@@ -551,7 +560,7 @@ function renderTopicSection(id){
 // Katalog příběhů: jedna položka se může objevit ve více tématech, ale obsah je uložen jen jednou.
 const storyTags={abram:['Starý zákon','Patriarchové','Víra a důvěra','Putování'],babel:['Starý zákon','Počátky','Mezopotámie','Spolupráce'],'adamovi-potomci':['Starý zákon','Počátky','Rodina','Víra a důvěra'],kain:['Starý zákon','Počátky','Rodina','Odpovědnost'],flight:['Starý zákon','Patriarchové','Jákob','Víra a důvěra','Pokoj'],family:['Starý zákon','Patriarchové','Jákob','Rodina'],wedding:['Starý zákon','Patriarchové','Jákob','Pravdivost'],rachel:['Starý zákon','Patriarchové','Jákob','Laskavost'],reunion:['Starý zákon','Patriarchové','Jákob','Odpuštění'],jabbok:['Starý zákon','Patriarchové','Jákob','Víra a důvěra'],ladder:['Starý zákon','Patriarchové','Jákob','Víra a důvěra'],fall:['Starý zákon','Počátky','První lidé','Naděje'],eden:['Starý zákon','Počátky','První lidé'],creation:['Starý zákon','Počátky','Stvoření'],noe:['Starý zákon','Počátky','Víra a důvěra'],daniel:['Starý zákon','Proroci','Odvaha'],pavel:['Nový zákon','Apoštolové','Dobrodružství'],elisa:['Starý zákon','Proroci','Zázraky'],josias:['Starý zákon','Králové','Věrnost'],mefiboset:['Starý zákon','Králové','Laskavost'],malomocni:['Starý zákon','Proroci','Zázraky'],sekera:['Starý zákon','Proroci','Zázraky'],eutychos:['Nový zákon','Apoštolové','Dobrodružství'],ehud:['Starý zákon','Soudci','Odvaha']};
 const plannedStories=[
- ['Jošijáš a nalezená kniha','2Kr 22–23','Králové'],['Mefíbóšet u králova stolu','2S 9','Králové'],['Ehúd a nečekaná záchrana','Sd 3','Soudci'],['Debora a Barak','Sd 4–5','Soudci'],['Filip a etiopský dvořan','Sk 8,26–40','Apoštolové']
+ ['Debora a Barak','Sd 4–5','Soudci'],['Filip a etiopský dvořan','Sk 8,26–40','Apoštolové']
 ];
 let libraryFilter='Vše', librarySearch='';
 function renderLibrary(resultsOnly=false){
@@ -1177,7 +1186,7 @@ function renderExpandedPlayHub(){
  ['kufr','🧳','Biblický kufr','Vysvětluj a hádej pojmy','tile-kufr.webp','page','kufr','team','knowledge','2–6 družstev'],
  ['detective','🔎','Detektiv 2.0','Pátrej po indiciích','tile-detective.webp','extra-game','detective','solo','knowledge',detectiveCases.length+' případů'],
  ['maze','🐑','Bludiště','Najdi cestu k ovečce','tile-maze.webp','extra-game','maze','solo','logic','1 hráč'],
- ['timeline','🕰️','Časová osa','Textová osa, obrázková osa nebo Slož komiks','tile-timeline.webp','extra-game','timeline','solo','knowledge image','3 způsoby hraní'],
+ ['timeline','🕰️','Seřaď příběh','Textová osa, obrázková osa nebo Slož komiks','tile-timeline.webp','extra-game','timeline','solo','knowledge image','3 způsoby hraní'],
  ...Object.entries(miniCatalog).map(([key,c])=>[key,c.icon,c.title,c.intro,c.art,'mini-start',key,'solo',key==='diff'||key==='seek'?'image':key==='build'?'logic':'knowledge',counts[key]||'1 hráč'])
  ];
  const visibleCards=BIBLE_TRIAL_ONLY?cards.filter(([id])=>id!=='kufr'&&!trialUpcomingGames.has(id)):cards;
@@ -1240,7 +1249,7 @@ function renderPlayCategory(id){
    ['memory','🃏','Obrázkové pexeso','1 až 6 hráčů','tile-memory.webp'],
    ['puzzle','🧩','Obrázkové puzzle',window.BD_EXPANDED_GAMES?'6 obtížností · 1 hráč':'3 obtížnosti','tile-puzzle.webp'],
    ['maze','🐑','Bludiště','Hledej cestu','tile-maze.webp'],
-   ['timeline','🕰️','Časová osa','Seřaď události','tile-timeline.webp']
+   ['timeline','🕰️','Seřaď příběh','Seřaď události','tile-timeline.webp']
   ];
   content='<h2 class="game-category-section-title">🏰 Velká dobrodružství</h2>'+
    '<button class="game-feature-choice" type="button" data-page="jericho">'+
@@ -1753,7 +1762,7 @@ function applyStoryBanner(){
 
 /* Story navigation, progress and accessible image viewer. */
 const comicStoryIds={'abram-comic':'abram','babel-comic':'babel','adam-comic':'adamovi-potomci','kain-comic':'kain','noe-comic':'noe','daniel-comic':'daniel','pavel-comic':'pavel','ebed-comic':'ebed-melech',comic:'elisa','creation-comic':'creation','eden-comic':'eden','fall-comic':'fall','ladder-comic':'ladder','jabbok-comic':'jabbok','reunion-comic':'reunion','rachel-comic':'rachel','wedding-comic':'wedding','family-comic':'family','flight-comic':'flight','malo-comic':'malomocni','sekera-comic':'sekera','ehud-comic':'ehud','eutych-comic':'eutychos'};
-const storyOrder=['creation','eden','fall','kain','adamovi-potomci','noe','babel','abram','ladder','rachel','wedding','family','flight','jabbok','reunion','ehud','mefiboset','sekera','elisa','malomocni','josias','daniel','ebed-melech','pavel','eutychos'];
+const storyOrder=['creation','eden','fall','kain','adamovi-potomci','noe','babel','abram','ladder','rachel','wedding','family','flight','jabbok','reunion','ehud','mefiboset','sekera','elisa','malomocni','josias','ebed-melech','daniel','eutychos','pavel'];
 function markAdventure(id,key){if(!id)return;state.adventureProgress??={};state.adventureProgress[id]??={};if(!state.adventureProgress[id][key]){state.adventureProgress[id][key]=true;save();}}
 function restoreChapterBookmark(id){
  const n=Number(state.chapterBookmarks?.[id]);if(!Number.isInteger(n)||n<0)return;
@@ -1772,13 +1781,14 @@ function storyProgressRows(id){
 }
 function decorateAdventure(){
  const id=readingStoryId(),banner=app.querySelector('.adventure-banner');
+ if(typeof bdDecorateStory==='function')bdDecorateStory(id);
  if(id&&!BIBLE_TRIAL_ONLY&&!app.querySelector('[data-enc-story]')){const html=encStoryPanel(id);if(html){const section=document.createElement('section');section.dataset.encStory='';section.className='detail-box enc-story-panel';section.innerHTML=html;app.append(section);}}
  if(id&&banner&&!app.querySelector('[data-adventure-progress]')){
  const rows=storyProgressRows(id),n=rows.filter(x=>x[1]).length;
  const box=document.createElement('section');box.dataset.adventureProgress='';box.className='adventure-progress';
  box.innerHTML='<details><summary>🧭 Moje dobrodružství · '+n+' / '+rows.length+'</summary><progress max="'+rows.length+'" value="'+n+'"></progress><div class="adventure-progress-items">'+rows.map(([t,v])=>'<span>'+ (v?'✅':'○')+' '+escapeHtml(t)+'</span>').join('')+'</div><button class="btn ghost" type="button" data-mark-story-read>✓ Označit příběh jako přečtený</button></details>';
  banner.after(box);
- const group=storyOrder.filter(x=>stories.some(s=>s.id===x)&&trialRouteAllowed('story',x));const ix=group.indexOf(id);
+ const group=(typeof bdStorySort==='function'?stories.slice().sort(bdStorySort).map(s=>s.id):storyOrder).filter(x=>stories.some(s=>s.id===x)&&trialRouteAllowed('story',x));const ix=group.indexOf(id);
  if(ix>=0&&!app.querySelector('[data-related-stories]')){const nav=document.createElement('section');nav.dataset.relatedStories='';nav.className='detail-box related-stories';nav.innerHTML='<h2>📖 Další biblická dobrodružství</h2>'+[group[ix-1],group[ix+1]].map((k,i)=>{const s=stories.find(x=>x.id===k);return s?'<button class="btn alt" data-page="'+(k==='elisa'?'elisha':'story')+'" data-id="'+escapeHtml(k)+'">'+(i?'Další: ':'Předchozí: ')+escapeHtml(s.name)+'</button>':'';}).join('');app.append(nav);}
  }
  if(current.page==='profile'&&!app.querySelector('#reading-rate')){const settings=app.querySelector('#journey-settings');if(settings){const div=document.createElement('div');div.innerHTML='<label for="reading-rate">🔊 Rychlost předčítání</label><select id="reading-rate"><option value="0.70">Pomalu</option><option value="0.88">Normálně</option><option value="1.10">Rychleji</option></select>';settings.append(div);const test=document.createElement('button');test.type='button';test.className='btn ghost';test.textContent='🔊 Zkouška českého hlasu';test.onclick=()=>speakCzech('Ahoj! Vítej v Biblických dobrodružstvích.',test,null,e=>alert('Chyba hlasu: '+e.error));settings.append(test);div.querySelector('select').value=(Number(state.readingRate)||.88).toFixed(2);div.querySelector('select').onchange=e=>{state.readingRate=Number(e.target.value);save();};}}
