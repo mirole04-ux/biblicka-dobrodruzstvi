@@ -511,7 +511,7 @@ function renderHome(){
      <span class="home-bible-motto"><span>Otevři</span> <span aria-hidden="true">·</span> <span>Objevuj</span> <span aria-hidden="true">·</span> <span>Přemýšlej</span></span>
     </span>
     <span class="home-bible-art" aria-hidden="true"><span class="home-entry-arrow">→</span></span>
-    <span class="home-bible-caption"><span>KNIHY</span> <span>PŘÍBĚHY</span> <span>HRY</span></span>
+    <span class="home-bible-caption"><span>KNIHY</span> <span>PŘÍBĚHY</span> <span>UČENÍ KNIH</span></span>
    </button>
    <details class="home-bible-about">
     <summary aria-label="O aplikaci" title="O aplikaci"><span class="home-about-icon" aria-hidden="true">i</span></summary>
