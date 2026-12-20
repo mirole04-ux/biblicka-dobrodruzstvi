@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v287-shell';
+const CACHE='biblicka-dobrodruzstvi-v288-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -67,13 +67,13 @@ const CORE=[
   "./abram-adventure.js?v=2",
   "./kufr-cards.js?v=3",
   "./kufr-game.js?v=6",
-  "./encyclopedia.js?v=11",
+  "./encyclopedia.js?v=12",
   "./encyclopedia-animals.js?v=4",
   "./encyclopedia-plants.js?v=2",
   "./encyclopedia-genesis-people.js?v=1",
   "./encyclopedia-trees.js?v=6",
   "./history-timeline.js?v=6",
-  "./content-links.js?v=3",
+  "./content-links.js?v=4",
   "./offline-panel.js?v=1",
   "./archaeology.js?v=1",
   "./encyclopedia-world.js?v=1",
@@ -93,12 +93,22 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await Promise.all(keys.filter(k=>k.startsWith('biblicka-dobrodruzstvi-')&&k!==CACHE&&k!==MEDIA&&k!==LEGACY).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
+let revisionInventory;
+async function mediaRevisions(){
+ if(!revisionInventory) revisionInventory=(async()=>{const c=await caches.open(CACHE);const r=await c.match(absolute('offline-manifest.json').href);if(!r)throw Error('Missing offline inventory');const m=await r.json();return new Map(m.files.map(x=>[canonical(absolute(x.path).href),x.revision]));})().catch(e=>{revisionInventory=null;throw e;});
+ return revisionInventory;
+}
+async function revisionKey(url){
+ const key=mediaKey(url), rev=(await mediaRevisions()).get(canonical(url));
+ if(!rev)return key;
+ const u=new URL(key);u.searchParams.set('bdrev',rev);return u.href;
+}
 async function mediaResponse(request){
- const c=await caches.open(MEDIA),key=mediaKey(request.url),revised=key!==canonical(request.url);
+ const c=await caches.open(MEDIA),key=await revisionKey(request.url).catch(()=>mediaKey(request.url)),revised=key!==canonical(request.url);
  // Versioned images are revalidated online; downloaded media is available without its query string.
  if(revised||!new URL(request.url).search){const hit=await c.match(key);if(hit)return hit;}
- try{const response=await fetch(revised?key:request);if(response.ok)await c.put(key,response.clone()).catch(()=>{});else{const hit=await c.match(key)||await c.match(canonical(request.url));if(hit)return hit;}return response;}
- catch(err){const hit=await c.match(key)||await c.match(canonical(request.url))||await caches.match(request,{cacheName:LEGACY})||await caches.match(key,{cacheName:LEGACY,ignoreSearch:true});if(hit)return hit;return Response.error();}
+ try{const response=await fetch(revised?key:request);if(response.ok)await c.put(key,response.clone()).catch(()=>{});else{const hit=await c.match(key)||await c.match(mediaKey(request.url))||await c.match(canonical(request.url));if(hit)return hit;}return response;}
+ catch(err){const hit=await c.match(key)||await c.match(mediaKey(request.url))||await c.match(canonical(request.url))||await caches.match(request,{cacheName:LEGACY})||await caches.match(key,{cacheName:LEGACY,ignoreSearch:true});if(hit)return hit;return Response.error();}
 }
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
@@ -118,12 +128,12 @@ self.addEventListener('message',event=>{
  if(activeJob){port.postMessage({type:'error',message:'Stahování již probíhá.'});return;}
  const controller=new AbortController();activeJob=controller;
  event.waitUntil((async()=>{try{
- const manifest=await (await fetch(absolute('offline-manifest.json').href,{cache:'no-cache',signal:controller.signal})).json();
+ const manifest=await (await (await caches.open(CACHE)).match(absolute('offline-manifest.json').href)).json();
  const group=d.group||'all';const items=manifest.files.filter(x=>group==='all'||group===x.group);
  const c=await caches.open(MEDIA);let done=0,bytes=0,failed=[],cached=0;
  const queue=items.slice();
  async function work(){while(queue.length&&!controller.signal.aborted){const item=queue.shift(),u=absolute(item.path);if(u.origin!==self.location.origin||!u.pathname.startsWith(absolute('./').pathname))continue;
- try{const hit=await c.match(mediaKey(u.href));if(hit){cached++;}else{const r=await fetch(mediaKey(u.href)===canonical(u.href)?u.href:mediaKey(u.href),{signal:controller.signal,cache:'no-cache'});if(!r.ok)throw Error(String(r.status));const blob=await r.clone().blob();await c.put(mediaKey(u.href),r);bytes+=blob.size;}}catch(e){if(!controller.signal.aborted)failed.push(item.path);}finally{done++;port.postMessage({type:'progress',done,total:items.length,bytes,failed:failed.length,cached});}}}
+ try{const key=await revisionKey(u.href);const hit=await c.match(key);if(hit){cached++;}else{const r=await fetch(key,{signal:controller.signal,cache:'no-cache'});if(!r.ok)throw Error(String(r.status));const blob=await r.clone().blob();await c.put(key,r);bytes+=blob.size;}}catch(e){if(!controller.signal.aborted)failed.push(item.path);}finally{done++;port.postMessage({type:'progress',done,total:items.length,bytes,failed:failed.length,cached});}}}
  await Promise.all(Array.from({length:3},work));port.postMessage({type:'complete',done,total:items.length,bytes,failed,cached,cancelled:controller.signal.aborted});
  }catch(e){port.postMessage({type:'error',message:controller.signal.aborted?'Stahování zastaveno.':String(e.message||e)});}finally{activeJob=null;}})());
 });

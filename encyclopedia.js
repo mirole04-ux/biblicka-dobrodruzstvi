@@ -95,7 +95,7 @@ function encRegisterIllustrated(category,groups,profiles,connections){
    id,name,category,illustratedGroup,icon,biblicalOrder,short,detail,chapter,
    ref:encVerseLabel(chapter),aliases:[aliases,existing?.aliases].filter(Boolean).join(' '),
    sources:references.map(reference=>[encVerseLabel(reference),reference]),
-   art:`encyclopedia-${category}/${encNorm(id)}.webp`,atlas:existing?.atlas??[],
+   art:`encyclopedia-${category}/${encNorm(id)}.webp`,atlas:[...new Set([...(existing?.atlas??[]),...(links?.atlas??[])])],
    related:[...new Set([...(existing?.related??[]),...(links?.related??[])])],
    stories:[...new Set([...(existing?.stories??[]),...(links?.stories??[])])]
   };
@@ -206,6 +206,7 @@ function renderEncyclopedia(){
  encRenderResults();
 }
 function encBibleUrl(reference){return 'https://www.bible.com/cs/bible/15/'+reference+'.B21';}
+document.addEventListener('click',event=>{const a=event.target.closest?.('a[href*="bible.com/"]');if(a&&navigator.onLine===false){event.preventDefault();alert('Otevření Bible21 vyžaduje připojení k internetu.');}});
 function encReadBlock(title,copy){return '<section class="detail-box readable-block enc-read"><div class="readable-head"><h2>'+escapeHtml(title)+'</h2>'+readerButton()+'</div><div class="readable-content"><p>'+escapeHtml(copy)+'</p></div></section>';}
 function encMoreVerseSources(sources=[]){
  const extra=sources.slice(1);

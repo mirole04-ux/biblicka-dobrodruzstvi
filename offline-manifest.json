@@ -1,4896 +1,5874 @@
 {
-  "version": 1,
+  "version": 2,
   "inventory": "repository",
   "files": [
     {
       "path": "assets/abram-chapter-1.webp",
       "group": "stories",
-      "bytes": 89478
+      "bytes": 89478,
+      "revision": "0da3307f0591562555fb6ea8ae677a4456776ae5"
     },
     {
       "path": "assets/abram-chapter-2.webp",
       "group": "stories",
-      "bytes": 97468
+      "bytes": 97468,
+      "revision": "8852bf818858bba44b6674adab3bb1bac6f3eb6b"
     },
     {
       "path": "assets/abram-chapter-3.webp",
       "group": "stories",
-      "bytes": 114498
+      "bytes": 114498,
+      "revision": "774973a605204e71283384020975dd1a35d515a0"
     },
     {
       "path": "assets/abram-chapter-4.webp",
       "group": "stories",
-      "bytes": 105336
+      "bytes": 105336,
+      "revision": "df960f7ccc6ee8ff8eea4d77f6295ad99490b993"
     },
     {
       "path": "assets/abram-comic-1.webp",
       "group": "stories",
-      "bytes": 61934
+      "bytes": 61934,
+      "revision": "8145f5069df6fad1e7a5d3a2c76c94b24ab44c5e"
     },
     {
       "path": "assets/abram-comic-2.webp",
       "group": "stories",
-      "bytes": 65992
+      "bytes": 65992,
+      "revision": "dedcb0bd07f9238cea70d59fed7c01f0b69fd8e3"
     },
     {
       "path": "assets/abram-comic-3.webp",
       "group": "stories",
-      "bytes": 97044
+      "bytes": 97044,
+      "revision": "b31049ac15c823b16e6d85f19fcbc89e9b03e846"
     },
     {
       "path": "assets/abram-comic-4.webp",
       "group": "stories",
-      "bytes": 105438
+      "bytes": 105438,
+      "revision": "c7a71761797b77866c01ebf1fd297353e64d5336"
     },
     {
       "path": "assets/abram-comic-5.webp",
       "group": "stories",
-      "bytes": 103332
+      "bytes": 103332,
+      "revision": "092bd66f7c490784597cb2269169fb03ea78cfe8"
     },
     {
       "path": "assets/abram-comic-6.webp",
       "group": "stories",
-      "bytes": 82912
+      "bytes": 82912,
+      "revision": "591428fa1fd1e9684d5ac59511280ce4cf68c772"
     },
     {
       "path": "assets/abram-comic-7.webp",
       "group": "stories",
-      "bytes": 75694
+      "bytes": 75694,
+      "revision": "48244a0402e3706475f97a13850e3cb94581a119"
     },
     {
       "path": "assets/abram-comic-8.webp",
       "group": "stories",
-      "bytes": 75560
+      "bytes": 75560,
+      "revision": "ce3739ef6f954717f14cf3e5983898050c61c789"
     },
     {
       "path": "assets/adam-chapter-1.webp",
       "group": "stories",
-      "bytes": 78508
+      "bytes": 78508,
+      "revision": "edfcd34f60acaaa4376b78181954f7199edc8960"
     },
     {
       "path": "assets/adam-chapter-2.webp",
       "group": "stories",
-      "bytes": 84972
+      "bytes": 84972,
+      "revision": "d01921148c1e1f5b1044819b77a2c02c43294eb1"
     },
     {
       "path": "assets/adam-chapter-3.webp",
       "group": "stories",
-      "bytes": 96244
+      "bytes": 96244,
+      "revision": "a350e182bb39c2c864f57ed15d3600b4cba5ce00"
     },
     {
       "path": "assets/adam-chapter-4.webp",
       "group": "stories",
-      "bytes": 80654
+      "bytes": 80654,
+      "revision": "bd2b06b9682d3da22ae0b2a1930f4961f8f75f5e"
     },
     {
       "path": "assets/adam-comic-1.webp",
       "group": "stories",
-      "bytes": 81958
+      "bytes": 81958,
+      "revision": "abab01942edc97689f70d66151152a53727e9684"
     },
     {
       "path": "assets/adam-comic-2.webp",
       "group": "stories",
-      "bytes": 83104
+      "bytes": 83104,
+      "revision": "8188e6dff0e47c32ee39975dffa91ad51b1ba6bd"
     },
     {
       "path": "assets/adam-comic-3.webp",
       "group": "stories",
-      "bytes": 66588
+      "bytes": 66588,
+      "revision": "5001c99055f95454de6f54995a31b934af6acbfa"
     },
     {
       "path": "assets/adam-comic-4.webp",
       "group": "stories",
-      "bytes": 84974
+      "bytes": 84974,
+      "revision": "92879ee5a7661df96909fc328469ebac045c09ba"
     },
     {
       "path": "assets/adam-comic-5.webp",
       "group": "stories",
-      "bytes": 80604
+      "bytes": 80604,
+      "revision": "cdbda26d98525fff891a29d103cc383eb94f4948"
     },
     {
       "path": "assets/adam-comic-6.webp",
       "group": "stories",
-      "bytes": 81274
+      "bytes": 81274,
+      "revision": "c447712f8353c2adc0ccfb4104f95c64fc28d7a1"
     },
     {
       "path": "assets/adam-comic-7.webp",
       "group": "stories",
-      "bytes": 38812
+      "bytes": 38812,
+      "revision": "51ba5862dddf0cb90bc902bc27152abc49996c40"
     },
     {
       "path": "assets/adam-comic-8.webp",
       "group": "stories",
-      "bytes": 60934
+      "bytes": 60934,
+      "revision": "d6e2b71484c4d89f0aa251ed1ecaa064ce6c4b53"
     },
     {
       "path": "assets/archaeology-altar.webp",
       "group": "games",
-      "bytes": 45120
+      "bytes": 45120,
+      "revision": "52b9001153ca2d1fd5aeb115f66387dee92af116"
     },
     {
       "path": "assets/archaeology-anchor.webp",
       "group": "games",
-      "bytes": 38614
+      "bytes": 38614,
+      "revision": "021702ae035769a09ca68fe45b2ab53d4bd4604e"
     },
     {
       "path": "assets/archaeology-axe.webp",
       "group": "games",
-      "bytes": 23608
+      "bytes": 23608,
+      "revision": "6e205008b847914a9a4b770fc9e7a420294cec14"
     },
     {
       "path": "assets/archaeology-balance.webp",
       "group": "games",
-      "bytes": 36902
+      "bytes": 36902,
+      "revision": "d6f5520289e3425426c3d503b8f9278eea69c508"
     },
     {
       "path": "assets/archaeology-basket.webp",
       "group": "games",
-      "bytes": 46028
+      "bytes": 46028,
+      "revision": "60ff4aac0ecaab3c2cbb52490c47e34dcdc10c05"
     },
     {
       "path": "assets/archaeology-brick.webp",
       "group": "games",
-      "bytes": 25122
+      "bytes": 25122,
+      "revision": "4c590258dffda8ddc9eef3bedb67f193fa9fae55"
     },
     {
       "path": "assets/archaeology-coins.webp",
       "group": "games",
-      "bytes": 61066
+      "bytes": 61066,
+      "revision": "509ac79326b2f38e1fb64faf16f9ceee450e10db"
     },
     {
       "path": "assets/archaeology-cymbals.webp",
       "group": "games",
-      "bytes": 33188
+      "bytes": 33188,
+      "revision": "afe85a4f7aed714bf0d9ad575136da607045c897"
     },
     {
       "path": "assets/archaeology-drum.webp",
       "group": "games",
-      "bytes": 32194
+      "bytes": 32194,
+      "revision": "6f9ddc84ddf5f15831737901a90e50b8249cd1aa"
     },
     {
       "path": "assets/archaeology-flask.webp",
       "group": "games",
-      "bytes": 30628
+      "bytes": 30628,
+      "revision": "40317f4060b20d11b355c0ae155c39c692af845a"
     },
     {
       "path": "assets/archaeology-jug.webp",
       "group": "games",
-      "bytes": 32166
+      "bytes": 32166,
+      "revision": "8134b793daeed450e9e311670a9340f086fbead7"
     },
     {
       "path": "assets/archaeology-lamp.webp",
       "group": "games",
-      "bytes": 30330
+      "bytes": 30330,
+      "revision": "0e65a7f0740a409c470aca821ac16b200fa88e15"
     },
     {
       "path": "assets/archaeology-lyre.webp",
       "group": "games",
-      "bytes": 38196
+      "bytes": 38196,
+      "revision": "61cdb9cce818e1caf71b1cecf4cf7884d981b2b7"
     },
     {
       "path": "assets/archaeology-mill.webp",
       "group": "games",
-      "bytes": 43028
+      "bytes": 43028,
+      "revision": "d9532a1be06cb30a4a5559b362eaffc449cfbc5d"
     },
     {
       "path": "assets/archaeology-needle.webp",
       "group": "games",
-      "bytes": 32624
+      "bytes": 32624,
+      "revision": "d29304d0d1e392f5a3642f09343a3e06dd3d58c3"
     },
     {
       "path": "assets/archaeology-net.webp",
       "group": "games",
-      "bytes": 61576
+      "bytes": 61576,
+      "revision": "58f850d17ccc54af2caf2dbe571041275aad4641"
     },
     {
       "path": "assets/archaeology-oar.webp",
       "group": "games",
-      "bytes": 28452
+      "bytes": 28452,
+      "revision": "41a4c55a1e5bf14e6b188a68e55866baa67dac67"
     },
     {
       "path": "assets/archaeology-plow.webp",
       "group": "games",
-      "bytes": 20026
+      "bytes": 20026,
+      "revision": "4b512edcd57c6ce553327a12a18886572a931046"
     },
     {
       "path": "assets/archaeology-sandals.webp",
       "group": "games",
-      "bytes": 39736
+      "bytes": 39736,
+      "revision": "520377ef6e45189e9a98c792a3e860aa11926e97"
     },
     {
       "path": "assets/archaeology-scroll.webp",
       "group": "games",
-      "bytes": 26938
+      "bytes": 26938,
+      "revision": "3498e23ec4a78d8a7895feeee0808586c5d4ec2f"
     },
     {
       "path": "assets/archaeology-seal.webp",
       "group": "games",
-      "bytes": 51478
+      "bytes": 51478,
+      "revision": "515ba8f3f37d6a182b11af2c62f1d301a58de919"
     },
     {
       "path": "assets/archaeology-shofar.webp",
       "group": "games",
-      "bytes": 34148
+      "bytes": 34148,
+      "revision": "9175d06e96da42ca071d327eb3db03472729a159"
     },
     {
       "path": "assets/archaeology-sickle.webp",
       "group": "games",
-      "bytes": 19332
+      "bytes": 19332,
+      "revision": "fa0a72470fba5b3202fcc229034a675d6dfa3f69"
     },
     {
       "path": "assets/archaeology-sling.webp",
       "group": "games",
-      "bytes": 32392
+      "bytes": 32392,
+      "revision": "14c77ed52c332ee6be8bf2abbbeed9aaaedabe12"
     },
     {
       "path": "assets/archaeology-spindle.webp",
       "group": "games",
-      "bytes": 17564
+      "bytes": 17564,
+      "revision": "f46e08a713116142bd460ca578205a878bc1b02e"
     },
     {
       "path": "assets/archaeology-staff.webp",
       "group": "games",
-      "bytes": 26740
+      "bytes": 26740,
+      "revision": "71389edd8ad7bcfd797bcef23937133b2930c1a0"
     },
     {
       "path": "assets/archaeology-tablet.webp",
       "group": "games",
-      "bytes": 56004
+      "bytes": 56004,
+      "revision": "d087e350508ac8a497ed14996b52ee171a92c0c6"
     },
     {
       "path": "assets/archaeology-tablets.webp",
       "group": "games",
-      "bytes": 46108
+      "bytes": 46108,
+      "revision": "877d7b802c4a3095df99fc6bdc942d6067734271"
     },
     {
       "path": "assets/archaeology-waterskin.webp",
       "group": "games",
-      "bytes": 34876
+      "bytes": 34876,
+      "revision": "78bbc27fedadbec226c77571af6bbf928b706c82"
     },
     {
       "path": "assets/archaeology-yoke.webp",
       "group": "games",
-      "bytes": 25158
+      "bytes": 25158,
+      "revision": "d56effa9492adbaf4e31e032cdf1925052d2512f"
     },
     {
       "path": "assets/ark-expedition-v246.webp",
       "group": "games",
-      "bytes": 158130
+      "bytes": 158130,
+      "revision": "2f20990da4bfaf02eb7524568c7b5ba36a077f01"
     },
     {
       "path": "assets/babel-chapter-1.webp",
       "group": "stories",
-      "bytes": 100522
+      "bytes": 100522,
+      "revision": "5b40602b098b58dae8201a90a4e3d7ed041d8a41"
     },
     {
       "path": "assets/babel-chapter-2.webp",
       "group": "stories",
-      "bytes": 98172
+      "bytes": 98172,
+      "revision": "8b61d85678661ef1e01a033ba987c2290de5588f"
     },
     {
       "path": "assets/babel-chapter-3.webp",
       "group": "stories",
-      "bytes": 89776
+      "bytes": 89776,
+      "revision": "a4092dfe4965b6c3145d5ee79c52d2ecd09ee0d2"
     },
     {
       "path": "assets/babel-chapter-4.webp",
       "group": "stories",
-      "bytes": 77322
+      "bytes": 77322,
+      "revision": "6dd4c5b315547020f73ff71beb2d3568dbe6dbf0"
     },
     {
       "path": "assets/babel-comic-1.webp",
       "group": "stories",
-      "bytes": 75490
+      "bytes": 75490,
+      "revision": "7da32b7b66246af1d89015030e127ece62d370e6"
     },
     {
       "path": "assets/babel-comic-2.webp",
       "group": "stories",
-      "bytes": 90692
+      "bytes": 90692,
+      "revision": "5fd1ef0cc2fa1c0f82d72dddecf1ab6a00baa3e4"
     },
     {
       "path": "assets/babel-comic-3.webp",
       "group": "stories",
-      "bytes": 89366
+      "bytes": 89366,
+      "revision": "2d67fd90fa02cfcc83b6b3ef87b8a5265ad8e528"
     },
     {
       "path": "assets/babel-comic-4.webp",
       "group": "stories",
-      "bytes": 79302
+      "bytes": 79302,
+      "revision": "d05fa88ffd25e4a7ec0735dcd0fd6180cdf99ed2"
     },
     {
       "path": "assets/babel-comic-5.webp",
       "group": "stories",
-      "bytes": 86242
+      "bytes": 86242,
+      "revision": "1785772442dcd4ab76fc3303a896544295bfbd63"
     },
     {
       "path": "assets/babel-comic-6.webp",
       "group": "stories",
-      "bytes": 66568
+      "bytes": 66568,
+      "revision": "491daaf971607ae5c752ffdd43f8256eeca8741b"
     },
     {
       "path": "assets/babel-comic-7.webp",
       "group": "stories",
-      "bytes": 68452
+      "bytes": 68452,
+      "revision": "f33ba7dd63d67fb32a1d8bbdf0f5cda3ffd68e28"
     },
     {
       "path": "assets/babel-comic-8.webp",
       "group": "stories",
-      "bytes": 85938
+      "bytes": 85938,
+      "revision": "fed159c3c5693f509f57b9d9c2146fca81d2d07d"
     },
     {
       "path": "assets/babel-workshop.webp",
       "group": "atlas",
-      "bytes": 276936
+      "bytes": 276936,
+      "revision": "85c0a1d1620003c75cbea2bf32ba176a3157eeec"
     },
     {
       "path": "assets/book-apostles.webp",
       "group": "books",
-      "bytes": 105216
+      "bytes": 105216,
+      "revision": "f091956b8672eb3b86bb5541dc58dbadf89eeee2"
     },
     {
       "path": "assets/book-creation.webp",
       "group": "books",
-      "bytes": 120920
+      "bytes": 120920,
+      "revision": "9fcc857bfc47a0adf397fe1bafdee39fbde4b22e"
     },
     {
       "path": "assets/book-deuteronomium.webp",
       "group": "books",
-      "bytes": 331806
+      "bytes": 331806,
+      "revision": "6d93857ed5733b58887ac5f15638399d1f210aae"
     },
     {
       "path": "assets/book-ecclesiastes.webp",
       "group": "books",
-      "bytes": 259626
+      "bytes": 259626,
+      "revision": "98011e6a9b9bf684b2faa9b3e3802f66f2844f24"
     },
     {
       "path": "assets/book-esther.webp",
       "group": "books",
-      "bytes": 300996
+      "bytes": 300996,
+      "revision": "bcc95b6a282deb0a85f377417bde817495da5e9f"
     },
     {
       "path": "assets/book-exodus.webp",
       "group": "books",
-      "bytes": 104554
+      "bytes": 104554,
+      "revision": "7db0c7c7f67b75a839938f4249d5ff9299c4c814"
     },
     {
       "path": "assets/book-ezra.webp",
       "group": "books",
-      "bytes": 360090
+      "bytes": 360090,
+      "revision": "d434f60e444c0322638fec94e5993d5487bf832c"
     },
     {
       "path": "assets/book-first-chronicles.webp",
       "group": "books",
-      "bytes": 348266
+      "bytes": 348266,
+      "revision": "8c1a3e7bb1d9b367001586950f87c0d0d0c31c79"
     },
     {
       "path": "assets/book-first-kings.webp",
       "group": "books",
-      "bytes": 350028
+      "bytes": 350028,
+      "revision": "479f09729c0402098dc17c1f5298a432abe9d9d3"
     },
     {
       "path": "assets/book-jesus.webp",
       "group": "books",
-      "bytes": 103488
+      "bytes": 103488,
+      "revision": "5c0d0cc3a72e28ab76981ee95af50d3558770840"
     },
     {
       "path": "assets/book-job.webp",
       "group": "books",
-      "bytes": 299658
+      "bytes": 299658,
+      "revision": "5dbeb05d8a6bf1416fd3295015c69a56c0d4366a"
     },
     {
       "path": "assets/book-leviticus.webp",
       "group": "books",
-      "bytes": 348222
+      "bytes": 348222,
+      "revision": "67f3302c06f38054a859ab55928a7daa6ff4795d"
     },
     {
       "path": "assets/book-nehemiah.webp",
       "group": "books",
-      "bytes": 332574
+      "bytes": 332574,
+      "revision": "75192adc8fba77ceac0c391c1a7d4cde0fdfa9fd"
     },
     {
       "path": "assets/book-numeri.webp",
       "group": "books",
-      "bytes": 382562
+      "bytes": 382562,
+      "revision": "5f8a9a52036406997ad6fa6423aca1fec12c2aa7"
     },
     {
       "path": "assets/book-proverbs.webp",
       "group": "books",
-      "bytes": 325898
+      "bytes": 325898,
+      "revision": "2bb5aaac7a6446b9d063973887176e9bd2b010e8"
     },
     {
       "path": "assets/book-psalms.webp",
       "group": "books",
-      "bytes": 311978
+      "bytes": 311978,
+      "revision": "e94e655573edece83476a6d1746065b585ee6335"
     },
     {
       "path": "assets/book-ruth.webp",
       "group": "books",
-      "bytes": 93322
+      "bytes": 93322,
+      "revision": "00010e9afe372b4ed13ea7787b570cff075bde31"
     },
     {
       "path": "assets/book-second-chronicles.webp",
       "group": "books",
-      "bytes": 324930
+      "bytes": 324930,
+      "revision": "ed426b0b742ed642809373361537dc71ee7e8461"
     },
     {
       "path": "assets/book-second-kings.webp",
       "group": "books",
-      "bytes": 288042
+      "bytes": 288042,
+      "revision": "1462ade957b6b82e7f8dac6a8df8bb095125ef9d"
     },
     {
       "path": "assets/book-second-samuel.webp",
       "group": "books",
-      "bytes": 382284
+      "bytes": 382284,
+      "revision": "63e8282f84a8672ee8179f7d21fc9fe373de3964"
     },
     {
       "path": "assets/book-song-of-songs.webp",
       "group": "books",
-      "bytes": 351350
+      "bytes": 351350,
+      "revision": "e68d7d668538a4a7cf7c753c3c9680ac6d769abf"
     },
     {
       "path": "assets/book-wisdom.webp",
       "group": "books",
-      "bytes": 111110
+      "bytes": 111110,
+      "revision": "73aeeef9f50252b808ab1076ebe9e30089fba1f2"
     },
     {
       "path": "assets/card-all-storybook.webp",
       "group": "games",
-      "bytes": 115704
+      "bytes": 115704,
+      "revision": "b88b8a400864532b7dc3faa8ee87fd63b786ce57"
     },
     {
       "path": "assets/card-new-storybook.webp",
       "group": "games",
-      "bytes": 158226
+      "bytes": 158226,
+      "revision": "76079de359886cec14168a477772f6c377a05b12"
     },
     {
       "path": "assets/card-new-testament.svg",
       "group": "games",
-      "bytes": 3448
+      "bytes": 3448,
+      "revision": "9259562b386a83e8127f51f70d39a3292354f68b"
     },
     {
       "path": "assets/card-old-storybook.webp",
       "group": "games",
-      "bytes": 121822
+      "bytes": 121822,
+      "revision": "ff6a1f22c3a6708a7034931bd3723abd5bfea86a"
     },
     {
       "path": "assets/card-old-testament.svg",
       "group": "games",
-      "bytes": 2928
+      "bytes": 2928,
+      "revision": "24ee5e5d3e9e195820e94f7a314318b1861fb484"
     },
     {
       "path": "assets/card-whole-bible.svg",
       "group": "games",
-      "bytes": 2756
+      "bytes": 2756,
+      "revision": "9cdfc1d8cddae07545c6768605db095e1a161326"
     },
     {
       "path": "assets/comic-1-1.webp",
       "group": "stories",
-      "bytes": 41324
+      "bytes": 41324,
+      "revision": "7ce410ed2d9dabcbdf438f358236736a48db8b3a"
     },
     {
       "path": "assets/comic-1-2.webp",
       "group": "stories",
-      "bytes": 39470
+      "bytes": 39470,
+      "revision": "8947e5390365a6878eefd787ae96c7b47eaf2313"
     },
     {
       "path": "assets/comic-1-3.webp",
       "group": "stories",
-      "bytes": 47704
+      "bytes": 47704,
+      "revision": "f5ab66c57112274f30dc68714f5f704c0f151459"
     },
     {
       "path": "assets/comic-1-4.webp",
       "group": "stories",
-      "bytes": 40058
+      "bytes": 40058,
+      "revision": "84bbd82d661a8fba17013c0754536eec1141faa2"
     },
     {
       "path": "assets/comic-2-1.webp",
       "group": "stories",
-      "bytes": 41754
+      "bytes": 41754,
+      "revision": "281ccdc2de9cba6dfeddbe721e997a5e4731d11e"
     },
     {
       "path": "assets/comic-2-2.webp",
       "group": "stories",
-      "bytes": 37364
+      "bytes": 37364,
+      "revision": "941909b817c5e212142ad89adf2e912859c3cde9"
     },
     {
       "path": "assets/comic-2-3.webp",
       "group": "stories",
-      "bytes": 38646
+      "bytes": 38646,
+      "revision": "f12b3466593e5acdb5c8c35c38fab4e0de7af7f6"
     },
     {
       "path": "assets/comic-2-4.webp",
       "group": "stories",
-      "bytes": 41684
+      "bytes": 41684,
+      "revision": "7524da2f9e88d640ce309472ec50fd4a945dfd5e"
     },
     {
       "path": "assets/comic-3-1.webp",
       "group": "stories",
-      "bytes": 40782
+      "bytes": 40782,
+      "revision": "de474d0fd284c54765038d0ae8edbba6e6c6dad8"
     },
     {
       "path": "assets/comic-3-2.webp",
       "group": "stories",
-      "bytes": 29858
+      "bytes": 29858,
+      "revision": "e471b635124ebdca6d7601dc226fe2603a08980f"
     },
     {
       "path": "assets/comic-3-3.webp",
       "group": "stories",
-      "bytes": 31682
+      "bytes": 31682,
+      "revision": "bbd143f106373890eeacaf4ab2b724572d518f0c"
     },
     {
       "path": "assets/comic-3-4.webp",
       "group": "stories",
-      "bytes": 41132
+      "bytes": 41132,
+      "revision": "f5392078e96a17f23301b9d1fe9645d4bb05cf4d"
     },
     {
       "path": "assets/comic-4-1.webp",
       "group": "stories",
-      "bytes": 44234
+      "bytes": 44234,
+      "revision": "a2781f91212068927d686c7afe50021133327740"
     },
     {
       "path": "assets/comic-4-2.webp",
       "group": "stories",
-      "bytes": 39962
+      "bytes": 39962,
+      "revision": "64b0406a3ee8dd8453476f25abbe67caef19a7cf"
     },
     {
       "path": "assets/comic-4-3.webp",
       "group": "stories",
-      "bytes": 37612
+      "bytes": 37612,
+      "revision": "61b1ec470813e85420e4c89a174a19929b9e0805"
     },
     {
       "path": "assets/comic-4-4.webp",
       "group": "stories",
-      "bytes": 41522
+      "bytes": 41522,
+      "revision": "19408bcdf60dcec49f2a743af9b6201cd6196bd7"
     },
     {
       "path": "assets/comic-bubble-01.webp",
       "group": "stories",
-      "bytes": 126646
+      "bytes": 126646,
+      "revision": "f15663f0d68d45f66b06d1b17a0e7f5576c6fbcd"
     },
     {
       "path": "assets/comic-bubble-02.webp",
       "group": "stories",
-      "bytes": 126506
+      "bytes": 126506,
+      "revision": "6dbf834491cafdf772edc5f22d9b71f0b440e56c"
     },
     {
       "path": "assets/comic-bubble-03.webp",
       "group": "stories",
-      "bytes": 144260
+      "bytes": 144260,
+      "revision": "8900c95f190ad8d012c50ece0dafdcb9d91a5b81"
     },
     {
       "path": "assets/comic-bubble-04.webp",
       "group": "stories",
-      "bytes": 129680
+      "bytes": 129680,
+      "revision": "661967e4b45d64625b23011844ec7a4867a144e9"
     },
     {
       "path": "assets/comic-bubble-05.webp",
       "group": "stories",
-      "bytes": 126832
+      "bytes": 126832,
+      "revision": "ebbea3fee3fe8701a802abe950b0829393e367b9"
     },
     {
       "path": "assets/comic-bubble-06.webp",
       "group": "stories",
-      "bytes": 124824
+      "bytes": 124824,
+      "revision": "a98b1a544ac5dcf4f999a17a6e46edd57b6ed6ac"
     },
     {
       "path": "assets/comic-bubble-07.webp",
       "group": "stories",
-      "bytes": 119680
+      "bytes": 119680,
+      "revision": "e5447fe6d918e767b2035a6c35c37d117870c986"
     },
     {
       "path": "assets/comic-bubble-08.webp",
       "group": "stories",
-      "bytes": 131148
+      "bytes": 131148,
+      "revision": "5e2aa890713560772337dc9b9cdc647a1e105afd"
     },
     {
       "path": "assets/comic-bubble-09.webp",
       "group": "stories",
-      "bytes": 118622
+      "bytes": 118622,
+      "revision": "c44ecc263dc4b724a0b064b4fcbbafee4596260d"
     },
     {
       "path": "assets/comic-bubble-10.webp",
       "group": "stories",
-      "bytes": 101236
+      "bytes": 101236,
+      "revision": "49a69bb403dbc379857ba150d79bc32849b833ea"
     },
     {
       "path": "assets/comic-bubble-11.webp",
       "group": "stories",
-      "bytes": 99910
+      "bytes": 99910,
+      "revision": "f871fe680bf41b3bee21f841ae8283f51abf4d78"
     },
     {
       "path": "assets/comic-bubble-12.webp",
       "group": "stories",
-      "bytes": 127260
+      "bytes": 127260,
+      "revision": "708fe9210abb778a8072bcda2c1e3a7d0056fb33"
     },
     {
       "path": "assets/comic-bubble-13.webp",
       "group": "stories",
-      "bytes": 130674
+      "bytes": 130674,
+      "revision": "b14fde5f141ed8b5217b8d4e57939b6eaca42fdc"
     },
     {
       "path": "assets/comic-bubble-14.webp",
       "group": "stories",
-      "bytes": 130796
+      "bytes": 130796,
+      "revision": "b75e28af15450fd7b0887f06b71dfac040d70bce"
     },
     {
       "path": "assets/comic-bubble-15.webp",
       "group": "stories",
-      "bytes": 113408
+      "bytes": 113408,
+      "revision": "f6a351f36c2058563919d44d8367b9220951fbc2"
     },
     {
       "path": "assets/comic-bubble-16.webp",
       "group": "stories",
-      "bytes": 134946
+      "bytes": 134946,
+      "revision": "04695e35f887fded5b4c4503e63914e40ccafc5c"
     },
     {
       "path": "assets/comic-page-1.webp",
       "group": "stories",
-      "bytes": 337204
+      "bytes": 337204,
+      "revision": "ad8688aab38ef1e12e105e19eb9ce0e3d7a8f984"
     },
     {
       "path": "assets/comic-page-2.webp",
       "group": "stories",
-      "bytes": 324098
+      "bytes": 324098,
+      "revision": "b5787e9254f43cd08a23232ed55dc38a55607575"
     },
     {
       "path": "assets/comic-page-3.webp",
       "group": "stories",
-      "bytes": 287466
+      "bytes": 287466,
+      "revision": "e704c926fefe979cb05ed9f2fa9a1c28efdf9ddb"
     },
     {
       "path": "assets/comic-page-4.webp",
       "group": "stories",
-      "bytes": 330028
+      "bytes": 330028,
+      "revision": "a13dbe3e548b6fce0bf14970659b81f63e76e4a6"
     },
     {
       "path": "assets/creation-chapter-1.webp",
       "group": "stories",
-      "bytes": 159950
+      "bytes": 159950,
+      "revision": "1bbb8f83e748fece19a8dae93ae965017d352e90"
     },
     {
       "path": "assets/creation-chapter-2.webp",
       "group": "stories",
-      "bytes": 253936
+      "bytes": 253936,
+      "revision": "b5a54520f26b898d251efc84d4547dda2f9775e4"
     },
     {
       "path": "assets/creation-chapter-3.webp",
       "group": "stories",
-      "bytes": 389752
+      "bytes": 389752,
+      "revision": "5649e290f5ea823af4e40e90c5c8a181f41c52f6"
     },
     {
       "path": "assets/creation-chapter-4.webp",
       "group": "stories",
-      "bytes": 266442
+      "bytes": 266442,
+      "revision": "ff4348a74afcda00411a7c8bfcfe4408c3889fa2"
     },
     {
       "path": "assets/creation-chapter-5.webp",
       "group": "stories",
-      "bytes": 391286
+      "bytes": 391286,
+      "revision": "26c07cacc09e50aa2fa52161655e43ff87f95075"
     },
     {
       "path": "assets/creation-chapter-6.webp",
       "group": "stories",
-      "bytes": 526478
+      "bytes": 526478,
+      "revision": "59cd2bfca0adb236b1c8289af8bc61c22bfa4e9b"
     },
     {
       "path": "assets/creation-chapter-7.webp",
       "group": "stories",
-      "bytes": 510920
+      "bytes": 510920,
+      "revision": "6563002f28b5373334b85f10bd883da3dfbcb2c3"
     },
     {
       "path": "assets/creation-cover.webp",
       "group": "stories",
-      "bytes": 526478
+      "bytes": 526478,
+      "revision": "59cd2bfca0adb236b1c8289af8bc61c22bfa4e9b"
     },
     {
       "path": "assets/daniel-babylon-map.webp",
       "group": "atlas",
-      "bytes": 528632
+      "bytes": 528632,
+      "revision": "fda08b0de58e1091ce6542ec588fc7fb161b4d67"
     },
     {
       "path": "assets/daniel-chapter-1.webp",
       "group": "stories",
-      "bytes": 106818
+      "bytes": 106818,
+      "revision": "b2af2359654f1952f91aeb706431ff28590ae78d"
     },
     {
       "path": "assets/daniel-chapter-2.webp",
       "group": "stories",
-      "bytes": 93348
+      "bytes": 93348,
+      "revision": "37e364929917e51277f430ba21a7f211a6da3593"
     },
     {
       "path": "assets/daniel-chapter-3.webp",
       "group": "stories",
-      "bytes": 78730
+      "bytes": 78730,
+      "revision": "0b6cb7c6cb388e46251f24e2a06d9c4868edbd61"
     },
     {
       "path": "assets/daniel-chapter-4.webp",
       "group": "stories",
-      "bytes": 85286
+      "bytes": 85286,
+      "revision": "6d8547e98cfcc02b0c62dbc10528d945d59d9425"
     },
     {
       "path": "assets/daniel-comic-1.webp",
       "group": "stories",
-      "bytes": 135600
+      "bytes": 135600,
+      "revision": "857001f488f96bdadba234bb7cb524e03602f46e"
     },
     {
       "path": "assets/daniel-comic-2.webp",
       "group": "stories",
-      "bytes": 146188
+      "bytes": 146188,
+      "revision": "89b6d1827c66593f94446f9f18a0c8f9d286bd9d"
     },
     {
       "path": "assets/daniel-comic-3.webp",
       "group": "stories",
-      "bytes": 123300
+      "bytes": 123300,
+      "revision": "53d0df16829fc979e406c24b4ae952f8353efd92"
     },
     {
       "path": "assets/daniel-comic-4.webp",
       "group": "stories",
-      "bytes": 150190
+      "bytes": 150190,
+      "revision": "f5306d96a6afecca849d05447c3c46c044aeee4e"
     },
     {
       "path": "assets/daniel-comic-5.webp",
       "group": "stories",
-      "bytes": 144498
+      "bytes": 144498,
+      "revision": "71acde9027ffa01d0b0fa666ae1a54abb3c35dab"
     },
     {
       "path": "assets/daniel-comic-6.webp",
       "group": "stories",
-      "bytes": 143018
+      "bytes": 143018,
+      "revision": "465774121e6112002ec0754a08888f5c165f5887"
     },
     {
       "path": "assets/daniel-comic-7.webp",
       "group": "stories",
-      "bytes": 136652
+      "bytes": 136652,
+      "revision": "14eb9fd7d29f69542717474866135c8c2ec23be9"
     },
     {
       "path": "assets/daniel-comic-8.webp",
       "group": "stories",
-      "bytes": 144316
+      "bytes": 144316,
+      "revision": "5b56b7ba6442eef3ef20f0bfef1960c60df17a04"
     },
     {
       "path": "assets/ebed-1.webp",
       "group": "games",
-      "bytes": 76496
+      "bytes": 76496,
+      "revision": "9ae1fae3c64f35d73be191a4103a37bb755d6196"
     },
     {
       "path": "assets/ebed-2.webp",
       "group": "games",
-      "bytes": 102064
+      "bytes": 102064,
+      "revision": "4f1d7dac79f14712ebf6a9e6b5c53bf7d6cdd8c5"
     },
     {
       "path": "assets/ebed-3.webp",
       "group": "games",
-      "bytes": 101772
+      "bytes": 101772,
+      "revision": "884f4a6d3553bb9d72c71b32d2237e147f2dbad2"
     },
     {
       "path": "assets/ebed-4.webp",
       "group": "games",
-      "bytes": 95874
+      "bytes": 95874,
+      "revision": "a952ee6d13633d99a6013c419d526b0bdb4037bf"
     },
     {
       "path": "assets/ebed-chapter-1.webp",
       "group": "stories",
-      "bytes": 80474
+      "bytes": 80474,
+      "revision": "f159cbc95be0459a3a8c3e708b5b5211ab27d9b4"
     },
     {
       "path": "assets/ebed-chapter-2.webp",
       "group": "stories",
-      "bytes": 101512
+      "bytes": 101512,
+      "revision": "c239483e9d12bc29e1abf52fa72f9d43fa6f1514"
     },
     {
       "path": "assets/ebed-chapter-3.webp",
       "group": "stories",
-      "bytes": 106322
+      "bytes": 106322,
+      "revision": "8d53a5c1346a5df6e6d7b096994f87d91105b776"
     },
     {
       "path": "assets/ebed-chapter-4.webp",
       "group": "stories",
-      "bytes": 108260
+      "bytes": 108260,
+      "revision": "acd75755d11f1db1a2d7451ccd379f61481ae655"
     },
     {
       "path": "assets/ebed-comic-1.webp",
       "group": "stories",
-      "bytes": 101224
+      "bytes": 101224,
+      "revision": "99e77606b4c65baae66feffbe7f43394983fba31"
     },
     {
       "path": "assets/ebed-comic-2.webp",
       "group": "stories",
-      "bytes": 96382
+      "bytes": 96382,
+      "revision": "0c6f92e287473e410f39275d315e519603f67a20"
     },
     {
       "path": "assets/ebed-comic-3.webp",
       "group": "stories",
-      "bytes": 90792
+      "bytes": 90792,
+      "revision": "f586536a4904d10bbcfea21bf579014403961e34"
     },
     {
       "path": "assets/ebed-comic-4.webp",
       "group": "stories",
-      "bytes": 85724
+      "bytes": 85724,
+      "revision": "3fcdaeae3ed8f65c949efcf3391cd001ed64296c"
     },
     {
       "path": "assets/ebed-comic-5.webp",
       "group": "stories",
-      "bytes": 84238
+      "bytes": 84238,
+      "revision": "93c11e2b2e6ecd600ca15b777d2c5eee117b80ec"
     },
     {
       "path": "assets/ebed-comic-6.webp",
       "group": "stories",
-      "bytes": 97170
+      "bytes": 97170,
+      "revision": "c4d14f067b9d069ccced59d32311802acfde95a5"
     },
     {
       "path": "assets/ebed-comic-7.webp",
       "group": "stories",
-      "bytes": 87662
+      "bytes": 87662,
+      "revision": "44b40544a8fce5a60e56906a8b75a98321d337f4"
     },
     {
       "path": "assets/ebed-comic-8.webp",
       "group": "stories",
-      "bytes": 102228
+      "bytes": 102228,
+      "revision": "bfed6a09349b3b5357fed4b0859113f026eafb6b"
     },
     {
       "path": "assets/ebed-jerusalem-map.webp",
       "group": "atlas",
-      "bytes": 471188
+      "bytes": 471188,
+      "revision": "d53d4c10d15b5fd91dcd785d74302590a46528a4"
     },
     {
       "path": "assets/ebed-map.svg",
       "group": "atlas",
-      "bytes": 1311
+      "bytes": 1311,
+      "revision": "862d1dbd7d19d127a65b299d0759e8cf6ac617a4"
     },
     {
       "path": "assets/eden-chapter-1-safe.svg",
       "group": "stories",
-      "bytes": 115501
+      "bytes": 115501,
+      "revision": "fc5c401fff94230525db3792c3c6462e5c14bb7a"
     },
     {
       "path": "assets/eden-chapter-1.webp",
       "group": "stories",
-      "bytes": 574636
+      "bytes": 574636,
+      "revision": "09025e151c490cf62c8f60adb2882bf3a06f9203"
     },
     {
       "path": "assets/eden-chapter-2.webp",
       "group": "stories",
-      "bytes": 568416
+      "bytes": 568416,
+      "revision": "faef42c8dae2736d10be2bec87ec83b82545a540"
     },
     {
       "path": "assets/eden-chapter-3.webp",
       "group": "stories",
-      "bytes": 622128
+      "bytes": 622128,
+      "revision": "702365165f886ed9bf0036d0261cbcd6938243b6"
     },
     {
       "path": "assets/eden-chapter-4.webp",
       "group": "stories",
-      "bytes": 597734
+      "bytes": 597734,
+      "revision": "cd3f3da3d2c0d8a1d5ed418d83870e149fb02f69"
     },
     {
       "path": "assets/eden-comic-1.webp",
       "group": "stories",
-      "bytes": 107882
+      "bytes": 107882,
+      "revision": "daf3a6d2b5e312c9d2f06b94461f789f775c9ab8"
     },
     {
       "path": "assets/eden-comic-2.webp",
       "group": "stories",
-      "bytes": 91158
+      "bytes": 91158,
+      "revision": "5aff665c5bcf0708f0c1aa0ccd83593d7e3f7f63"
     },
     {
       "path": "assets/eden-comic-3.webp",
       "group": "stories",
-      "bytes": 119684
+      "bytes": 119684,
+      "revision": "72258945f5e380727350e8277fea6621da4f1f1b"
     },
     {
       "path": "assets/eden-comic-4.webp",
       "group": "stories",
-      "bytes": 119178
+      "bytes": 119178,
+      "revision": "1ea3b6a341903bfb922283bca3e1bc672b38b0ae"
     },
     {
       "path": "assets/eden-comic-5.webp",
       "group": "stories",
-      "bytes": 117772
+      "bytes": 117772,
+      "revision": "e9d21b7fabb2fb59f26c027635290ccfeb49f304"
     },
     {
       "path": "assets/eden-comic-6.webp",
       "group": "stories",
-      "bytes": 99452
+      "bytes": 99452,
+      "revision": "9fdd92c9c71d77eee4b548c281c23ba284a78f05"
     },
     {
       "path": "assets/eden-comic-7.webp",
       "group": "stories",
-      "bytes": 90844
+      "bytes": 90844,
+      "revision": "a98a075b662a788a75d709fe8ffce9f012fa9456"
     },
     {
       "path": "assets/eden-comic-8.webp",
       "group": "stories",
-      "bytes": 111240
+      "bytes": 111240,
+      "revision": "ae20b016a40fa2a96f772f403a24fdaca6e403d7"
     },
     {
       "path": "assets/eden-comic-safe-1.svg",
       "group": "stories",
-      "bytes": 132804
+      "bytes": 132804,
+      "revision": "fb644bc75985ba260b8f1ede4587a4babca15038"
     },
     {
       "path": "assets/eden-comic-safe-2.svg",
       "group": "stories",
-      "bytes": 116109
+      "bytes": 116109,
+      "revision": "1e84a91a96ced81101724a5d6a17697b7dbd1ae8"
     },
     {
       "path": "assets/eden-comic-safe-3.svg",
       "group": "stories",
-      "bytes": 164354
+      "bytes": 164354,
+      "revision": "e1bffc1981b854d9e4609c74324ebb549820d7ce"
     },
     {
       "path": "assets/eden-comic-safe-4.svg",
       "group": "stories",
-      "bytes": 132928
+      "bytes": 132928,
+      "revision": "4d928e88947e2d84b53aa631f54afee4d267063c"
     },
     {
       "path": "assets/eden-comic-v66-2.webp",
       "group": "stories",
-      "bytes": 517188
+      "bytes": 517188,
+      "revision": "bd1e819be2ccb92378a9fd6d3501b6937306fd1d"
     },
     {
       "path": "assets/eden-comic-v66-3.webp",
       "group": "stories",
-      "bytes": 583176
+      "bytes": 583176,
+      "revision": "50cee5b99faa9f0c8b632645349a81e78f5f9a3a"
     },
     {
       "path": "assets/eden-comic-v66-4.webp",
       "group": "stories",
-      "bytes": 576096
+      "bytes": 576096,
+      "revision": "f8d11bede73de69fc8ee5fce10bd7242fb5a6101"
     },
     {
       "path": "assets/eden-comic-v66-5.webp",
       "group": "stories",
-      "bytes": 542348
+      "bytes": 542348,
+      "revision": "2bf44b4f561ddfe4d8072c7e03e76588bb83c04e"
     },
     {
       "path": "assets/eden-comic-v66-6.webp",
       "group": "stories",
-      "bytes": 521936
+      "bytes": 521936,
+      "revision": "7cde854145fa8095ea7fb978a15872e7114ef1cc"
     },
     {
       "path": "assets/eden-comic-v66-7.webp",
       "group": "stories",
-      "bytes": 545704
+      "bytes": 545704,
+      "revision": "373f6f0b04d3574b929b1ca4970fe4b3fcf02c97"
     },
     {
       "path": "assets/eden-detective.webp",
       "group": "games",
-      "bytes": 113518
+      "bytes": 113518,
+      "revision": "a0bfe6a30d7488d8566f24e8e8a6f6516613c15a"
     },
     {
       "path": "assets/eden-hero.webp",
       "group": "stories",
-      "bytes": 282934
+      "bytes": 282934,
+      "revision": "a5c1ce8bfb73608be1803c4184b6e597f01c6383"
     },
     {
       "path": "assets/eden-komiks.webp",
       "group": "games",
-      "bytes": 539258
+      "bytes": 539258,
+      "revision": "55386b5c6974449ebec075829ef613cb8f84d81b"
     },
     {
       "path": "assets/eden-memory.webp",
       "group": "games",
-      "bytes": 106414
+      "bytes": 106414,
+      "revision": "6be643fda1078b9d2be4307a05a68926167d127e"
     },
     {
       "path": "assets/eden-puzzle.webp",
       "group": "games",
-      "bytes": 253478
+      "bytes": 253478,
+      "revision": "51b03d15ae31c676eb908e9caa4e05aa8a49ef9b"
     },
     {
       "path": "assets/ehud-chapter-1.webp",
       "group": "stories",
-      "bytes": 188666
+      "bytes": 188666,
+      "revision": "44e4a5c20b87da1e8e73ce848101e2a7c5d9d67b"
     },
     {
       "path": "assets/ehud-chapter-2.webp",
       "group": "stories",
-      "bytes": 181454
+      "bytes": 181454,
+      "revision": "ded4f649c3f374bbbb8344db5b8960c9d902233e"
     },
     {
       "path": "assets/ehud-chapter-3.webp",
       "group": "stories",
-      "bytes": 137854
+      "bytes": 137854,
+      "revision": "10a49538e06ae28782644dc1ff47d972852cb41a"
     },
     {
       "path": "assets/ehud-chapter-4.webp",
       "group": "stories",
-      "bytes": 172874
+      "bytes": 172874,
+      "revision": "dc7c3c50a078e5da07dcf2195e5e2ebbfe8610c5"
     },
     {
       "path": "assets/ehud-comic-01.webp",
       "group": "stories",
-      "bytes": 201232
+      "bytes": 201232,
+      "revision": "8b07b114940f8bea5da07ec87dd3216b97d66f6e"
     },
     {
       "path": "assets/ehud-comic-02.webp",
       "group": "stories",
-      "bytes": 177960
+      "bytes": 177960,
+      "revision": "98834c5b5c98235a56664fab98a5f166cbed7154"
     },
     {
       "path": "assets/ehud-comic-03.webp",
       "group": "stories",
-      "bytes": 177882
+      "bytes": 177882,
+      "revision": "83704fc4025362bce0bd5324fc922f656565c2bd"
     },
     {
       "path": "assets/ehud-comic-04.webp",
       "group": "stories",
-      "bytes": 169624
+      "bytes": 169624,
+      "revision": "7040aef197315ada2f958bf89fde6e0c1b621354"
     },
     {
       "path": "assets/ehud-comic-05.webp",
       "group": "stories",
-      "bytes": 179264
+      "bytes": 179264,
+      "revision": "15efac494fab980b97db1f25e162b8a73dc58e43"
     },
     {
       "path": "assets/ehud-comic-06.webp",
       "group": "stories",
-      "bytes": 195230
+      "bytes": 195230,
+      "revision": "527d204501ff2b23aa60c262170a8d34f6dabaa9"
     },
     {
       "path": "assets/ehud-comic-07.webp",
       "group": "stories",
-      "bytes": 178134
+      "bytes": 178134,
+      "revision": "48573af51262828903b0a42efe07684d111c4141"
     },
     {
       "path": "assets/ehud-comic-08.webp",
       "group": "stories",
-      "bytes": 134542
+      "bytes": 134542,
+      "revision": "81f0316077e838518fa34e01e431c48b32e5bbb5"
     },
     {
       "path": "assets/ehud-comic-09.webp",
       "group": "stories",
-      "bytes": 177506
+      "bytes": 177506,
+      "revision": "f1567427e374e1c1fbb77dfb0bd1bea14c3bc241"
     },
     {
       "path": "assets/ehud-comic-10.webp",
       "group": "stories",
-      "bytes": 172988
+      "bytes": 172988,
+      "revision": "fc44c055a5b0887d971c7fb23c266c80f5d63e45"
     },
     {
       "path": "assets/ehud-comic-11.webp",
       "group": "stories",
-      "bytes": 171186
+      "bytes": 171186,
+      "revision": "cc772b4fb340064bb1da0017530fd0fb76ea6e59"
     },
     {
       "path": "assets/ehud-comic-12.webp",
       "group": "stories",
-      "bytes": 177626
+      "bytes": 177626,
+      "revision": "7ebb105b8e50808e3626a84ea83cd5fac60211b4"
     },
     {
       "path": "assets/ehud-cover.webp",
       "group": "stories",
-      "bytes": 178416
+      "bytes": 178416,
+      "revision": "c8180c12cf40177f1f1f9cf99196fd55853da564"
     },
     {
       "path": "assets/ehud-map.svg",
       "group": "atlas",
-      "bytes": 51303
+      "bytes": 51303,
+      "revision": "5672689ff9ec3277f7276bdc1f14243ea941c968"
     },
     {
       "path": "assets/ehud-map.webp",
       "group": "atlas",
-      "bytes": 642582
+      "bytes": 642582,
+      "revision": "63ef9836b8038bd5dba7c698fe08e319626808ff"
     },
     {
       "path": "assets/elisha-chariots.webp",
       "group": "stories",
-      "bytes": 144776
+      "bytes": 144776,
+      "revision": "105dfa09ac8dafc456548f096e9a022853df42f1"
     },
     {
       "path": "assets/elisha-council.webp",
       "group": "stories",
-      "bytes": 137716
+      "bytes": 137716,
+      "revision": "3ba47fd19b6f5c0d86548d5a58172933528a381d"
     },
     {
       "path": "assets/elisha-feast.webp",
       "group": "stories",
-      "bytes": 157134
+      "bytes": 157134,
+      "revision": "0b54a983a6601e71e9427932bede83795a7d6761"
     },
     {
       "path": "assets/elisha-map.svg",
       "group": "atlas",
-      "bytes": 53021
+      "bytes": 53021,
+      "revision": "50a485287cdd3183076b172e5170598e08bc042c"
     },
     {
       "path": "assets/elisha-map.webp",
       "group": "atlas",
-      "bytes": 658522
+      "bytes": 658522,
+      "revision": "13604fd3c5da4ccb84b3f24d55bc8addfe281030"
     },
     {
       "path": "assets/elisha-siege.webp",
       "group": "stories",
-      "bytes": 157882
+      "bytes": 157882,
+      "revision": "4c63aecdbf65a8a4f5f4382a358f053b5af8a880"
     },
     {
       "path": "assets/encyclopedia-animals/antilopa.webp",
       "group": "encyclopedia",
-      "bytes": 29688
+      "bytes": 29688,
+      "revision": "f867f630bbc1ea09ef678ecbf6631a78a14baf3a"
     },
     {
       "path": "assets/encyclopedia-animals/behemot.webp",
       "group": "encyclopedia",
-      "bytes": 41636
+      "bytes": 41636,
+      "revision": "9800482bca76082a29579723bce13e8c82a1a137"
     },
     {
       "path": "assets/encyclopedia-animals/beran.webp",
       "group": "encyclopedia",
-      "bytes": 47588
+      "bytes": 47588,
+      "revision": "4788d4d2d5dc7cf196e4e9d8e1621d8bc6cde60e"
     },
     {
       "path": "assets/encyclopedia-animals/blecha.webp",
       "group": "encyclopedia",
-      "bytes": 24648
+      "bytes": 24648,
+      "revision": "ced9c217e8c44bad911a896333aeb2f465dec36c"
     },
     {
       "path": "assets/encyclopedia-animals/buvol.webp",
       "group": "encyclopedia",
-      "bytes": 37776
+      "bytes": 37776,
+      "revision": "8d37850d4705eba1b8328ce15bf849bc00fcddf5"
     },
     {
       "path": "assets/encyclopedia-animals/cap.webp",
       "group": "encyclopedia",
-      "bytes": 30044
+      "bytes": 30044,
+      "revision": "7bc52d165aa875cd50eb03a7d031bf50bc7cb9ad"
     },
     {
       "path": "assets/encyclopedia-animals/cerv.webp",
       "group": "encyclopedia",
-      "bytes": 31536
+      "bytes": 31536,
+      "revision": "3bb9e598fb88019a5b973bf8bdac9c31c1d1a8f0"
     },
     {
       "path": "assets/encyclopedia-animals/chameleon.webp",
       "group": "encyclopedia",
-      "bytes": 35576
+      "bytes": 35576,
+      "revision": "5e1650b2050b05fdde9d3d56ceb9c68e0e998585"
     },
     {
       "path": "assets/encyclopedia-animals/cvrcek.webp",
       "group": "encyclopedia",
-      "bytes": 31354
+      "bytes": 31354,
+      "revision": "b940ec5a466d953f5f0c2dabd171cdcca6f71819"
     },
     {
       "path": "assets/encyclopedia-animals/daman.webp",
       "group": "encyclopedia",
-      "bytes": 36476
+      "bytes": 36476,
+      "revision": "f1e69561b3607a10c8d574865f74e304f6c8905e"
     },
     {
       "path": "assets/encyclopedia-animals/danek.webp",
       "group": "encyclopedia",
-      "bytes": 40856
+      "bytes": 40856,
+      "revision": "cac0b64ec103781f1553285b312c76af32d0ae3c"
     },
     {
       "path": "assets/encyclopedia-animals/divoky-osel.webp",
       "group": "encyclopedia",
-      "bytes": 30646
+      "bytes": 30646,
+      "revision": "89b9214988f93652a6a42e20ea5a39f4ad0e596a"
     },
     {
       "path": "assets/encyclopedia-animals/drak.webp",
       "group": "encyclopedia",
-      "bytes": 40420
+      "bytes": 40420,
+      "revision": "4fdbd24c659b3c5c9648207745f788c46731e459"
     },
     {
       "path": "assets/encyclopedia-animals/drozd.webp",
       "group": "encyclopedia",
-      "bytes": 34726
+      "bytes": 34726,
+      "revision": "fa5a92d13564e259120a77ee72578e58310cf9db"
     },
     {
       "path": "assets/encyclopedia-animals/dudek.webp",
       "group": "encyclopedia",
-      "bytes": 33776
+      "bytes": 33776,
+      "revision": "5f0937cf8605eb3d1bc988bc4c4d26486449a0c6"
     },
     {
       "path": "assets/encyclopedia-animals/gazela.webp",
       "group": "encyclopedia",
-      "bytes": 28282
+      "bytes": 28282,
+      "revision": "a5245b848423c8261b6c3abe444f7c7c8a404c29"
     },
     {
       "path": "assets/encyclopedia-animals/gekon.webp",
       "group": "encyclopedia",
-      "bytes": 38252
+      "bytes": 38252,
+      "revision": "f9fbbfdc0f1c97dd33ca29c4d3ceb1df6cceb38c"
     },
     {
       "path": "assets/encyclopedia-animals/had.webp",
       "group": "encyclopedia",
-      "bytes": 36926
+      "bytes": 36926,
+      "revision": "6f92567b8c86d6c82a0e1ac75766378f43048af0"
     },
     {
       "path": "assets/encyclopedia-animals/havran.webp",
       "group": "encyclopedia",
-      "bytes": 34798
+      "bytes": 34798,
+      "revision": "8ec234cdcc60c176c92fd171c43ede95cef854b8"
     },
     {
       "path": "assets/encyclopedia-animals/holubice.webp",
       "group": "encyclopedia",
-      "bytes": 28630
+      "bytes": 28630,
+      "revision": "b52723e21963b9597146ddba94086e6bea597501"
     },
     {
       "path": "assets/encyclopedia-animals/housenka.webp",
       "group": "encyclopedia",
-      "bytes": 23294
+      "bytes": 23294,
+      "revision": "b541afaa3f381d9aa2c134b2a1f35c7e293dfeba"
     },
     {
       "path": "assets/encyclopedia-animals/hrdlicka.webp",
       "group": "encyclopedia",
-      "bytes": 32324
+      "bytes": 32324,
+      "revision": "477dc5988d66eba27dfc28cf969fc798c3857565"
     },
     {
       "path": "assets/encyclopedia-animals/hyena.webp",
       "group": "encyclopedia",
-      "bytes": 38908
+      "bytes": 38908,
+      "revision": "8537558f9c99e32e2734b48765accd59f493ee64"
     },
     {
       "path": "assets/encyclopedia-animals/ibis.webp",
       "group": "encyclopedia",
-      "bytes": 31486
+      "bytes": 31486,
+      "revision": "f16948ac815b0c33e1cbd6cc796171428138e511"
     },
     {
       "path": "assets/encyclopedia-animals/jehne.webp",
       "group": "encyclopedia",
-      "bytes": 35902
+      "bytes": 35902,
+      "revision": "8445b13c8b47da2ebfb0dea320b4024f4a2e8ac7"
     },
     {
       "path": "assets/encyclopedia-animals/jelen.webp",
       "group": "encyclopedia",
-      "bytes": 41178
+      "bytes": 41178,
+      "revision": "6acb4cdef8c2fd1b58cfe01848c9c248295c632f"
     },
     {
       "path": "assets/encyclopedia-animals/jester.webp",
       "group": "encyclopedia",
-      "bytes": 39046
+      "bytes": 39046,
+      "revision": "d8330d6fcff3646e92cb6862ac873e2374a79bca"
     },
     {
       "path": "assets/encyclopedia-animals/jesterka.webp",
       "group": "encyclopedia",
-      "bytes": 36614
+      "bytes": 36614,
+      "revision": "abaa41d7415788a621fff4c29b7e6113733891c0"
     },
     {
       "path": "assets/encyclopedia-animals/jestrab.webp",
       "group": "encyclopedia",
-      "bytes": 44052
+      "bytes": 44052,
+      "revision": "569d902bfd8ccde7fa31a5cbadef4b270d44374a"
     },
     {
       "path": "assets/encyclopedia-animals/kamzik.webp",
       "group": "encyclopedia",
-      "bytes": 33710
+      "bytes": 33710,
+      "revision": "f58f08e64107590631ac974eb25166258c15dfe8"
     },
     {
       "path": "assets/encyclopedia-animals/kanec.webp",
       "group": "encyclopedia",
-      "bytes": 49164
+      "bytes": 49164,
+      "revision": "8e448d8a7c203fa02d8e6a0e182b6dedc353841c"
     },
     {
       "path": "assets/encyclopedia-animals/kobylka.webp",
       "group": "encyclopedia",
-      "bytes": 29392
+      "bytes": 29392,
+      "revision": "d02be838400d4c7b9e60cb27889c4be27cdd0311"
     },
     {
       "path": "assets/encyclopedia-animals/komar.webp",
       "group": "encyclopedia",
-      "bytes": 20128
+      "bytes": 20128,
+      "revision": "e57a334f1da8a7fbe230333f698ac71998a3c633"
     },
     {
       "path": "assets/encyclopedia-animals/konik.webp",
       "group": "encyclopedia",
-      "bytes": 25262
+      "bytes": 25262,
+      "revision": "97318b9c2bd8f71aea781679f7018e1537412c67"
     },
     {
       "path": "assets/encyclopedia-animals/kormoran.webp",
       "group": "encyclopedia",
-      "bytes": 34408
+      "bytes": 34408,
+      "revision": "5307eeb1ca23ec456068325a7694cd09763c2313"
     },
     {
       "path": "assets/encyclopedia-animals/koroptev.webp",
       "group": "encyclopedia",
-      "bytes": 39172
+      "bytes": 39172,
+      "revision": "d7e5f7decd6a9f8cecd4efee4f42abc497627432"
     },
     {
       "path": "assets/encyclopedia-animals/koza.webp",
       "group": "encyclopedia",
-      "bytes": 40322
+      "bytes": 40322,
+      "revision": "78d5f6bfdb401660a4449a9dd2926c94cadb3946"
     },
     {
       "path": "assets/encyclopedia-animals/kozorozec.webp",
       "group": "encyclopedia",
-      "bytes": 36848
+      "bytes": 36848,
+      "revision": "016e1b3efc2a3a93633e3e102e0a9bba1706418f"
     },
     {
       "path": "assets/encyclopedia-animals/krepelka.webp",
       "group": "encyclopedia",
-      "bytes": 37008
+      "bytes": 37008,
+      "revision": "43651f8e9dc62641e9fcb11ab57f492c737ae257"
     },
     {
       "path": "assets/encyclopedia-animals/krkavec.webp",
       "group": "encyclopedia",
-      "bytes": 29712
+      "bytes": 29712,
+      "revision": "06fc7046149ae6168aeb4306bb2c0558f0946cee"
     },
     {
       "path": "assets/encyclopedia-animals/krokodyl.webp",
       "group": "encyclopedia",
-      "bytes": 43996
+      "bytes": 43996,
+      "revision": "995b1f383330c8f44dd9d752421ee844a56455f7"
     },
     {
       "path": "assets/encyclopedia-animals/krysa.webp",
       "group": "encyclopedia",
-      "bytes": 33232
+      "bytes": 33232,
+      "revision": "db75ad1abaa4cd111aa50c29fcfe5d515ca61d5c"
     },
     {
       "path": "assets/encyclopedia-animals/kun.webp",
       "group": "encyclopedia",
-      "bytes": 36122
+      "bytes": 36122,
+      "revision": "870c3b7ddfd9c077ee1fbece1c522a8960d7bae8"
     },
     {
       "path": "assets/encyclopedia-animals/kur-domaci.webp",
       "group": "encyclopedia",
-      "bytes": 40968
+      "bytes": 40968,
+      "revision": "8d9b7bedcb7829c03c07a6be11435a0dad4c9475"
     },
     {
       "path": "assets/encyclopedia-animals/kuzle.webp",
       "group": "encyclopedia",
-      "bytes": 37420
+      "bytes": 37420,
+      "revision": "edfbeb47a18b6e3a4f6b1ae2a10327f315cbe737"
     },
     {
       "path": "assets/encyclopedia-animals/larva.webp",
       "group": "encyclopedia",
-      "bytes": 18230
+      "bytes": 18230,
+      "revision": "c43de641d2c9b62e171c6e2382d69b9356d361e7"
     },
     {
       "path": "assets/encyclopedia-animals/lasice.webp",
       "group": "encyclopedia",
-      "bytes": 33848
+      "bytes": 33848,
+      "revision": "e849d9bd9cabb759233a358798e7963cb39d26c3"
     },
     {
       "path": "assets/encyclopedia-animals/leopard.webp",
       "group": "encyclopedia",
-      "bytes": 44464
+      "bytes": 44464,
+      "revision": "a4ae218210a2c1df76d4c209c24138f458f64ccb"
     },
     {
       "path": "assets/encyclopedia-animals/lev.webp",
       "group": "encyclopedia",
-      "bytes": 41382
+      "bytes": 41382,
+      "revision": "edc2b895784a1daf64e75ab35c4bfb07fb12fc19"
     },
     {
       "path": "assets/encyclopedia-animals/leviatan.webp",
       "group": "encyclopedia",
-      "bytes": 38320
+      "bytes": 38320,
+      "revision": "9227a112cd4f6be38a88fa4c76b55cb775e23f02"
     },
     {
       "path": "assets/encyclopedia-animals/liska.webp",
       "group": "encyclopedia",
-      "bytes": 35682
+      "bytes": 35682,
+      "revision": "219364badf73b8ce94a2230d8f6ca1c6edfae4eb"
     },
     {
       "path": "assets/encyclopedia-animals/lunak.webp",
       "group": "encyclopedia",
-      "bytes": 24880
+      "bytes": 24880,
+      "revision": "d76fd02e39359b14bfe80e36270142491cba5aca"
     },
     {
       "path": "assets/encyclopedia-animals/medved.webp",
       "group": "encyclopedia",
-      "bytes": 44192
+      "bytes": 44192,
+      "revision": "0d3bb575a31424798292f0988851e965709d33f0"
     },
     {
       "path": "assets/encyclopedia-animals/mezek.webp",
       "group": "encyclopedia",
-      "bytes": 32928
+      "bytes": 32928,
+      "revision": "5ce0cff2beff28f51bb6b5ebcca3cef125104781"
     },
     {
       "path": "assets/encyclopedia-animals/mlok.webp",
       "group": "encyclopedia",
-      "bytes": 42606
+      "bytes": 42606,
+      "revision": "01adbb0832a4ce25ae202a6d2c9433c5c377c8a2"
     },
     {
       "path": "assets/encyclopedia-animals/mol.webp",
       "group": "encyclopedia",
-      "bytes": 24466
+      "bytes": 24466,
+      "revision": "6b07792337ff2540365a3cc0f7008bddf98e3848"
     },
     {
       "path": "assets/encyclopedia-animals/morske-obludy.webp",
       "group": "encyclopedia",
-      "bytes": 31078
+      "bytes": 31078,
+      "revision": "56776c51949bfbc7275966d87eb9d946a872f5af"
     },
     {
       "path": "assets/encyclopedia-animals/morsky-orel.webp",
       "group": "encyclopedia",
-      "bytes": 40516
+      "bytes": 40516,
+      "revision": "7ab3c51b706e65364e0e4a31afa7fed3e993bc37"
     },
     {
       "path": "assets/encyclopedia-animals/moucha.webp",
       "group": "encyclopedia",
-      "bytes": 27470
+      "bytes": 27470,
+      "revision": "da6ea80e20661c0677f3029813d9ab5bd9978a6e"
     },
     {
       "path": "assets/encyclopedia-animals/mravenec.webp",
       "group": "encyclopedia",
-      "bytes": 22320
+      "bytes": 22320,
+      "revision": "98ce48564f6bf464da9535ff65bfd2b1c27cff73"
     },
     {
       "path": "assets/encyclopedia-animals/mrchozrout.webp",
       "group": "encyclopedia",
-      "bytes": 28926
+      "bytes": 28926,
+      "revision": "54b500ae6d2abc558dc6cac4538238c5a73e7c6a"
     },
     {
       "path": "assets/encyclopedia-animals/muflon.webp",
       "group": "encyclopedia",
-      "bytes": 39672
+      "bytes": 39672,
+      "revision": "1ce7f6dbf713612fea3642ddb3bc503bdad75238"
     },
     {
       "path": "assets/encyclopedia-animals/netopyr.webp",
       "group": "encyclopedia",
-      "bytes": 29034
+      "bytes": 29034,
+      "revision": "d3ce455c6034a78b577e2285dd404f69253b41e2"
     },
     {
       "path": "assets/encyclopedia-animals/opice.webp",
       "group": "encyclopedia",
-      "bytes": 37706
+      "bytes": 37706,
+      "revision": "53ac9636ba9080d5b30969c04c9f1c004e3f3305"
     },
     {
       "path": "assets/encyclopedia-animals/orel.webp",
       "group": "encyclopedia",
-      "bytes": 36326
+      "bytes": 36326,
+      "revision": "0a4ecf70e25d9c280891d2114e2b841636b18310"
     },
     {
       "path": "assets/encyclopedia-animals/orlosup.webp",
       "group": "encyclopedia",
-      "bytes": 41240
+      "bytes": 41240,
+      "revision": "7fefa5a76fc803a868df9d20765e614465ec8ddc"
     },
     {
       "path": "assets/encyclopedia-animals/osel.webp",
       "group": "encyclopedia",
-      "bytes": 38056
+      "bytes": 38056,
+      "revision": "6ef5cb68dab06f445341808f4f496e3f11d28386"
     },
     {
       "path": "assets/encyclopedia-animals/oslatko.webp",
       "group": "encyclopedia",
-      "bytes": 44338
+      "bytes": 44338,
+      "revision": "5050938161951dba7f5e11285323d5e5143a72bc"
     },
     {
       "path": "assets/encyclopedia-animals/ovad.webp",
       "group": "encyclopedia",
-      "bytes": 22944
+      "bytes": 22944,
+      "revision": "af175784fbb94dadb030c3ee4069e6eedac9a525"
     },
     {
       "path": "assets/encyclopedia-animals/ovce.webp",
       "group": "encyclopedia",
-      "bytes": 38570
+      "bytes": 38570,
+      "revision": "624322f1d29b64c280a34e66181f2a4f859f382f"
     },
     {
       "path": "assets/encyclopedia-animals/pav.webp",
       "group": "encyclopedia",
-      "bytes": 51438
+      "bytes": 51438,
+      "revision": "4d4b5f69cf03b54887ad85612211ddac29500d54"
     },
     {
       "path": "assets/encyclopedia-animals/pavouk.webp",
       "group": "encyclopedia",
-      "bytes": 24880
+      "bytes": 24880,
+      "revision": "c399cb90b99cdf8f5807865ad8a6b5fa659e628a"
     },
     {
       "path": "assets/encyclopedia-animals/pelikan.webp",
       "group": "encyclopedia",
-      "bytes": 33330
+      "bytes": 33330,
+      "revision": "4fcc9ae4e51b8862f511b822db20d0cb09dd1e05"
     },
     {
       "path": "assets/encyclopedia-animals/pes.webp",
       "group": "encyclopedia",
-      "bytes": 39346
+      "bytes": 39346,
+      "revision": "124d398b2b0ff20a5ced5fbb81caeaa7f74566ef"
     },
     {
       "path": "assets/encyclopedia-animals/pijavice.webp",
       "group": "encyclopedia",
-      "bytes": 22872
+      "bytes": 22872,
+      "revision": "9b96484f73af5396d1362f60d292e478f073bb9e"
     },
     {
       "path": "assets/encyclopedia-animals/ponrava.webp",
       "group": "encyclopedia",
-      "bytes": 30686
+      "bytes": 30686,
+      "revision": "4ab4654134e7b82f338ce3d59a06cae86b820bb0"
     },
     {
       "path": "assets/encyclopedia-animals/potkan.webp",
       "group": "encyclopedia",
-      "bytes": 35506
+      "bytes": 35506,
+      "revision": "925c776d6c7301ee050ce2c3a7a6a0648035c1d3"
     },
     {
       "path": "assets/encyclopedia-animals/prase.webp",
       "group": "encyclopedia",
-      "bytes": 34584
+      "bytes": 34584,
+      "revision": "715b6e9b5accd76ecfe48789ce609aaafd6a79bf"
     },
     {
       "path": "assets/encyclopedia-animals/pstros.webp",
       "group": "encyclopedia",
-      "bytes": 29114
+      "bytes": 29114,
+      "revision": "8cfbba861c0f30695a5253503f94cb7db26cfcbe"
     },
     {
       "path": "assets/encyclopedia-animals/ptaci.webp",
       "group": "encyclopedia",
-      "bytes": 25204
+      "bytes": 25204,
+      "revision": "48838b5aa3d974b2a6af99e8f474664ecc4ba75a"
     },
     {
       "path": "assets/encyclopedia-animals/racek.webp",
       "group": "encyclopedia",
-      "bytes": 29826
+      "bytes": 29826,
+      "revision": "1cef58354cdb823f3d088b60f4f47c53d63ab889"
     },
     {
       "path": "assets/encyclopedia-animals/rorys.webp",
       "group": "encyclopedia",
-      "bytes": 15622
+      "bytes": 15622,
+      "revision": "6a767d9408cbcb40d8d37d7b053ba4df40c2e35e"
     },
     {
       "path": "assets/encyclopedia-animals/ryby.webp",
       "group": "encyclopedia",
-      "bytes": 33452
+      "bytes": 33452,
+      "revision": "ffd703f69ccc1fee62931319f0094090dd009f9e"
     },
     {
       "path": "assets/encyclopedia-animals/sakal.webp",
       "group": "encyclopedia",
-      "bytes": 37796
+      "bytes": 37796,
+      "revision": "2c87c3a56baf8eeb55a41c5b36cf4545efa8b800"
     },
     {
       "path": "assets/encyclopedia-animals/sarance.webp",
       "group": "encyclopedia",
-      "bytes": 29302
+      "bytes": 29302,
+      "revision": "820b8bd68d8a19232ec41030c349a59ac8d5ef55"
     },
     {
       "path": "assets/encyclopedia-animals/selma-zjeveni.webp",
       "group": "encyclopedia",
-      "bytes": 41444
+      "bytes": 41444,
+      "revision": "ab8dd6f447970d97e816c19e8fc2b85e1c4ec775"
     },
     {
       "path": "assets/encyclopedia-animals/skot.webp",
       "group": "encyclopedia",
-      "bytes": 37226
+      "bytes": 37226,
+      "revision": "bdf019f44e495a7d50dc8073b0ee148e0f5a904b"
     },
     {
       "path": "assets/encyclopedia-animals/slimak.webp",
       "group": "encyclopedia",
-      "bytes": 25668
+      "bytes": 25668,
+      "revision": "06cab66ec97c16b11165326f234436307fc58dd1"
     },
     {
       "path": "assets/encyclopedia-animals/slon.webp",
       "group": "encyclopedia",
-      "bytes": 33386
+      "bytes": 33386,
+      "revision": "e97761c91cb6e0c130c9126467947f0ef9cb1537"
     },
     {
       "path": "assets/encyclopedia-animals/sokol.webp",
       "group": "encyclopedia",
-      "bytes": 36906
+      "bytes": 36906,
+      "revision": "ae44796cce18d61b77cd404734363205e912cb29"
     },
     {
       "path": "assets/encyclopedia-animals/sova.webp",
       "group": "encyclopedia",
-      "bytes": 41244
+      "bytes": 41244,
+      "revision": "f268fa31bb3836e661a93b04210e1a433fab1242"
     },
     {
       "path": "assets/encyclopedia-animals/srsen.webp",
       "group": "encyclopedia",
-      "bytes": 29216
+      "bytes": 29216,
+      "revision": "b104fae1b49e5859a7513b248d22a8d81b984f18"
     },
     {
       "path": "assets/encyclopedia-animals/stir.webp",
       "group": "encyclopedia",
-      "bytes": 34394
+      "bytes": 34394,
+      "revision": "bc15fb6cc152351ff8bdbcd8b4a1c58b7ad8fcb2"
     },
     {
       "path": "assets/encyclopedia-animals/sup.webp",
       "group": "encyclopedia",
-      "bytes": 35776
+      "bytes": 35776,
+      "revision": "31551f90424fb05a28520ed461a0a071e7cb9fa0"
     },
     {
       "path": "assets/encyclopedia-animals/sycek.webp",
       "group": "encyclopedia",
-      "bytes": 38480
+      "bytes": 38480,
+      "revision": "b828347faa15f1b4ef0e99250fe715bd2d798cbd"
     },
     {
       "path": "assets/encyclopedia-animals/varan.webp",
       "group": "encyclopedia",
-      "bytes": 44968
+      "bytes": 44968,
+      "revision": "dd3a66f2af37d8329207f7008f51d08cdbd37b03"
     },
     {
       "path": "assets/encyclopedia-animals/vcela.webp",
       "group": "encyclopedia",
-      "bytes": 28084
+      "bytes": 28084,
+      "revision": "efb93093d1a1756dadeb5c1908a8890944ef11b3"
     },
     {
       "path": "assets/encyclopedia-animals/velbloud.webp",
       "group": "encyclopedia",
-      "bytes": 30094
+      "bytes": 30094,
+      "revision": "c5af014d323f5fc26e50b06c77345ea1ac72b398"
     },
     {
       "path": "assets/encyclopedia-animals/velka-ryba.webp",
       "group": "encyclopedia",
-      "bytes": 22852
+      "bytes": 22852,
+      "revision": "c22fcc48a409380f3ae23be054f3b8024727aee0"
     },
     {
       "path": "assets/encyclopedia-animals/vlastovka.webp",
       "group": "encyclopedia",
-      "bytes": 24772
+      "bytes": 24772,
+      "revision": "7955749953b93e01c591ae487346fc2ad9eaf152"
     },
     {
       "path": "assets/encyclopedia-animals/vlk.webp",
       "group": "encyclopedia",
-      "bytes": 39388
+      "bytes": 39388,
+      "revision": "282c37c1b63e65f4706ad5e3f32a6c0f8956a2bb"
     },
     {
       "path": "assets/encyclopedia-animals/volavka.webp",
       "group": "encyclopedia",
-      "bytes": 34284
+      "bytes": 34284,
+      "revision": "ce274dbfc32b5e7c1868b2b9f9bf7b4096e767dd"
     },
     {
       "path": "assets/encyclopedia-animals/vosa.webp",
       "group": "encyclopedia",
-      "bytes": 26732
+      "bytes": 26732,
+      "revision": "f9953f4b8053d269104b3ad954236d437013f02d"
     },
     {
       "path": "assets/encyclopedia-animals/vrabec.webp",
       "group": "encyclopedia",
-      "bytes": 31300
+      "bytes": 31300,
+      "revision": "0e782be017ba3be312bf3bdc3b5e83f7b74ffb1d"
     },
     {
       "path": "assets/encyclopedia-animals/vyr.webp",
       "group": "encyclopedia",
-      "bytes": 44344
+      "bytes": 44344,
+      "revision": "385afdfbe68293a1fe4a692aa0411e356f1162eb"
     },
     {
       "path": "assets/encyclopedia-animals/zaba.webp",
       "group": "encyclopedia",
-      "bytes": 31166
+      "bytes": 31166,
+      "revision": "56fff661ff03045472ae5d33058fd450e6cd4dbe"
     },
     {
       "path": "assets/encyclopedia-animals/zajic.webp",
       "group": "encyclopedia",
-      "bytes": 36866
+      "bytes": 36866,
+      "revision": "114933134d8c4cec7a0cf55a0959eade7fbb68ba"
     },
     {
       "path": "assets/encyclopedia-animals/zmije.webp",
       "group": "encyclopedia",
-      "bytes": 38656
+      "bytes": 38656,
+      "revision": "cf0e3d6af3270efcc630e24371587c2b2cf88300"
     },
     {
       "path": "assets/encyclopedia-learning/bat.webp",
       "group": "encyclopedia",
-      "bytes": 58196
+      "bytes": 58196,
+      "revision": "1864066dc925c7565b5c04d2c6c0eaacd347115f"
     },
     {
       "path": "assets/encyclopedia-learning/chram.webp",
       "group": "encyclopedia",
-      "bytes": 34672
+      "bytes": 34672,
+      "revision": "6678ece6cb26aa36adde987355e3dbfd460e8ce7"
     },
     {
       "path": "assets/encyclopedia-learning/denar.webp",
       "group": "encyclopedia",
-      "bytes": 40612
+      "bytes": 40612,
+      "revision": "f88733b75fb10e048661d8011263f274b46ba398"
     },
     {
       "path": "assets/encyclopedia-learning/dum-strecha.webp",
       "group": "encyclopedia",
-      "bytes": 66892
+      "bytes": 66892,
+      "revision": "c7ed3191c760e01698b5e802ea66e9a083d1bcc1"
     },
     {
       "path": "assets/encyclopedia-learning/efa.webp",
       "group": "encyclopedia",
-      "bytes": 32220
+      "bytes": 32220,
+      "revision": "0eef0489da80c6e37d619e4261a751abc4859a72"
     },
     {
       "path": "assets/encyclopedia-learning/harfa.webp",
       "group": "encyclopedia",
-      "bytes": 32066
+      "bytes": 32066,
+      "revision": "396931469c61d5fe1d0e350db9d32de2063f3c16"
     },
     {
       "path": "assets/encyclopedia-learning/hin.webp",
       "group": "encyclopedia",
-      "bytes": 39410
+      "bytes": 39410,
+      "revision": "04a2a66e8f42eeeb602f25f58b4fae9d46ec6a42"
     },
     {
       "path": "assets/encyclopedia-learning/hradby.webp",
       "group": "encyclopedia",
-      "bytes": 39760
+      "bytes": 39760,
+      "revision": "6ab784e166d9539edbbc839518af62a395494c69"
     },
     {
       "path": "assets/encyclopedia-learning/krest.webp",
       "group": "encyclopedia",
-      "bytes": 33614
+      "bytes": 33614,
+      "revision": "070e7dd4a683be9e2e8ef8e1289293c41089d8cb"
     },
     {
       "path": "assets/encyclopedia-learning/loket.webp",
       "group": "encyclopedia",
-      "bytes": 30762
+      "bytes": 30762,
+      "revision": "c47d7135c2cbc77e8641bdc4f2cdc0f63dde1e90"
     },
     {
       "path": "assets/encyclopedia-learning/milost.webp",
       "group": "encyclopedia",
-      "bytes": 23640
+      "bytes": 23640,
+      "revision": "1deb548f54072cebb648f120574620f7a3df34a9"
     },
     {
       "path": "assets/encyclopedia-learning/palac.webp",
       "group": "encyclopedia",
-      "bytes": 33348
+      "bytes": 33348,
+      "revision": "541da0a154a1302ef3b8981995fbf360865ff1ab"
     },
     {
       "path": "assets/encyclopedia-learning/pid.webp",
       "group": "encyclopedia",
-      "bytes": 52880
+      "bytes": 52880,
+      "revision": "4fdcba110129e31bed55b4f556b8fa1ca2f55a2a"
     },
     {
       "path": "assets/encyclopedia-learning/pistala.webp",
       "group": "encyclopedia",
-      "bytes": 44588
+      "bytes": 44588,
+      "revision": "19fa5bf2712fad6a5ae5c3081201fe607193ae2d"
     },
     {
       "path": "assets/encyclopedia-learning/pokani.webp",
       "group": "encyclopedia",
-      "bytes": 43936
+      "bytes": 43936,
+      "revision": "bb3a866f145d8259f97ad081984d084a4e0e8135"
     },
     {
       "path": "assets/encyclopedia-learning/sekel.webp",
       "group": "encyclopedia",
-      "bytes": 27704
+      "bytes": 27704,
+      "revision": "45e1b4515c8b3fde315e3a0b4a3a941cd7a8abbc"
     },
     {
       "path": "assets/encyclopedia-learning/stadion.webp",
       "group": "encyclopedia",
-      "bytes": 60050
+      "bytes": 60050,
+      "revision": "8c8e467c0c2bb05c1ed53c98a893c8d6d7fe7f84"
     },
     {
       "path": "assets/encyclopedia-learning/svatyne.webp",
       "group": "encyclopedia",
-      "bytes": 33772
+      "bytes": 33772,
+      "revision": "bc1de221dc52ed77c189d512f89c58fcdf77f36d"
     },
     {
       "path": "assets/encyclopedia-learning/synagoga.webp",
       "group": "encyclopedia",
-      "bytes": 34734
+      "bytes": 34734,
+      "revision": "2f8d486e36e17238364d4507e258bf29f5c35a1a"
     },
     {
       "path": "assets/encyclopedia-learning/trubky.webp",
       "group": "encyclopedia",
-      "bytes": 47738
+      "bytes": 47738,
+      "revision": "f8c0ce562d2d110526a93d97f6d023e55ab1d416"
     },
     {
       "path": "assets/encyclopedia-learning/vez-vinice.webp",
       "group": "encyclopedia",
-      "bytes": 39816
+      "bytes": 39816,
+      "revision": "1b01416a1078e694fa552c5a10bd767c7d924016"
     },
     {
       "path": "assets/encyclopedia-learning/vira.webp",
       "group": "encyclopedia",
-      "bytes": 45142
+      "bytes": 45142,
+      "revision": "617a54a830ba3df6124d8bcb9d18b015ba934466"
     },
     {
       "path": "assets/encyclopedia-learning/vodovod.webp",
       "group": "encyclopedia",
-      "bytes": 64436
+      "bytes": 64436,
+      "revision": "f5570ed6449d19adf1d2f5d675e7a2d9049ffd3d"
     },
     {
       "path": "assets/encyclopedia-learning/zvonky.webp",
       "group": "encyclopedia",
-      "bytes": 50658
+      "bytes": 50658,
+      "revision": "340bf6accff4d47f3f602e4acb8ddb6c052b2df4"
     },
     {
       "path": "assets/encyclopedia-life/barveni.webp",
       "group": "encyclopedia",
-      "bytes": 36432
+      "bytes": 36432,
+      "revision": "cca547cb81d35186449ca0f7c30fca48d040139e"
     },
     {
       "path": "assets/encyclopedia-life/cockova-kase.webp",
       "group": "encyclopedia",
-      "bytes": 36538
+      "bytes": 36538,
+      "revision": "ec94bb6108cb890cd9a54e2cf5a32d55d18d856d"
     },
     {
       "path": "assets/encyclopedia-life/hrncirstvi.webp",
       "group": "encyclopedia",
-      "bytes": 74286
+      "bytes": 74286,
+      "revision": "63350ebbedbee00e612c9e62d746527bb32e1480"
     },
     {
       "path": "assets/encyclopedia-life/humno.webp",
       "group": "encyclopedia",
-      "bytes": 42498
+      "bytes": 42498,
+      "revision": "ce9348d0af7ccd14e174ddd9f3718fadc74518c9"
     },
     {
       "path": "assets/encyclopedia-life/kovarstvi.webp",
       "group": "encyclopedia",
-      "bytes": 36584
+      "bytes": 36584,
+      "revision": "abec7ec41ddc84d981829bedc2087d85df7651a3"
     },
     {
       "path": "assets/encyclopedia-life/med.webp",
       "group": "encyclopedia",
-      "bytes": 36082
+      "bytes": 36082,
+      "revision": "289db010bf5c07115d1eb5b7a5900d713276714f"
     },
     {
       "path": "assets/encyclopedia-life/mestska-brana.webp",
       "group": "encyclopedia",
-      "bytes": 95924
+      "bytes": 95924,
+      "revision": "eafbe24b84891b79af1cea44529e02a2fd0c259a"
     },
     {
       "path": "assets/encyclopedia-life/mleko.webp",
       "group": "encyclopedia",
-      "bytes": 31620
+      "bytes": 31620,
+      "revision": "898875fe0a50d1543c1823de6949f826ebcc1b1a"
     },
     {
       "path": "assets/encyclopedia-life/naprsnik.webp",
       "group": "encyclopedia",
-      "bytes": 43106
+      "bytes": 43106,
+      "revision": "5cd4e2a6a67c2460ec6bc940f4af643bef1830e5"
     },
     {
       "path": "assets/encyclopedia-life/pas.webp",
       "group": "encyclopedia",
-      "bytes": 42876
+      "bytes": 42876,
+      "revision": "d5eaf9a381d94eeaccd525b7544fd06f1716a6db"
     },
     {
       "path": "assets/encyclopedia-life/pec-chleb.webp",
       "group": "encyclopedia",
-      "bytes": 39038
+      "bytes": 39038,
+      "revision": "8de29c5bbb513284748a0595883b72000f4ec3ab"
     },
     {
       "path": "assets/encyclopedia-life/plast.webp",
       "group": "encyclopedia",
-      "bytes": 40720
+      "bytes": 40720,
+      "revision": "a523c364a6939857bf0d844d3c3fe7622c37e1eb"
     },
     {
       "path": "assets/encyclopedia-life/rybolov.webp",
       "group": "encyclopedia",
-      "bytes": 90518
+      "bytes": 90518,
+      "revision": "7a281cce7a98ed3850d6d3941b6457ce38fe5ca8"
     },
     {
       "path": "assets/encyclopedia-life/suknice.webp",
       "group": "encyclopedia",
-      "bytes": 32106
+      "bytes": 32106,
+      "revision": "ffa31fc41e60d4ddf23651d28370ec44c9300c95"
     },
     {
       "path": "assets/encyclopedia-life/svatebni-hostina.webp",
       "group": "encyclopedia",
-      "bytes": 95818
+      "bytes": 95818,
+      "revision": "fb91443e19ef325b00cc8bb9cfd9f34f8a00168d"
     },
     {
       "path": "assets/encyclopedia-life/tesarstvi.webp",
       "group": "encyclopedia",
-      "bytes": 79570
+      "bytes": 79570,
+      "revision": "9576d1a090316ace0b7beb868451e029dc776b6d"
     },
     {
       "path": "assets/encyclopedia-life/tkani.webp",
       "group": "encyclopedia",
-      "bytes": 91232
+      "bytes": 91232,
+      "revision": "6b0ccb317d1c9552d27e1b03ac26b7e495b36429"
     },
     {
       "path": "assets/encyclopedia-life/trziste.webp",
       "group": "encyclopedia",
-      "bytes": 96600
+      "bytes": 96600,
+      "revision": "7aa98fdda443f40b40fb082807ff2b81a7ae5ab4"
     },
     {
       "path": "assets/encyclopedia-life/vinice.webp",
       "group": "encyclopedia",
-      "bytes": 49248
+      "bytes": 49248,
+      "revision": "b6b606e826066924a5d7e154893f770638ffb12f"
     },
     {
       "path": "assets/encyclopedia-life/vinny-lis.webp",
       "group": "encyclopedia",
-      "bytes": 43754
+      "bytes": 43754,
+      "revision": "f12ac26f632d2c84f29653b110f48461ce55a6ef"
     },
     {
       "path": "assets/encyclopedia-life/vyroba-stanu.webp",
       "group": "encyclopedia",
-      "bytes": 36356
+      "bytes": 36356,
+      "revision": "2d282a66f16587f4ff8dda027b199c74b21644f5"
     },
     {
       "path": "assets/encyclopedia-life/zen.webp",
       "group": "encyclopedia",
-      "bytes": 106826
+      "bytes": 106826,
+      "revision": "930e6019b349a1c2275fd467ac06abed2145e303"
     },
     {
       "path": "assets/encyclopedia-life/zlatnictvi.webp",
       "group": "encyclopedia",
-      "bytes": 36082
+      "bytes": 36082,
+      "revision": "b01172caa6bc110b49e2e8138088628c9a09ffc2"
     },
     {
       "path": "assets/encyclopedia-objects/aronova-hul.webp",
       "group": "encyclopedia",
-      "bytes": 25400
+      "bytes": 25400,
+      "revision": "0c665123350a7b9908f68cc05f6fd83631b8ca4d"
     },
     {
       "path": "assets/encyclopedia-objects/stanovy-kolik.webp",
       "group": "encyclopedia",
-      "bytes": 42272
+      "bytes": 42272,
+      "revision": "4f31b3276de5a5c7e4616bafd6e7d6718201dea3"
     },
     {
       "path": "assets/encyclopedia-people/abel.webp",
       "group": "encyclopedia",
-      "bytes": 18936
+      "bytes": 18936,
+      "revision": "d24f59bff42c3163d4351b8d3a8f330f4c9cd4b1"
     },
     {
       "path": "assets/encyclopedia-people/abigajil.webp",
       "group": "encyclopedia",
-      "bytes": 55330
+      "bytes": 55330,
+      "revision": "6ce9f74687845fa89844a06b554b2beb19934758"
     },
     {
       "path": "assets/encyclopedia-people/abihu.webp",
       "group": "encyclopedia",
-      "bytes": 33206
+      "bytes": 33206,
+      "revision": "6cb3459df8981cfb4e5f7cb124794b1f028ac552"
     },
     {
       "path": "assets/encyclopedia-people/abraham.webp",
       "group": "encyclopedia",
-      "bytes": 24124
+      "bytes": 24124,
+      "revision": "f686bf242015d84ec2ba13ce9c4340c7fc9c6693"
     },
     {
       "path": "assets/encyclopedia-people/abrahamuv-sluzebnik.webp",
       "group": "encyclopedia",
-      "bytes": 29530
+      "bytes": 29530,
+      "revision": "34a779f74b40a8ac8efeeb123bb02957a0cc6a76"
     },
     {
       "path": "assets/encyclopedia-people/achab.webp",
       "group": "encyclopedia",
-      "bytes": 57074
+      "bytes": 57074,
+      "revision": "3cf76840bff96510f930c3e7d516759eae24f63f"
     },
     {
       "path": "assets/encyclopedia-people/achijas.webp",
       "group": "encyclopedia",
-      "bytes": 56012
+      "bytes": 56012,
+      "revision": "3810cd20f0d72c7cd9332c7c1bb24a1483a6fc9e"
     },
     {
       "path": "assets/encyclopedia-people/adam.webp",
       "group": "encyclopedia",
-      "bytes": 38230
+      "bytes": 38230,
+      "revision": "040cb2faf96c294bd9384368d33c1d17fccecc3b"
     },
     {
       "path": "assets/encyclopedia-people/amos.webp",
       "group": "encyclopedia",
-      "bytes": 63220
+      "bytes": 63220,
+      "revision": "9d2a344cc71ff98c93059f3fb932fc4278a7b593"
     },
     {
       "path": "assets/encyclopedia-people/amram.webp",
       "group": "encyclopedia",
-      "bytes": 53030
+      "bytes": 53030,
+      "revision": "f1240099e9109a0fcaa32f31dcf7f568340edd9c"
     },
     {
       "path": "assets/encyclopedia-people/anna-samuel.webp",
       "group": "encyclopedia",
-      "bytes": 53074
+      "bytes": 53074,
+      "revision": "f83df972dadc4dbc0d0b665e04c1314cbd3d4334"
     },
     {
       "path": "assets/encyclopedia-people/aron.webp",
       "group": "encyclopedia",
-      "bytes": 57832
+      "bytes": 57832,
+      "revision": "4f0a86e31b9ad44634ad3417336c6423d5ff259e"
     },
     {
       "path": "assets/encyclopedia-people/asenat.webp",
       "group": "encyclopedia",
-      "bytes": 24444
+      "bytes": 24444,
+      "revision": "7b7dfd1ba930dbece7347818ac18fc6ea97ee0a4"
     },
     {
       "path": "assets/encyclopedia-people/aser.webp",
       "group": "encyclopedia",
-      "bytes": 25382
+      "bytes": 25382,
+      "revision": "161949bb8d0d3f2d8c54794a554f4d245c05524e"
     },
     {
       "path": "assets/encyclopedia-people/balak.webp",
       "group": "encyclopedia",
-      "bytes": 53590
+      "bytes": 53590,
+      "revision": "dee6f176459e1fd21d792f9d1103c0c101453383"
     },
     {
       "path": "assets/encyclopedia-people/barak.webp",
       "group": "encyclopedia",
-      "bytes": 57540
+      "bytes": 57540,
+      "revision": "9161a05b14e6f9893e1e09153a81027bd6b12503"
     },
     {
       "path": "assets/encyclopedia-people/batseba.webp",
       "group": "encyclopedia",
-      "bytes": 52662
+      "bytes": 52662,
+      "revision": "cbdaa5bada9889096eda472dbd5f0de8daaf5d8f"
     },
     {
       "path": "assets/encyclopedia-people/benjamin.webp",
       "group": "encyclopedia",
-      "bytes": 26694
+      "bytes": 26694,
+      "revision": "00bc01349bfe87b136cc431ed29b80cc3bc693c8"
     },
     {
       "path": "assets/encyclopedia-people/besalel.webp",
       "group": "encyclopedia",
-      "bytes": 50856
+      "bytes": 50856,
+      "revision": "9b65583e8738dc1eb22d3a62003c03df2d6c56b2"
     },
     {
       "path": "assets/encyclopedia-people/betuel.webp",
       "group": "encyclopedia",
-      "bytes": 34502
+      "bytes": 34502,
+      "revision": "22d6731ec14527ac3ae983655242362213dc7d41"
     },
     {
       "path": "assets/encyclopedia-people/bileam.webp",
       "group": "encyclopedia",
-      "bytes": 56036
+      "bytes": 56036,
+      "revision": "70f9bddef31fb820c8f345a92eef304a68ed7e9d"
     },
     {
       "path": "assets/encyclopedia-people/bilha.webp",
       "group": "encyclopedia",
-      "bytes": 31874
+      "bytes": 31874,
+      "revision": "bbb078e610eb10660383d5fe6e66affdcf0ed4dc"
     },
     {
       "path": "assets/encyclopedia-people/boaz.webp",
       "group": "encyclopedia",
-      "bytes": 65854
+      "bytes": 65854,
+      "revision": "09b08e97bc4023b8399a86319239e80cd30b144c"
     },
     {
       "path": "assets/encyclopedia-people/cham.webp",
       "group": "encyclopedia",
-      "bytes": 31768
+      "bytes": 31768,
+      "revision": "f384c7ccdf198eda84193c9d4cd68cbfa5680b5f"
     },
     {
       "path": "assets/encyclopedia-people/chizkijas.webp",
       "group": "encyclopedia",
-      "bytes": 58150
+      "bytes": 58150,
+      "revision": "bb7ef642a8a3b92c854a5e5010c26121b18b897e"
     },
     {
       "path": "assets/encyclopedia-people/cisnik.webp",
       "group": "encyclopedia",
-      "bytes": 20064
+      "bytes": 20064,
+      "revision": "6c48fd5568f7b2305e97c40d4c13ca50e0187ea0"
     },
     {
       "path": "assets/encyclopedia-people/dan.webp",
       "group": "encyclopedia",
-      "bytes": 31640
+      "bytes": 31640,
+      "revision": "61a8b360c1a43044d96c73a28a32ab1f292574b1"
     },
     {
       "path": "assets/encyclopedia-people/david.webp",
       "group": "encyclopedia",
-      "bytes": 38778
+      "bytes": 38778,
+      "revision": "ce2757e5eb7e060fb376b822796cf16ecc5162a0"
     },
     {
       "path": "assets/encyclopedia-people/debora-chuva.webp",
       "group": "encyclopedia",
-      "bytes": 36960
+      "bytes": 36960,
+      "revision": "535c95faa928ff264fcc47182cbdf422dbeb7607"
     },
     {
       "path": "assets/encyclopedia-people/debora.webp",
       "group": "encyclopedia",
-      "bytes": 62222
+      "bytes": 62222,
+      "revision": "14cc8e9e96ffc4e659933663e201696ba925def6"
     },
     {
       "path": "assets/encyclopedia-people/delila.webp",
       "group": "encyclopedia",
-      "bytes": 56384
+      "bytes": 56384,
+      "revision": "135f61414c1599e37c70644b6ebc32028ab1858e"
     },
     {
       "path": "assets/encyclopedia-people/dina.webp",
       "group": "encyclopedia",
-      "bytes": 27896
+      "bytes": 27896,
+      "revision": "6cbf9e5fcb4d8e6f84ccb923b0cb0e9473d9175b"
     },
     {
       "path": "assets/encyclopedia-people/efraim.webp",
       "group": "encyclopedia",
-      "bytes": 24578
+      "bytes": 24578,
+      "revision": "7ff38f059d5a18e2ed4975b48bfe6f8febcef357"
     },
     {
       "path": "assets/encyclopedia-people/eglon.webp",
       "group": "encyclopedia",
-      "bytes": 37592
+      "bytes": 37592,
+      "revision": "b5a8336873cf7a9547bf76534a57c4a78f6da0fd"
     },
     {
       "path": "assets/encyclopedia-people/ehud.webp",
       "group": "encyclopedia",
-      "bytes": 32604
+      "bytes": 32604,
+      "revision": "48f73e852e9678b717082d81aed30a4d0c016cac"
     },
     {
       "path": "assets/encyclopedia-people/eleazar-aron.webp",
       "group": "encyclopedia",
-      "bytes": 36854
+      "bytes": 36854,
+      "revision": "dd0cf869818fb81c2d60da66fe9f4246d7d27492"
     },
     {
       "path": "assets/encyclopedia-people/eli.webp",
       "group": "encyclopedia",
-      "bytes": 52728
+      "bytes": 52728,
+      "revision": "ea93208f8ac967d8d297fc475721926012127b90"
     },
     {
       "path": "assets/encyclopedia-people/eliezer-mojzis.webp",
       "group": "encyclopedia",
-      "bytes": 35290
+      "bytes": 35290,
+      "revision": "d476c37ee4097bf70df8bfac293d2c61f8bf7a98"
     },
     {
       "path": "assets/encyclopedia-people/elijas.webp",
       "group": "encyclopedia",
-      "bytes": 10800
+      "bytes": 10800,
+      "revision": "780b49bcc2c2aa474a1a2a3cf2e869c159fe4307"
     },
     {
       "path": "assets/encyclopedia-people/elimelech.webp",
       "group": "encyclopedia",
-      "bytes": 39022
+      "bytes": 39022,
+      "revision": "42bf24e0f549e9f3290514714ed8e35f09a648a8"
     },
     {
       "path": "assets/encyclopedia-people/eliseba.webp",
       "group": "encyclopedia",
-      "bytes": 35012
+      "bytes": 35012,
+      "revision": "a04d87e7929f8a3386eecc85e1feb4e1796e449d"
     },
     {
       "path": "assets/encyclopedia-people/enoch.webp",
       "group": "encyclopedia",
-      "bytes": 24972
+      "bytes": 24972,
+      "revision": "8d2468e92e77418032b002752b723a8e3368a603"
     },
     {
       "path": "assets/encyclopedia-people/enos.webp",
       "group": "encyclopedia",
-      "bytes": 19854
+      "bytes": 19854,
+      "revision": "d1488fd918f4270f172e20d6aa5b470aa9ee9a52"
     },
     {
       "path": "assets/encyclopedia-people/eva.webp",
       "group": "encyclopedia",
-      "bytes": 32340
+      "bytes": 32340,
+      "revision": "c6a79392eceb1f8f99bbf9ec1be98a998bf275c2"
     },
     {
       "path": "assets/encyclopedia-people/ezau.webp",
       "group": "encyclopedia",
-      "bytes": 37500
+      "bytes": 37500,
+      "revision": "5599fb662b6df6e7bb9cde3e632bbe0955f7e7e9"
     },
     {
       "path": "assets/encyclopedia-people/faraon-josef.webp",
       "group": "encyclopedia",
-      "bytes": 27910
+      "bytes": 27910,
+      "revision": "856e9b13edef06d8dc7a5256bcc5dc58eb2656e8"
     },
     {
       "path": "assets/encyclopedia-people/faraonova-dcera.webp",
       "group": "encyclopedia",
-      "bytes": 46872
+      "bytes": 46872,
+      "revision": "901c5399eea2e98623b140857b7749393875bc0a"
     },
     {
       "path": "assets/encyclopedia-people/gad.webp",
       "group": "encyclopedia",
-      "bytes": 33354
+      "bytes": 33354,
+      "revision": "f7fa441b69fb9dfce7100fac18b9965edc8af97e"
     },
     {
       "path": "assets/encyclopedia-people/gersom-mojzis.webp",
       "group": "encyclopedia",
-      "bytes": 34724
+      "bytes": 34724,
+      "revision": "97e692bf9211d6296bc4232febdf873569a966e4"
     },
     {
       "path": "assets/encyclopedia-people/gideon.webp",
       "group": "encyclopedia",
-      "bytes": 40098
+      "bytes": 40098,
+      "revision": "07c446ae4265b45e11b64223dadac0f57218a006"
     },
     {
       "path": "assets/encyclopedia-people/golias.webp",
       "group": "encyclopedia",
-      "bytes": 55490
+      "bytes": 55490,
+      "revision": "c540083dbb275e8f2ebe733a08319dcbef921c31"
     },
     {
       "path": "assets/encyclopedia-people/hagar.webp",
       "group": "encyclopedia",
-      "bytes": 29448
+      "bytes": 29448,
+      "revision": "bb6ab2e10d15de9a70984fc2904f5f8ce35e2cdd"
     },
     {
       "path": "assets/encyclopedia-people/isachar.webp",
       "group": "encyclopedia",
-      "bytes": 26066
+      "bytes": 26066,
+      "revision": "eb5e51731204ac11b70e142ee79272b4bf2436ff"
     },
     {
       "path": "assets/encyclopedia-people/itamar.webp",
       "group": "encyclopedia",
-      "bytes": 31894
+      "bytes": 31894,
+      "revision": "49a5f947a0638d5c1dfad2d03ab60da6e0b31807"
     },
     {
       "path": "assets/encyclopedia-people/izajas.webp",
       "group": "encyclopedia",
-      "bytes": 58240
+      "bytes": 58240,
+      "revision": "bcf7bfdcbe262d1f89b4447b757e57f123dcb1ec"
     },
     {
       "path": "assets/encyclopedia-people/izak.webp",
       "group": "encyclopedia",
-      "bytes": 30164
+      "bytes": 30164,
+      "revision": "f9446f6962e22a2c9692eaecbaa16795244b175e"
     },
     {
       "path": "assets/encyclopedia-people/izmael.webp",
       "group": "encyclopedia",
-      "bytes": 27210
+      "bytes": 27210,
+      "revision": "86fde87497b12122e3df30eba58e286de960553a"
     },
     {
       "path": "assets/encyclopedia-people/jafet.webp",
       "group": "encyclopedia",
-      "bytes": 30758
+      "bytes": 30758,
+      "revision": "014c31b90f60a762872b599d5757f52e6070100c"
     },
     {
       "path": "assets/encyclopedia-people/jakob.webp",
       "group": "encyclopedia",
-      "bytes": 28302
+      "bytes": 28302,
+      "revision": "bf0a5fa056f7b69dea05fa198bb4e454ecc41721"
     },
     {
       "path": "assets/encyclopedia-people/jeroboam.webp",
       "group": "encyclopedia",
-      "bytes": 52022
+      "bytes": 52022,
+      "revision": "950875406642eeb6b09a1c016d365a470fa9e487"
     },
     {
       "path": "assets/encyclopedia-people/jetro.webp",
       "group": "encyclopedia",
-      "bytes": 58406
+      "bytes": 58406,
+      "revision": "84edff45d2939d8f801e846836254239d69630d1"
     },
     {
       "path": "assets/encyclopedia-people/jezabel.webp",
       "group": "encyclopedia",
-      "bytes": 60740
+      "bytes": 60740,
+      "revision": "46bc1292574ab305dd61b1244fea06d9732801e0"
     },
     {
       "path": "assets/encyclopedia-people/jisaj.webp",
       "group": "encyclopedia",
-      "bytes": 64746
+      "bytes": 64746,
+      "revision": "7093bcb6c8910fd766db2a5e7a6f4668659367c8"
     },
     {
       "path": "assets/encyclopedia-people/jochebed.webp",
       "group": "encyclopedia",
-      "bytes": 53426
+      "bytes": 53426,
+      "revision": "d9a66606c6f66da5ac8618e00bb92d7a6404e253"
     },
     {
       "path": "assets/encyclopedia-people/jonas.webp",
       "group": "encyclopedia",
-      "bytes": 49606
+      "bytes": 49606,
+      "revision": "29c2b9d85da9ee893953977d39dbe0db767445d9"
     },
     {
       "path": "assets/encyclopedia-people/jonatan.webp",
       "group": "encyclopedia",
-      "bytes": 53920
+      "bytes": 53920,
+      "revision": "0bc457c118c3069886f8cd5a9d5e9a1f6292353a"
     },
     {
       "path": "assets/encyclopedia-people/josef.webp",
       "group": "encyclopedia",
-      "bytes": 24018
+      "bytes": 24018,
+      "revision": "94416163bf04556fb5e3ffec9ff445d8a6442384"
     },
     {
       "path": "assets/encyclopedia-people/jozue.webp",
       "group": "encyclopedia",
-      "bytes": 54562
+      "bytes": 54562,
+      "revision": "8787c6416d27a91685e0cf8ab46d059c97b86cee"
     },
     {
       "path": "assets/encyclopedia-people/juda.webp",
       "group": "encyclopedia",
-      "bytes": 32174
+      "bytes": 32174,
+      "revision": "6779836b2dc7d1a8bea89ee8fab470a900e6f74e"
     },
     {
       "path": "assets/encyclopedia-people/kain.webp",
       "group": "encyclopedia",
-      "bytes": 24016
+      "bytes": 24016,
+      "revision": "a10c64c0767524ed1145e33f3e3c9525b6aa9dfb"
     },
     {
       "path": "assets/encyclopedia-people/kaleb.webp",
       "group": "encyclopedia",
-      "bytes": 60452
+      "bytes": 60452,
+      "revision": "fb79b425e327776a53ed9f415deb53ad4cbbdfc3"
     },
     {
       "path": "assets/encyclopedia-people/kehat.webp",
       "group": "encyclopedia",
-      "bytes": 38440
+      "bytes": 38440,
+      "revision": "c9a8dfbe999453ee073d815ffebe2fb41627ab04"
     },
     {
       "path": "assets/encyclopedia-people/ketura.webp",
       "group": "encyclopedia",
-      "bytes": 34112
+      "bytes": 34112,
+      "revision": "b8a13d10231cec0c993c31b0f01ff796b6b61b52"
     },
     {
       "path": "assets/encyclopedia-people/kiljon.webp",
       "group": "encyclopedia",
-      "bytes": 35062
+      "bytes": 35062,
+      "revision": "a69e86e20c4abb4e70b8a9e2ef3537b650b67fa0"
     },
     {
       "path": "assets/encyclopedia-people/laban.webp",
       "group": "encyclopedia",
-      "bytes": 28114
+      "bytes": 28114,
+      "revision": "980c879e9e5a3949ff422bc54314809dbfac0a81"
     },
     {
       "path": "assets/encyclopedia-people/lamech-set.webp",
       "group": "encyclopedia",
-      "bytes": 22882
+      "bytes": 22882,
+      "revision": "f81274fd5b1ec895699058b31ae4b5a9698d5a25"
     },
     {
       "path": "assets/encyclopedia-people/lea.webp",
       "group": "encyclopedia",
-      "bytes": 43332
+      "bytes": 43332,
+      "revision": "2d5f59f3d9da5f9f3713eaab9a7c30262bb4ef81"
     },
     {
       "path": "assets/encyclopedia-people/levi.webp",
       "group": "encyclopedia",
-      "bytes": 31336
+      "bytes": 31336,
+      "revision": "331c4a2486a39bda36cd8e2a540610e9b434cd71"
     },
     {
       "path": "assets/encyclopedia-people/lot.webp",
       "group": "encyclopedia",
-      "bytes": 26640
+      "bytes": 26640,
+      "revision": "d9b74f08c076503a1fe7bb511a6067b10b0515c9"
     },
     {
       "path": "assets/encyclopedia-people/lotova-zena.webp",
       "group": "encyclopedia",
-      "bytes": 27674
+      "bytes": 27674,
+      "revision": "8fd209705c9e035609d13c38fc96f1ac3a3bdfae"
     },
     {
       "path": "assets/encyclopedia-people/machlon.webp",
       "group": "encyclopedia",
-      "bytes": 35280
+      "bytes": 35280,
+      "revision": "8f1b9b8d4b06b1f1eb865a9281c0cbb1cf746ecb"
     },
     {
       "path": "assets/encyclopedia-people/manases.webp",
       "group": "encyclopedia",
-      "bytes": 22898
+      "bytes": 22898,
+      "revision": "ca054cbe8d256ff53d9a496d1ef8d3f8e41e9c16"
     },
     {
       "path": "assets/encyclopedia-people/mefiboset.webp",
       "group": "encyclopedia",
-      "bytes": 36248
+      "bytes": 36248,
+      "revision": "f27af259727c752b426ac29dd30686c9fa3b2125"
     },
     {
       "path": "assets/encyclopedia-people/melchizedek.webp",
       "group": "encyclopedia",
-      "bytes": 33486
+      "bytes": 33486,
+      "revision": "9ac14446534a016ed3ef8810f27550896c89a0c0"
     },
     {
       "path": "assets/encyclopedia-people/metuzalem.webp",
       "group": "encyclopedia",
-      "bytes": 38706
+      "bytes": 38706,
+      "revision": "4ca2a56ca63350ec28a4db40d3d4654ebc28c9e4"
     },
     {
       "path": "assets/encyclopedia-people/mika-mefiboset.webp",
       "group": "encyclopedia",
-      "bytes": 29834
+      "bytes": 29834,
+      "revision": "d0e3fdb321a778af5fede6bb14bba5d56125738c"
     },
     {
       "path": "assets/encyclopedia-people/milka.webp",
       "group": "encyclopedia",
-      "bytes": 32516
+      "bytes": 32516,
+      "revision": "96bd43a9d8f7cdc723abeac35d1d551c5f70f0fa"
     },
     {
       "path": "assets/encyclopedia-people/miriam.webp",
       "group": "encyclopedia",
-      "bytes": 51430
+      "bytes": 51430,
+      "revision": "a143fa540d8db7c44dd78c34adb5e351059bdf9a"
     },
     {
       "path": "assets/encyclopedia-people/mojzis.webp",
       "group": "encyclopedia",
-      "bytes": 42354
+      "bytes": 42354,
+      "revision": "13ff3ea0b22311a1c3ec1897481888841b8289be"
     },
     {
       "path": "assets/encyclopedia-people/naama.webp",
       "group": "encyclopedia",
-      "bytes": 27268
+      "bytes": 27268,
+      "revision": "76c41edf7a77bd218e68d82b788ce904b498a215"
     },
     {
       "path": "assets/encyclopedia-people/nachor.webp",
       "group": "encyclopedia",
-      "bytes": 32522
+      "bytes": 32522,
+      "revision": "38ece9cee748c585302fa98a80ffabee49cf4083"
     },
     {
       "path": "assets/encyclopedia-people/nadab.webp",
       "group": "encyclopedia",
-      "bytes": 35256
+      "bytes": 35256,
+      "revision": "bc5f9cc1c167ce028ecc4b7e1c99fffe87fcedef"
     },
     {
       "path": "assets/encyclopedia-people/natan.webp",
       "group": "encyclopedia",
-      "bytes": 56946
+      "bytes": 56946,
+      "revision": "ef4edbf51c8219671582eb699176f9fa3f517a91"
     },
     {
       "path": "assets/encyclopedia-people/neftali.webp",
       "group": "encyclopedia",
-      "bytes": 26530
+      "bytes": 26530,
+      "revision": "f1ea4542a837abda7e40a9d00571b7ba4a876e0a"
     },
     {
       "path": "assets/encyclopedia-people/nimrod.webp",
       "group": "encyclopedia",
-      "bytes": 34494
+      "bytes": 34494,
+      "revision": "e0ff8cc76311c1d4d1f6f9d3816d6f502565848e"
     },
     {
       "path": "assets/encyclopedia-people/noe.webp",
       "group": "encyclopedia",
-      "bytes": 25282
+      "bytes": 25282,
+      "revision": "e23ea2f6219d3be9a2973128783c9137fd19906b"
     },
     {
       "path": "assets/encyclopedia-people/noemi.webp",
       "group": "encyclopedia",
-      "bytes": 27164
+      "bytes": 27164,
+      "revision": "eb76054bb5014cfa2448d82660b55ac0408100c4"
     },
     {
       "path": "assets/encyclopedia-people/noemova-zena.webp",
       "group": "encyclopedia",
-      "bytes": 14524
+      "bytes": 14524,
+      "revision": "395917972e12399b5a8e2985dc6cc1d0f18f3633"
     },
     {
       "path": "assets/encyclopedia-people/obed.webp",
       "group": "encyclopedia",
-      "bytes": 38876
+      "bytes": 38876,
+      "revision": "04c7f08178fb45dd3dfac66d5bfb4d42b496ba99"
     },
     {
       "path": "assets/encyclopedia-people/orpa.webp",
       "group": "encyclopedia",
-      "bytes": 34922
+      "bytes": 34922,
+      "revision": "4d09ea5a8cb06f3e81b5f1ab3631fc14f79a2bef"
     },
     {
       "path": "assets/encyclopedia-people/pekar.webp",
       "group": "encyclopedia",
-      "bytes": 21950
+      "bytes": 21950,
+      "revision": "ffc544c1829690de8bb220fcd71363527f13d108"
     },
     {
       "path": "assets/encyclopedia-people/pinchas.webp",
       "group": "encyclopedia",
-      "bytes": 34402
+      "bytes": 34402,
+      "revision": "e23eddc80b129441cf362db7ab66146d18505e3f"
     },
     {
       "path": "assets/encyclopedia-people/potifar.webp",
       "group": "encyclopedia",
-      "bytes": 23366
+      "bytes": 23366,
+      "revision": "1058ccc463f3a418d8aa1b636a9d9424702d978a"
     },
     {
       "path": "assets/encyclopedia-people/potifarova-zena.webp",
       "group": "encyclopedia",
-      "bytes": 23606
+      "bytes": 23606,
+      "revision": "e77e7ecefd1663ef465f157a46f3bc884e347bab"
     },
     {
       "path": "assets/encyclopedia-people/putielova-dcera.webp",
       "group": "encyclopedia",
-      "bytes": 35300
+      "bytes": 35300,
+      "revision": "bfdc6d3c4622c7303aa555cb29eb340615975ec4"
     },
     {
       "path": "assets/encyclopedia-people/rachab.webp",
       "group": "encyclopedia",
-      "bytes": 56162
+      "bytes": 56162,
+      "revision": "ddad384f79a21ca7f63d0d10d743d90dea913e88"
     },
     {
       "path": "assets/encyclopedia-people/rachel.webp",
       "group": "encyclopedia",
-      "bytes": 42540
+      "bytes": 42540,
+      "revision": "11e8d673851b47d6b60e1b7dc7a497577d6338ba"
     },
     {
       "path": "assets/encyclopedia-people/rebeka.webp",
       "group": "encyclopedia",
-      "bytes": 29870
+      "bytes": 29870,
+      "revision": "7438c6f0f1c3cdfe19f57be9046854b697fbbea7"
     },
     {
       "path": "assets/encyclopedia-people/rechoboam.webp",
       "group": "encyclopedia",
-      "bytes": 54716
+      "bytes": 54716,
+      "revision": "2a5393ec204244688e5c76d4b12fbf43fa02cce3"
     },
     {
       "path": "assets/encyclopedia-people/ruben.webp",
       "group": "encyclopedia",
-      "bytes": 30078
+      "bytes": 30078,
+      "revision": "080c97aeb72c280083f5c033f39917367999752e"
     },
     {
       "path": "assets/encyclopedia-people/rut.webp",
       "group": "encyclopedia",
-      "bytes": 30676
+      "bytes": 30676,
+      "revision": "ba8c5958d5db27c00c76813a0f4f7a23c39b4d62"
     },
     {
       "path": "assets/encyclopedia-people/salomoun.webp",
       "group": "encyclopedia",
-      "bytes": 61578
+      "bytes": 61578,
+      "revision": "2b652dd061ab4fe15bbd1c613ac68a3651780a8f"
     },
     {
       "path": "assets/encyclopedia-people/samson.webp",
       "group": "encyclopedia",
-      "bytes": 56882
+      "bytes": 56882,
+      "revision": "1c36ab298ca1fab9d756f16d424dc281c5b3c6c3"
     },
     {
       "path": "assets/encyclopedia-people/samuel.webp",
       "group": "encyclopedia",
-      "bytes": 51874
+      "bytes": 51874,
+      "revision": "889e65d9bde1cf521463e180950f83dff88603f3"
     },
     {
       "path": "assets/encyclopedia-people/sara.webp",
       "group": "encyclopedia",
-      "bytes": 24046
+      "bytes": 24046,
+      "revision": "3ba1913959afc15e74dab1d5d47f19f37f012d8c"
     },
     {
       "path": "assets/encyclopedia-people/saul.webp",
       "group": "encyclopedia",
-      "bytes": 54286
+      "bytes": 54286,
+      "revision": "6139e195f6e622010e81e45ba051a652a74763bb"
     },
     {
       "path": "assets/encyclopedia-people/sem.webp",
       "group": "encyclopedia",
-      "bytes": 34228
+      "bytes": 34228,
+      "revision": "c8382837ff53ea2f83eeaa9717c76323d078065f"
     },
     {
       "path": "assets/encyclopedia-people/set.webp",
       "group": "encyclopedia",
-      "bytes": 22952
+      "bytes": 22952,
+      "revision": "492af547c0a8c9bbf23142bc02d354b759b148bc"
     },
     {
       "path": "assets/encyclopedia-people/siba.webp",
       "group": "encyclopedia",
-      "bytes": 36410
+      "bytes": 36410,
+      "revision": "af9886abf81619a52e278141eeff27fc9297defe"
     },
     {
       "path": "assets/encyclopedia-people/simeon.webp",
       "group": "encyclopedia",
-      "bytes": 32260
+      "bytes": 32260,
+      "revision": "88b46e93abbeb1c65bd9835eee2eb69fee90a5b7"
     },
     {
       "path": "assets/encyclopedia-people/sipora.webp",
       "group": "encyclopedia",
-      "bytes": 52324
+      "bytes": 52324,
+      "revision": "ef8031f1c2237a9d5b2fa640912edc5131b1f61d"
     },
     {
       "path": "assets/encyclopedia-people/tamar.webp",
       "group": "encyclopedia",
-      "bytes": 25776
+      "bytes": 25776,
+      "revision": "f9d96afcd943098f71c60551b767c7381d54d4ca"
     },
     {
       "path": "assets/encyclopedia-people/terach.webp",
       "group": "encyclopedia",
-      "bytes": 37674
+      "bytes": 37674,
+      "revision": "22ede19b77d45b0d297bd85e9f1920c66d598649"
     },
     {
       "path": "assets/encyclopedia-people/tubal-kain.webp",
       "group": "encyclopedia",
-      "bytes": 25356
+      "bytes": 25356,
+      "revision": "ede1cb0ab88ff8c382cbd6bd64fad39f6778d6ea"
     },
     {
       "path": "assets/encyclopedia-people/vdova-sarepta.webp",
       "group": "encyclopedia",
-      "bytes": 50986
+      "bytes": 50986,
+      "revision": "cb51a10077ebc8dd662b6f1c8a2b35d0e3ad595a"
     },
     {
       "path": "assets/encyclopedia-people/zabulon.webp",
       "group": "encyclopedia",
-      "bytes": 26938
+      "bytes": 26938,
+      "revision": "d0be32c396646e7a7b565ca4b38bda1a4fe446a0"
     },
     {
       "path": "assets/encyclopedia-people/zilpa.webp",
       "group": "encyclopedia",
-      "bytes": 31950
+      "bytes": 31950,
+      "revision": "8244477cb7ee8de6b1eb80d08a92da30e5a684f3"
     },
     {
       "path": "assets/encyclopedia-places/berseba.webp",
       "group": "encyclopedia",
-      "bytes": 87332
+      "bytes": 87332,
+      "revision": "b5be287de5e5b93d75fae616c4cbf163e17e054e"
     },
     {
       "path": "assets/encyclopedia-places/betlem.webp",
       "group": "encyclopedia",
-      "bytes": 92454
+      "bytes": 92454,
+      "revision": "8503f76f677eaa283dd2710844eaa2f210d9f803"
     },
     {
       "path": "assets/encyclopedia-places/dotan.webp",
       "group": "encyclopedia",
-      "bytes": 41510
+      "bytes": 41510,
+      "revision": "0e6583cfd56c028b98e9e14eba4428ec52948a49"
     },
     {
       "path": "assets/encyclopedia-places/egypt.webp",
       "group": "encyclopedia",
-      "bytes": 101216
+      "bytes": 101216,
+      "revision": "db8e6a397e3f93c6c1b747b5d72e6c9a0eaa1ce2"
     },
     {
       "path": "assets/encyclopedia-places/galilejske-jezero.webp",
       "group": "encyclopedia",
-      "bytes": 86398
+      "bytes": 86398,
+      "revision": "30aa260b60e4ba684a85c4c8a9e91217f3e0e24f"
     },
     {
       "path": "assets/encyclopedia-places/hebron.webp",
       "group": "encyclopedia",
-      "bytes": 106946
+      "bytes": 106946,
+      "revision": "f0224f70b935c915f4ef29f3013b8b4e67a7e170"
     },
     {
       "path": "assets/encyclopedia-places/jafa.webp",
       "group": "encyclopedia",
-      "bytes": 36684
+      "bytes": 36684,
+      "revision": "6ca01211f852182126da51f7c4a00c82653e540f"
     },
     {
       "path": "assets/encyclopedia-places/jericho.webp",
       "group": "encyclopedia",
-      "bytes": 112066
+      "bytes": 112066,
+      "revision": "e3528e20e095a2606e077240b965fdfbd7e1b0bd"
     },
     {
       "path": "assets/encyclopedia-places/jeruzalem.webp",
       "group": "encyclopedia",
-      "bytes": 106354
+      "bytes": 106354,
+      "revision": "216f9882413523fcb740e1332f7cf072ae395732"
     },
     {
       "path": "assets/encyclopedia-places/kafarnaum.webp",
       "group": "encyclopedia",
-      "bytes": 101104
+      "bytes": 101104,
+      "revision": "b330be45d45e48a9fa3b72f12c75750878b1c2fd"
     },
     {
       "path": "assets/encyclopedia-places/karmel.webp",
       "group": "encyclopedia",
-      "bytes": 41980
+      "bytes": 41980,
+      "revision": "f9eda7ee849dc02e012bf1ccdf29c4e8bdf9059a"
     },
     {
       "path": "assets/encyclopedia-places/kerit.webp",
       "group": "encyclopedia",
-      "bytes": 45426
+      "bytes": 45426,
+      "revision": "2983a38ba46dc99c1cb468ea6023d282dae6453d"
     },
     {
       "path": "assets/encyclopedia-places/moab.webp",
       "group": "encyclopedia",
-      "bytes": 100134
+      "bytes": 100134,
+      "revision": "4384ff19b4a7fa1d6f9bd4bd39a90a8494cb58f8"
     },
     {
       "path": "assets/encyclopedia-places/mrtve-more.webp",
       "group": "encyclopedia",
-      "bytes": 76922
+      "bytes": 76922,
+      "revision": "614001b0af86618292c9038686f48562ddacdfb0"
     },
     {
       "path": "assets/encyclopedia-places/nazaret.webp",
       "group": "encyclopedia",
-      "bytes": 107672
+      "bytes": 107672,
+      "revision": "861db8b8abb8f768870f64cbddc9042d3e7cd0d6"
     },
     {
       "path": "assets/encyclopedia-places/nil.webp",
       "group": "encyclopedia",
-      "bytes": 37558
+      "bytes": 37558,
+      "revision": "758be8a533a8e54977746b45b1f7d52acf66036a"
     },
     {
       "path": "assets/encyclopedia-places/ninive.webp",
       "group": "encyclopedia",
-      "bytes": 90062
+      "bytes": 90062,
+      "revision": "73738877bfe04409b236c0e9a9d4a76f321316f0"
     },
     {
       "path": "assets/encyclopedia-places/rosa.webp",
       "group": "encyclopedia",
-      "bytes": 29894
+      "bytes": 29894,
+      "revision": "3de3415ce0cac045da61685a983f171856a8127d"
     },
     {
       "path": "assets/encyclopedia-places/samari.webp",
       "group": "encyclopedia",
-      "bytes": 101690
+      "bytes": 101690,
+      "revision": "adb2c46aad05a6539b2da685da61eb0e6572eb5b"
     },
     {
       "path": "assets/encyclopedia-places/sarepta.webp",
       "group": "encyclopedia",
-      "bytes": 37202
+      "bytes": 37202,
+      "revision": "2f4b0944fcc3ffbcdb608a7041a85b12fd75eca1"
     },
     {
       "path": "assets/encyclopedia-places/sichem.webp",
       "group": "encyclopedia",
-      "bytes": 40872
+      "bytes": 40872,
+      "revision": "07c466fa406d90db75ab705b7068911d1232acae"
     },
     {
       "path": "assets/encyclopedia-places/sinaj.webp",
       "group": "encyclopedia",
-      "bytes": 73132
+      "bytes": 73132,
+      "revision": "27594f19db6654364dba862ee5078b374c248056"
     },
     {
       "path": "assets/encyclopedia-places/susa.webp",
       "group": "encyclopedia",
-      "bytes": 99806
+      "bytes": 99806,
+      "revision": "b89af31cb9d8519aa13d53be11bed8a9a3ca50de"
     },
     {
       "path": "assets/encyclopedia-places/ur.webp",
       "group": "encyclopedia",
-      "bytes": 94862
+      "bytes": 94862,
+      "revision": "1d3b4ddc6075b2520dcd236b986f24f53f649db8"
     },
     {
       "path": "assets/encyclopedia-plants/akacie.webp",
       "group": "encyclopedia",
-      "bytes": 48864
+      "bytes": 48864,
+      "revision": "8fa485c155b79fe12343f1df99567395bf6ecaf5"
     },
     {
       "path": "assets/encyclopedia-plants/aloe.webp",
       "group": "encyclopedia",
-      "bytes": 40560
+      "bytes": 40560,
+      "revision": "acdd2fdd119dbcb8b9f1ea518669a265c3e15b06"
     },
     {
       "path": "assets/encyclopedia-plants/balzam.webp",
       "group": "encyclopedia",
-      "bytes": 35178
+      "bytes": 35178,
+      "revision": "95612721fb4d10392ac897b079d8a34afd53e41f"
     },
     {
       "path": "assets/encyclopedia-plants/bodlak.webp",
       "group": "encyclopedia",
-      "bytes": 41760
+      "bytes": 41760,
+      "revision": "8b0264c58ee24007266ff0683a5872231f5e9a30"
     },
     {
       "path": "assets/encyclopedia-plants/cedr.webp",
       "group": "encyclopedia",
-      "bytes": 53082
+      "bytes": 53082,
+      "revision": "64dc7ab8076cf7a36d8c9d9b63ea6acbad24d8ab"
     },
     {
       "path": "assets/encyclopedia-plants/cesnek.webp",
       "group": "encyclopedia",
-      "bytes": 40734
+      "bytes": 40734,
+      "revision": "4421f7c0949a2b711d901bbe8ebf00cc37342f26"
     },
     {
       "path": "assets/encyclopedia-plants/cibule.webp",
       "group": "encyclopedia",
-      "bytes": 43342
+      "bytes": 43342,
+      "revision": "d5defbe242adfe9c407997705e3810c409d37f41"
     },
     {
       "path": "assets/encyclopedia-plants/citrus.webp",
       "group": "encyclopedia",
-      "bytes": 39310
+      "bytes": 39310,
+      "revision": "b606fc02babd1ca3ecb83a5e72aaf1e67401744c"
     },
     {
       "path": "assets/encyclopedia-plants/cocka.webp",
       "group": "encyclopedia",
-      "bytes": 42554
+      "bytes": 42554,
+      "revision": "670cf7d6e88a19083a66242f66180a77e38d205a"
     },
     {
       "path": "assets/encyclopedia-plants/cypris.webp",
       "group": "encyclopedia",
-      "bytes": 42920
+      "bytes": 42920,
+      "revision": "91e3ee0a97d802489822e514ca8c1979bd8d6b5a"
     },
     {
       "path": "assets/encyclopedia-plants/dub.webp",
       "group": "encyclopedia",
-      "bytes": 52232
+      "bytes": 52232,
+      "revision": "bfd118a3fd78e24c4d443d5caa29aae1d7c4e81a"
     },
     {
       "path": "assets/encyclopedia-plants/eben.webp",
       "group": "encyclopedia",
-      "bytes": 42886
+      "bytes": 42886,
+      "revision": "dcbcb7c52e6d36a00a65a97ee0afba9dd35bfaf8"
     },
     {
       "path": "assets/encyclopedia-plants/fazole.webp",
       "group": "encyclopedia",
-      "bytes": 41160
+      "bytes": 41160,
+      "revision": "684c0cf6d062bef1c896f38219a930ce45f68375"
     },
     {
       "path": "assets/encyclopedia-plants/figovnik.webp",
       "group": "encyclopedia",
-      "bytes": 42616
+      "bytes": 42616,
+      "revision": "37fe7f7299fd3f05a010fe32424ca3b932435cd2"
     },
     {
       "path": "assets/encyclopedia-plants/fiky.webp",
       "group": "encyclopedia",
-      "bytes": 36158
+      "bytes": 36158,
+      "revision": "f53be0165076219836078a373a541427aac455c1"
     },
     {
       "path": "assets/encyclopedia-plants/galbanum.webp",
       "group": "encyclopedia",
-      "bytes": 53472
+      "bytes": 53472,
+      "revision": "d92a8066a996e73841d96b3c6d10e81be23fb209"
     },
     {
       "path": "assets/encyclopedia-plants/granatovnik.webp",
       "group": "encyclopedia",
-      "bytes": 45966
+      "bytes": 45966,
+      "revision": "7b506c20d6571325c4fbf4a784f41a5e2ace4f7e"
     },
     {
       "path": "assets/encyclopedia-plants/hena.webp",
       "group": "encyclopedia",
-      "bytes": 35068
+      "bytes": 35068,
+      "revision": "7bb294427f9d4c75ffb6a66cb1e6b7b374301234"
     },
     {
       "path": "assets/encyclopedia-plants/horcice.webp",
       "group": "encyclopedia",
-      "bytes": 38568
+      "bytes": 38568,
+      "revision": "175c150cba41e1a5e391f8c9214169ca700d5f7e"
     },
     {
       "path": "assets/encyclopedia-plants/horici-ker.webp",
       "group": "encyclopedia",
-      "bytes": 42326
+      "bytes": 42326,
+      "revision": "1fdec2d06e4b49127a524cf7858cae81a8e909a9"
     },
     {
       "path": "assets/encyclopedia-plants/jablon.webp",
       "group": "encyclopedia",
-      "bytes": 46088
+      "bytes": 46088,
+      "revision": "bebf273ff2ee8c063aa1935b9d1b0dd80c4c8df9"
     },
     {
       "path": "assets/encyclopedia-plants/jalovec.webp",
       "group": "encyclopedia",
-      "bytes": 50502
+      "bytes": 50502,
+      "revision": "96e32abbcd47ff314b115c8a7fea1ed47d195b99"
     },
     {
       "path": "assets/encyclopedia-plants/jecmen.webp",
       "group": "encyclopedia",
-      "bytes": 48478
+      "bytes": 48478,
+      "revision": "0bb706f72ec1124cec15d59469b9186c0d276e20"
     },
     {
       "path": "assets/encyclopedia-plants/jedle.webp",
       "group": "encyclopedia",
-      "bytes": 48626
+      "bytes": 48626,
+      "revision": "3423b439c0af3e1e8d027424d6f277d9382211bc"
     },
     {
       "path": "assets/encyclopedia-plants/jilm.webp",
       "group": "encyclopedia",
-      "bytes": 50992
+      "bytes": 50992,
+      "revision": "df9d946cd48d45c4c5a7d5ae872e96fc34b38858"
     },
     {
       "path": "assets/encyclopedia-plants/kadidlovnik.webp",
       "group": "encyclopedia",
-      "bytes": 46770
+      "bytes": 46770,
+      "revision": "b403eb1562febe26d031170e000b3952862c0585"
     },
     {
       "path": "assets/encyclopedia-plants/kapara.webp",
       "group": "encyclopedia",
-      "bytes": 35330
+      "bytes": 35330,
+      "revision": "9b42144ca9cc5a6ced7505a113ae49be7a9135da"
     },
     {
       "path": "assets/encyclopedia-plants/kasie.webp",
       "group": "encyclopedia",
-      "bytes": 39110
+      "bytes": 39110,
+      "revision": "a8f33ddc35d42465824117af1f0b3c74feab0746"
     },
     {
       "path": "assets/encyclopedia-plants/kmin.webp",
       "group": "encyclopedia",
-      "bytes": 46578
+      "bytes": 46578,
+      "revision": "7c344b7326bfd1eb3a6391df0b9e8a7d05633a31"
     },
     {
       "path": "assets/encyclopedia-plants/kopr.webp",
       "group": "encyclopedia",
-      "bytes": 49946
+      "bytes": 49946,
+      "revision": "c63b2ef6ae44b4c1a5395aae4598cab18c7c263e"
     },
     {
       "path": "assets/encyclopedia-plants/kopriva.webp",
       "group": "encyclopedia",
-      "bytes": 42642
+      "bytes": 42642,
+      "revision": "ec3cdb0ece59346dbaa52207901f56d71070817f"
     },
     {
       "path": "assets/encyclopedia-plants/koriandr.webp",
       "group": "encyclopedia",
-      "bytes": 43994
+      "bytes": 43994,
+      "revision": "546d2b90e2c3e351c81e54677288a951f0ab5e0b"
     },
     {
       "path": "assets/encyclopedia-plants/koukol.webp",
       "group": "encyclopedia",
-      "bytes": 28738
+      "bytes": 28738,
+      "revision": "5406b2a9928043c14c03481bb923149111abe609"
     },
     {
       "path": "assets/encyclopedia-plants/len.webp",
       "group": "encyclopedia",
-      "bytes": 40366
+      "bytes": 40366,
+      "revision": "57a7b0ad755bed9d537ab0ad7861b6e1e885d7ca"
     },
     {
       "path": "assets/encyclopedia-plants/lilie.webp",
       "group": "encyclopedia",
-      "bytes": 28916
+      "bytes": 28916,
+      "revision": "afb45e6e0ebb4ca7e9478bf08d0bf574066ae59b"
     },
     {
       "path": "assets/encyclopedia-plants/lopuch.webp",
       "group": "encyclopedia",
-      "bytes": 42732
+      "bytes": 42732,
+      "revision": "e645105dd3b250feecf8f8d4cf118a1f933dc06b"
     },
     {
       "path": "assets/encyclopedia-plants/mandlon.webp",
       "group": "encyclopedia",
-      "bytes": 43936
+      "bytes": 43936,
+      "revision": "6b41c3bd6d8427f7521d84471be821092194a49c"
     },
     {
       "path": "assets/encyclopedia-plants/mandragora.webp",
       "group": "encyclopedia",
-      "bytes": 48010
+      "bytes": 48010,
+      "revision": "5bef8a4f9a38f4d43ab942fc6f624cfea687947b"
     },
     {
       "path": "assets/encyclopedia-plants/mata.webp",
       "group": "encyclopedia",
-      "bytes": 43116
+      "bytes": 43116,
+      "revision": "862a6d55c5ac5d690294d66053213a5bd0cb2890"
     },
     {
       "path": "assets/encyclopedia-plants/meloun.webp",
       "group": "encyclopedia",
-      "bytes": 43866
+      "bytes": 43866,
+      "revision": "9549ffee4b9a76eef2d34c7b62977924feef4081"
     },
     {
       "path": "assets/encyclopedia-plants/moruse.webp",
       "group": "encyclopedia",
-      "bytes": 40882
+      "bytes": 40882,
+      "revision": "83ab2cc8d6adde1f4fa68f6a8405e30f12cdf50c"
     },
     {
       "path": "assets/encyclopedia-plants/myrha.webp",
       "group": "encyclopedia",
-      "bytes": 38320
+      "bytes": 38320,
+      "revision": "b5037317ebab6c0255b4421141087d3ef3d46085"
     },
     {
       "path": "assets/encyclopedia-plants/myrta.webp",
       "group": "encyclopedia",
-      "bytes": 39536
+      "bytes": 39536,
+      "revision": "83b526fd681f700617f21d92bbeb1b13cfa69865"
     },
     {
       "path": "assets/encyclopedia-plants/nard.webp",
       "group": "encyclopedia",
-      "bytes": 45156
+      "bytes": 45156,
+      "revision": "0f99502735563f0ece4a539e8bc2e583eb79e7dc"
     },
     {
       "path": "assets/encyclopedia-plants/obili.webp",
       "group": "encyclopedia",
-      "bytes": 43916
+      "bytes": 43916,
+      "revision": "7aa3740d34277d3fdd0be1f8d80b52e0363fedea"
     },
     {
       "path": "assets/encyclopedia-plants/okurka.webp",
       "group": "encyclopedia",
-      "bytes": 45120
+      "bytes": 45120,
+      "revision": "4432ec3440ae79d4ae2cb1fe28e9bd4f981edeb6"
     },
     {
       "path": "assets/encyclopedia-plants/oliva.webp",
       "group": "encyclopedia",
-      "bytes": 54788
+      "bytes": 54788,
+      "revision": "7dc919c44859dccb6bc486e6bd7110dfa69279ac"
     },
     {
       "path": "assets/encyclopedia-plants/oresak.webp",
       "group": "encyclopedia",
-      "bytes": 39100
+      "bytes": 39100,
+      "revision": "f0c050b07cd8af0dcd7fc26999bdab3f57b0d238"
     },
     {
       "path": "assets/encyclopedia-plants/palma.webp",
       "group": "encyclopedia",
-      "bytes": 51308
+      "bytes": 51308,
+      "revision": "143273f9600546e0cdd1aa7ab82f728f0cb290e8"
     },
     {
       "path": "assets/encyclopedia-plants/papyrus.webp",
       "group": "encyclopedia",
-      "bytes": 42864
+      "bytes": 42864,
+      "revision": "b23d2b0a55b3cb91f54438c457a1fd823f010413"
     },
     {
       "path": "assets/encyclopedia-plants/pelynek.webp",
       "group": "encyclopedia",
-      "bytes": 42860
+      "bytes": 42860,
+      "revision": "50945e5552089c1ceb308bcf8fd4d7e79a0ac777"
     },
     {
       "path": "assets/encyclopedia-plants/pistacie.webp",
       "group": "encyclopedia",
-      "bytes": 42958
+      "bytes": 42958,
+      "revision": "f779cc8d2886e8d98d4c67fa5b72a9d57be70f43"
     },
     {
       "path": "assets/encyclopedia-plants/plany-fikovnik.webp",
       "group": "encyclopedia",
-      "bytes": 46450
+      "bytes": 46450,
+      "revision": "3ac87e883ef93d720539af6d6462cbddb2cd9920"
     },
     {
       "path": "assets/encyclopedia-plants/platan.webp",
       "group": "encyclopedia",
-      "bytes": 50736
+      "bytes": 50736,
+      "revision": "867556886e72a64c1ebdb34801170a9860071380"
     },
     {
       "path": "assets/encyclopedia-plants/porek.webp",
       "group": "encyclopedia",
-      "bytes": 43324
+      "bytes": 43324,
+      "revision": "a63324fed60f2fa388b0187a7ccb7b9b9d52f0a9"
     },
     {
       "path": "assets/encyclopedia-plants/proso.webp",
       "group": "encyclopedia",
-      "bytes": 46958
+      "bytes": 46958,
+      "revision": "619c9e629e34c8329116b28253cbc5f919fe2023"
     },
     {
       "path": "assets/encyclopedia-plants/psenice.webp",
       "group": "encyclopedia",
-      "bytes": 40408
+      "bytes": 40408,
+      "revision": "f2cf446db409576a94b4c8717be86f797c7d461e"
     },
     {
       "path": "assets/encyclopedia-plants/puskvorec.webp",
       "group": "encyclopedia",
-      "bytes": 35202
+      "bytes": 35202,
+      "revision": "d55c739b3bb9670854a99608f48f57372c0d8dfd"
     },
     {
       "path": "assets/encyclopedia-plants/rakosi.webp",
       "group": "encyclopedia",
-      "bytes": 48422
+      "bytes": 48422,
+      "revision": "8b82a58f4ff481d9f589517b806637ffdc2c556e"
     },
     {
       "path": "assets/encyclopedia-plants/rohovnik.webp",
       "group": "encyclopedia",
-      "bytes": 39436
+      "bytes": 39436,
+      "revision": "4b6c8609083cecaf6bf80a4d262f4113fa05a14d"
     },
     {
       "path": "assets/encyclopedia-plants/routa.webp",
       "group": "encyclopedia",
-      "bytes": 39058
+      "bytes": 39058,
+      "revision": "6259725eda683bdba4a6247316621c0821b9db40"
     },
     {
       "path": "assets/encyclopedia-plants/rozinky.webp",
       "group": "encyclopedia",
-      "bytes": 44556
+      "bytes": 44556,
+      "revision": "efd5aaec355498f2f4685ec839589b6bf1cc6ebf"
     },
     {
       "path": "assets/encyclopedia-plants/ruze.webp",
       "group": "encyclopedia",
-      "bytes": 35270
+      "bytes": 35270,
+      "revision": "1b5bd1ff36e1de923f33ef3bfc65b0e8b2dddf0c"
     },
     {
       "path": "assets/encyclopedia-plants/safran.webp",
       "group": "encyclopedia",
-      "bytes": 41068
+      "bytes": 41068,
+      "revision": "8ae426208857c8578c711f1c3576f72761823e00"
     },
     {
       "path": "assets/encyclopedia-plants/santal.webp",
       "group": "encyclopedia",
-      "bytes": 39628
+      "bytes": 39628,
+      "revision": "a3b0521d31421795b3c22edf006bd92ae5bdad38"
     },
     {
       "path": "assets/encyclopedia-plants/skorice.webp",
       "group": "encyclopedia",
-      "bytes": 31846
+      "bytes": 31846,
+      "revision": "d001fcb3e77b332c3d11f55a5e1eef807bcfcff7"
     },
     {
       "path": "assets/encyclopedia-plants/spalda.webp",
       "group": "encyclopedia",
-      "bytes": 25632
+      "bytes": 25632,
+      "revision": "f176a65856ee071e94a98d87d19c8dbbf9d02412"
     },
     {
       "path": "assets/encyclopedia-plants/strom-poznani.webp",
       "group": "encyclopedia",
-      "bytes": 51332
+      "bytes": 51332,
+      "revision": "6332c12330cfcb3e902f0b11dcf4a3ba22c72640"
     },
     {
       "path": "assets/encyclopedia-plants/strom-zivota.webp",
       "group": "encyclopedia",
-      "bytes": 56814
+      "bytes": 56814,
+      "revision": "67593c8986ccd906bf45ad1823769fa3cc9f8215"
     },
     {
       "path": "assets/encyclopedia-plants/tamarysek.webp",
       "group": "encyclopedia",
-      "bytes": 48938
+      "bytes": 48938,
+      "revision": "08a18aaea7f259829386f7cd4e02e5548cc444de"
     },
     {
       "path": "assets/encyclopedia-plants/topol.webp",
       "group": "encyclopedia",
-      "bytes": 47056
+      "bytes": 47056,
+      "revision": "e385fa9b9b98bdca69b7ce7ec02125a877d872a3"
     },
     {
       "path": "assets/encyclopedia-plants/trava.webp",
       "group": "encyclopedia",
-      "bytes": 44060
+      "bytes": 44060,
+      "revision": "5d9d3e75a29fed6e1e8aaac0e66e5ca8fa5b9802"
     },
     {
       "path": "assets/encyclopedia-plants/trni.webp",
       "group": "encyclopedia",
-      "bytes": 38074
+      "bytes": 38074,
+      "revision": "bc28142d746c3a0fccf1fb70af5ecf5e16c792c6"
     },
     {
       "path": "assets/encyclopedia-plants/trnovnik.webp",
       "group": "encyclopedia",
-      "bytes": 39588
+      "bytes": 39588,
+      "revision": "66772e47f6fa454a55f5c15e1cb1845ac945d0ca"
     },
     {
       "path": "assets/encyclopedia-plants/tykev.webp",
       "group": "encyclopedia",
-      "bytes": 47790
+      "bytes": 47790,
+      "revision": "2d88efa2f906037bb84fbde5445ad3a72727f101"
     },
     {
       "path": "assets/encyclopedia-plants/vinna-reva.webp",
       "group": "encyclopedia",
-      "bytes": 43838
+      "bytes": 43838,
+      "revision": "193a6ef0e66941319a32c15a6712871856141f32"
     },
     {
       "path": "assets/encyclopedia-plants/vonna-pryskyrice.webp",
       "group": "encyclopedia",
-      "bytes": 46108
+      "bytes": 46108,
+      "revision": "62da2d9b174690bc4ef454aac3c6d0d515c96e0a"
     },
     {
       "path": "assets/encyclopedia-plants/vrba.webp",
       "group": "encyclopedia",
-      "bytes": 54424
+      "bytes": 54424,
+      "revision": "9f3eec3bee0a404550bef047c96a406d371262e0"
     },
     {
       "path": "assets/encyclopedia-plants/yzop.webp",
       "group": "encyclopedia",
-      "bytes": 47594
+      "bytes": 47594,
+      "revision": "c0a3171f967d10228f9b7fa270b02bf3ea792e7b"
     },
     {
       "path": "assets/eutych-chapter-1.webp",
       "group": "stories",
-      "bytes": 162358
+      "bytes": 162358,
+      "revision": "8015a424cbe9f135633dcc33842f3653539c8d79"
     },
     {
       "path": "assets/eutych-chapter-2.webp",
       "group": "stories",
-      "bytes": 132094
+      "bytes": 132094,
+      "revision": "f329fe78303d8d762170faf92c3e0f8bad31702c"
     },
     {
       "path": "assets/eutych-chapter-3.webp",
       "group": "stories",
-      "bytes": 191326
+      "bytes": 191326,
+      "revision": "2010830ee2b7b99dcb5f871365a0a8087860b3ef"
     },
     {
       "path": "assets/eutych-comic-01.webp",
       "group": "stories",
-      "bytes": 163694
+      "bytes": 163694,
+      "revision": "be25471815aaab40b9e308067f9ba2920227ec11"
     },
     {
       "path": "assets/eutych-comic-02.webp",
       "group": "stories",
-      "bytes": 120148
+      "bytes": 120148,
+      "revision": "9545666c6a9ecf611e2cf7e0970e77de03f4676f"
     },
     {
       "path": "assets/eutych-comic-03.webp",
       "group": "stories",
-      "bytes": 115598
+      "bytes": 115598,
+      "revision": "c03e08d9ae3e9560c16274e1a7cd746a245a4f17"
     },
     {
       "path": "assets/eutych-comic-04.webp",
       "group": "stories",
-      "bytes": 130438
+      "bytes": 130438,
+      "revision": "7379d52f247ab95a907709d726b1f6e3db4d64dc"
     },
     {
       "path": "assets/eutych-comic-05.webp",
       "group": "stories",
-      "bytes": 96038
+      "bytes": 96038,
+      "revision": "8f5b1004eb1bf627edd6a56e1d5fd0e965869f89"
     },
     {
       "path": "assets/eutych-comic-06.webp",
       "group": "stories",
-      "bytes": 97380
+      "bytes": 97380,
+      "revision": "203538146814802904f377a9ab857ef19c4374d4"
     },
     {
       "path": "assets/eutych-comic-07.webp",
       "group": "stories",
-      "bytes": 152764
+      "bytes": 152764,
+      "revision": "de8655598d52014d49c68e2f0af7a52bfa91f4ce"
     },
     {
       "path": "assets/eutych-comic-08.webp",
       "group": "stories",
-      "bytes": 140336
+      "bytes": 140336,
+      "revision": "78b16531d97f5816f297378b94775c7062f7fbd0"
     },
     {
       "path": "assets/eutych-comic-09.webp",
       "group": "stories",
-      "bytes": 138024
+      "bytes": 138024,
+      "revision": "a586042faefb4280469365607b764b5b71721d9d"
     },
     {
       "path": "assets/eutych-cover.webp",
       "group": "stories",
-      "bytes": 205212
+      "bytes": 205212,
+      "revision": "5ce4196e519da6c607af6a27a0940789e63b8b31"
     },
     {
       "path": "assets/eutych-map.svg",
       "group": "atlas",
-      "bytes": 50994
+      "bytes": 50994,
+      "revision": "a2b6de572f4ec8664e4fb2d1bef753d72723da65"
     },
     {
       "path": "assets/eutych-map.webp",
       "group": "atlas",
-      "bytes": 593884
+      "bytes": 593884,
+      "revision": "ebc58f5126864e232066895aa2a3f3a8e9f5a261"
     },
     {
       "path": "assets/fall-chapter-1.webp",
       "group": "stories",
-      "bytes": 507476
+      "bytes": 507476,
+      "revision": "63ee39f3c1486bf4bc0a479e72db58fd1e9f3e50"
     },
     {
       "path": "assets/fall-chapter-2.webp",
       "group": "stories",
-      "bytes": 511910
+      "bytes": 511910,
+      "revision": "99fa6218a56bfc2eadb2a92f528512a35387dbbe"
     },
     {
       "path": "assets/fall-chapter-3.webp",
       "group": "stories",
-      "bytes": 540678
+      "bytes": 540678,
+      "revision": "135455d4bc773e0066beb2f0c0cec3ba8c4d24dd"
     },
     {
       "path": "assets/fall-chapter-4.webp",
       "group": "stories",
-      "bytes": 584202
+      "bytes": 584202,
+      "revision": "b2315d8fa3df041ce50b69a6e6819950e82d6e68"
     },
     {
       "path": "assets/fall-chapter-5.webp",
       "group": "stories",
-      "bytes": 505190
+      "bytes": 505190,
+      "revision": "18803f5f78c0ecfca3a008414f21620a3bf105e4"
     },
     {
       "path": "assets/fall-chapter-6.webp",
       "group": "stories",
-      "bytes": 557026
+      "bytes": 557026,
+      "revision": "861b1b086cb1d7f956adb5096687233559345603"
     },
     {
       "path": "assets/fall-eden.webp",
       "group": "games",
-      "bytes": 360370
+      "bytes": 360370,
+      "revision": "1887f4b69d73ca0ed6349f82a7df1b85ea11cfd0"
     },
     {
       "path": "assets/fall-hero.webp",
       "group": "stories",
-      "bytes": 279026
+      "bytes": 279026,
+      "revision": "4a38556f5e07d7de35191fc7d64ffc223ec39464"
     },
     {
       "path": "assets/family-chapter-1.webp",
       "group": "stories",
-      "bytes": 449266
+      "bytes": 449266,
+      "revision": "0483da2d61a3448114393df0eb679f9127956337"
     },
     {
       "path": "assets/family-chapter-2.webp",
       "group": "stories",
-      "bytes": 346434
+      "bytes": 346434,
+      "revision": "7314f5578fda99b2637589bb0e059f7d2138c8d1"
     },
     {
       "path": "assets/family-chapter-3.webp",
       "group": "stories",
-      "bytes": 466086
+      "bytes": 466086,
+      "revision": "0eed0fe7b5a6cfd191afb6af30965ebad9574261"
     },
     {
       "path": "assets/family-chapter-4.webp",
       "group": "stories",
-      "bytes": 527574
+      "bytes": 527574,
+      "revision": "7502fece98791e1a3340e9af827ab5afecc8a589"
     },
     {
       "path": "assets/family-chapter-5.webp",
       "group": "stories",
-      "bytes": 556728
+      "bytes": 556728,
+      "revision": "b0675fb341b4f164dbd53b8e84125fb464a637ba"
     },
     {
       "path": "assets/family-comic-01.webp",
       "group": "stories",
-      "bytes": 458066
+      "bytes": 458066,
+      "revision": "94baa28c122d6500654d127286d1964b8ae9ec24"
     },
     {
       "path": "assets/family-comic-02.webp",
       "group": "stories",
-      "bytes": 445984
+      "bytes": 445984,
+      "revision": "4c3a67e49a6af7a0ef560aea61a2935bb3c11c2d"
     },
     {
       "path": "assets/family-comic-03.webp",
       "group": "stories",
-      "bytes": 408280
+      "bytes": 408280,
+      "revision": "52702f3f6b4635f05ffb89eb53e7838600b0b29a"
     },
     {
       "path": "assets/family-comic-04.webp",
       "group": "stories",
-      "bytes": 450866
+      "bytes": 450866,
+      "revision": "d13cbee3815489c3dd274a133615b405a2f010c6"
     },
     {
       "path": "assets/family-comic-05.webp",
       "group": "stories",
-      "bytes": 439174
+      "bytes": 439174,
+      "revision": "c065f098969818b7f5c4eb5efb4b5b9586b5c07d"
     },
     {
       "path": "assets/family-comic-06.webp",
       "group": "stories",
-      "bytes": 482008
+      "bytes": 482008,
+      "revision": "52f8cc2a35b98b8faa3cfcc541550c6b465ca061"
     },
     {
       "path": "assets/family-comic-07.webp",
       "group": "stories",
-      "bytes": 466944
+      "bytes": 466944,
+      "revision": "26b8d84e9ed2213afbfd4cc649754cefc3903297"
     },
     {
       "path": "assets/family-comic-08.webp",
       "group": "stories",
-      "bytes": 530452
+      "bytes": 530452,
+      "revision": "f672dab69f83b4dc77ee7f576286723e9fdddb0b"
     },
     {
       "path": "assets/family-comic-09.webp",
       "group": "stories",
-      "bytes": 486826
+      "bytes": 486826,
+      "revision": "b8fcb70102888baa30ad848d937b99cd9d279f08"
     },
     {
       "path": "assets/family-comic-10.webp",
       "group": "stories",
-      "bytes": 529862
+      "bytes": 529862,
+      "revision": "05b99360f912b9caa363765dd6401efde04bc766"
     },
     {
       "path": "assets/family-comic-11.webp",
       "group": "stories",
-      "bytes": 580284
+      "bytes": 580284,
+      "revision": "bf1f5584f439fe730906f2de9d565755b75ade6d"
     },
     {
       "path": "assets/family-comic-12.webp",
       "group": "stories",
-      "bytes": 624980
+      "bytes": 624980,
+      "revision": "a8252ede47e2e8dc8bcd5d044a046881a01a6a12"
     },
     {
       "path": "assets/family-map.webp",
       "group": "atlas",
-      "bytes": 542100
+      "bytes": 542100,
+      "revision": "26ec9afa12b2424660502fac177134e3bb10d198"
     },
     {
       "path": "assets/flight-chapter-1.webp",
       "group": "stories",
-      "bytes": 151614
+      "bytes": 151614,
+      "revision": "ceda7aaeae98a2627f84913324735d797d579eb1"
     },
     {
       "path": "assets/flight-chapter-2.webp",
       "group": "stories",
-      "bytes": 374906
+      "bytes": 374906,
+      "revision": "8ed7bc8a237b4757f52b5dc8bbebb8b444c5ee76"
     },
     {
       "path": "assets/flight-chapter-3.webp",
       "group": "stories",
-      "bytes": 161014
+      "bytes": 161014,
+      "revision": "c0ead35b0f300dba8a35a575bad89c5b5c76185e"
     },
     {
       "path": "assets/flight-chapter-4.webp",
       "group": "stories",
-      "bytes": 166476
+      "bytes": 166476,
+      "revision": "4d0df0af3834c38c0d392646b9f04c916f193103"
     },
     {
       "path": "assets/flight-chapter-5.webp",
       "group": "stories",
-      "bytes": 156448
+      "bytes": 156448,
+      "revision": "3f9a1219022f854264fa473f53e23eba595ef202"
     },
     {
       "path": "assets/flight-comic-01.webp",
       "group": "stories",
-      "bytes": 87410
+      "bytes": 87410,
+      "revision": "be72e3457a343fa29eb4c94a224e1b9f3f0ee341"
     },
     {
       "path": "assets/flight-comic-02.webp",
       "group": "stories",
-      "bytes": 82972
+      "bytes": 82972,
+      "revision": "e5da401da20e99402a7cde944c7776421a6bcf2b"
     },
     {
       "path": "assets/flight-comic-03.webp",
       "group": "stories",
-      "bytes": 80652
+      "bytes": 80652,
+      "revision": "64ef59f5876b39ec342a158017059b6b2ee8c7a7"
     },
     {
       "path": "assets/flight-comic-04.webp",
       "group": "stories",
-      "bytes": 165290
+      "bytes": 165290,
+      "revision": "fcefe734bf54c66da53ab3bc5654faa3e0d07de2"
     },
     {
       "path": "assets/flight-comic-05.webp",
       "group": "stories",
-      "bytes": 72928
+      "bytes": 72928,
+      "revision": "e82a4fd718da25462ac9af953e3c3e055573c3d0"
     },
     {
       "path": "assets/flight-comic-06.webp",
       "group": "stories",
-      "bytes": 82964
+      "bytes": 82964,
+      "revision": "44b00f15366aaf934dd2fcc49aa5a5d8c5d7466d"
     },
     {
       "path": "assets/flight-comic-07.webp",
       "group": "stories",
-      "bytes": 90556
+      "bytes": 90556,
+      "revision": "a81a069ceed06f93f7cf2b5387710f41601e04a4"
     },
     {
       "path": "assets/flight-comic-08.webp",
       "group": "stories",
-      "bytes": 160998
+      "bytes": 160998,
+      "revision": "5891e74ce520c5f152d53d404b75e7ec01926b84"
     },
     {
       "path": "assets/flight-comic-09.webp",
       "group": "stories",
-      "bytes": 92286
+      "bytes": 92286,
+      "revision": "1045d116a1761c1b87b5799b5d612ce52c8758ac"
     },
     {
       "path": "assets/flight-comic-10.webp",
       "group": "stories",
-      "bytes": 102586
+      "bytes": 102586,
+      "revision": "3c8de59e948ac7f62cf8b4d095cb27d7a7453ff1"
     },
     {
       "path": "assets/flight-comic-11.webp",
       "group": "stories",
-      "bytes": 109840
+      "bytes": 109840,
+      "revision": "f01c81025d1e1871943bc8f462a94012965d8a57"
     },
     {
       "path": "assets/flight-comic-12.webp",
       "group": "stories",
-      "bytes": 99230
+      "bytes": 99230,
+      "revision": "d9427f0e05c5b01c86ad8a2e57bcc43c77d73f2a"
     },
     {
       "path": "assets/flight-comic-13.webp",
       "group": "stories",
-      "bytes": 104300
+      "bytes": 104300,
+      "revision": "1a9a0cb54917c1ae016ac4ff64135d3ccf5855c7"
     },
     {
       "path": "assets/flight-comic-14.webp",
       "group": "stories",
-      "bytes": 153166
+      "bytes": 153166,
+      "revision": "c11df2471f0ee88fb54aa23f0380b1fae1487d68"
     },
     {
       "path": "assets/flight-cover.webp",
       "group": "stories",
-      "bytes": 344652
+      "bytes": 344652,
+      "revision": "bdf080242efd009340adc765600442d98127f1b7"
     },
     {
       "path": "assets/flight-map-v261.svg",
       "group": "atlas",
-      "bytes": 8608
+      "bytes": 8608,
+      "revision": "568adf340d68fd51ff88509b3b8821544b6c3f14"
     },
     {
       "path": "assets/flight-map.svg",
       "group": "atlas",
-      "bytes": 7401
+      "bytes": 7401,
+      "revision": "936690b97ba97b0db4e72f82cec0bdca969044ab"
     },
     {
       "path": "assets/jabbok-chapter-1.webp",
       "group": "stories",
-      "bytes": 676768
+      "bytes": 676768,
+      "revision": "67b8d06bbfe09390f0e8672295af2a456c30bf50"
     },
     {
       "path": "assets/jabbok-chapter-2.webp",
       "group": "stories",
-      "bytes": 575166
+      "bytes": 575166,
+      "revision": "ffcf48b3b441769b8ca1fc6cbb70b8d568c801d4"
     },
     {
       "path": "assets/jabbok-chapter-3.webp",
       "group": "stories",
-      "bytes": 573760
+      "bytes": 573760,
+      "revision": "602bfdb4e40a2084956bd0756724fd7665976eab"
     },
     {
       "path": "assets/jabbok-chapter-4.webp",
       "group": "stories",
-      "bytes": 583916
+      "bytes": 583916,
+      "revision": "29721a5f1e5c9639a4d0897778811f918358b10a"
     },
     {
       "path": "assets/jabbok-chapter-5.webp",
       "group": "stories",
-      "bytes": 595664
+      "bytes": 595664,
+      "revision": "a57a9f07408218b49e12138136dae06a6285d91d"
     },
     {
       "path": "assets/jabbok-comic-01.webp",
       "group": "stories",
-      "bytes": 770928
+      "bytes": 770928,
+      "revision": "390ebb25be0ab9f822a1235917e1f58bd3a2d44b"
     },
     {
       "path": "assets/jabbok-comic-02.webp",
       "group": "stories",
-      "bytes": 607854
+      "bytes": 607854,
+      "revision": "3d520f12934701d5389e35760f7f342b4eb83356"
     },
     {
       "path": "assets/jabbok-comic-03.webp",
       "group": "stories",
-      "bytes": 734920
+      "bytes": 734920,
+      "revision": "afcfc7a9542308b280b59274e71caccc888e1347"
     },
     {
       "path": "assets/jabbok-comic-04.webp",
       "group": "stories",
-      "bytes": 621956
+      "bytes": 621956,
+      "revision": "3ca1ee416a6bd70552e4cbd3ac8c623793da9ce3"
     },
     {
       "path": "assets/jabbok-comic-05.webp",
       "group": "stories",
-      "bytes": 753056
+      "bytes": 753056,
+      "revision": "5a73759ba8f12809e5494215ca2c6fbdc1e95630"
     },
     {
       "path": "assets/jabbok-comic-06.webp",
       "group": "stories",
-      "bytes": 669324
+      "bytes": 669324,
+      "revision": "687e62997ec87a4ae709b1adb8ed3b645f434eb0"
     },
     {
       "path": "assets/jabbok-comic-07.webp",
       "group": "stories",
-      "bytes": 660388
+      "bytes": 660388,
+      "revision": "d1b1641e9b6d8e74c1ffd7b231b98349193f4078"
     },
     {
       "path": "assets/jabbok-comic-08.webp",
       "group": "stories",
-      "bytes": 646582
+      "bytes": 646582,
+      "revision": "b3b6f1a2187c2ca40180b2003f5da04da944d646"
     },
     {
       "path": "assets/jabbok-comic-09.webp",
       "group": "stories",
-      "bytes": 641664
+      "bytes": 641664,
+      "revision": "d996a9ceea07d7b2e35b7cbabf4614a5c1530b3c"
     },
     {
       "path": "assets/jabbok-comic-10.webp",
       "group": "stories",
-      "bytes": 617062
+      "bytes": 617062,
+      "revision": "9317134007da1969849be49e9e678fcd2ffadb13"
     },
     {
       "path": "assets/jabbok-comic-11.webp",
       "group": "stories",
-      "bytes": 662410
+      "bytes": 662410,
+      "revision": "0511d3e467ce6adc5834f73260afe523fb8148b9"
     },
     {
       "path": "assets/jabbok-comic-12.webp",
       "group": "stories",
-      "bytes": 675654
+      "bytes": 675654,
+      "revision": "c58b60b6386dbfe17f358f2c36f02fcda8d596dc"
     },
     {
       "path": "assets/jabbok-map.webp",
       "group": "atlas",
-      "bytes": 741128
+      "bytes": 741128,
+      "revision": "ba421cd6af51d426ec9c187ec39c39a0d9b63066"
     },
     {
       "path": "assets/jericho-land-1.webp",
       "group": "games",
-      "bytes": 192158
+      "bytes": 192158,
+      "revision": "727344e1f5228043811f115f001c95b879a6faf2"
     },
     {
       "path": "assets/jericho-land-2.webp",
       "group": "games",
-      "bytes": 203466
+      "bytes": 203466,
+      "revision": "7197433c39e25731246da0e31c22470b77ea7866"
     },
     {
       "path": "assets/jericho-land-3.webp",
       "group": "games",
-      "bytes": 211750
+      "bytes": 211750,
+      "revision": "8888dc4c5d69e306e1a3d3ad73fcd260c5500295"
     },
     {
       "path": "assets/jericho-land-4.webp",
       "group": "games",
-      "bytes": 183568
+      "bytes": 183568,
+      "revision": "50064037f9ee37d1bd8f91ddc78d577fc42217bf"
     },
     {
       "path": "assets/jericho-ruins.svg",
       "group": "games",
-      "bytes": 207536
+      "bytes": 207536,
+      "revision": "f45ba7674cad5fbf0daa2018508d0280c4bc0bd3"
     },
     {
       "path": "assets/kain-chapter-1.webp",
       "group": "stories",
-      "bytes": 97556
+      "bytes": 97556,
+      "revision": "d1259717ef852f1a04e82e9d94007be9e7635ec9"
     },
     {
       "path": "assets/kain-chapter-2.webp",
       "group": "stories",
-      "bytes": 84886
+      "bytes": 84886,
+      "revision": "d1d411ff826924ecf2678cb131a9b95160591eca"
     },
     {
       "path": "assets/kain-chapter-3.webp",
       "group": "stories",
-      "bytes": 67166
+      "bytes": 67166,
+      "revision": "094e8c6a7e9e03322629f4a4ac241a17f1902919"
     },
     {
       "path": "assets/kain-chapter-4.webp",
       "group": "stories",
-      "bytes": 80220
+      "bytes": 80220,
+      "revision": "b31af359d79a5b4ba084907a279a433ca9085faa"
     },
     {
       "path": "assets/kain-comic-1.webp",
       "group": "stories",
-      "bytes": 69712
+      "bytes": 69712,
+      "revision": "fcda838321c8cb5881fbff8b89fb6fe45ad03bec"
     },
     {
       "path": "assets/kain-comic-2.webp",
       "group": "stories",
-      "bytes": 69946
+      "bytes": 69946,
+      "revision": "ae61487f2a4cdba8f69f0becbe4ecdb59d03e051"
     },
     {
       "path": "assets/kain-comic-3.webp",
       "group": "stories",
-      "bytes": 72168
+      "bytes": 72168,
+      "revision": "608124bfb1a27560440e5afe0becf98a5156a517"
     },
     {
       "path": "assets/kain-comic-4.webp",
       "group": "stories",
-      "bytes": 65232
+      "bytes": 65232,
+      "revision": "8d085cde2f3e248b22d6d4bd9c434139df56fa84"
     },
     {
       "path": "assets/kain-comic-5.webp",
       "group": "stories",
-      "bytes": 58492
+      "bytes": 58492,
+      "revision": "00d52f567fadfa1f39557c6e12d74a738662353a"
     },
     {
       "path": "assets/kain-comic-6.webp",
       "group": "stories",
-      "bytes": 52126
+      "bytes": 52126,
+      "revision": "cf0464b67ff4894441fcdefbe8a01e255d7c75f0"
     },
     {
       "path": "assets/kain-comic-7.webp",
       "group": "stories",
-      "bytes": 47100
+      "bytes": 47100,
+      "revision": "1644711c1ddb4f2b6a5e7004246f1e032190b0c5"
     },
     {
       "path": "assets/kain-comic-8.webp",
       "group": "stories",
-      "bytes": 47438
+      "bytes": 47438,
+      "revision": "f0406044537451c7ab2876323af52f66d8ee5e2e"
     },
     {
       "path": "assets/ladder-chapter-1.webp",
       "group": "stories",
-      "bytes": 534142
+      "bytes": 534142,
+      "revision": "4b41e20cf96e29f3fe910f1a58a645c6f8d5b991"
     },
     {
       "path": "assets/ladder-chapter-2.webp",
       "group": "stories",
-      "bytes": 498496
+      "bytes": 498496,
+      "revision": "88d6078780d8879534e2c490ff812a0818e923c8"
     },
     {
       "path": "assets/ladder-chapter-3.webp",
       "group": "stories",
-      "bytes": 504166
+      "bytes": 504166,
+      "revision": "0158e2a2fa4ab6377c0b5a0e341922835ccd66ac"
     },
     {
       "path": "assets/ladder-chapter-4.webp",
       "group": "stories",
-      "bytes": 455936
+      "bytes": 455936,
+      "revision": "3a7861de955b18e886f0258479883dc9e5c6bbe0"
     },
     {
       "path": "assets/ladder-chapter-5.webp",
       "group": "stories",
-      "bytes": 531000
+      "bytes": 531000,
+      "revision": "f8543cd3772fccc23dcaa954e5feb062ea025167"
     },
     {
       "path": "assets/ladder-comic-01.webp",
       "group": "stories",
-      "bytes": 510384
+      "bytes": 510384,
+      "revision": "afb13f38661b03ebe63c55d100c28173de431034"
     },
     {
       "path": "assets/ladder-comic-02.webp",
       "group": "stories",
-      "bytes": 703504
+      "bytes": 703504,
+      "revision": "99460f4156459c3e1ae207fa413cea08a87693cf"
     },
     {
       "path": "assets/ladder-comic-03.webp",
       "group": "stories",
-      "bytes": 673776
+      "bytes": 673776,
+      "revision": "af9867342873c31da3e0e0485e2dac1b2d752f5b"
     },
     {
       "path": "assets/ladder-comic-04.webp",
       "group": "stories",
-      "bytes": 591710
+      "bytes": 591710,
+      "revision": "0a98b3e756da14a9bba38469f6eb0746baa0b4fb"
     },
     {
       "path": "assets/ladder-comic-05.webp",
       "group": "stories",
-      "bytes": 547340
+      "bytes": 547340,
+      "revision": "53535e9429ddbe6125db1dda318c678b6c3a078b"
     },
     {
       "path": "assets/ladder-comic-06.webp",
       "group": "stories",
-      "bytes": 502120
+      "bytes": 502120,
+      "revision": "0d69076d04b5237dabc12a8d53d1eb4ee06ce81b"
     },
     {
       "path": "assets/ladder-comic-07.webp",
       "group": "stories",
-      "bytes": 484034
+      "bytes": 484034,
+      "revision": "2ecd17cdce5a0428d0152bc256f7c384a6fa73c7"
     },
     {
       "path": "assets/ladder-comic-08.webp",
       "group": "stories",
-      "bytes": 548600
+      "bytes": 548600,
+      "revision": "bf4840fa645f3bdaec56da18c8892e9ca9857e0d"
     },
     {
       "path": "assets/ladder-comic-09.webp",
       "group": "stories",
-      "bytes": 656970
+      "bytes": 656970,
+      "revision": "80e84eeeef54a8641d536fd1f1ae0c90c3a25bc4"
     },
     {
       "path": "assets/ladder-comic-10.webp",
       "group": "stories",
-      "bytes": 657378
+      "bytes": 657378,
+      "revision": "0f14788fb933690bf2d3084b1642a79d50c7e83f"
     },
     {
       "path": "assets/ladder-comic-11.webp",
       "group": "stories",
-      "bytes": 672754
+      "bytes": 672754,
+      "revision": "eea193e912fbad8d9c13b514d954dbd8b025702c"
     },
     {
       "path": "assets/ladder-comic-12.webp",
       "group": "stories",
-      "bytes": 478814
+      "bytes": 478814,
+      "revision": "3ada83e1ffc36e703080a7e9159d1c252e86e1cc"
     },
     {
       "path": "assets/ladder-map.webp",
       "group": "atlas",
-      "bytes": 869476
+      "bytes": 869476,
+      "revision": "602279ab57eaf556438bad6d922a7c99ebe7751d"
     },
     {
       "path": "assets/leviticus-sanctuary.webp",
       "group": "atlas",
-      "bytes": 320236
+      "bytes": 320236,
+      "revision": "ba5b583735ddbb2b0146ec7d6a80ca09d66c6e10"
     },
     {
       "path": "assets/library-adventure-kids.webp",
       "group": "games",
-      "bytes": 355094
+      "bytes": 355094,
+      "revision": "46447774224be2468245f3c881a979a96c235964"
     },
     {
       "path": "assets/malo-chapter-1.webp",
       "group": "stories",
-      "bytes": 166518
+      "bytes": 166518,
+      "revision": "39e38710354674b14091b1ec7818206acddfee5d"
     },
     {
       "path": "assets/malo-chapter-2.webp",
       "group": "stories",
-      "bytes": 160130
+      "bytes": 160130,
+      "revision": "d6ca43ae4ae3010fc6a6f0ba4d1d9ed9e2c70ed6"
     },
     {
       "path": "assets/malo-chapter-3.webp",
       "group": "stories",
-      "bytes": 133432
+      "bytes": 133432,
+      "revision": "bddd18b8e512cb929781c6853d5ceee44947d98d"
     },
     {
       "path": "assets/malo-chapter-4.webp",
       "group": "stories",
-      "bytes": 161004
+      "bytes": 161004,
+      "revision": "188a9a64b38cde72a734444d515d25bb28f54cd3"
     },
     {
       "path": "assets/malo-comic-01.webp",
       "group": "stories",
-      "bytes": 174072
+      "bytes": 174072,
+      "revision": "629bdf686990742f3b76b572d82435049c2fa28d"
     },
     {
       "path": "assets/malo-comic-02.webp",
       "group": "stories",
-      "bytes": 165422
+      "bytes": 165422,
+      "revision": "2ca7b1c35b177d3ae83c0e0e6994c41dfd5a6cdc"
     },
     {
       "path": "assets/malo-comic-03.webp",
       "group": "stories",
-      "bytes": 139702
+      "bytes": 139702,
+      "revision": "f9bb6f683fc07582dfc6ab6f25175e70bc0f4703"
     },
     {
       "path": "assets/malo-comic-04.webp",
       "group": "stories",
-      "bytes": 168332
+      "bytes": 168332,
+      "revision": "8f0760106643dd638ff264d2eb3daf0ea49cbea6"
     },
     {
       "path": "assets/malo-comic-05.webp",
       "group": "stories",
-      "bytes": 151270
+      "bytes": 151270,
+      "revision": "74b13cbb3d41d3da31cbfc2669e62bb1ee3a8bad"
     },
     {
       "path": "assets/malo-comic-06.webp",
       "group": "stories",
-      "bytes": 127304
+      "bytes": 127304,
+      "revision": "d1bb637138349e4acdf51a015cc5f0763111dab1"
     },
     {
       "path": "assets/malo-comic-07.webp",
       "group": "stories",
-      "bytes": 144290
+      "bytes": 144290,
+      "revision": "af2642d5151e16dd4a6a1b9573c7b1b6ac153133"
     },
     {
       "path": "assets/malo-comic-08.webp",
       "group": "stories",
-      "bytes": 139404
+      "bytes": 139404,
+      "revision": "475e89cda5d56af7222ab76f80b0189e0b52e2de"
     },
     {
       "path": "assets/malo-comic-09.webp",
       "group": "stories",
-      "bytes": 161492
+      "bytes": 161492,
+      "revision": "8eecac60e47d4e93131df47a7f3ecd209cf1f154"
     },
     {
       "path": "assets/malo-comic-10.webp",
       "group": "stories",
-      "bytes": 151644
+      "bytes": 151644,
+      "revision": "2995cb1b1254b9caa422d9be7ad5e955582adfd0"
     },
     {
       "path": "assets/malo-comic-11.webp",
       "group": "stories",
-      "bytes": 162142
+      "bytes": 162142,
+      "revision": "00ced7663e5f330ceaefc4271a35131b82fb8213"
     },
     {
       "path": "assets/malo-comic-12.webp",
       "group": "stories",
-      "bytes": 171068
+      "bytes": 171068,
+      "revision": "3f725a1b79397163471e9bb3aaed737e3f8fdf2d"
     },
     {
       "path": "assets/malo-cover.webp",
       "group": "stories",
-      "bytes": 154310
+      "bytes": 154310,
+      "revision": "4a9e6d2998de8b16d1f5efb52b4cd41dc20a5351"
     },
     {
       "path": "assets/malo-map.svg",
       "group": "atlas",
-      "bytes": 52367
+      "bytes": 52367,
+      "revision": "e4f289241611543060348e4fbfddf2a6a422a6be"
     },
     {
       "path": "assets/malo-map.webp",
       "group": "atlas",
-      "bytes": 648222
+      "bytes": 648222,
+      "revision": "4e921aba0cc128e721aec14a0859a549dba25e10"
     },
     {
       "path": "assets/map-ecclesiastes.webp",
       "group": "atlas",
-      "bytes": 468974
+      "bytes": 468974,
+      "revision": "d84aa795590688c98c367d7fb5456b11c0f4b13d"
     },
     {
       "path": "assets/map-esther.webp",
       "group": "atlas",
-      "bytes": 425420
+      "bytes": 425420,
+      "revision": "0368f414513451acfe6057bf3e5dc65327e505fc"
     },
     {
       "path": "assets/map-exodus.webp",
       "group": "atlas",
-      "bytes": 335008
+      "bytes": 335008,
+      "revision": "66cb4edf5720feb111eddb8324a6b4ecef52f687"
     },
     {
       "path": "assets/map-ezra.webp",
       "group": "atlas",
-      "bytes": 164488
+      "bytes": 164488,
+      "revision": "b4d9a51694e6b970a684883fe9ab11fab309e0d5"
     },
     {
       "path": "assets/map-first-chronicles.webp",
       "group": "atlas",
-      "bytes": 288438
+      "bytes": 288438,
+      "revision": "d2245c088829eed4740e4bda77e07390175de936"
     },
     {
       "path": "assets/map-first-kings.webp",
       "group": "atlas",
-      "bytes": 350422
+      "bytes": 350422,
+      "revision": "ebfb96ab18d843570e6a1518d02a620a711bad9f"
     },
     {
       "path": "assets/map-first-samuel.webp",
       "group": "atlas",
-      "bytes": 427396
+      "bytes": 427396,
+      "revision": "a928ec32098710d8c5327719dadf5a4eae095742"
     },
     {
       "path": "assets/map-genesis.webp",
       "group": "atlas",
-      "bytes": 319570
+      "bytes": 319570,
+      "revision": "2bd69d04e8256b27832e306a49037b12ed13f6f2"
     },
     {
       "path": "assets/map-job.webp",
       "group": "atlas",
-      "bytes": 322272
+      "bytes": 322272,
+      "revision": "c47ba159354f89dfcb0dfb7fb711d0e9af6eecbe"
     },
     {
       "path": "assets/map-jozue.webp",
       "group": "atlas",
-      "bytes": 393290
+      "bytes": 393290,
+      "revision": "73d0d01a6838941971d30d821c6db3417b3098bf"
     },
     {
       "path": "assets/map-nehemiah.webp",
       "group": "atlas",
-      "bytes": 460254
+      "bytes": 460254,
+      "revision": "20b2d687b39a55b07704abd52ae27159398f4a29"
     },
     {
       "path": "assets/map-numeri.webp",
       "group": "atlas",
-      "bytes": 299596
+      "bytes": 299596,
+      "revision": "5e3411b25675d828521c6ed7906e10f64c424603"
     },
     {
       "path": "assets/map-proverbs.webp",
       "group": "atlas",
-      "bytes": 489930
+      "bytes": 489930,
+      "revision": "0379ed3ca5c3b0c9a29fbb04e634c89e20642660"
     },
     {
       "path": "assets/map-psalms.webp",
       "group": "atlas",
-      "bytes": 332422
+      "bytes": 332422,
+      "revision": "4d566ae20d9e05d183bd74005264208fd122e9d7"
     },
     {
       "path": "assets/map-rut.webp",
       "group": "atlas",
-      "bytes": 325104
+      "bytes": 325104,
+      "revision": "506c194e958d0ea74f87dd47caaa759d78d5ccf2"
     },
     {
       "path": "assets/map-second-chronicles.webp",
       "group": "atlas",
-      "bytes": 173272
+      "bytes": 173272,
+      "revision": "bc743defb6faed99ed152612f784daf356d99e54"
     },
     {
       "path": "assets/map-second-kings.webp",
       "group": "atlas",
-      "bytes": 325850
+      "bytes": 325850,
+      "revision": "e1b619d0e2e0ee07f33a264186ab492ad1d67acc"
     },
     {
       "path": "assets/map-second-samuel.webp",
       "group": "atlas",
-      "bytes": 437666
+      "bytes": 437666,
+      "revision": "2f81e82d6081d5b68231c6b30d6b98e563df4fcd"
     },
     {
       "path": "assets/map-song-of-songs.webp",
       "group": "atlas",
-      "bytes": 406758
+      "bytes": 406758,
+      "revision": "7b715b34aeb1f4661370714eb9bd550a3e4896bf"
     },
     {
       "path": "assets/memory-01.webp",
       "group": "games",
-      "bytes": 46720
+      "bytes": 46720,
+      "revision": "8daec85011e08931e4edbf369d71dec8b4f0e9fc"
     },
     {
       "path": "assets/memory-02.webp",
       "group": "games",
-      "bytes": 40568
+      "bytes": 40568,
+      "revision": "b8644ae8675f1ac35600ecf7102f282abd2462d1"
     },
     {
       "path": "assets/memory-03.webp",
       "group": "games",
-      "bytes": 42380
+      "bytes": 42380,
+      "revision": "ed5351b692cd95d72f96bb29fb9bfc40a7fcebab"
     },
     {
       "path": "assets/memory-04.webp",
       "group": "games",
-      "bytes": 49668
+      "bytes": 49668,
+      "revision": "43be67709a5d447b3d9dda6014b24445b3f8bee3"
     },
     {
       "path": "assets/memory-05.webp",
       "group": "games",
-      "bytes": 42488
+      "bytes": 42488,
+      "revision": "a87d4522f73766e47b9e47c8b184f03530d64635"
     },
     {
       "path": "assets/memory-06.webp",
       "group": "games",
-      "bytes": 42354
+      "bytes": 42354,
+      "revision": "13ff3ea0b22311a1c3ec1897481888841b8289be"
     },
     {
       "path": "assets/memory-07.webp",
       "group": "games",
-      "bytes": 49606
+      "bytes": 49606,
+      "revision": "29c2b9d85da9ee893953977d39dbe0db767445d9"
     },
     {
       "path": "assets/memory-08.webp",
       "group": "games",
-      "bytes": 50414
+      "bytes": 50414,
+      "revision": "cc3d07ee633f4bbe481404afd4aed5d7de9745d8"
     },
     {
       "path": "assets/memory-09.webp",
       "group": "games",
-      "bytes": 46544
+      "bytes": 46544,
+      "revision": "7bf39df8581d0f0f0fe58458774306b8f5f47a36"
     },
     {
       "path": "assets/memory-10.webp",
       "group": "games",
-      "bytes": 40098
+      "bytes": 40098,
+      "revision": "07c446ae4265b45e11b64223dadac0f57218a006"
     },
     {
       "path": "assets/memory-11.webp",
       "group": "games",
-      "bytes": 56078
+      "bytes": 56078,
+      "revision": "b7d92b152e234aa449efc8c6057d2ad6316d71e0"
     },
     {
       "path": "assets/memory-12.webp",
       "group": "games",
-      "bytes": 48986
+      "bytes": 48986,
+      "revision": "fbd29e33b24870aba1495fda6d57941075d0d203"
     },
     {
       "path": "assets/memory-13.webp",
       "group": "games",
-      "bytes": 51582
+      "bytes": 51582,
+      "revision": "e2d77695a0966eab29fb614ce11ecbbc40aa8654"
     },
     {
       "path": "assets/memory-14.webp",
       "group": "games",
-      "bytes": 48796
+      "bytes": 48796,
+      "revision": "5883525586fa1b0718c8ab1aa089701993d83a30"
     },
     {
       "path": "assets/memory-15.webp",
       "group": "games",
-      "bytes": 42632
+      "bytes": 42632,
+      "revision": "38b33968418e2d137eb0ab3dc1049229c28a607b"
     },
     {
       "path": "assets/memory-16.webp",
       "group": "games",
-      "bytes": 44804
+      "bytes": 44804,
+      "revision": "1d24c1bb2a55282d2d98770d5d88c4daea76314e"
     },
     {
       "path": "assets/memory-17.webp",
       "group": "games",
-      "bytes": 80340
+      "bytes": 80340,
+      "revision": "ed096bb32a1d87b1d46b9409299624fe33bbe42f"
     },
     {
       "path": "assets/memory-18.webp",
       "group": "games",
-      "bytes": 68222
+      "bytes": 68222,
+      "revision": "a4f6dc2c219883884c98de7ae2cdd18ed55d7acc"
     },
     {
       "path": "assets/mini-difference-eden-left.webp",
       "group": "games",
-      "bytes": 280640
+      "bytes": 280640,
+      "revision": "de4412cdcea40d5a03ebb9b71fc6fa875c188096"
     },
     {
       "path": "assets/mini-difference-eden-right.webp",
       "group": "games",
-      "bytes": 276292
+      "bytes": 276292,
+      "revision": "e1b6f72f84d49a2a12a2065b5219f488259f25db"
     },
     {
       "path": "assets/noe-ark-plan.webp",
       "group": "games",
-      "bytes": 250854
+      "bytes": 250854,
+      "revision": "10d32f9db86d1a798f6da87a600b7b116ce21879"
     },
     {
       "path": "assets/noe-chapter-1.webp",
       "group": "stories",
-      "bytes": 134432
+      "bytes": 134432,
+      "revision": "fc0d567ba6b8f4d4e8950f241a88582297307c0b"
     },
     {
       "path": "assets/noe-chapter-2.webp",
       "group": "stories",
-      "bytes": 137474
+      "bytes": 137474,
+      "revision": "de53bf72dd7680e94935a2a899a6af0c0733af79"
     },
     {
       "path": "assets/noe-chapter-3.webp",
       "group": "stories",
-      "bytes": 94870
+      "bytes": 94870,
+      "revision": "c5a0360dc6c33c7e9d9fb17a6db267f8387d5ce9"
     },
     {
       "path": "assets/noe-chapter-4.webp",
       "group": "stories",
-      "bytes": 93058
+      "bytes": 93058,
+      "revision": "bef430b479879d682de09b56078d346048a38e82"
     },
     {
       "path": "assets/noe-comic-1.webp",
       "group": "stories",
-      "bytes": 108398
+      "bytes": 108398,
+      "revision": "ddcaf9a4af8cebc7cc50ffad864b02ebdd1ac3d6"
     },
     {
       "path": "assets/noe-comic-2.webp",
       "group": "stories",
-      "bytes": 121332
+      "bytes": 121332,
+      "revision": "2187bff35ef5b59fb2848e562e1f9a7afcfccdbb"
     },
     {
       "path": "assets/noe-comic-3.webp",
       "group": "stories",
-      "bytes": 124432
+      "bytes": 124432,
+      "revision": "cfff209113445690040eccd562f3a64df7247703"
     },
     {
       "path": "assets/noe-comic-4.webp",
       "group": "stories",
-      "bytes": 106102
+      "bytes": 106102,
+      "revision": "2a7fe0f73f0fcbeb38c04779dd46703f5a7965d5"
     },
     {
       "path": "assets/noe-comic-5.webp",
       "group": "stories",
-      "bytes": 137316
+      "bytes": 137316,
+      "revision": "03c637d4d2ab2d16cf4a60b97b7505fab073b9a4"
     },
     {
       "path": "assets/noe-comic-6.webp",
       "group": "stories",
-      "bytes": 117868
+      "bytes": 117868,
+      "revision": "fc6a9515cd559073391af0e60e68924a584b6ef8"
     },
     {
       "path": "assets/noe-comic-7.webp",
       "group": "stories",
-      "bytes": 67700
+      "bytes": 67700,
+      "revision": "e6a2762a6b3ac3793c925963a5293963730eb39a"
     },
     {
       "path": "assets/noe-comic-8.webp",
       "group": "stories",
-      "bytes": 115018
+      "bytes": 115018,
+      "revision": "5145a83e34eb6985b37e4bf13868c82540027c89"
     },
     {
       "path": "assets/pad-cloveka-comic-01.webp",
       "group": "stories",
-      "bytes": 220968
+      "bytes": 220968,
+      "revision": "4f8599397f2afc67463bcde0b072ef83a5db88b1"
     },
     {
       "path": "assets/pad-cloveka-comic-02.webp",
       "group": "stories",
-      "bytes": 173174
+      "bytes": 173174,
+      "revision": "726f99ef03734fb8d37f54831d86cbdaa0a699b8"
     },
     {
       "path": "assets/pad-cloveka-comic-03.webp",
       "group": "stories",
-      "bytes": 153414
+      "bytes": 153414,
+      "revision": "89bf2a236b436a35e04afb4fa79f45a9ee7937ad"
     },
     {
       "path": "assets/pad-cloveka-comic-04.webp",
       "group": "stories",
-      "bytes": 172442
+      "bytes": 172442,
+      "revision": "2eaf9a4015c7db7c3aae69505184dae8894d0cb9"
     },
     {
       "path": "assets/pad-cloveka-comic-05.webp",
       "group": "stories",
-      "bytes": 240892
+      "bytes": 240892,
+      "revision": "9f54b0b5cf6c001b9d7ce0d22a8ea51df52f80ad"
     },
     {
       "path": "assets/pad-cloveka-comic-06.webp",
       "group": "stories",
-      "bytes": 120708
+      "bytes": 120708,
+      "revision": "286dbc27b2855dc520882fa5481aafa0897206ae"
     },
     {
       "path": "assets/pad-cloveka-comic-07.webp",
       "group": "stories",
-      "bytes": 121916
+      "bytes": 121916,
+      "revision": "fa64e1bd51670ae56d64c2842c3875975176d93d"
     },
     {
       "path": "assets/pad-cloveka-comic-08.webp",
       "group": "stories",
-      "bytes": 117902
+      "bytes": 117902,
+      "revision": "2bf6762ea683fa0a417da2bc5436e5c2e07fe1c0"
     },
     {
       "path": "assets/pad-cloveka-comic-09.webp",
       "group": "stories",
-      "bytes": 559750
+      "bytes": 559750,
+      "revision": "89fc2a07c7d36a55cbf74ef9d622668989bf4737"
     },
     {
       "path": "assets/pad-cloveka-comic-10.webp",
       "group": "stories",
-      "bytes": 159436
+      "bytes": 159436,
+      "revision": "41d6ee36c35987655592a3807d3a6722adc12c3f"
     },
     {
       "path": "assets/pad-cloveka-comic-11.webp",
       "group": "stories",
-      "bytes": 503716
+      "bytes": 503716,
+      "revision": "9a823b30e168eab7e78775e57ddb466bdd2f1d42"
     },
     {
       "path": "assets/pad-cloveka-comic-12.webp",
       "group": "stories",
-      "bytes": 287626
+      "bytes": 287626,
+      "revision": "41280a79a5180d0ba4f3077beefea882531ebdf9"
     },
     {
       "path": "assets/pad-cloveka-comic-13.webp",
       "group": "stories",
-      "bytes": 567624
+      "bytes": 567624,
+      "revision": "dcdc05e46e71d38ddd690cf3bfd09565130e684c"
     },
     {
       "path": "assets/pad-cloveka-comic-14.webp",
       "group": "stories",
-      "bytes": 584516
+      "bytes": 584516,
+      "revision": "3e121682290b323f147816b4a538006488ddd56c"
     },
     {
       "path": "assets/pad-cloveka-comic-15.webp",
       "group": "stories",
-      "bytes": 577370
+      "bytes": 577370,
+      "revision": "613c1f7275c4d9b563cb0825ff3599801c719aee"
     },
     {
       "path": "assets/pad-cloveka-comic-16.webp",
       "group": "stories",
-      "bytes": 700660
+      "bytes": 700660,
+      "revision": "058936ac2672a1bcafd2f42e079f88b4d8f4b3b5"
     },
     {
       "path": "assets/pavel-chapter-1.webp",
       "group": "stories",
-      "bytes": 135430
+      "bytes": 135430,
+      "revision": "2aace66a1027fa080f29c8c8460a8f75b3460d3a"
     },
     {
       "path": "assets/pavel-chapter-2.webp",
       "group": "stories",
-      "bytes": 118714
+      "bytes": 118714,
+      "revision": "edfeb0dbd9f06321a8d4b0bff8321d1f70dab7d9"
     },
     {
       "path": "assets/pavel-chapter-3.webp",
       "group": "stories",
-      "bytes": 122142
+      "bytes": 122142,
+      "revision": "54f2265805dd34148332d9234a88c0e29adca481"
     },
     {
       "path": "assets/pavel-chapter-4.webp",
       "group": "stories",
-      "bytes": 125028
+      "bytes": 125028,
+      "revision": "a6f0ef36b12fc57dd98942f9a2bcac5e1f8bf100"
     },
     {
       "path": "assets/pavel-comic-1.webp",
       "group": "stories",
-      "bytes": 130156
+      "bytes": 130156,
+      "revision": "580b48ce73b3d77daacc53d5950034a43bd4dd65"
     },
     {
       "path": "assets/pavel-comic-2.webp",
       "group": "stories",
-      "bytes": 120466
+      "bytes": 120466,
+      "revision": "b984ed1d967d47d716a0f089443d5041b655d982"
     },
     {
       "path": "assets/pavel-comic-3.webp",
       "group": "stories",
-      "bytes": 146088
+      "bytes": 146088,
+      "revision": "a4a7e4dc70c86a3a32128dca2cca2cde9ca98514"
     },
     {
       "path": "assets/pavel-comic-4.webp",
       "group": "stories",
-      "bytes": 134266
+      "bytes": 134266,
+      "revision": "a09a3c26538dcd11d69c99d982410081b55f6088"
     },
     {
       "path": "assets/pavel-comic-5.webp",
       "group": "stories",
-      "bytes": 113284
+      "bytes": 113284,
+      "revision": "6d7a4d1b847888289c938ce4067fceec46df36a5"
     },
     {
       "path": "assets/pavel-comic-6.webp",
       "group": "stories",
-      "bytes": 112198
+      "bytes": 112198,
+      "revision": "ff70d6ebf669239b6d2416dd205899ca4a062c27"
     },
     {
       "path": "assets/pavel-comic-7.webp",
       "group": "stories",
-      "bytes": 135540
+      "bytes": 135540,
+      "revision": "2cd7e25a7a0dea636c860ec427c74a13bac933ad"
     },
     {
       "path": "assets/pavel-comic-8.webp",
       "group": "stories",
-      "bytes": 122474
+      "bytes": 122474,
+      "revision": "6af5381b29d0f4ac1a6bd29b79a47370b06f2034"
     },
     {
       "path": "assets/pavel-map.webp",
       "group": "atlas",
-      "bytes": 120910
+      "bytes": 120910,
+      "revision": "49ecd8251e85b4ed0e09b726b2a9ff91810620fe"
     },
     {
       "path": "assets/planned-game-animals.webp",
       "group": "games",
-      "bytes": 102026
+      "bytes": 102026,
+      "revision": "0b62b6db3caedd41cdf3065ce849c2f9759e17e1"
     },
     {
       "path": "assets/planned-game-archaeologist.webp",
       "group": "games",
-      "bytes": 97730
+      "bytes": 97730,
+      "revision": "b3bcdb2033e9a2ec0ec6b3236d828484ede9237a"
     },
     {
       "path": "assets/planned-game-botanist.webp",
       "group": "games",
-      "bytes": 105606
+      "bytes": 105606,
+      "revision": "33f54ecc549c1dbd8cefb33b74b84af27404cc0f"
     },
     {
       "path": "assets/planned-game-charades.webp",
       "group": "games",
-      "bytes": 93768
+      "bytes": 93768,
+      "revision": "0b2392c3ce27caa04c04e3768ff4eb543270b27d"
     },
     {
       "path": "assets/planned-game-cipher.webp",
       "group": "games",
-      "bytes": 79486
+      "bytes": 79486,
+      "revision": "5f7ffad2fe87b6277023afb961d3c5de88cabd3f"
     },
     {
       "path": "assets/planned-game-escape.webp",
       "group": "games",
-      "bytes": 92804
+      "bytes": 92804,
+      "revision": "5cf0a1ac1e6203a4f3bb0dff35053d2d48c9cd16"
     },
     {
       "path": "assets/planned-game-family-tree.webp",
       "group": "games",
-      "bytes": 97232
+      "bytes": 97232,
+      "revision": "4324d24b06b77b35dd17304bcdadaab1282b687c"
     },
     {
       "path": "assets/planned-game-geography.webp",
       "group": "games",
-      "bytes": 100452
+      "bytes": 100452,
+      "revision": "9bcf7f9959704e9c54e47170a18c21eab8b7226b"
     },
     {
       "path": "assets/planned-game-market.webp",
       "group": "games",
-      "bytes": 97104
+      "bytes": 97104,
+      "revision": "3fcc02d34a17ad645144f52d352ed0133c67b331"
     },
     {
       "path": "assets/planned-game-millionaire.webp",
       "group": "games",
-      "bytes": 90524
+      "bytes": 90524,
+      "revision": "50ead4d6956b60d9009b46d126185e87ef9f082c"
     },
     {
       "path": "assets/planned-game-shepherd.webp",
       "group": "games",
-      "bytes": 109532
+      "bytes": 109532,
+      "revision": "430456e3be8ddf734dfd7c0ca31ec5bdf76f45eb"
     },
     {
       "path": "assets/planned-game-sounds.webp",
       "group": "games",
-      "bytes": 97440
+      "bytes": 97440,
+      "revision": "60029032caf13428194ad87c4749fa152d7d4b6b"
     },
     {
       "path": "assets/planned-game-time-travel.webp",
       "group": "games",
-      "bytes": 96294
+      "bytes": 96294,
+      "revision": "0812798b6592b4acaa6a0320bd327492c650092d"
     },
     {
       "path": "assets/planned-game-verse.webp",
       "group": "games",
-      "bytes": 87882
+      "bytes": 87882,
+      "revision": "51bcb9a2668f8045f707ba82f9bee4c953c14446"
     },
     {
       "path": "assets/planned-game-voyage.webp",
       "group": "games",
-      "bytes": 100728
+      "bytes": 100728,
+      "revision": "857a3121783e47b729599f57ecf076f0e0b7eedc"
     },
     {
       "path": "assets/planned-game-who.webp",
       "group": "games",
-      "bytes": 95396
+      "bytes": 95396,
+      "revision": "78f401167cfad47b05ab5646f6d926b2a6cf434f"
     },
     {
       "path": "assets/první_nádech_v_ráji.png",
       "group": "games",
-      "bytes": 2899531
+      "bytes": 2899531,
+      "revision": "28ef4eb3a0cf57ee78bb2d261dbe28cdcbdb3fec"
     },
     {
       "path": "assets/rachel-chapter-1.webp",
       "group": "stories",
-      "bytes": 660436
+      "bytes": 660436,
+      "revision": "7b298859efb89f30e7f9521c65189837a13a9128"
     },
     {
       "path": "assets/rachel-chapter-2.webp",
       "group": "stories",
-      "bytes": 724570
+      "bytes": 724570,
+      "revision": "fdac8335668c6447987f250b1ef37ee669a16942"
     },
     {
       "path": "assets/rachel-chapter-3.webp",
       "group": "stories",
-      "bytes": 703802
+      "bytes": 703802,
+      "revision": "5ffee5b27ce803c473c65159afac32e9d727333d"
     },
     {
       "path": "assets/rachel-chapter-4.webp",
       "group": "stories",
-      "bytes": 738794
+      "bytes": 738794,
+      "revision": "1e6f58d7411d4af70c94cd30a0c9c088142ef082"
     },
     {
       "path": "assets/rachel-comic-01.webp",
       "group": "stories",
-      "bytes": 409590
+      "bytes": 409590,
+      "revision": "f858a0b2734b606e77bb88a3286fe7e78b9bb410"
     },
     {
       "path": "assets/rachel-comic-02.webp",
       "group": "stories",
-      "bytes": 475088
+      "bytes": 475088,
+      "revision": "f6ab14c80d0d0ed87d93b2515e75564e2e4211aa"
     },
     {
       "path": "assets/rachel-comic-03.webp",
       "group": "stories",
-      "bytes": 267094
+      "bytes": 267094,
+      "revision": "ac6cb4f18fb6b475bcfa57f3c01a591961c9193e"
     },
     {
       "path": "assets/rachel-comic-04.webp",
       "group": "stories",
-      "bytes": 397204
+      "bytes": 397204,
+      "revision": "c774d1abe753d30151fa7650b676379038f53346"
     },
     {
       "path": "assets/rachel-comic-05.webp",
       "group": "stories",
-      "bytes": 300720
+      "bytes": 300720,
+      "revision": "14325f0e5c8d0d234d6cc658baa1daebeade5461"
     },
     {
       "path": "assets/rachel-comic-06.webp",
       "group": "stories",
-      "bytes": 537556
+      "bytes": 537556,
+      "revision": "9dbf0c451f7efda19520f732eadadde3fd3e5cf3"
     },
     {
       "path": "assets/rachel-comic-07.webp",
       "group": "stories",
-      "bytes": 314384
+      "bytes": 314384,
+      "revision": "9e9907c0494c65f7f60f43906e4da4935e010c8e"
     },
     {
       "path": "assets/rachel-comic-08.webp",
       "group": "stories",
-      "bytes": 562898
+      "bytes": 562898,
+      "revision": "b5d61439d0ac65abffda3b05e0236c49ba50013d"
     },
     {
       "path": "assets/rachel-comic-09.webp",
       "group": "stories",
-      "bytes": 330460
+      "bytes": 330460,
+      "revision": "444d346594bb8305f885a1d5c7bd62647ee0a2a2"
     },
     {
       "path": "assets/rachel-comic-10.webp",
       "group": "stories",
-      "bytes": 461406
+      "bytes": 461406,
+      "revision": "ebaf1c4cfe5c2fa9362733b98024ce5e86934185"
     },
     {
       "path": "assets/rachel-comic-11.webp",
       "group": "stories",
-      "bytes": 432808
+      "bytes": 432808,
+      "revision": "1dc28e89a821ded60d73e7dd20685526c17c397e"
     },
     {
       "path": "assets/rachel-comic-12.webp",
       "group": "stories",
-      "bytes": 294972
+      "bytes": 294972,
+      "revision": "3c38f025d4b90b814fc450129703105c607cf61d"
     },
     {
       "path": "assets/rachel-map.webp",
       "group": "atlas",
-      "bytes": 418498
+      "bytes": 418498,
+      "revision": "f502c7f4e0d42374144ffb84933558ed05a18172"
     },
     {
       "path": "assets/reunion-chapter-1.webp",
       "group": "stories",
-      "bytes": 707964
+      "bytes": 707964,
+      "revision": "bde33ac63ddba646a0a9868ec2a370aa5ff635cc"
     },
     {
       "path": "assets/reunion-chapter-2.webp",
       "group": "stories",
-      "bytes": 697120
+      "bytes": 697120,
+      "revision": "834c6bab9ddc10985a51287a62a13a4cfd5d3a82"
     },
     {
       "path": "assets/reunion-chapter-3.webp",
       "group": "stories",
-      "bytes": 659630
+      "bytes": 659630,
+      "revision": "c18baf224ac00a7fd0e32c8a8542d3a3a6ab09c6"
     },
     {
       "path": "assets/reunion-chapter-4.webp",
       "group": "stories",
-      "bytes": 577430
+      "bytes": 577430,
+      "revision": "38ae97ef34f7fc426d80303b60ea057c59e4ca25"
     },
     {
       "path": "assets/reunion-chapter-5.webp",
       "group": "stories",
-      "bytes": 741874
+      "bytes": 741874,
+      "revision": "93a93b34b329d4e3354454681059edfcca96f6c6"
     },
     {
       "path": "assets/reunion-comic-01.webp",
       "group": "stories",
-      "bytes": 614112
+      "bytes": 614112,
+      "revision": "adb575b86804e16a8a7fc797843a17d616d1a844"
     },
     {
       "path": "assets/reunion-comic-02.webp",
       "group": "stories",
-      "bytes": 666166
+      "bytes": 666166,
+      "revision": "b07e50826ee6634b405edb82eb287b598ab65fe0"
     },
     {
       "path": "assets/reunion-comic-03.webp",
       "group": "stories",
-      "bytes": 634798
+      "bytes": 634798,
+      "revision": "d13eef9fe93ceed67c0140b27af97f223984c00f"
     },
     {
       "path": "assets/reunion-comic-04.webp",
       "group": "stories",
-      "bytes": 723334
+      "bytes": 723334,
+      "revision": "b620cb931d02c489b772acb3b0026dd6ba205816"
     },
     {
       "path": "assets/reunion-comic-05.webp",
       "group": "stories",
-      "bytes": 798286
+      "bytes": 798286,
+      "revision": "ce305510f7d882702f5483ef27ea2ecafd9409ab"
     },
     {
       "path": "assets/reunion-comic-06.webp",
       "group": "stories",
-      "bytes": 786608
+      "bytes": 786608,
+      "revision": "0267febad214a2fbbda1ba54c6f7215dd996cb0e"
     },
     {
       "path": "assets/reunion-comic-07.webp",
       "group": "stories",
-      "bytes": 741744
+      "bytes": 741744,
+      "revision": "c176a0c3d9ec7b4fd1630f253ab585a61a577c3f"
     },
     {
       "path": "assets/reunion-comic-08.webp",
       "group": "stories",
-      "bytes": 776506
+      "bytes": 776506,
+      "revision": "8994d88554d4c8174c687875a3e027faf622458f"
     },
     {
       "path": "assets/reunion-comic-09.webp",
       "group": "stories",
-      "bytes": 214222
+      "bytes": 214222,
+      "revision": "8da68bc0a563b6bfe8f5fe420153c09ee702797e"
     },
     {
       "path": "assets/reunion-comic-10.webp",
       "group": "stories",
-      "bytes": 207268
+      "bytes": 207268,
+      "revision": "d8aea89e16b700a591e53d46f93be29403dd4fb0"
     },
     {
       "path": "assets/reunion-comic-11.webp",
       "group": "stories",
-      "bytes": 246628
+      "bytes": 246628,
+      "revision": "de88792c1c3a36c61e5003a701baad4a7699951d"
     },
     {
       "path": "assets/reunion-comic-12.webp",
       "group": "stories",
-      "bytes": 217924
+      "bytes": 217924,
+      "revision": "d71884cd04cbc622efa14a335b94743fe7e5181f"
     },
     {
       "path": "assets/reunion-map.webp",
       "group": "atlas",
-      "bytes": 837810
+      "bytes": 837810,
+      "revision": "693bb59fe87cd165cece7544f0eef3234f1f4243"
     },
     {
       "path": "assets/royal-josias-chapter-1.webp",
       "group": "stories",
-      "bytes": 265736
+      "bytes": 265736,
+      "revision": "c26272c5de46ee799331363ef70cfbba0bb3153f"
     },
     {
       "path": "assets/royal-josias-chapter-2.webp",
       "group": "stories",
-      "bytes": 263762
+      "bytes": 263762,
+      "revision": "ec9dc0d7c50348398d4d8bed5e50f71be8430c15"
     },
     {
       "path": "assets/royal-josias-chapter-3.webp",
       "group": "stories",
-      "bytes": 256526
+      "bytes": 256526,
+      "revision": "7ccbe01f3bb3940c56c9ef8c22d138204644e8f8"
     },
     {
       "path": "assets/royal-josias-chapter-4.webp",
       "group": "stories",
-      "bytes": 328304
+      "bytes": 328304,
+      "revision": "fa178d4cc6080ad7ab01359fcdeb840b5bc88eec"
     },
     {
       "path": "assets/royal-josias-comic-1.webp",
       "group": "stories",
-      "bytes": 322268
+      "bytes": 322268,
+      "revision": "3c2b9635924869a97a5827aa5f8c284d7f1d21cc"
     },
     {
       "path": "assets/royal-josias-comic-2.webp",
       "group": "stories",
-      "bytes": 301764
+      "bytes": 301764,
+      "revision": "9bacbe8036edd51ad67ebf70f3bb2a07ad42f275"
     },
     {
       "path": "assets/royal-josias-comic-3.webp",
       "group": "stories",
-      "bytes": 345064
+      "bytes": 345064,
+      "revision": "a61f31a7eeb8cefdf0461443a976cbde276041e9"
     },
     {
       "path": "assets/royal-josias-comic-4.webp",
       "group": "stories",
-      "bytes": 337876
+      "bytes": 337876,
+      "revision": "9217b81c28e3b2e798779c33cf76c9f7cf3f8c4b"
     },
     {
       "path": "assets/royal-josias-comic-5.webp",
       "group": "stories",
-      "bytes": 307990
+      "bytes": 307990,
+      "revision": "98df883e466cd9b8d1b6b2ba8bb84ab3a1ed92c9"
     },
     {
       "path": "assets/royal-josias-comic-6.webp",
       "group": "stories",
-      "bytes": 384298
+      "bytes": 384298,
+      "revision": "9201e41d6c96b23fed2295547131413339565db4"
     },
     {
       "path": "assets/royal-josias-comic-7.webp",
       "group": "stories",
-      "bytes": 342492
+      "bytes": 342492,
+      "revision": "1f10b090264dfd078b58c0113a6fbe772dbc4b86"
     },
     {
       "path": "assets/royal-josias-comic-8.webp",
       "group": "stories",
-      "bytes": 375444
+      "bytes": 375444,
+      "revision": "b36cbb3ea0f970cf340ffd356d4ee93ecd6744a6"
     },
     {
       "path": "assets/royal-josias-map.webp",
       "group": "atlas",
-      "bytes": 392068
+      "bytes": 392068,
+      "revision": "df7fe586d69694faeb60f1eaa5945d5fa25458a3"
     },
     {
       "path": "assets/royal-mefiboset-chapter-1.webp",
       "group": "stories",
-      "bytes": 284404
+      "bytes": 284404,
+      "revision": "acdad8d64f1388310601543991e84cc81433c7b2"
     },
     {
       "path": "assets/royal-mefiboset-chapter-2.webp",
       "group": "stories",
-      "bytes": 249486
+      "bytes": 249486,
+      "revision": "378596c6cea82290c4c4b02f249217b4cbd8f72c"
     },
     {
       "path": "assets/royal-mefiboset-chapter-3.webp",
       "group": "stories",
-      "bytes": 242624
+      "bytes": 242624,
+      "revision": "c215a98e511074f0168fb99eca60e02ffab314e4"
     },
     {
       "path": "assets/royal-mefiboset-chapter-4.webp",
       "group": "stories",
-      "bytes": 249532
+      "bytes": 249532,
+      "revision": "2b785455490d1ed5ca8cdf4ad1a9c4f0c6a898e6"
     },
     {
       "path": "assets/royal-mefiboset-comic-1.webp",
       "group": "stories",
-      "bytes": 365958
+      "bytes": 365958,
+      "revision": "15e92300c1dca60b15c02766159cae6e54db63ab"
     },
     {
       "path": "assets/royal-mefiboset-comic-2.webp",
       "group": "stories",
-      "bytes": 382380
+      "bytes": 382380,
+      "revision": "8cffec4a91f187fc6f8d2c33d40201be249e8aec"
     },
     {
       "path": "assets/royal-mefiboset-comic-3.webp",
       "group": "stories",
-      "bytes": 348792
+      "bytes": 348792,
+      "revision": "79eedfdc31b57e117f06dd869380491de55bf8a6"
     },
     {
       "path": "assets/royal-mefiboset-comic-4.webp",
       "group": "stories",
-      "bytes": 325780
+      "bytes": 325780,
+      "revision": "29fe4ab26825fa5f6b06e32f25029aa80b16f882"
     },
     {
       "path": "assets/royal-mefiboset-comic-5.webp",
       "group": "stories",
-      "bytes": 345010
+      "bytes": 345010,
+      "revision": "2b85d1ff4993f4342aa4620e692a51e25d4fef5b"
     },
     {
       "path": "assets/royal-mefiboset-comic-6.webp",
       "group": "stories",
-      "bytes": 347182
+      "bytes": 347182,
+      "revision": "b935d31a784d0f11cf0ab50da5a7de232912a9b1"
     },
     {
       "path": "assets/royal-mefiboset-comic-7.webp",
       "group": "stories",
-      "bytes": 375090
+      "bytes": 375090,
+      "revision": "2ae1653246c7f43ae06215715a7d51021c16ebb4"
     },
     {
       "path": "assets/royal-mefiboset-comic-8.webp",
       "group": "stories",
-      "bytes": 366112
+      "bytes": 366112,
+      "revision": "b38e2e6ffe970d5ed69d8bc0f9128d377fb86ee5"
     },
     {
       "path": "assets/royal-mefiboset-map.webp",
       "group": "atlas",
-      "bytes": 425046
+      "bytes": 425046,
+      "revision": "f9d070d189472223ce19a5741183caeef3c56338"
     },
     {
       "path": "assets/sekera-chapter-1.webp",
       "group": "stories",
-      "bytes": 119826
+      "bytes": 119826,
+      "revision": "5788bbac54ff4015d2fb29c39ed947c615c8e76e"
     },
     {
       "path": "assets/sekera-chapter-2.webp",
       "group": "stories",
-      "bytes": 109954
+      "bytes": 109954,
+      "revision": "c125d05207dfaf8637eb8d80a6515e17d27cf760"
     },
     {
       "path": "assets/sekera-chapter-3.webp",
       "group": "stories",
-      "bytes": 137778
+      "bytes": 137778,
+      "revision": "5a2328bb0344e21a5fcd81567be15d89f4fb9448"
     },
     {
       "path": "assets/sekera-comic-01.webp",
       "group": "stories",
-      "bytes": 119826
+      "bytes": 119826,
+      "revision": "5788bbac54ff4015d2fb29c39ed947c615c8e76e"
     },
     {
       "path": "assets/sekera-comic-02.webp",
       "group": "stories",
-      "bytes": 118492
+      "bytes": 118492,
+      "revision": "c1fe7dcca273f9303950caca3e890fe09ef07ce1"
     },
     {
       "path": "assets/sekera-comic-03.webp",
       "group": "stories",
-      "bytes": 149266
+      "bytes": 149266,
+      "revision": "85b13fd053f09bd0b50e05a21a6c23a35e59415b"
     },
     {
       "path": "assets/sekera-comic-04.webp",
       "group": "stories",
-      "bytes": 158142
+      "bytes": 158142,
+      "revision": "c6f614def69bf06afecc23dd29023c70e60c7871"
     },
     {
       "path": "assets/sekera-comic-05.webp",
       "group": "stories",
-      "bytes": 109954
+      "bytes": 109954,
+      "revision": "c125d05207dfaf8637eb8d80a6515e17d27cf760"
     },
     {
       "path": "assets/sekera-comic-06.webp",
       "group": "stories",
-      "bytes": 145102
+      "bytes": 145102,
+      "revision": "befa10e69bb796b6da8e9232d8a7858b825d1e80"
     },
     {
       "path": "assets/sekera-comic-07.webp",
       "group": "stories",
-      "bytes": 121804
+      "bytes": 121804,
+      "revision": "419366b3a06cd948345e57a56024cdc0f3989848"
     },
     {
       "path": "assets/sekera-comic-08.webp",
       "group": "stories",
-      "bytes": 137778
+      "bytes": 137778,
+      "revision": "5a2328bb0344e21a5fcd81567be15d89f4fb9448"
     },
     {
       "path": "assets/sekera-comic-09.webp",
       "group": "stories",
-      "bytes": 131068
+      "bytes": 131068,
+      "revision": "00e825a038110012715a5c10716e103cb9497be4"
     },
     {
       "path": "assets/sekera-map.svg",
       "group": "atlas",
-      "bytes": 51147
+      "bytes": 51147,
+      "revision": "9f920d3a14caa122559f115387d746b9a5a5de47"
     },
     {
       "path": "assets/sekera-map.webp",
       "group": "atlas",
-      "bytes": 660262
+      "bytes": 660262,
+      "revision": "a0e7f011246c48d1601203efaba0c9964151d2b2"
     },
     {
       "path": "assets/story-eutychos.webp",
       "group": "games",
-      "bytes": 52406
+      "bytes": 52406,
+      "revision": "78117faddf6bb67428fa565ea1edd8d345bcf18d"
     },
     {
       "path": "assets/story-josias.svg",
       "group": "games",
-      "bytes": 1784
+      "bytes": 1784,
+      "revision": "4e0e943a439f1506adc43dd16701d18d865063df"
     },
     {
       "path": "assets/story-malomocni.webp",
       "group": "games",
-      "bytes": 42954
+      "bytes": 42954,
+      "revision": "75566cc088a02f30706d4cb8566db65d60ce9885"
     },
     {
       "path": "assets/story-mefiboset.svg",
       "group": "games",
-      "bytes": 1754
+      "bytes": 1754,
+      "revision": "13fdbd000d83137ad204dbc0a1aa5b0836057141"
     },
     {
       "path": "assets/story-sekera.webp",
       "group": "games",
-      "bytes": 42798
+      "bytes": 42798,
+      "revision": "d743525fbecd799279e9b8f82768888ee0996c88"
     },
     {
       "path": "assets/tile-atlas.webp",
       "group": "books",
-      "bytes": 382124
+      "bytes": 382124,
+      "revision": "66a8b187facf724d1a7b75ee03ab82f84347afdd"
     },
     {
       "path": "assets/tile-books.webp",
       "group": "books",
-      "bytes": 418340
+      "bytes": 418340,
+      "revision": "fc12fc30a2adb9cc281f263e73f0a014f798a7d3"
     },
     {
       "path": "assets/tile-challenge.webp",
       "group": "books",
-      "bytes": 424220
+      "bytes": 424220,
+      "revision": "e064b84043e8abc9317fb1430e241364835fd851"
     },
     {
       "path": "assets/tile-detective.webp",
       "group": "books",
-      "bytes": 349776
+      "bytes": 349776,
+      "revision": "6345efdffcf8c856c83a08a0a4b502dd067aad2d"
     },
     {
       "path": "assets/tile-encyclopedia.webp",
       "group": "encyclopedia",
-      "bytes": 215618
+      "bytes": 215618,
+      "revision": "79a1e7acaf35d5f4dde0fb0f6d185055bcf9e745"
     },
     {
       "path": "assets/tile-find.webp",
       "group": "books",
-      "bytes": 93936
+      "bytes": 93936,
+      "revision": "40e6f3828630b625d9f7411106cfbf26cedc4026"
     },
     {
       "path": "assets/tile-game-build.webp",
       "group": "books",
-      "bytes": 131634
+      "bytes": 131634,
+      "revision": "edb21747254723d45682623d083fd843c6316260"
     },
     {
       "path": "assets/tile-game-choose.webp",
       "group": "books",
-      "bytes": 149484
+      "bytes": 149484,
+      "revision": "fd4146a81930daf64c7618b8a571702511ea73ee"
     },
     {
       "path": "assets/tile-game-daily.webp",
       "group": "books",
-      "bytes": 131934
+      "bytes": 131934,
+      "revision": "fcc78e4f14686cc977db2aa3096d32b77c4e3703"
     },
     {
       "path": "assets/tile-game-diff.webp",
       "group": "books",
-      "bytes": 133468
+      "bytes": 133468,
+      "revision": "33777da6ab37234fd674717ceca1e31ab70454c4"
     },
     {
       "path": "assets/tile-game-fill.webp",
       "group": "books",
-      "bytes": 136408
+      "bytes": 136408,
+      "revision": "1bc9e4fcbaed109d31f0ccfd941c990d48b86a10"
     },
     {
       "path": "assets/tile-game-match.webp",
       "group": "books",
-      "bytes": 153516
+      "bytes": 153516,
+      "revision": "4e93043bcdd297a388e67fd308f62d6cfbc86735"
     },
     {
       "path": "assets/tile-game-seek.webp",
       "group": "books",
-      "bytes": 137824
+      "bytes": 137824,
+      "revision": "89f4926f2a1efcf694295861d4a588d820324679"
     },
     {
       "path": "assets/tile-games.webp",
       "group": "books",
-      "bytes": 375352
+      "bytes": 375352,
+      "revision": "f0b7cd082f7b4183d795f30b191a2fa4efc87d91"
     },
     {
       "path": "assets/tile-history-timeline.webp",
       "group": "books",
-      "bytes": 184988
+      "bytes": 184988,
+      "revision": "071ba6611684e21695f35d9b713896d0a302f433"
     },
     {
       "path": "assets/tile-jericho.webp",
       "group": "books",
-      "bytes": 155998
+      "bytes": 155998,
+      "revision": "0d27a6595336bf11a964887b93aa0811f4c39a97"
     },
     {
       "path": "assets/tile-journey.webp",
       "group": "books",
-      "bytes": 103326
+      "bytes": 103326,
+      "revision": "10cad4a52b0320780b720c6c3c552a164ae0f02c"
     },
     {
       "path": "assets/tile-kufr.svg",
       "group": "books",
-      "bytes": 2328
+      "bytes": 2328,
+      "revision": "104cdef434c0a3db6618113b747e33661741f5c1"
     },
     {
       "path": "assets/tile-kufr.webp",
       "group": "books",
-      "bytes": 180774
+      "bytes": 180774,
+      "revision": "0c8608cf565bc62b7929fe3a66ee1930ae4f5483"
     },
     {
       "path": "assets/tile-maze.webp",
       "group": "books",
-      "bytes": 129604
+      "bytes": 129604,
+      "revision": "fac2f5135c392c85ce83200d5e9bb9b19ea613c4"
     },
     {
       "path": "assets/tile-memory.webp",
       "group": "books",
-      "bytes": 321824
+      "bytes": 321824,
+      "revision": "45cdcac3d29051546686889aae8e7fa5a4b27364"
     },
     {
       "path": "assets/tile-puzzle.webp",
       "group": "books",
-      "bytes": 364370
+      "bytes": 364370,
+      "revision": "f42374e2d14ebe003dcf935bf6a2243202f6bd4a"
     },
     {
       "path": "assets/tile-quiz.webp",
       "group": "books",
-      "bytes": 92950
+      "bytes": 92950,
+      "revision": "f074bb4ae5450cbba5f4d7e244e68aff84755e79"
     },
     {
       "path": "assets/tile-stories-new.webp",
       "group": "books",
-      "bytes": 4048
+      "bytes": 4048,
+      "revision": "9ffb7e1d3e5c90ef9d4ab04d790c07fd9b97619c"
     },
     {
       "path": "assets/tile-stories.webp",
       "group": "books",
-      "bytes": 298386
+      "bytes": 298386,
+      "revision": "7a59b57bff6bb655d5121a961c7bb7763f77b828"
     },
     {
       "path": "assets/tile-timeline.webp",
       "group": "books",
-      "bytes": 110128
+      "bytes": 110128,
+      "revision": "4da6ecb6726d8966f4510f9ab0727a962018686a"
     },
     {
       "path": "assets/tile-truefalse.webp",
       "group": "books",
-      "bytes": 100954
+      "bytes": 100954,
+      "revision": "d6e41fe40a42797d5a614bef2e9b3d08232aa21c"
     },
     {
       "path": "assets/truhlicka-odmen.webp",
       "group": "games",
-      "bytes": 210710
+      "bytes": 210710,
+      "revision": "2f37c50b1de1b6e44157afcd7df3f01d96bda149"
     },
     {
       "path": "assets/wedding-chapter-1.webp",
       "group": "stories",
-      "bytes": 506150
+      "bytes": 506150,
+      "revision": "45352eda33ddacc08f38b58c038423417540ac26"
     },
     {
       "path": "assets/wedding-chapter-2.webp",
       "group": "stories",
-      "bytes": 552426
+      "bytes": 552426,
+      "revision": "41b3816ab3def75b446aba2c528bb98a1773a5d0"
     },
     {
       "path": "assets/wedding-chapter-3.webp",
       "group": "stories",
-      "bytes": 565112
+      "bytes": 565112,
+      "revision": "d114c662e8b6e38a06e7739022ca87f6710246cf"
     },
     {
       "path": "assets/wedding-chapter-4.webp",
       "group": "stories",
-      "bytes": 453694
+      "bytes": 453694,
+      "revision": "89b0239e8aa189ae020219717f743b49a0640651"
     },
     {
       "path": "assets/wedding-chapter-5.webp",
       "group": "stories",
-      "bytes": 504002
+      "bytes": 504002,
+      "revision": "ba48a128e846528d03834ca77cc518aff9b577ab"
     },
     {
       "path": "assets/wedding-comic-01.webp",
       "group": "stories",
-      "bytes": 516676
+      "bytes": 516676,
+      "revision": "3b7c226d3df7545602fd44d3f4f22148e08fd8f8"
     },
     {
       "path": "assets/wedding-comic-02.webp",
       "group": "stories",
-      "bytes": 363510
+      "bytes": 363510,
+      "revision": "9d2552707bbc03d70965d4e3acb01e3e20f12330"
     },
     {
       "path": "assets/wedding-comic-03.webp",
       "group": "stories",
-      "bytes": 295034
+      "bytes": 295034,
+      "revision": "42d999f39ddd3d824218aae69c2c594b6dce421d"
     },
     {
       "path": "assets/wedding-comic-04.webp",
       "group": "stories",
-      "bytes": 537376
+      "bytes": 537376,
+      "revision": "475e0701ff59625a422a06f6bbad91a3189ef40f"
     },
     {
       "path": "assets/wedding-comic-05.webp",
       "group": "stories",
-      "bytes": 534366
+      "bytes": 534366,
+      "revision": "c30b7e5ed53228288823929f0d999f00dae08aa8"
     },
     {
       "path": "assets/wedding-comic-06.webp",
       "group": "stories",
-      "bytes": 527800
+      "bytes": 527800,
+      "revision": "7d1da32bab6b6e0314a097553af514ce2729a77b"
     },
     {
       "path": "assets/wedding-comic-07.webp",
       "group": "stories",
-      "bytes": 530506
+      "bytes": 530506,
+      "revision": "c577dd0e28012024c1445d191876f1a6d4e9c8ea"
     },
     {
       "path": "assets/wedding-comic-08.webp",
       "group": "stories",
-      "bytes": 487148
+      "bytes": 487148,
+      "revision": "081574cb37d9ea62872ccbbd0429143c5bc94c24"
     },
     {
       "path": "assets/wedding-comic-09.webp",
       "group": "stories",
-      "bytes": 507076
+      "bytes": 507076,
+      "revision": "e687d4e1b7372f11889308cc1715ccb2748381ea"
     },
     {
       "path": "assets/wedding-comic-10.webp",
       "group": "stories",
-      "bytes": 549376
+      "bytes": 549376,
+      "revision": "7c69432c21e168688befacf5c7fb86e87e9ce1b8"
     },
     {
       "path": "assets/wedding-comic-11.webp",
       "group": "stories",
-      "bytes": 324348
+      "bytes": 324348,
+      "revision": "62abab4641e15c898e79a23b90fd7f965c41585b"
     },
     {
       "path": "assets/wedding-comic-12.webp",
       "group": "stories",
-      "bytes": 518162
+      "bytes": 518162,
+      "revision": "e33e1878a836b97343dd6c3b02465d3416584c4a"
     },
     {
       "path": "assets/wedding-map.webp",
       "group": "atlas",
-      "bytes": 597116
+      "bytes": 597116,
+      "revision": "933c845b6f87963a09bda685c6236d8c21d17d98"
     },
     {
       "path": "icon-192.png",
       "group": "books",
-      "bytes": 5671
+      "bytes": 5671,
+      "revision": "00f092a0da7c5c91986751ca4520e285fb8717f0"
     },
     {
       "path": "icon-512.png",
       "group": "books",
-      "bytes": 16138
+      "bytes": 16138,
+      "revision": "ab39112613b74f2aa9433e204ef33dac8c5b788f"
     },
     {
       "path": "icon.svg",
       "group": "books",
-      "bytes": 399
+      "bytes": 399,
+      "revision": "a35b91d8e028ff967fd58fe2c5a0d2a775ba18ae"
     },
     {
       "path": "questions/jericho-easy.json",
       "group": "games",
-      "bytes": 40387
+      "bytes": 40387,
+      "revision": "eea557f4076ba922d1e77f464e4eeb344bb415f8"
     },
     {
       "path": "questions/jericho-hard.json",
       "group": "games",
-      "bytes": 41800
+      "bytes": 41800,
+      "revision": "06e84af1cb950d963dc49c57bf698902f33da569"
     },
     {
       "path": "questions/jericho-medium.json",
       "group": "games",
-      "bytes": 42930
+      "bytes": 42930,
+      "revision": "aa8cdc4f4201a20d361d93a0db43860f92f0c47b"
     }
   ]
 }
