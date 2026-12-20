@@ -79,8 +79,8 @@ const encTrees = [
   sources:[['Noemina rodina v Moábu','RUT.1'],['Rút, Boáz a jejich potomci','RUT.4'],['Rút v Matoušově rodokmenu','MAT.1.5']],
   note:'Rút byla nejprve manželkou Machlona a snachou Noemi. V další větvi je Rút s Boázem. Jejich syna Obéda pomáhala vychovávat Noemi. Z Obédova rodu pochází David.',
   branches:[
-   {title:'Noemina rodina', roots:[encFamily([encPerson('Elimelech'),encPerson('Noemi','noemi')],[encFamily([encPerson('Machlon'),encRut]),encFamily([encPerson('Kiljon'),encPerson('Orpa')])])]},
-   {title:'Rút a Boáz', roots:[encLine(encFamily([encRut,encBoaz]),encSingle('Obéd','','Noemi byla jeho chůvou'),encSingle('Jišaj','jisaj','Davidův otec'),encFamily([encDavid]))]}
+   {title:'Noemina rodina', roots:[encFamily([encPerson('Elimelech','elimelech'),encPerson('Noemi','noemi')],[encFamily([encPerson('Machlon','machlon'),encRut]),encFamily([encPerson('Kiljon','kiljon'),encPerson('Orpa','orpa')])])]},
+   {title:'Rút a Boáz', roots:[encLine(encFamily([encRut,encBoaz]),encSingle('Obéd','obed','Noemi byla jeho chůvou'),encSingle('Jišaj','jisaj','Davidův otec'),encFamily([encDavid]))]}
   ]
  },
  {
@@ -90,8 +90,8 @@ const encTrees = [
   note:'Numeri 26 jmenuje Miriam společně s Áronem a Mojžíšem a uvádí také rodiče. Exodus přidává další větve rodiny. V přehledu uvidíš Mojžíšovy syny i Áronovy syny.',
   branches:[
    {title:'Společná rodina', roots:[encFamily([encPerson('Amram','amram'),encPerson('Jochebed','jochebed')],[encSingle('Miriam','miriam'),encSingle('Áron','aron'),encSingle('Mojžíš','mojzis')])]},
-   {title:'Mojžíš a Sipora', roots:[encFamily([encPerson('Mojžíš','mojzis'),encPerson('Sipora','sipora','Jetrova dcera')],encNames('Geršom','Eliezer'))]},
-   {title:'Áron a Elišeba', roots:[encFamily([encPerson('Áron','aron'),encPerson('Elišeba')],[...encNames('Nádab','Abihu'),encFamily([encPerson('Eleazar'),encPerson('Putielova dcera')],encNames('Pinchas')),encSingle('Itamar')])]}
+   {title:'Mojžíš a Sipora', roots:[encFamily([encPerson('Mojžíš','mojzis'),encPerson('Sipora','sipora','Jetrova dcera')],[encSingle('Geršom','gersom-mojzis'),encSingle('Eliezer','eliezer-mojzis')])]},
+   {title:'Áron a Elišeba', roots:[encFamily([encPerson('Áron','aron'),encPerson('Elišeba','eliseba')],[encSingle('Nádab','nadab'),encSingle('Abihu','abihu'),encFamily([encPerson('Eleazar','eleazar-aron'),encPerson('Putielova dcera','putielova-dcera')],[encSingle('Pinchas','pinchas')]),encSingle('Itamar','itamar')])]}
   ]
  },
  {
@@ -116,7 +116,7 @@ const encTrees = [
   branches:[
    {title:'Od Abrahama k Davidovi', roots:[encLine(encFamily([encAbraham,encSara]),encFamily([encIzak,encRebeka]),encFamily([encJakob]),
     encFamily([encPerson('Juda','juda'),encPerson('Támar','tamar')],[encLine(...encNames('Peres','Checron','Ram','Aminadab','Nachšon'),
-     encFamily([encPerson('Salmon'),encPerson('Rachab','rachab')]),encFamily([encBoaz,encRut]),encSingle('Obéd'),encSingle('Jišaj','jisaj'),encFamily([encDavid])),encSingle('Zerach')],
+     encFamily([encPerson('Salmon'),encPerson('Rachab','rachab')]),encFamily([encBoaz,encRut]),encSingle('Obéd','obed'),encSingle('Jišaj','jisaj'),encFamily([encDavid])),encSingle('Zerach')],
      'Matouš u Judy připomíná také jeho bratry.'))]},
    {title:'Od Davida k vyhnanství', roots:[encLine(encFamily([encDavid,{...encBatseba,note:'V Matouši Uriášova žena'}]),encSingle('Šalomoun','salomoun'),
     ...encNames('Rechoboám','Abiáš','Asa','Jošafat','Jehoram','Uziáš','Jotam','Achaz','Ezechiáš','Menaše','Amon'),encSingle('Jošiáš','josias'),
@@ -134,7 +134,7 @@ encTrees[0].branches[1].roots.slice(1).forEach(root=>root.level=6);
 const encKinTree = id => encTrees.find(t=>t.id===id);
 const encMosesTree=encKinTree('rod-mojzis');
 encMosesTree.branches.push({title:'Od Jákoba k Mojžíšovi',roots:[encLine(
- encFamily([encJakob,encPerson('Lea','lea')]),encSingle('Levi','levi'),encSingle('Kehat'),
+ encFamily([encJakob,encPerson('Lea','lea')]),encSingle('Levi','levi'),encSingle('Kehat','kehat'),
  encFamily([encPerson('Amram','amram'),encPerson('Jochebed','jochebed')]),
  encSingle('Mojžíš','mojzis'))]});
 encMosesTree.sources.push(['Od Leviho k Amramovi','EXO.6.16'],['Lea a Levi','GEN.29.34']);
@@ -157,7 +157,7 @@ encTrees.splice(encTrees.length-1,0,{
  ref:'1. Samuelova 14,49 a 2. Samuelova 9',chapter:'2SA.9',art:'royal-mefiboset-chapter-3.webp',stories:['mefiboset'],
  sources:[['Saulovy děti','1SA.14.49'],['Jonatanův syn','2SA.4.4'],['Mefíbóšet u Davidova stolu','2SA.9.7'],['Mefíbóšetův syn','2SA.9.12']],
  note:'Sledujeme jednu větev Saulova rodu. David byl Jonatanův přítel. Když přijal jeho syna ke svému stolu, dodržel dávný slib. Mefíbóšetovým dědečkem byl Saul.',
- branches:[{title:'Jonatanova větev',roots:[encLine(encSingle('Saul','saul','Král Izraele'),encSingle('Jonatan','jonatan','Davidův přítel'),encSingle('Mefíbóšet','mefiboset','Saulův vnuk'),encSingle('Míka','','Saulův pravnuk'))]}]
+ branches:[{title:'Jonatanova větev',roots:[encLine(encSingle('Saul','saul','Král Izraele'),encSingle('Jonatan','jonatan','Davidův přítel'),encSingle('Mefíbóšet','mefiboset','Saulův vnuk'),encSingle('Míka','mika-mefiboset','Saulův pravnuk'))]}]
 });
 function encTreePeople(nodes) {
  return nodes.flatMap(node => [...node.parents, ...encTreePeople(node.children)]);

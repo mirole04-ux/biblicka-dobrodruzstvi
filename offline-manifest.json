@@ -1693,6 +1693,11 @@
       "bytes": 55330
     },
     {
+      "path": "assets/encyclopedia-people/abihu.webp",
+      "group": "encyclopedia",
+      "bytes": 33206
+    },
+    {
       "path": "assets/encyclopedia-people/abraham.webp",
       "group": "encyclopedia",
       "bytes": 24124
@@ -1833,9 +1838,29 @@
       "bytes": 32604
     },
     {
+      "path": "assets/encyclopedia-people/eleazar-aron.webp",
+      "group": "encyclopedia",
+      "bytes": 36854
+    },
+    {
       "path": "assets/encyclopedia-people/eli.webp",
       "group": "encyclopedia",
       "bytes": 52728
+    },
+    {
+      "path": "assets/encyclopedia-people/eliezer-mojzis.webp",
+      "group": "encyclopedia",
+      "bytes": 35290
+    },
+    {
+      "path": "assets/encyclopedia-people/elimelech.webp",
+      "group": "encyclopedia",
+      "bytes": 39022
+    },
+    {
+      "path": "assets/encyclopedia-people/eliseba.webp",
+      "group": "encyclopedia",
+      "bytes": 35012
     },
     {
       "path": "assets/encyclopedia-people/enoch.webp",
@@ -1873,6 +1898,11 @@
       "bytes": 33354
     },
     {
+      "path": "assets/encyclopedia-people/gersom-mojzis.webp",
+      "group": "encyclopedia",
+      "bytes": 34724
+    },
+    {
       "path": "assets/encyclopedia-people/gideon.webp",
       "group": "encyclopedia",
       "bytes": 40098
@@ -1891,6 +1921,11 @@
       "path": "assets/encyclopedia-people/isachar.webp",
       "group": "encyclopedia",
       "bytes": 26066
+    },
+    {
+      "path": "assets/encyclopedia-people/itamar.webp",
+      "group": "encyclopedia",
+      "bytes": 31894
     },
     {
       "path": "assets/encyclopedia-people/izak.webp",
@@ -1958,9 +1993,19 @@
       "bytes": 60452
     },
     {
+      "path": "assets/encyclopedia-people/kehat.webp",
+      "group": "encyclopedia",
+      "bytes": 38440
+    },
+    {
       "path": "assets/encyclopedia-people/ketura.webp",
       "group": "encyclopedia",
       "bytes": 34112
+    },
+    {
+      "path": "assets/encyclopedia-people/kiljon.webp",
+      "group": "encyclopedia",
+      "bytes": 35062
     },
     {
       "path": "assets/encyclopedia-people/laban.webp",
@@ -1993,6 +2038,11 @@
       "bytes": 27674
     },
     {
+      "path": "assets/encyclopedia-people/machlon.webp",
+      "group": "encyclopedia",
+      "bytes": 35280
+    },
+    {
       "path": "assets/encyclopedia-people/manases.webp",
       "group": "encyclopedia",
       "bytes": 22898
@@ -2011,6 +2061,11 @@
       "path": "assets/encyclopedia-people/metuzalem.webp",
       "group": "encyclopedia",
       "bytes": 38706
+    },
+    {
+      "path": "assets/encyclopedia-people/mika-mefiboset.webp",
+      "group": "encyclopedia",
+      "bytes": 29834
     },
     {
       "path": "assets/encyclopedia-people/milka.webp",
@@ -2036,6 +2091,11 @@
       "path": "assets/encyclopedia-people/nachor.webp",
       "group": "encyclopedia",
       "bytes": 32522
+    },
+    {
+      "path": "assets/encyclopedia-people/nadab.webp",
+      "group": "encyclopedia",
+      "bytes": 35256
     },
     {
       "path": "assets/encyclopedia-people/natan.webp",
@@ -2068,9 +2128,24 @@
       "bytes": 14524
     },
     {
+      "path": "assets/encyclopedia-people/obed.webp",
+      "group": "encyclopedia",
+      "bytes": 38876
+    },
+    {
+      "path": "assets/encyclopedia-people/orpa.webp",
+      "group": "encyclopedia",
+      "bytes": 34922
+    },
+    {
       "path": "assets/encyclopedia-people/pekar.webp",
       "group": "encyclopedia",
       "bytes": 21950
+    },
+    {
+      "path": "assets/encyclopedia-people/pinchas.webp",
+      "group": "encyclopedia",
+      "bytes": 34402
     },
     {
       "path": "assets/encyclopedia-people/potifar.webp",
@@ -2081,6 +2156,11 @@
       "path": "assets/encyclopedia-people/potifarova-zena.webp",
       "group": "encyclopedia",
       "bytes": 23606
+    },
+    {
+      "path": "assets/encyclopedia-people/putielova-dcera.webp",
+      "group": "encyclopedia",
+      "bytes": 35300
     },
     {
       "path": "assets/encyclopedia-people/rachab.webp",

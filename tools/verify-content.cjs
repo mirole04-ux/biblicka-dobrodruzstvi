@@ -83,8 +83,8 @@ assert(bdAtlasExtras('genesis').includes('data-id="ur"'));
 assert(bdBookExtras(0).includes('data-id="ur"'));
 assert(encFiltered('Kafarnaum').some(e=>e.id==='kafarnaum'));
 assert(encFiltered('hrncir').some(e=>e.id==='hrncirstvi'));
-assert.equal(encLaterPeopleRows.length,38);
-assert.equal(Object.keys(encLaterPeoplePortraits).length,38);
+assert.equal(encLaterPeopleRows.length,54);
+assert.equal(Object.keys(encLaterPeoplePortraits).length,54);
 assert.equal(Object.values(encLaterPeoplePortraits).filter(p=>p.kind==='existing-art').length,10);
 for(const [id,,group] of encLaterPeopleRows){
  const e=encyclopediaEntries.find(x=>x.id===id);
@@ -130,3 +130,14 @@ const manifest=JSON.parse(fs.readFileSync('offline-manifest.json','utf8'));asser
  const known=new Set(manifest.files.map(f=>f.path));for(const id of vm.runInContext('bdPlannedGames.map(g=>g[0])',ctx))assert(known.has('assets/planned-game-'+id+'.webp'),'Planned game artwork missing: '+id);if(fs.existsSync('assets/tile-games.webp'))for(const item of manifest.files)assert(fs.existsSync(item.path),item.path+' missing');const missing=[...new Set(imageRefs)].filter(p=>!known.has('assets/'+p));if(missing.length)throw Error('Missing referenced illustrations: '+missing.join(', '));
 }
 console.log('PASS: core files and offline manifest');
+vm.runInContext(`
+for(const id of ['rod-mojzis','rod-rut','rod-saul']){
+ for(const b of encKinTree(id).branches)for(const p of encTreePeople(b.roots)){
+  const e=encyclopediaEntries.find(x=>x.id===p.id);
+  assert(e?.art&&e.category==='people',p.name);
+  assert(encTreeLinks(p.id).includes(id));
+ }
+}
+assert(!encTreeLinks('eleazar-aron').includes('rod-jezis'));
+assert(encTreeLinks('obed').includes('rod-jezis'));
+`,ctx);
