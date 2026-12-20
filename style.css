@@ -3397,3 +3397,32 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .bd-planned-badge{display:inline-block;font-size:11px;font-weight:700;background:#f4e7c7;color:#665328;border:1px solid #e4d3a6;padding:4px 8px;border-radius:999px}
 @media(max-width:600px){.bd-planned-games>summary{padding:13px 10px;gap:7px}.bd-planned-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px 8px;gap:8px}.bd-planned-copy{padding:9px;gap:6px}.bd-planned-games>summary small{font-size:12px}.bd-planned-count{padding:4px 6px}}
 @media(max-width:320px){.bd-planned-grid{grid-template-columns:1fr}}
+
+/* V276 – Biblický archeolog */
+.arch-page{max-width:780px;margin:12px auto;text-align:center;padding:clamp(12px,3vw,26px)}
+.arch-page h1{font-family:Georgia,serif;color:#254d3f;margin:18px 0 8px}
+.arch-page h2{color:#254d3f;margin:12px 0;font-size:clamp(19px,4vw,25px)}
+.arch-banner{width:100%;max-height:230px;object-fit:cover;object-position:center 45%;border-radius:16px;margin-top:12px;display:block}
+.arch-levels{display:grid;gap:10px;margin:20px auto;max-width:540px}
+.arch-levels button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px;min-height:64px}
+.arch-levels small{font-size:13px;font-weight:400}
+.arch-status{display:flex;justify-content:space-between;font-weight:700;margin:16px 0 6px}
+.arch-object{display:block;width:min(100%,440px);aspect-ratio:4/3;object-fit:contain;background:#f4e8d0;border:1px solid #d5c19d;border-radius:16px;margin:14px auto}
+.arch-answers{display:grid;gap:9px;max-width:600px;margin:12px auto}
+.arch-answers button{white-space:normal;min-height:48px;text-align:left;line-height:1.35}
+.arch-answers .arch-correct{background:#dceee0!important;color:#21503c!important;border-color:#78a98a!important;opacity:1!important}
+.arch-answers .arch-wrong{background:#f9e3dd!important;color:#8b352c!important;border-color:#c98072!important;opacity:1!important}
+.arch-feedback{border:1px solid #d8c49b;background:#fffaec;padding:12px;border-radius:14px;text-align:left;margin:16px 0}
+.arch-feedback h3{margin:0 0 8px;color:#254d3f}
+.arch-links{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0}
+.arch-links .btn{font-size:13px;white-space:normal;text-decoration:none}
+.arch-next,.arch-museum-btn{width:100%;max-width:540px;margin:8px auto}
+.arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.arch-artifact{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;min-height:126px;border:1px solid #d7c6a9;border-radius:12px;background:#fff9eb;color:#254d3f;overflow:hidden;padding:0 0 9px;font-size:13px}
+.arch-artifact img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f3e8d2}
+.arch-artifact strong{padding:0 4px;line-height:1.2}
+.arch-locked{background:#e8e4da;color:#777568;min-height:126px;padding:10px}
+.arch-locked span{font-size:28px}
+.arch-score{font-size:44px;font-weight:700;color:#254d3f}
+.arch-note{font-size:12px;color:#726b5e;margin-top:20px}
+@media(max-width:440px){.arch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.arch-page .btn{white-space:normal}.arch-object{max-height:245px}}

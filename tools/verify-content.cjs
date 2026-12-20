@@ -34,9 +34,9 @@ assert.throws(()=>bdValidateBackup({format:'invalid'}));
 assert.throws(()=>bdValidateBackup({format:'biblicka-dobrodruzstvi-progress',version:1,progress:{name:'Test',completed:{ladder:-3}}}));
 for(let i=0;i<bibleBooks.length;i++){renderBookDetail(String(i));assert(app.innerHTML.includes(bibleBooks[i].name));}
 for(const e of bdHistoryEvents){renderHistoryEvent(e.id);assert(app.innerHTML.includes(e.title));}
-assert.equal(bdPlannedGames.length,16);
+assert.equal(bdPlannedGames.length,15);
 assert.equal(new Set(bdPlannedGames.map(g=>g[0])).size,bdPlannedGames.length);
-const plannedHtml=bdPlannedGamesHtml();assert.equal((plannedHtml.match(/<article class="bd-planned-card"/g)||[]).length,16);
+const plannedHtml=bdPlannedGamesHtml();assert.equal((plannedHtml.match(/<article class="bd-planned-card"/g)||[]).length,15);
 assert(!plannedHtml.includes('data-page=')&&!plannedHtml.includes('data-mini-start=')&&!plannedHtml.includes('data-extra-game='));
 // Exercise the catalog filters with lightweight DOM fixtures.
 const gameCards=[{dataset:{gamePlayers:'solo',gameKind:'image',gameSearch:'obrazkove puzzle'},hidden:false}];
@@ -48,14 +48,25 @@ for(const field of gameFilterFields)field.addEventListener=(event,callback)=>lis
 app.querySelectorAll=()=>gameCards;
 draftSection.querySelectorAll=()=>draftCards;
 renderExpandedPlayHub();
-assert(app.innerHTML.includes('14 her'));
+assert(app.innerHTML.includes('15 her'));
 assert(app.innerHTML.includes('Připravujeme další hry'));
-gameFilterFields[0].value='all';gameFilterFields[1].value='all';gameFilterFields[2].value='archeolog';listeners[0]();
+gameFilterFields[0].value='all';gameFilterFields[1].value='all';gameFilterFields[2].value='botanik';listeners[0]();
 assert(gameCards[0].hidden);assert.equal(draftCards.filter(c=>!c.hidden).length,1);assert(draftSection.open);
 gameFilterFields[2].value='';gameFilterFields[0].value='team';listeners[0]();
 assert.equal(draftCards.filter(c=>!c.hidden).length,3);
 gameFilterFields[2].value='nonexistent';listeners[0]();assert(draftSection.hidden);
 
+assert.equal(bdArchItems.length,30);
+assert.equal(new Set(bdArchItems.map(a=>a.id)).size,30);
+for(const a of bdArchItems)assert(encyclopediaEntries.some(e=>e.id===a.enc));
+for(const level of Object.keys(bdArchLevels)){
+ bdArchStart(level);assert.equal(bdArchRound.questions.length,10);
+ assert.equal(new Set(bdArchRound.questions.map(q=>q.a.id)).size,10);
+ for(const q of bdArchRound.questions){assert(q.options.includes(q.correct));assert.equal(new Set(q.options).size,q.options.length);assert.equal(q.options.length,bdArchLevels[level][3]);}
+ while(bdArchView==='game'){const q=bdArchRound.questions[bdArchRound.index];bdArchAnswer(q.options.indexOf(q.correct));bdArchAnswer(q.options.indexOf(q.correct));bdArchNext();}
+ assert.equal(bdArchRound.score,10);assert.equal(state.playBest['archaeology-'+level],10);
+}
+bdArchView='museum';renderArchaeology();assert(app.innerHTML.includes('Moje muzeum'));assert.equal(bdArchItems.filter(bdArchFound).length,30);assert.equal(Object.keys(state.starAwards).filter(k=>k.startsWith('archaeology:')).length,30);bdArchStart('easy');let testWrong=bdArchRound.questions[0];bdArchAnswer(testWrong.options.findIndex(x=>x!==testWrong.correct));assert.equal(bdArchRound.score,0);bdArchNext();assert.equal(bdArchRound.index,1);
 console.log('PASS:',stories.length,'stories,',bibleBooks.length,'books,',encyclopediaEntries.length,'entries,',bdHistoryEvents.length,'events,',atlasEntries().length,'maps, links, quizzes, search, backup');
 `,ctx);
 // Check all primary HTML core references locally.

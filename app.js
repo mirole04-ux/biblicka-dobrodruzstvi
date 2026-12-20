@@ -169,7 +169,7 @@ function routeFromHash(){
     const raw=location.hash.startsWith('#/')?location.hash.slice(2):'';
     const [pagePart,query='']=raw.split('?');
     let page=decodeURIComponent(pagePart||'home');
-    if(!['home','atlas','atlas-map','encyclopedia','encyclopedia-entry','history-timeline','history-event','global-search','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','kufr','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho','ebed-comic','ebed-detective','ebed-gear','pavel-comic','daniel-comic','noe-comic','kain-comic','adam-comic','babel-comic','abram-comic'].includes(page))return null;
+    if(!['home','atlas','atlas-map','encyclopedia','encyclopedia-entry','history-timeline','history-event','global-search','topic','story','elisha','comic','malo-comic','sekera-comic','eutych-comic','ehud-comic','creation-comic','eden-comic','fall-comic','ladder-comic','jabbok-comic','reunion-comic','rachel-comic','wedding-comic','family-comic','flight-comic','eden-memory','royal-memory','mini-game','quiz','finish','profile','verses','library','books','book-games','book-game','book-shelf','book-extra','testament','book-list','book-detail','topic-section','play-hub','kufr','archaeology','play-category','play-quiz','detective','memory','puzzle','maze','timeline','jericho','ebed-comic','ebed-detective','ebed-gear','pavel-comic','daniel-comic','noe-comic','kain-comic','adam-comic','babel-comic','abram-comic'].includes(page))return null;
     const params=new URLSearchParams(query);
     if(page==='story'&&params.get('id')==='elisa')page='elisha';
     if(!BIBLE_TRIAL_ONLY&&page==='topic'&&params.get('id')==='patriarchove')page='topic-section';
@@ -259,7 +259,7 @@ function fallbackPage(){
     case 'book-extra':return {page:'book-games',id:bookTestament};
     case 'book-games':return {page:'books'};
     case 'play-quiz':case 'jericho':return {page:'play-hub'};
-    case 'mini-game':case 'kufr':return {page:'play-hub'};
+    case 'mini-game':case 'kufr':case 'archaeology':return {page:'play-hub'};
     case 'play-category':return {page:'play-hub'};
     case 'play-hub':return {page:'home'};
     case 'detective':case 'puzzle':if(['ebed-melech','pavel','daniel','noe','kain','adamovi-potomci','babel','abram'].includes(current.id))return {page:'story',id:current.id};
@@ -319,7 +319,7 @@ function render(){
   if(current.page==='global-search'&&!BIBLE_TRIAL_ONLY&&typeof bdRenderSearch==='function')bdRenderSearch();
   if(current.page==='history-timeline')renderHistoryTimeline(current.id);if(current.page==='history-event')renderHistoryEvent(current.id);
   if(current.page==='encyclopedia')renderEncyclopedia();if(current.page==='encyclopedia-entry')renderEncyclopediaEntry(current.id);
-  if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='play-category')renderPlayCategory(current.id);
+  if(current.page==='archaeology'&&!BIBLE_TRIAL_ONLY)renderArchaeology();if(current.page==='jericho')renderJericho();if(current.page==='play-hub')renderPlayHub();if(current.page==='play-category')renderPlayCategory(current.id);
   if(current.page==='mini-game'){
     if(BIBLE_TRIAL_ONLY&&trialUpcomingGames.has(current.id)){
      const game=miniCatalog[current.id];
@@ -1183,7 +1183,6 @@ const bdPlannedGames=[
  ['geography','🗺️','Biblický zeměpis','Najdi města, řeky a místa příběhů na mapě.','solo group','knowledge image'],
  ['animals','🐪','Biblická zvířata','Poznávej zvířata podle obrázků, zvuků a indicií.','solo group','knowledge image'],
  ['botanist','🌿','Biblický botanik','Poznej rostliny, plody a jejich využití v biblické době.','solo group','knowledge image'],
- ['archaeologist','🏺','Biblický archeolog','Prozkoumej starověké předměty a zjisti, k čemu sloužily.','solo group','knowledge image'],
  ['cipher','🔐','Biblická šifra','Rozlušti tajnou zprávu, verš nebo jméno postavy.','solo group','logic knowledge'],
  ['market','⚖️','Biblické tržiště','Nakupuj, počítej a poznávej starověké peníze a míry.','solo group','logic knowledge'],
  ['time-travel','⏳','Cestovatel časem','Zařaď postavy a události do biblických období.','solo group','knowledge'],
@@ -1207,6 +1206,7 @@ function renderExpandedPlayHub(){
  ['puzzle','🧩','Obrázkové puzzle','Slož biblické ilustrace','tile-puzzle.webp','extra-game','puzzle','solo','image',puzzlePictures.length+' obrázků'],
  ['memory','🃏','Obrázkové pexeso','Najdi stejné obrázky','tile-memory.webp','extra-game','memory','solo group','image',memoryPictures.length+' motivů · 1–6 hráčů'],
  ['jericho','🏰','Cesta do Jericha','Velká biblická výprava','tile-jericho.webp','page','jericho','solo group','adventure','1–6 hráčů'],
+ ...(!BIBLE_TRIAL_ONLY?[['archaeology','🏺','Biblický archeolog','Poznej předměty a sbírej je do muzea','planned-game-archaeologist.webp','page','archaeology','solo','knowledge image','30 předmětů · 3 obtížnosti']]:[]),
  ['kufr','🧳','Biblický kufr','Vysvětluj a hádej pojmy','tile-kufr.webp','page','kufr','team','knowledge','2–6 družstev'],
  ['detective','🔎','Detektiv 2.0','Pátrej po indiciích','tile-detective.webp','extra-game','detective','solo','knowledge',detectiveCases.length+' případů'],
  ['maze','🐑','Bludiště','Najdi cestu k ovečce','tile-maze.webp','extra-game','maze','solo','logic','1 hráč'],
@@ -1308,7 +1308,7 @@ function renderPlayCategory(id){
    '<p class="game-category-footnote">⭐ '+starsTotal()+' hvězdiček. Za už odměněné otázky nezískáš stejnou odměnu znovu.</p>';
  }
  if(id==='records'){
-  content='<div class="game-record-list">'+playModes.map(([key,emoji,title])=>
+  content='<div class="game-record-list">'+[...playModes,...(!BIBLE_TRIAL_ONLY?Object.entries(bdArchLevels).map(([k,v])=>['archaeology-'+k,'🏺','Archeolog – '+v[0].replace(/^\S+ /,'')]):[])].map(([key,emoji,title])=>
    '<div class="game-record-row"><span>'+emoji+' '+title+'</span><strong>'+
    (state.playBest?.[key]===undefined?'Ještě nehráno':state.playBest[key]+' bodů')+'</strong></div>'
   ).join('')+'</div>'+
@@ -1525,6 +1525,7 @@ app.addEventListener('toggle',e=>{
  }));
 },true);
 app.addEventListener('click',e=>{
+ if(current.page==='archaeology'&&!BIBLE_TRIAL_ONLY&&bdArchClick(e))return;
   const sanctuaryPoint=e.target.closest('[data-leviticus-point]');
   if(sanctuaryPoint){leviticusShowSanctuaryPoint(sanctuaryPoint);return;}
   const journeyPlace=e.target.closest('[data-numeri-place]');
@@ -1627,6 +1628,7 @@ app.addEventListener('click',e=>{
   // Šipky „Zpět“ se chovají stejně jako systémové tlačítko Androidu.
   if(nav.classList.contains('back')){goBack();return}
   const p=nav.dataset.page;
+ if(p==='archaeology'&&!BIBLE_TRIAL_ONLY){bdArchView='home';bdArchRound=null;}
   if(p==='story'&&nav.dataset.id==='wedding'&&trialRouteAllowed('story',nav.dataset.id))weddingChapter=0;if(p==='story'&&nav.dataset.id==='family'&&trialRouteAllowed('story',nav.dataset.id))familyChapter=0;if(p==='story'&&nav.dataset.id==='flight'&&trialRouteAllowed('story',nav.dataset.id))flightChapter=0;if(p==='story'&&nav.dataset.id==='rachel'&&trialRouteAllowed('story',nav.dataset.id))rachelChapter=0;if(p==='story'&&nav.dataset.id==='reunion'&&trialRouteAllowed('story',nav.dataset.id))reunionChapter=0;if(p==='story'&&nav.dataset.id==='jabbok'&&trialRouteAllowed('story',nav.dataset.id))jabbokChapter=0;if(p==='story'&&nav.dataset.id==='ladder'&&trialRouteAllowed('story',nav.dataset.id))ladderChapter=0;if(p==='story'&&nav.dataset.id==='fall'&&trialRouteAllowed('story',nav.dataset.id))fallChapter=0;if(p==='story'&&nav.dataset.id==='eden')edenChapter=0;if(p==='elisha'||p==='comic')elishaChapter=0;if(p==='story'&&nav.dataset.id==='creation')creationChapter=0;if(p==='story'&&nav.dataset.id==='malomocni')maloChapter=0;if(p==='story'&&nav.dataset.id==='sekera')sekeraChapter=0;if(p==='story'&&nav.dataset.id==='ehud')ehudChapter=0;
   currentQuestion=0;quizCorrect=0;
   if(nav.hasAttribute('data-story-search')){

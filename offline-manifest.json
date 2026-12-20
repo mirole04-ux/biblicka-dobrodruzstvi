@@ -123,6 +123,156 @@
       "bytes": 60934
     },
     {
+      "path": "assets/archaeology-altar.webp",
+      "group": "games",
+      "bytes": 45120
+    },
+    {
+      "path": "assets/archaeology-anchor.webp",
+      "group": "games",
+      "bytes": 38614
+    },
+    {
+      "path": "assets/archaeology-axe.webp",
+      "group": "games",
+      "bytes": 23608
+    },
+    {
+      "path": "assets/archaeology-balance.webp",
+      "group": "games",
+      "bytes": 36902
+    },
+    {
+      "path": "assets/archaeology-basket.webp",
+      "group": "games",
+      "bytes": 46028
+    },
+    {
+      "path": "assets/archaeology-brick.webp",
+      "group": "games",
+      "bytes": 25122
+    },
+    {
+      "path": "assets/archaeology-coins.webp",
+      "group": "games",
+      "bytes": 61066
+    },
+    {
+      "path": "assets/archaeology-cymbals.webp",
+      "group": "games",
+      "bytes": 33188
+    },
+    {
+      "path": "assets/archaeology-drum.webp",
+      "group": "games",
+      "bytes": 32194
+    },
+    {
+      "path": "assets/archaeology-flask.webp",
+      "group": "games",
+      "bytes": 30628
+    },
+    {
+      "path": "assets/archaeology-jug.webp",
+      "group": "games",
+      "bytes": 32166
+    },
+    {
+      "path": "assets/archaeology-lamp.webp",
+      "group": "games",
+      "bytes": 30330
+    },
+    {
+      "path": "assets/archaeology-lyre.webp",
+      "group": "games",
+      "bytes": 38196
+    },
+    {
+      "path": "assets/archaeology-mill.webp",
+      "group": "games",
+      "bytes": 43028
+    },
+    {
+      "path": "assets/archaeology-needle.webp",
+      "group": "games",
+      "bytes": 32624
+    },
+    {
+      "path": "assets/archaeology-net.webp",
+      "group": "games",
+      "bytes": 61576
+    },
+    {
+      "path": "assets/archaeology-oar.webp",
+      "group": "games",
+      "bytes": 28452
+    },
+    {
+      "path": "assets/archaeology-plow.webp",
+      "group": "games",
+      "bytes": 20026
+    },
+    {
+      "path": "assets/archaeology-sandals.webp",
+      "group": "games",
+      "bytes": 39736
+    },
+    {
+      "path": "assets/archaeology-scroll.webp",
+      "group": "games",
+      "bytes": 26938
+    },
+    {
+      "path": "assets/archaeology-seal.webp",
+      "group": "games",
+      "bytes": 51478
+    },
+    {
+      "path": "assets/archaeology-shofar.webp",
+      "group": "games",
+      "bytes": 34148
+    },
+    {
+      "path": "assets/archaeology-sickle.webp",
+      "group": "games",
+      "bytes": 19332
+    },
+    {
+      "path": "assets/archaeology-sling.webp",
+      "group": "games",
+      "bytes": 32392
+    },
+    {
+      "path": "assets/archaeology-spindle.webp",
+      "group": "games",
+      "bytes": 17564
+    },
+    {
+      "path": "assets/archaeology-staff.webp",
+      "group": "games",
+      "bytes": 26740
+    },
+    {
+      "path": "assets/archaeology-tablet.webp",
+      "group": "games",
+      "bytes": 56004
+    },
+    {
+      "path": "assets/archaeology-tablets.webp",
+      "group": "games",
+      "bytes": 46108
+    },
+    {
+      "path": "assets/archaeology-waterskin.webp",
+      "group": "games",
+      "bytes": 34876
+    },
+    {
+      "path": "assets/archaeology-yoke.webp",
+      "group": "games",
+      "bytes": 25158
+    },
+    {
       "path": "assets/ark-expedition-v246.webp",
       "group": "games",
       "bytes": 158130
