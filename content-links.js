@@ -26,7 +26,8 @@ function bdBookExtras(i){
 
  const people=encyclopediaEntries.filter(e=>e.category==='people'&&bdBooksForEntry(e).includes(i));
  const ppl=people.map(e=>bdLink('encyclopedia-entry',e.id,'👤 '+e.name));
- return bdSection('Dobrodružství z této knihy',links)+bdSection('Mapy a biblické dějiny',others)+bdSection('Biblické postavy',ppl)+(app.querySelector('a[href*="bible.com"]')?'':'<p class="bd-source"><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.bible.com/cs/bible/15/'+bdHistoryBookCodes[i]+'.1.BIBLE21">📖 Otevřít '+escapeHtml(b.name)+' v Bibli21 ↗</a></p>');
+ const world=encyclopediaEntries.filter(e=>['places','life'].includes(e.category)&&(bdBooksForEntry(e).includes(i)||e.sources?.some(([,ref])=>String(ref).split('.')[0]===bdHistoryBookCodes[i]))).map(e=>bdLink('encyclopedia-entry',e.id,encCategoryInfo(e.category)[1]+' '+e.name));
+ return bdSection('Dobrodružství z této knihy',links)+bdSection('Mapy a biblické dějiny',others)+bdSection('Biblické postavy',ppl)+bdSection('Místa a každodenní život',world)+(app.querySelector('a[href*="bible.com"]')?'':'<p class="bd-source"><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.bible.com/cs/bible/15/'+bdHistoryBookCodes[i]+'.1.BIBLE21">📖 Otevřít '+escapeHtml(b.name)+' v Bibli21 ↗</a></p>');
 }
 function bdStoryExtras(id){
  const s=stories.find(x=>x.id===id);if(!s)return '';
@@ -38,7 +39,7 @@ function bdStoryExtras(id){
  return bdSection('Objevuj souvislosti',links,'<div class="bd-actions"><button type="button" class="btn alt" data-bd-favorite="'+escapeHtml(id)+'" aria-pressed="'+favorite+'">'+(favorite?'★ V oblíbených':'☆ Přidat do oblíbených')+'</button><button type="button" class="btn alt" data-bd-games>🎲 Hry k příběhu</button></div>');
 }
 function bdEntryExtras(id){const e=encyclopediaEntries.find(x=>x.id===id);if(!e)return '';const events=bdHistoryEvents.filter(x=>x.people.includes(id)||e.stories.includes(x.story));return bdSection('Knihy a časová osa',[...bdBooksForEntry(e).map(i=>bdLink('book-detail',i,'📚 '+bibleBooks[i].name)),...events.map(x=>bdLink('history-event',x.id,'⏳ '+x.title,x.ref))]);}
-function bdAtlasExtras(id){const m=atlasEntries().find(m=>m.id===id);if(!m)return '';let events=bdHistoryEvents.filter(e=>m.kind==='story'?e.story===id:bdHistoryBookIndex(e)===m.index);return bdSection('Související události',events.map(e=>bdLink('history-event',e.id,'⏳ '+e.title,e.ref)));}
+function bdAtlasExtras(id){const m=atlasEntries().find(m=>m.id===id);if(!m)return '';let events=bdHistoryEvents.filter(e=>m.kind==='story'?e.story===id:bdHistoryBookIndex(e)===m.index);const entries=encyclopediaEntries.filter(e=>['places','life'].includes(e.category)&&e.atlas.includes(id));return bdSection('Související události',events.map(e=>bdLink('history-event',e.id,'⏳ '+e.title,e.ref)))+bdSection('Objev místa a život v biblické době',entries.map(e=>bdLink('encyclopedia-entry',e.id,encCategoryInfo(e.category)[1]+' '+e.name)));}
 function bdRecentStory(){const s=stories.find(s=>s.id===state.lastStoryId);return s||stories.find(s=>state.chapterBookmarks?.[s.id]!==undefined&&state.completed?.[s.id]===undefined);}
 function bdContinueCard(){const s=bdRecentStory();if(!s)return '';return '<section class="bd-continue"><button type="button" class="bd-link-card" data-page="'+bdStoryPage(s.id)+'" data-id="'+escapeHtml(s.id)+'"><strong>▶ Pokračovat: '+escapeHtml(s.name)+'</strong><small>'+escapeHtml(s.ref)+'</small><span aria-hidden="true">›</span></button></section>';}
 function bdProgressPanel(){

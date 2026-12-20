@@ -1643,6 +1643,46 @@
       "bytes": 38656
     },
     {
+      "path": "assets/encyclopedia-life/hrncirstvi.webp",
+      "group": "encyclopedia",
+      "bytes": 74286
+    },
+    {
+      "path": "assets/encyclopedia-life/mestska-brana.webp",
+      "group": "encyclopedia",
+      "bytes": 95924
+    },
+    {
+      "path": "assets/encyclopedia-life/rybolov.webp",
+      "group": "encyclopedia",
+      "bytes": 90518
+    },
+    {
+      "path": "assets/encyclopedia-life/svatebni-hostina.webp",
+      "group": "encyclopedia",
+      "bytes": 95818
+    },
+    {
+      "path": "assets/encyclopedia-life/tesarstvi.webp",
+      "group": "encyclopedia",
+      "bytes": 79570
+    },
+    {
+      "path": "assets/encyclopedia-life/tkani.webp",
+      "group": "encyclopedia",
+      "bytes": 91232
+    },
+    {
+      "path": "assets/encyclopedia-life/trziste.webp",
+      "group": "encyclopedia",
+      "bytes": 96600
+    },
+    {
+      "path": "assets/encyclopedia-life/zen.webp",
+      "group": "encyclopedia",
+      "bytes": 106826
+    },
+    {
       "path": "assets/encyclopedia-people/abel.webp",
       "group": "encyclopedia",
       "bytes": 18936
@@ -1951,6 +1991,86 @@
       "path": "assets/encyclopedia-people/zilpa.webp",
       "group": "encyclopedia",
       "bytes": 31950
+    },
+    {
+      "path": "assets/encyclopedia-places/berseba.webp",
+      "group": "encyclopedia",
+      "bytes": 87332
+    },
+    {
+      "path": "assets/encyclopedia-places/betlem.webp",
+      "group": "encyclopedia",
+      "bytes": 92454
+    },
+    {
+      "path": "assets/encyclopedia-places/egypt.webp",
+      "group": "encyclopedia",
+      "bytes": 101216
+    },
+    {
+      "path": "assets/encyclopedia-places/galilejske-jezero.webp",
+      "group": "encyclopedia",
+      "bytes": 86398
+    },
+    {
+      "path": "assets/encyclopedia-places/hebron.webp",
+      "group": "encyclopedia",
+      "bytes": 106946
+    },
+    {
+      "path": "assets/encyclopedia-places/jericho.webp",
+      "group": "encyclopedia",
+      "bytes": 112066
+    },
+    {
+      "path": "assets/encyclopedia-places/jeruzalem.webp",
+      "group": "encyclopedia",
+      "bytes": 106354
+    },
+    {
+      "path": "assets/encyclopedia-places/kafarnaum.webp",
+      "group": "encyclopedia",
+      "bytes": 101104
+    },
+    {
+      "path": "assets/encyclopedia-places/moab.webp",
+      "group": "encyclopedia",
+      "bytes": 100134
+    },
+    {
+      "path": "assets/encyclopedia-places/mrtve-more.webp",
+      "group": "encyclopedia",
+      "bytes": 76922
+    },
+    {
+      "path": "assets/encyclopedia-places/nazaret.webp",
+      "group": "encyclopedia",
+      "bytes": 107672
+    },
+    {
+      "path": "assets/encyclopedia-places/ninive.webp",
+      "group": "encyclopedia",
+      "bytes": 90062
+    },
+    {
+      "path": "assets/encyclopedia-places/samari.webp",
+      "group": "encyclopedia",
+      "bytes": 101690
+    },
+    {
+      "path": "assets/encyclopedia-places/sinaj.webp",
+      "group": "encyclopedia",
+      "bytes": 73132
+    },
+    {
+      "path": "assets/encyclopedia-places/susa.webp",
+      "group": "encyclopedia",
+      "bytes": 99806
+    },
+    {
+      "path": "assets/encyclopedia-places/ur.webp",
+      "group": "encyclopedia",
+      "bytes": 94862
     },
     {
       "path": "assets/encyclopedia-plants/akacie.webp",

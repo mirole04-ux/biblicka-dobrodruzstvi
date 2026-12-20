@@ -67,6 +67,22 @@ for(const level of Object.keys(bdArchLevels)){
  assert.equal(bdArchRound.score,10);assert.equal(state.playBest['archaeology-'+level],10);
 }
 bdArchView='museum';renderArchaeology();assert(app.innerHTML.includes('Moje muzeum'));assert.equal(bdArchItems.filter(bdArchFound).length,30);assert.equal(Object.keys(state.starAwards).filter(k=>k.startsWith('archaeology:')).length,30);bdArchStart('easy');let testWrong=bdArchRound.questions[0];bdArchAnswer(testWrong.options.findIndex(x=>x!==testWrong.correct));assert.equal(bdArchRound.score,0);bdArchNext();assert.equal(bdArchRound.index,1);
+assert.equal(encWorldRows.length,24);
+assert.equal(encWorldRows.filter(r=>r[1]==='places').length,16);
+assert.equal(encWorldRows.filter(r=>r[1]==='life').length,8);
+for(const [id,category,group] of encWorldRows){
+ const e=encyclopediaEntries.find(x=>x.id===id);
+ assert(e&&e.category===category&&e.illustratedGroup===group&&e.art&&e.sources.length===2);
+ assert(encIllustratedCatalogues[category].groups.some(g=>g[0]===group));
+ assert(encFiltered(e.name).some(x=>x.id===id));
+ assert(bdBooksForEntry(e).length);
+ for(const otherId of e.related)assert(encyclopediaEntries.find(x=>x.id===otherId).related.includes(id));
+ renderEncyclopediaEntry(id);assert(app.innerHTML.includes(e.name)&&app.innerHTML.includes('bible.com')&&app.innerHTML.includes(e.art), id+' '+app.innerHTML.slice(0,200));
+}
+assert(bdAtlasExtras('genesis').includes('data-id="ur"'));
+assert(bdBookExtras(0).includes('data-id="ur"'));
+assert(encFiltered('Kafarnaum').some(e=>e.id==='kafarnaum'));
+assert(encFiltered('hrncir').some(e=>e.id==='hrncirstvi'));
 console.log('PASS:',stories.length,'stories,',bibleBooks.length,'books,',encyclopediaEntries.length,'entries,',bdHistoryEvents.length,'events,',atlasEntries().length,'maps, links, quizzes, search, backup');
 `,ctx);
 // Check all primary HTML core references locally.
