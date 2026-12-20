@@ -162,7 +162,7 @@ assert(encConvert('loket',300).includes('135 m'));
 assert(encConvert('sekel',400).includes('4,4 kg'));
 `,ctx);
 vm.runInContext(`
-assert.equal(encSounds.length,10);
+assert.equal(encSounds.length,13);
 assert(encConvert("stadion",15).replace(/[^0-9]/g,"")==="2775");assert(encConvert("hin",2).includes("7 l"));assert(encConvert("bat",2).includes("44 l"));assert(encConvert("pid",2).includes("44 cm"));assert(encClips.harfa.length>50000);
 assert.equal(encAudioPanel({id:'loket'}),'');
 const fingerprints=new Set();

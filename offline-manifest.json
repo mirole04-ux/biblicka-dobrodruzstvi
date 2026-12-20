@@ -2142,6 +2142,18 @@
       "revision": "6678ece6cb26aa36adde987355e3dbfd460e8ce7"
     },
     {
+      "path": "assets/encyclopedia-learning/cimbal.webp",
+      "group": "encyclopedia",
+      "bytes": 91348,
+      "revision": "5f78b1b8cee4adea6e7a45f0b655837dd92d0de8"
+    },
+    {
+      "path": "assets/encyclopedia-learning/citera.webp",
+      "group": "encyclopedia",
+      "bytes": 95274,
+      "revision": "d1258c63acb02d115e8347e9158d58f133ff2ffa"
+    },
+    {
       "path": "assets/encyclopedia-learning/denar.webp",
       "group": "encyclopedia",
       "bytes": 40612,
@@ -2278,6 +2290,12 @@
       "group": "encyclopedia",
       "bytes": 64436,
       "revision": "f5570ed6449d19adf1d2f5d675e7a2d9049ffd3d"
+    },
+    {
+      "path": "assets/encyclopedia-learning/zvon.webp",
+      "group": "encyclopedia",
+      "bytes": 81968,
+      "revision": "468028208373415323c29f60921301942e5d252e"
     },
     {
       "path": "assets/encyclopedia-learning/zvonky.webp",
