@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v288-shell';
+const CACHE='biblicka-dobrodruzstvi-v289-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -99,16 +99,22 @@ async function mediaRevisions(){
  return revisionInventory;
 }
 async function revisionKey(url){
- const key=mediaKey(url), rev=(await mediaRevisions()).get(canonical(url));
- if(!rev)return key;
+ const key=canonical(url), rev=(await mediaRevisions()).get(canonical(url));
+ if(!rev)return mediaKey(url);
  const u=new URL(key);u.searchParams.set('bdrev',rev);return u.href;
+}
+async function previousMedia(c,url){
+ const path=canonical(url);
+ const keys=await c.keys();
+ const previous=keys.reverse().find(k=>canonical(k.url)===path);
+ return previous?c.match(previous):undefined;
 }
 async function mediaResponse(request){
  const c=await caches.open(MEDIA),key=await revisionKey(request.url).catch(()=>mediaKey(request.url)),revised=key!==canonical(request.url);
  // Versioned images are revalidated online; downloaded media is available without its query string.
  if(revised||!new URL(request.url).search){const hit=await c.match(key);if(hit)return hit;}
- try{const response=await fetch(revised?key:request);if(response.ok)await c.put(key,response.clone()).catch(()=>{});else{const hit=await c.match(key)||await c.match(mediaKey(request.url))||await c.match(canonical(request.url));if(hit)return hit;}return response;}
- catch(err){const hit=await c.match(key)||await c.match(mediaKey(request.url))||await c.match(canonical(request.url))||await caches.match(request,{cacheName:LEGACY})||await caches.match(key,{cacheName:LEGACY,ignoreSearch:true});if(hit)return hit;return Response.error();}
+ try{const response=await fetch(revised?key:request);if(response.ok)await c.put(key,response.clone()).catch(()=>{});else{const hit=await c.match(key)||await c.match(mediaKey(request.url))||await c.match(canonical(request.url))||await previousMedia(c,request.url);if(hit)return hit;}return response;}
+ catch(err){const hit=await c.match(key)||await c.match(mediaKey(request.url))||await c.match(canonical(request.url))||await previousMedia(c,request.url)||await caches.match(request,{cacheName:LEGACY})||await caches.match(key,{cacheName:LEGACY,ignoreSearch:true});if(hit)return hit;return Response.error();}
 }
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;

@@ -175,3 +175,24 @@ for(const id of encSounds){
 }
 assert.equal(fingerprints.size,8);
 `,ctx);
+
+// Regression checks for V288+ offline revisions and encyclopedia references.
+const crypto=require('node:crypto');
+assert.equal(manifest.version,2);
+for(const item of manifest.files){
+ assert(/^[a-f0-9]{40}$/.test(item.revision),item.path+' missing revision');
+ const data=fs.readFileSync(item.path);
+ assert.equal(item.revision,crypto.createHash('sha1').update('blob '+data.length+'\\0').update(data).digest('hex'),item.path+' stale revision');
+}
+const worker=fs.readFileSync('sw.js','utf8');
+for(const [,src] of html.matchAll(/<script[^>]+src="([^"]+)"/g))assert(worker.includes(JSON.stringify('./'+src)),src+' missing from PWA shell');
+vm.runInContext(`
+const validRef = ref => typeof ref==='string' && /^[1-3]?[A-Z]{2,3}\\\\.[1-9][0-9]*(?:\\\\.[1-9][0-9]*(?:-[1-9][0-9]*)?)?$/.test(ref) && bdHistoryBookCodes.includes(ref.split('.')[0]);
+for(const e of encyclopediaEntries){
+ if(e.tree)continue;
+ assert(validRef(e.chapter),e.id+' invalid chapter '+e.chapter);
+ for(const [,ref] of e.sources||[])assert(validRef(ref),e.id+' invalid source '+ref);
+ for(const id of e.atlas)assert(bdAtlasExtras(id).includes('data-id="'+e.id+'"'),e.id+' missing atlas backlink '+id);
+}
+`,ctx);
+console.log('PASS: offline revisions, shell versions and encyclopedia references');
