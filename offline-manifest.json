@@ -1708,9 +1708,24 @@
       "bytes": 29530
     },
     {
+      "path": "assets/encyclopedia-people/achab.webp",
+      "group": "encyclopedia",
+      "bytes": 57074
+    },
+    {
+      "path": "assets/encyclopedia-people/achijas.webp",
+      "group": "encyclopedia",
+      "bytes": 56012
+    },
+    {
       "path": "assets/encyclopedia-people/adam.webp",
       "group": "encyclopedia",
       "bytes": 38230
+    },
+    {
+      "path": "assets/encyclopedia-people/amos.webp",
+      "group": "encyclopedia",
+      "bytes": 63220
     },
     {
       "path": "assets/encyclopedia-people/amram.webp",
@@ -1788,6 +1803,11 @@
       "bytes": 31768
     },
     {
+      "path": "assets/encyclopedia-people/chizkijas.webp",
+      "group": "encyclopedia",
+      "bytes": 58150
+    },
+    {
       "path": "assets/encyclopedia-people/cisnik.webp",
       "group": "encyclopedia",
       "bytes": 20064
@@ -1851,6 +1871,11 @@
       "path": "assets/encyclopedia-people/eliezer-mojzis.webp",
       "group": "encyclopedia",
       "bytes": 35290
+    },
+    {
+      "path": "assets/encyclopedia-people/elijas.webp",
+      "group": "encyclopedia",
+      "bytes": 10800
     },
     {
       "path": "assets/encyclopedia-people/elimelech.webp",
@@ -1928,6 +1953,11 @@
       "bytes": 31894
     },
     {
+      "path": "assets/encyclopedia-people/izajas.webp",
+      "group": "encyclopedia",
+      "bytes": 58240
+    },
+    {
       "path": "assets/encyclopedia-people/izak.webp",
       "group": "encyclopedia",
       "bytes": 30164
@@ -1948,9 +1978,19 @@
       "bytes": 28302
     },
     {
+      "path": "assets/encyclopedia-people/jeroboam.webp",
+      "group": "encyclopedia",
+      "bytes": 52022
+    },
+    {
       "path": "assets/encyclopedia-people/jetro.webp",
       "group": "encyclopedia",
       "bytes": 58406
+    },
+    {
+      "path": "assets/encyclopedia-people/jezabel.webp",
+      "group": "encyclopedia",
+      "bytes": 60740
     },
     {
       "path": "assets/encyclopedia-people/jisaj.webp",
@@ -1961,6 +2001,11 @@
       "path": "assets/encyclopedia-people/jochebed.webp",
       "group": "encyclopedia",
       "bytes": 53426
+    },
+    {
+      "path": "assets/encyclopedia-people/jonas.webp",
+      "group": "encyclopedia",
+      "bytes": 49606
     },
     {
       "path": "assets/encyclopedia-people/jonatan.webp",
@@ -2178,6 +2223,11 @@
       "bytes": 29870
     },
     {
+      "path": "assets/encyclopedia-people/rechoboam.webp",
+      "group": "encyclopedia",
+      "bytes": 54716
+    },
+    {
       "path": "assets/encyclopedia-people/ruben.webp",
       "group": "encyclopedia",
       "bytes": 30078
@@ -2251,6 +2301,11 @@
       "path": "assets/encyclopedia-people/tubal-kain.webp",
       "group": "encyclopedia",
       "bytes": 25356
+    },
+    {
+      "path": "assets/encyclopedia-people/vdova-sarepta.webp",
+      "group": "encyclopedia",
+      "bytes": 50986
     },
     {
       "path": "assets/encyclopedia-people/zabulon.webp",
@@ -4556,61 +4611,6 @@
       "path": "questions/jericho-medium.json",
       "group": "games",
       "bytes": 42930
-    },
-    {
-      "path": "assets/encyclopedia-people/rechoboam.webp",
-      "group": "encyclopedia",
-      "bytes": 54716
-    },
-    {
-      "path": "assets/encyclopedia-people/jeroboam.webp",
-      "group": "encyclopedia",
-      "bytes": 52022
-    },
-    {
-      "path": "assets/encyclopedia-people/achijas.webp",
-      "group": "encyclopedia",
-      "bytes": 56012
-    },
-    {
-      "path": "assets/encyclopedia-people/achab.webp",
-      "group": "encyclopedia",
-      "bytes": 57074
-    },
-    {
-      "path": "assets/encyclopedia-people/jezabel.webp",
-      "group": "encyclopedia",
-      "bytes": 60740
-    },
-    {
-      "path": "assets/encyclopedia-people/vdova-sarepta.webp",
-      "group": "encyclopedia",
-      "bytes": 50986
-    },
-    {
-      "path": "assets/encyclopedia-people/amos.webp",
-      "group": "encyclopedia",
-      "bytes": 63220
-    },
-    {
-      "path": "assets/encyclopedia-people/chizkijas.webp",
-      "group": "encyclopedia",
-      "bytes": 58150
-    },
-    {
-      "path": "assets/encyclopedia-people/izajas.webp",
-      "group": "encyclopedia",
-      "bytes": 58240
-    },
-    {
-      "path": "assets/encyclopedia-people/elijas.webp",
-      "group": "encyclopedia",
-      "bytes": 10800
-    },
-    {
-      "path": "assets/encyclopedia-people/jonas.webp",
-      "group": "encyclopedia",
-      "bytes": 49606
     }
   ]
 }
