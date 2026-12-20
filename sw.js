@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v291-shell';
+const CACHE='biblicka-dobrodruzstvi-v292-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -79,7 +79,7 @@ const CORE=[
   "./encyclopedia-world.js?v=1",
   "./encyclopedia-ot-people.js?v=3",
   "./encyclopedia-nature.js?v=2",
-  "./encyclopedia-learning.js?v=3",
+  "./encyclopedia-learning.js?v=4",
   "./app.js?v=198"
 ];
 const absolute=p=>new URL(p,self.registration.scope);

@@ -162,19 +162,17 @@ assert(encConvert('loket',300).includes('135 m'));
 assert(encConvert('sekel',400).includes('4,4 kg'));
 `,ctx);
 vm.runInContext(`
-assert.equal(encSounds.length,8);
+assert.equal(encSounds.length,10);
 assert(encConvert("stadion",15).replace(/[^0-9]/g,"")==="2775");assert(encConvert("hin",2).includes("7 l"));assert(encConvert("bat",2).includes("44 l"));assert(encConvert("pid",2).includes("44 cm"));assert(encClips.harfa.length>50000);
 assert.equal(encAudioPanel({id:'loket'}),'');
 const fingerprints=new Set();
 for(const id of encSounds){
  renderEncyclopediaEntry(id);
  assert(app.innerHTML.includes('data-enc-sound="'+id+'"'),id);
- const samples=encSamples(id,44100);
- assert.equal(samples.length,132300);
- assert(samples.every(v=>Number.isFinite(v)&&Math.abs(v)<.43)&&samples.some(v=>v>.05));
- fingerprints.add(samples.slice(1,20).join());
+ assert(encClips[id].startsWith('SUQz')&&encClips[id].length>20000,id);
+ fingerprints.add(encClips[id]);
 }
-assert.equal(fingerprints.size,8);
+assert.equal(fingerprints.size,encSounds.length);
 `,ctx);
 
 // Regression checks for V288+ offline revisions and encyclopedia references.

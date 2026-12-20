@@ -2148,6 +2148,12 @@
       "revision": "f88733b75fb10e048661d8011263f274b46ba398"
     },
     {
+      "path": "assets/encyclopedia-learning/desetistrunny.webp",
+      "group": "encyclopedia",
+      "bytes": 77020,
+      "revision": "7bb2933e5c4a834512e93ddfa9afb25a2e479976"
+    },
+    {
       "path": "assets/encyclopedia-learning/dum-strecha.webp",
       "group": "encyclopedia",
       "bytes": 66892,
@@ -2224,6 +2230,12 @@
       "group": "encyclopedia",
       "bytes": 27704,
       "revision": "45e1b4515c8b3fde315e3a0b4a3a941cd7a8abbc"
+    },
+    {
+      "path": "assets/encyclopedia-learning/sistrum.webp",
+      "group": "encyclopedia",
+      "bytes": 88578,
+      "revision": "a7b8cb762c5a2eef981ce049b8d8334269b339a9"
     },
     {
       "path": "assets/encyclopedia-learning/stadion.webp",
