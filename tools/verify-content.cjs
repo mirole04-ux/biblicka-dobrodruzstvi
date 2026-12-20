@@ -83,6 +83,28 @@ assert(bdAtlasExtras('genesis').includes('data-id="ur"'));
 assert(bdBookExtras(0).includes('data-id="ur"'));
 assert(encFiltered('Kafarnaum').some(e=>e.id==='kafarnaum'));
 assert(encFiltered('hrncir').some(e=>e.id==='hrncirstvi'));
+assert.equal(encLaterPeopleRows.length,38);
+assert.equal(Object.keys(encLaterPeoplePortraits).length,38);
+assert.equal(Object.values(encLaterPeoplePortraits).filter(p=>p.kind==='existing-art').length,10);
+for(const [id,,group] of encLaterPeopleRows){
+ const e=encyclopediaEntries.find(x=>x.id===id);
+ assert(e&&e.category==='people'&&e.illustratedGroup===group&&e.art===e.portraitSource.file&&e.sources.length>=2,id);
+ assert(encIllustratedCatalogues.people.groups.some(g=>g[0]===group));
+ assert(encFiltered(e.name).some(x=>x.id===id));
+ assert(bdBooksForEntry(e).length);
+ assert(encPersonThumb(e).includes(e.art));
+ for(const otherId of e.related)assert(encyclopediaEntries.find(x=>x.id===otherId).related.includes(id));
+ renderEncyclopediaEntry(id);assert(app.innerHTML.includes(e.name)&&app.innerHTML.includes(e.art)&&app.innerHTML.includes('bible.com'));
+}
+assert(bdBookExtras(bdHistoryBookCodes.indexOf('RUT')).includes('encyclopedia-people/rut.webp'));
+assert(encStoryPanel('mefiboset').includes('encyclopedia-people/david.webp'));
+assert(encStoryPanel('ehud').includes('encyclopedia-people/eglon.webp'));
+assert(bdHistoryEventPeople(bdHistoryEvents.find(e=>e.id==='spies')).includes('kaleb'));
+renderHistoryEvent('goliath');assert(app.innerHTML.includes('encyclopedia-people/golias.webp'));assert(app.innerHTML.includes('memory-08.webp'));
+renderHistoryEvent('moses-birth');assert(app.innerHTML.includes('memory-11.webp'));
+assert(bdBookExtras(bdHistoryBookCodes.indexOf('1SA')).includes('memory-08.webp'));
+assert(encFiltered('Ciba').some(e=>e.id==='siba'));
+assert(encFiltered('Hana').some(e=>e.id==='anna-samuel'));
 console.log('PASS:',stories.length,'stories,',bibleBooks.length,'books,',encyclopediaEntries.length,'entries,',bdHistoryEvents.length,'events,',atlasEntries().length,'maps, links, quizzes, search, backup');
 `,ctx);
 // Check all primary HTML core references locally.

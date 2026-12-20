@@ -1688,6 +1688,11 @@
       "bytes": 18936
     },
     {
+      "path": "assets/encyclopedia-people/abigajil.webp",
+      "group": "encyclopedia",
+      "bytes": 55330
+    },
+    {
       "path": "assets/encyclopedia-people/abraham.webp",
       "group": "encyclopedia",
       "bytes": 24124
@@ -1703,6 +1708,21 @@
       "bytes": 38230
     },
     {
+      "path": "assets/encyclopedia-people/amram.webp",
+      "group": "encyclopedia",
+      "bytes": 53030
+    },
+    {
+      "path": "assets/encyclopedia-people/anna-samuel.webp",
+      "group": "encyclopedia",
+      "bytes": 53074
+    },
+    {
+      "path": "assets/encyclopedia-people/aron.webp",
+      "group": "encyclopedia",
+      "bytes": 57832
+    },
+    {
       "path": "assets/encyclopedia-people/asenat.webp",
       "group": "encyclopedia",
       "bytes": 24444
@@ -1713,9 +1733,29 @@
       "bytes": 25382
     },
     {
+      "path": "assets/encyclopedia-people/balak.webp",
+      "group": "encyclopedia",
+      "bytes": 53590
+    },
+    {
+      "path": "assets/encyclopedia-people/barak.webp",
+      "group": "encyclopedia",
+      "bytes": 57540
+    },
+    {
+      "path": "assets/encyclopedia-people/batseba.webp",
+      "group": "encyclopedia",
+      "bytes": 52662
+    },
+    {
       "path": "assets/encyclopedia-people/benjamin.webp",
       "group": "encyclopedia",
       "bytes": 26694
+    },
+    {
+      "path": "assets/encyclopedia-people/besalel.webp",
+      "group": "encyclopedia",
+      "bytes": 50856
     },
     {
       "path": "assets/encyclopedia-people/betuel.webp",
@@ -1723,9 +1763,19 @@
       "bytes": 34502
     },
     {
+      "path": "assets/encyclopedia-people/bileam.webp",
+      "group": "encyclopedia",
+      "bytes": 56036
+    },
+    {
       "path": "assets/encyclopedia-people/bilha.webp",
       "group": "encyclopedia",
       "bytes": 31874
+    },
+    {
+      "path": "assets/encyclopedia-people/boaz.webp",
+      "group": "encyclopedia",
+      "bytes": 65854
     },
     {
       "path": "assets/encyclopedia-people/cham.webp",
@@ -1743,9 +1793,24 @@
       "bytes": 31640
     },
     {
+      "path": "assets/encyclopedia-people/david.webp",
+      "group": "encyclopedia",
+      "bytes": 38778
+    },
+    {
       "path": "assets/encyclopedia-people/debora-chuva.webp",
       "group": "encyclopedia",
       "bytes": 36960
+    },
+    {
+      "path": "assets/encyclopedia-people/debora.webp",
+      "group": "encyclopedia",
+      "bytes": 62222
+    },
+    {
+      "path": "assets/encyclopedia-people/delila.webp",
+      "group": "encyclopedia",
+      "bytes": 56384
     },
     {
       "path": "assets/encyclopedia-people/dina.webp",
@@ -1756,6 +1821,21 @@
       "path": "assets/encyclopedia-people/efraim.webp",
       "group": "encyclopedia",
       "bytes": 24578
+    },
+    {
+      "path": "assets/encyclopedia-people/eglon.webp",
+      "group": "encyclopedia",
+      "bytes": 37592
+    },
+    {
+      "path": "assets/encyclopedia-people/ehud.webp",
+      "group": "encyclopedia",
+      "bytes": 32604
+    },
+    {
+      "path": "assets/encyclopedia-people/eli.webp",
+      "group": "encyclopedia",
+      "bytes": 52728
     },
     {
       "path": "assets/encyclopedia-people/enoch.webp",
@@ -1783,9 +1863,24 @@
       "bytes": 27910
     },
     {
+      "path": "assets/encyclopedia-people/faraonova-dcera.webp",
+      "group": "encyclopedia",
+      "bytes": 46872
+    },
+    {
       "path": "assets/encyclopedia-people/gad.webp",
       "group": "encyclopedia",
       "bytes": 33354
+    },
+    {
+      "path": "assets/encyclopedia-people/gideon.webp",
+      "group": "encyclopedia",
+      "bytes": 40098
+    },
+    {
+      "path": "assets/encyclopedia-people/golias.webp",
+      "group": "encyclopedia",
+      "bytes": 55490
     },
     {
       "path": "assets/encyclopedia-people/hagar.webp",
@@ -1818,9 +1913,34 @@
       "bytes": 28302
     },
     {
+      "path": "assets/encyclopedia-people/jetro.webp",
+      "group": "encyclopedia",
+      "bytes": 58406
+    },
+    {
+      "path": "assets/encyclopedia-people/jisaj.webp",
+      "group": "encyclopedia",
+      "bytes": 64746
+    },
+    {
+      "path": "assets/encyclopedia-people/jochebed.webp",
+      "group": "encyclopedia",
+      "bytes": 53426
+    },
+    {
+      "path": "assets/encyclopedia-people/jonatan.webp",
+      "group": "encyclopedia",
+      "bytes": 53920
+    },
+    {
       "path": "assets/encyclopedia-people/josef.webp",
       "group": "encyclopedia",
       "bytes": 24018
+    },
+    {
+      "path": "assets/encyclopedia-people/jozue.webp",
+      "group": "encyclopedia",
+      "bytes": 54562
     },
     {
       "path": "assets/encyclopedia-people/juda.webp",
@@ -1831,6 +1951,11 @@
       "path": "assets/encyclopedia-people/kain.webp",
       "group": "encyclopedia",
       "bytes": 24016
+    },
+    {
+      "path": "assets/encyclopedia-people/kaleb.webp",
+      "group": "encyclopedia",
+      "bytes": 60452
     },
     {
       "path": "assets/encyclopedia-people/ketura.webp",
@@ -1873,6 +1998,11 @@
       "bytes": 22898
     },
     {
+      "path": "assets/encyclopedia-people/mefiboset.webp",
+      "group": "encyclopedia",
+      "bytes": 36248
+    },
+    {
       "path": "assets/encyclopedia-people/melchizedek.webp",
       "group": "encyclopedia",
       "bytes": 33486
@@ -1888,6 +2018,16 @@
       "bytes": 32516
     },
     {
+      "path": "assets/encyclopedia-people/miriam.webp",
+      "group": "encyclopedia",
+      "bytes": 51430
+    },
+    {
+      "path": "assets/encyclopedia-people/mojzis.webp",
+      "group": "encyclopedia",
+      "bytes": 42354
+    },
+    {
       "path": "assets/encyclopedia-people/naama.webp",
       "group": "encyclopedia",
       "bytes": 27268
@@ -1896,6 +2036,11 @@
       "path": "assets/encyclopedia-people/nachor.webp",
       "group": "encyclopedia",
       "bytes": 32522
+    },
+    {
+      "path": "assets/encyclopedia-people/natan.webp",
+      "group": "encyclopedia",
+      "bytes": 56946
     },
     {
       "path": "assets/encyclopedia-people/neftali.webp",
@@ -1911,6 +2056,11 @@
       "path": "assets/encyclopedia-people/noe.webp",
       "group": "encyclopedia",
       "bytes": 25282
+    },
+    {
+      "path": "assets/encyclopedia-people/noemi.webp",
+      "group": "encyclopedia",
+      "bytes": 27164
     },
     {
       "path": "assets/encyclopedia-people/noemova-zena.webp",
@@ -1933,6 +2083,11 @@
       "bytes": 23606
     },
     {
+      "path": "assets/encyclopedia-people/rachab.webp",
+      "group": "encyclopedia",
+      "bytes": 56162
+    },
+    {
       "path": "assets/encyclopedia-people/rachel.webp",
       "group": "encyclopedia",
       "bytes": 42540
@@ -1948,9 +2103,34 @@
       "bytes": 30078
     },
     {
+      "path": "assets/encyclopedia-people/rut.webp",
+      "group": "encyclopedia",
+      "bytes": 30676
+    },
+    {
+      "path": "assets/encyclopedia-people/salomoun.webp",
+      "group": "encyclopedia",
+      "bytes": 61578
+    },
+    {
+      "path": "assets/encyclopedia-people/samson.webp",
+      "group": "encyclopedia",
+      "bytes": 56882
+    },
+    {
+      "path": "assets/encyclopedia-people/samuel.webp",
+      "group": "encyclopedia",
+      "bytes": 51874
+    },
+    {
       "path": "assets/encyclopedia-people/sara.webp",
       "group": "encyclopedia",
       "bytes": 24046
+    },
+    {
+      "path": "assets/encyclopedia-people/saul.webp",
+      "group": "encyclopedia",
+      "bytes": 54286
     },
     {
       "path": "assets/encyclopedia-people/sem.webp",
@@ -1963,9 +2143,19 @@
       "bytes": 22952
     },
     {
+      "path": "assets/encyclopedia-people/siba.webp",
+      "group": "encyclopedia",
+      "bytes": 36410
+    },
+    {
       "path": "assets/encyclopedia-people/simeon.webp",
       "group": "encyclopedia",
       "bytes": 32260
+    },
+    {
+      "path": "assets/encyclopedia-people/sipora.webp",
+      "group": "encyclopedia",
+      "bytes": 52324
     },
     {
       "path": "assets/encyclopedia-people/tamar.webp",

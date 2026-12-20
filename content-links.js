@@ -12,7 +12,7 @@ function bdBookIdsForStory(s){
 function bdStorySort(a,b){const events=typeof bdHistoryEvents==='undefined'?[]:bdHistoryEvents;const rank=s=>{const i=events.findIndex(e=>e.story===s.id);return i<0?Number.MAX_SAFE_INTEGER:i;};return rank(a)-rank(b)||a.name.localeCompare(b.name,'cs');}
 function bdStoriesForBook(i){return stories.filter(s=>bdBookIdsForStory(s).includes(Number(i))).sort(bdStorySort);}
 function bdEntriesForStory(id){return encyclopediaEntries.filter(e=>e.stories.includes(id));}
-function bdBooksForEntry(e){const ids=new Set();const i=bdHistoryBookCodes.indexOf(String(e.chapter||'').split('.')[0]);if(i>=0)ids.add(i);for(const s of stories.filter(s=>e.stories.includes(s.id)))for(const i of bdBookIdsForStory(s))ids.add(i);return [...ids];}
+function bdBooksForEntry(e){const ids=new Set();const i=bdHistoryBookCodes.indexOf(String(e.chapter||'').split('.')[0]);if(i>=0)ids.add(i);for(const [,ref] of e.sources||[]){const j=bdHistoryBookCodes.indexOf(String(ref).split('.')[0]);if(j>=0)ids.add(j);}for(const s of stories.filter(s=>e.stories.includes(s.id)))for(const i of bdBookIdsForStory(s))ids.add(i);return [...ids];}
 function bdLink(page,id,label,desc=''){return '<button type="button" class="bd-link-card" data-page="'+escapeHtml(page)+'"'+(id==null?'':' data-id="'+escapeHtml(id)+'"')+'><strong>'+escapeHtml(label)+'</strong>'+(desc?'<small>'+escapeHtml(desc)+'</small>':'')+'<span aria-hidden="true">›</span></button>';}
 function bdSection(title,links,extra=''){return links.length||extra?'<section class="detail-box bd-related"><h2>'+escapeHtml(title)+'</h2><div class="bd-link-grid">'+links.join('')+'</div>'+extra+'</section>':'';}
 function bdBookExtras(i){
@@ -25,7 +25,7 @@ function bdBookExtras(i){
  const others=[...mapped.map(m=>bdLink('atlas-map',m.id,'🗺️ '+m.title)),...events.map(e=>bdLink('history-event',e.id,'⏳ '+e.title,e.ref))];
 
  const people=encyclopediaEntries.filter(e=>e.category==='people'&&bdBooksForEntry(e).includes(i));
- const ppl=people.map(e=>bdLink('encyclopedia-entry',e.id,'👤 '+e.name));
+ const ppl=people.map(e=>{const thumb=encPersonThumb(e,e.id==='david'&&bdHistoryBookCodes[i]==='1SA'?'young':undefined);return thumb?'<button type="button" class="bd-link-card bd-person-link" data-page="encyclopedia-entry" data-id="'+escapeHtml(e.id)+'">'+thumb+'<strong>'+escapeHtml(e.name)+'</strong><span aria-hidden="true">›</span></button>':bdLink('encyclopedia-entry',e.id,'👤 '+e.name);});
  const world=encyclopediaEntries.filter(e=>['places','life'].includes(e.category)&&(bdBooksForEntry(e).includes(i)||e.sources?.some(([,ref])=>String(ref).split('.')[0]===bdHistoryBookCodes[i]))).map(e=>bdLink('encyclopedia-entry',e.id,encCategoryInfo(e.category)[1]+' '+e.name));
  return bdSection('Dobrodružství z této knihy',links)+bdSection('Mapy a biblické dějiny',others)+bdSection('Biblické postavy',ppl)+bdSection('Místa a každodenní život',world)+(app.querySelector('a[href*="bible.com"]')?'':'<p class="bd-source"><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.bible.com/cs/bible/15/'+bdHistoryBookCodes[i]+'.1.BIBLE21">📖 Otevřít '+escapeHtml(b.name)+' v Bibli21 ↗</a></p>');
 }
