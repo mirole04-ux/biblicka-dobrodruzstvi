@@ -80,7 +80,7 @@ const encTrees = [
   note:'Rút byla nejprve manželkou Machlona a snachou Noemi. V další větvi je Rút s Boázem. Jejich syna Obéda pomáhala vychovávat Noemi. Z Obédova rodu pochází David.',
   branches:[
    {title:'Noemina rodina', roots:[encFamily([encPerson('Elimelech'),encPerson('Noemi','noemi')],[encFamily([encPerson('Machlon'),encRut]),encFamily([encPerson('Kiljon'),encPerson('Orpa')])])]},
-   {title:'Rút a Boáz', roots:[encLine(encFamily([encRut,encBoaz]),encSingle('Obéd','','Noemi byla jeho chůvou'),encSingle('Jišaj','','Davidův otec'),encFamily([encDavid]))]}
+   {title:'Rút a Boáz', roots:[encLine(encFamily([encRut,encBoaz]),encSingle('Obéd','','Noemi byla jeho chůvou'),encSingle('Jišaj','jisaj','Davidův otec'),encFamily([encDavid]))]}
   ]
  },
  {
@@ -89,19 +89,19 @@ const encTrees = [
   sources:[['Leviho rod a Áronovi synové','EXO.6'],['Sipořini synové','EXO.18.2'],['Miriam a její sourozenci','NUM.26.59']],
   note:'Numeri 26 jmenuje Miriam společně s Áronem a Mojžíšem a uvádí také rodiče. Exodus přidává další větve rodiny. V přehledu uvidíš Mojžíšovy syny i Áronovy syny.',
   branches:[
-   {title:'Společná rodina', roots:[encFamily([encPerson('Amram'),encPerson('Jochebed')],[encSingle('Miriam','miriam'),encSingle('Áron','aron'),encSingle('Mojžíš','mojzis')])]},
+   {title:'Společná rodina', roots:[encFamily([encPerson('Amram','amram'),encPerson('Jochebed','jochebed')],[encSingle('Miriam','miriam'),encSingle('Áron','aron'),encSingle('Mojžíš','mojzis')])]},
    {title:'Mojžíš a Sipora', roots:[encFamily([encPerson('Mojžíš','mojzis'),encPerson('Sipora','sipora','Jetrova dcera')],encNames('Geršom','Eliezer'))]},
    {title:'Áron a Elišeba', roots:[encFamily([encPerson('Áron','aron'),encPerson('Elišeba')],[...encNames('Nádab','Abihu'),encFamily([encPerson('Eleazar'),encPerson('Putielova dcera')],encNames('Pinchas')),encSingle('Itamar')])]}
   ]
  },
  {
   id:'rod-david', name:'David a jeho rodina', short:'Davidovi vybraní potomci a dvě větve pokračující v evangeliích.',
-  ref:'1. Paralipomenon 3; Matouš 1; Lukáš 3', chapter:'1CH.3', art:null, stories:[],
+  ref:'1. Paralipomenon 3; Matouš 1; Lukáš 3', chapter:'1CH.3', art:'encyclopedia-people/david.webp', stories:['mefiboset'],
   sources:[['Davidovy děti','1CH.3'],['David a Batšeba','2SA.12.24'],['Šalomoun v rodokmenu u Matouše','MAT.1.6'],['Nátan v rodokmenu u Lukáše','LUK.3.31']],
   note:'V Hebronu 1. Paralipomenon jmenuje šest Davidových synů a uvádí jejich matky. V Jeruzalémě zde zobrazujeme čtyři syny Batšeby. Ve zbytku kapitoly jsou další Davidovy děti včetně Támar.',
   branches:[
    {title:'Synové v Hebronu', roots:[
-    encFamily([encDavid,encPerson('Achinoam')],encNames('Amnon')),encFamily([encDavid,encPerson('Abigail')],encNames('Daniel')),
+    encFamily([encDavid,encPerson('Achinoam')],encNames('Amnon')),encFamily([encDavid,encPerson('Abigail','abigajil')],encNames('Daniel')),
     encFamily([encDavid,encPerson('Maaka')],encNames('Abšalom')),encFamily([encDavid,encPerson('Chagita')],encNames('Adoniáš')),
     encFamily([encDavid,encPerson('Abitala')],encNames('Šefatiáš')),encFamily([encDavid,encPerson('Egla')],encNames('Jitream'))
    ]},
@@ -110,16 +110,16 @@ const encTrees = [
  },
  {
   id:'rod-jezis', name:'Ježíšův rodokmen podle Matouše', short:'Všechna jména z Matoušova rodokmenu v jeho třech obdobích.',
-  ref:'Matouš 1,1–17', chapter:'MAT.1', art:null, stories:[],
+  ref:'Matouš 1,1–17', chapter:'MAT.1', art:'memory-15.webp', stories:[],
   sources:[['Celý Matoušův rodokmen','MAT.1'],['Marie a narození Ježíše','MAT.1.16'],['Rodokmen podle Lukáše','LUK.3.23']],
   note:encMatthewNote + ' Josef je zobrazen jako Mariin manžel. Svislá větev vedoucí k Ježíši vychází od Marie podle Matouše 1,16. Lukáš sleduje samostatný rodokmen a u Davida pokračuje přes Nátana.',
   branches:[
    {title:'Od Abrahama k Davidovi', roots:[encLine(encFamily([encAbraham,encSara]),encFamily([encIzak,encRebeka]),encFamily([encJakob]),
     encFamily([encPerson('Juda','juda'),encPerson('Támar','tamar')],[encLine(...encNames('Peres','Checron','Ram','Aminadab','Nachšon'),
-     encFamily([encPerson('Salmon'),encPerson('Rachab')]),encFamily([encBoaz,encRut]),...encNames('Obéd','Jišaj'),encFamily([encDavid])),encSingle('Zerach')],
+     encFamily([encPerson('Salmon'),encPerson('Rachab','rachab')]),encFamily([encBoaz,encRut]),encSingle('Obéd'),encSingle('Jišaj','jisaj'),encFamily([encDavid])),encSingle('Zerach')],
      'Matouš u Judy připomíná také jeho bratry.'))]},
    {title:'Od Davida k vyhnanství', roots:[encLine(encFamily([encDavid,{...encBatseba,note:'V Matouši Uriášova žena'}]),encSingle('Šalomoun','salomoun'),
-    ...encNames('Rechoboám','Abiáš','Asa','Jošafat','Jehoram','Uziáš','Jotam','Achaz','Ezechiáš','Menaše','Amon','Jošiáš'),
+    ...encNames('Rechoboám','Abiáš','Asa','Jošafat','Jehoram','Uziáš','Jotam','Achaz','Ezechiáš','Menaše','Amon'),encSingle('Jošiáš','josias'),
     encSingle('Jekoniáš','','Matouš zde připomíná také jeho bratry.'))]},
    {title:'Od vyhnanství k Ježíši', roots:[encLine(...encNames('Jekoniáš','Šealtiel','Zerubábel','Abihud','Eliakim','Azor','Sádok','Achim','Eliud','Eleazar','Matan'),
     encSingle('Jákob','','Josefův otec'),encFamily([encPerson('Josef','josef-marie','Mariin manžel'),encPerson('Marie','marie','Ježíšova matka')],
@@ -128,6 +128,37 @@ const encTrees = [
  }
 ];
 
+// The two households of Lemech belong to the sixth generation from Cain.
+encTrees[0].branches[1].roots.slice(1).forEach(root=>root.level=6);
+// Separate lines for extended family. Only explicit IDs link namesakes to their own profiles.
+const encKinTree = id => encTrees.find(t=>t.id===id);
+const encMosesTree=encKinTree('rod-mojzis');
+encMosesTree.branches.push({title:'Od Jákoba k Mojžíšovi',roots:[encLine(
+ encFamily([encJakob,encPerson('Lea','lea')]),encSingle('Levi','levi'),encSingle('Kehat'),
+ encFamily([encPerson('Amram','amram'),encPerson('Jochebed','jochebed')]),
+ encSingle('Mojžíš','mojzis'))]});
+encMosesTree.sources.push(['Od Leviho k Amramovi','EXO.6.16'],['Lea a Levi','GEN.29.34']);
+const encDavidTree=encKinTree('rod-david');
+encDavidTree.branches.unshift({title:'Od Rút k Davidovi',roots:encKinTree('rod-rut').branches[1].roots});
+encDavidTree.sources.push(['Davidovi předkové','RUT.4.17']);
+encDavidTree.short='Davidovi předkové, šest synů z Hebronu a čtyři synové Batšeby.';
+encTrees.splice(4,0,{
+ id:'rod-rebeka',name:'Rebeka a Lában',short:'Jak byli příbuzní Jákob, Lea a Ráchel?',
+ ref:'Genesis 22,20–23 a 24,15–29 a 29,10–16',chapter:'GEN.29',art:'rachel-chapter-3.webp',stories:['ladder','rachel','wedding','family'],
+ sources:[['Náchor a Milka','GEN.22.20'],['Betuelova dcera Rebeka','GEN.24.15'],['Rebečin bratr Lában','GEN.24.29'],['Lábanovy dcery','GEN.29.16']],
+ note:'Rebeka a Lában byli sourozenci. Pro Jákoba byl tedy Lában strýcem a jeho dcery Lea a Ráchel byly Jákobovy sestřenice. Z Náchorovy rodiny tu sledujeme jen Betuelovu větev.',
+ branches:[{title:'Betuelovi potomci',roots:[encFamily([encPerson('Betuel','betuel')],[
+ encFamily([encRebeka,encIzak],[encSingle('Ezau','ezau'),encSingle('Jákob','jakob')]),
+ encFamily([encPerson('Lában','laban')],[encSingle('Lea','lea'),encSingle('Ráchel','rachel')])])]},
+ {title:'Od Náchora k Rebece',roots:[encLine(encFamily([encPerson('Náchor','nachor'),encPerson('Milka','milka')]),encSingle('Betuel','betuel'),encSingle('Rebeka','rebeka'))]}]
+});
+encTrees.splice(encTrees.length-1,0,{
+ id:'rod-saul',name:'Saul, Jonatan a Mefíbóšet',short:'Čtyři generace Saulovy rodiny od krále po jeho pravnuka.',
+ ref:'1. Samuelova 14,49 a 2. Samuelova 9',chapter:'2SA.9',art:'royal-mefiboset-chapter-3.webp',stories:['mefiboset'],
+ sources:[['Saulovy děti','1SA.14.49'],['Jonatanův syn','2SA.4.4'],['Mefíbóšet u Davidova stolu','2SA.9.7'],['Mefíbóšetův syn','2SA.9.12']],
+ note:'Sledujeme jednu větev Saulova rodu. David byl Jonatanův přítel. Když přijal jeho syna ke svému stolu, dodržel dávný slib. Mefíbóšetovým dědečkem byl Saul.',
+ branches:[{title:'Jonatanova větev',roots:[encLine(encSingle('Saul','saul','Král Izraele'),encSingle('Jonatan','jonatan','Davidův přítel'),encSingle('Mefíbóšet','mefiboset','Saulův vnuk'),encSingle('Míka','','Saulův pravnuk'))]}]
+});
 function encTreePeople(nodes) {
  return nodes.flatMap(node => [...node.parents, ...encTreePeople(node.children)]);
 }
@@ -143,7 +174,8 @@ for(const tree of encTrees) {
 
 function encTreePerson(person) {
  const entry = person.id && encyclopediaEntries.find(entry => entry.id === person.id && !entry.tree);
- const content = `<strong>${escapeHtml(person.name)}</strong>${person.note ? `<small>${escapeHtml(person.note)}</small>` : ''}`;
+ const portrait=typeof encPersonThumb==='function'?encPersonThumb(entry):'';
+ const content = `${portrait}<strong>${escapeHtml(person.name)}</strong>${person.note ? `<small>${escapeHtml(person.note)}</small>` : ''}`;
  return entry
   ? `<button type="button" class="enc-tree-person linked" data-page="encyclopedia-entry" data-id="${escapeHtml(entry.id)}">${content}<span class="enc-tree-link-icon" aria-hidden="true">›</span></button>`
   : `<div class="enc-tree-person">${content}</div>`;
@@ -156,14 +188,14 @@ function encTreeNode(node) {
  </li>`;
 }
 
-function encTreeSummary(nodes) {
+function encTreeSummary(nodes,depth=1) {
  return nodes.map(node => `
-  <section class="enc-tree-family-card">
+  <section class="enc-tree-family-card"><div class="kin-level">${node.level||depth}. generace</div>
    <div class="enc-tree-summary-parents">${node.parents.map(encTreePerson).join('')}</div>
    ${node.note ? `<p>${escapeHtml(node.note)}</p>` : ''}
-   ${node.children.length ? `<h3>${node.maternal ? 'Syn Marie' : node.children.length === 1 ? 'Dítě' : 'Děti'}</h3>
-    <div class="enc-tree-summary-children">${node.children.map(child => encTreePerson(child.parents[0])).join('')}</div>` : ''}
-  </section>${encTreeSummary(node.children.filter(child => child.children.length || child.parents.length > 1))}`).join('');
+   ${node.children.length ? `<h3>${node.maternal ? 'Syn Marie' : node.children.some(c=>c.parents.length>1) ? 'Děti a jejich partneři' : node.children.length === 1 ? 'Dítě' : 'Děti'}</h3>
+    <div class="enc-tree-summary-children">${node.children.map(child => '<div class="kin-child">'+child.parents.map(encTreePerson).join('<span> a </span>')+'</div>').join('')}</div>` : ''}
+  </section>${encTreeSummary(node.children.filter(child => child.children.length),depth+1)}`).join('');
 }
 
 function encTreeWholeFamily(branches) {
@@ -172,19 +204,20 @@ function encTreeWholeFamily(branches) {
  return `
   <div class="enc-tree-all">
    <div class="enc-tree-all-parent">${encTreePerson(father)}</div>
-   <ul class="enc-tree-all-branches" role="list">${families.map(family => {
+   <ul class="enc-tree-all-branches" role="list">${families.map((family,index) => {
     const mother = family.parents[1];
     const count = family.children.length;
     const label = count === 1 ? 'dítě' : count >= 2 && count <= 4 ? 'děti' : 'dětí';
     return `<li class="enc-tree-all-branch">
      ${encTreePerson({...mother, note:`${count} ${label}`})}
      <ul class="enc-tree-all-children" role="list">${family.children.map(child =>
-      `<li>${encTreePerson({...child.parents[0], note:''})}</li>`).join('')}</ul>
+      `<li>${encTreePerson({...child.parents[0], note:''})}</li>`).join('')}</ul><button class="kin-open" data-kin-open="${index}">Větev · ${escapeHtml(mother.name)} →</button>
     </li>`;
    }).join('')}</ul>
   </div>`;
 }
 
+const encTreeViews=new Map();
 function encTreeControls(page, tree) {
  const viewport = page.querySelector('.enc-tree-viewport');
  const world = page.querySelector('.enc-tree-world');
@@ -202,9 +235,14 @@ function encTreeControls(page, tree) {
  const padding = 12;
  const minZoom = .08;
  const maxZoom = 2;
- let branchIndex = 0;
+ const saved=encTreeViews.get(tree.id);
+ let branchIndex = saved?.branchIndex??0;
+ const finder=page.querySelector('[data-kin-find]');
+ const results=page.querySelector('[data-kin-results]');
+ let target='';
+ branchSelect.value=String(branchIndex);
  let zoom = 1;
- let mode = tree.wholeFamily ? 'family' : (matchMedia('(max-width: 600px)').matches ? 'overview' : 'diagram');
+ let mode = saved?.mode || (tree.wholeFamily ? 'family' : 'overview');
  let diagramLeft = padding;
  let diagramWidth = 0;
  let diagramHeight = 0;
@@ -229,13 +267,15 @@ function encTreeControls(page, tree) {
  }
 
  function show() {
+  encTreeViews.set(tree.id,{mode,branchIndex});
+  branchSelect.value=String(branchIndex);
   const showingDiagram = mode === 'diagram';
   const showingFamily = mode === 'family';
   modeButtons.forEach(button => button.setAttribute('aria-pressed', String(mode === button.dataset.encTreeMode)));
   viewport.hidden = !showingDiagram;
   zoomTools.hidden = !showingDiagram;
   overview.hidden = mode !== 'overview';
-  branchLabel.hidden = showingFamily;
+  branchLabel.hidden = showingFamily || tree.branches.length===1;
   if(wholeFamily) wholeFamily.hidden = !showingFamily;
   help.textContent = showingFamily
    ? 'Pod jménem každé matky vidíš její děti. V režimu Po rodinách najdeš podrobnosti. Zelená karta otevře heslo.'
@@ -248,12 +288,33 @@ function encTreeControls(page, tree) {
    diagram.innerHTML = `<ul class="enc-tree-root">${roots.map(encTreeNode).join('')}</ul>`;
    diagramWidth = diagram.offsetWidth;
    diagramHeight = diagram.offsetHeight;
-   draw(1, true);
+   draw(Math.max(.72,Math.min(1,(viewport.clientWidth-2*padding)/diagramWidth)),true);
   } else {
    overview.innerHTML = encTreeSummary(roots);
   }
  }
 
+ page.addEventListener('click',event=>{
+  const b=event.target.closest('[data-kin-open]');
+  if(!b)return;
+  branchIndex=Number(b.dataset.kinOpen);mode='overview';show();
+  branchSelect.scrollIntoView({block:'center'});
+ });
+ finder.addEventListener('input',()=>{
+  const q=encNorm(finder.value).trim();
+  results.hidden=!q;
+  if(!q){results.innerHTML='';return;}
+  const options=tree.branches.flatMap((branch,i)=>[...new Set(encTreePeople(branch.roots).map(p=>p.name))].filter(name=>encNorm(name).includes(q)).map(name=>({i,name,title:branch.title})));
+  results.innerHTML=options.map(({i,name,title})=>`<button type="button" data-kin-match="${i}"><strong>${escapeHtml(name)}</strong> · ${escapeHtml(title)} →</button>`).join('')||'Takové jméno v tomto rodokmenu není.';
+ });
+ results.addEventListener('click',event=>{
+  const b=event.target.closest('[data-kin-match]');if(!b)return;
+  target=b.querySelector('strong').textContent;branchIndex=Number(b.dataset.kinMatch);mode='overview';
+  finder.value='';results.hidden=true;show();
+  const matches=[...overview.querySelectorAll('.enc-tree-person')].filter(el=>el.querySelector('strong').textContent===target);
+  matches.forEach(el=>el.classList.add('kin-hit'));
+  matches[0]?.scrollIntoView({block:'center'});
+ });
  branchSelect.addEventListener('change', event => {
   branchIndex = Number(event.target.value);
   show();
@@ -313,6 +374,7 @@ function renderEncyclopediaTree(tree) {
    <header class="enc-tree-hero"><span class="eyebrow">BIBLICKÉ RODOKMENY</span><h1>${escapeHtml(tree.name)}</h1>
     <p>${escapeHtml(tree.short)}</p><small>${escapeHtml(tree.ref)}</small></header>
    <section class="enc-tree-board" aria-label="Zobrazení rodokmenu">
+    <div class="kin-lookup"><input type="text" inputmode="search" data-kin-find aria-label="Najít jméno v rodokmenu" placeholder="Najít jméno ve všech větvích…" autocomplete="off"><div data-kin-results aria-live="polite" hidden></div></div>
     <div class="enc-tree-options">
      <div class="enc-tree-modes" role="group" aria-label="Způsob zobrazení">
       ${tree.wholeFamily ? '<button type="button" data-enc-tree-mode="family" aria-pressed="false">Celá rodina</button>' : ''}

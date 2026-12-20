@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v278-shell';
+const CACHE='biblicka-dobrodruzstvi-v279-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -10,7 +10,7 @@ const CORE=[
   "./offline-manifest.json",
   "./style.css?v=196",
   "./history-timeline.css?v=2",
-  "./content-links.css?v=2",
+  "./content-links.css?v=3",
   "./kufr-game.css?v=3",
   "./ebed-adventure.css?v=2",
   "./adventure.js?v=49",
@@ -71,7 +71,7 @@ const CORE=[
   "./encyclopedia-animals.js?v=4",
   "./encyclopedia-plants.js?v=2",
   "./encyclopedia-genesis-people.js?v=1",
-  "./encyclopedia-trees.js?v=3",
+  "./encyclopedia-trees.js?v=4",
   "./history-timeline.js?v=4",
   "./content-links.js?v=3",
   "./offline-panel.js?v=1",

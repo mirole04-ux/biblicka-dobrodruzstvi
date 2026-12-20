@@ -105,6 +105,20 @@ renderHistoryEvent('moses-birth');assert(app.innerHTML.includes('memory-11.webp'
 assert(bdBookExtras(bdHistoryBookCodes.indexOf('1SA')).includes('memory-08.webp'));
 assert(encFiltered('Ciba').some(e=>e.id==='siba'));
 assert(encFiltered('Hana').some(e=>e.id==='anna-samuel'));
+for(const tree of encTrees){
+ for(const branch of tree.branches){
+  const summary=encTreeSummary(branch.roots);
+  for(const person of encTreePeople(branch.roots)){
+   assert(summary.includes(escapeHtml(person.name)),tree.id+' missing '+person.name);
+   if(person.id)assert(encyclopediaEntries.some(e=>e.id===person.id&&e.category==='people'),person.id);
+  }
+ }
+}
+assert(encTreeLinks('jochebed').includes('rod-mojzis'));
+assert(encTreeLinks('mefiboset').includes('rod-saul'));
+assert(encTreeLinks('laban').includes('rod-rebeka'));
+assert(encTreeSummary(encKinTree('rod-rut').branches[0].roots).includes('Orpa'));
+assert(encTreeWholeFamily(encKinTree('rod-jakob').branches).includes('encyclopedia-people/rachel.webp'));
 console.log('PASS:',stories.length,'stories,',bibleBooks.length,'books,',encyclopediaEntries.length,'entries,',bdHistoryEvents.length,'events,',atlasEntries().length,'maps, links, quizzes, search, backup');
 `,ctx);
 // Check all primary HTML core references locally.

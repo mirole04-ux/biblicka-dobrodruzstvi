@@ -5,3 +5,30 @@
 .bd-person-link{display:flex;align-items:center;gap:8px;padding:8px 33px 8px 9px}
 .bd-person-link .enc-person-thumb{margin-right:0}
 .enc-related button:has(.enc-person-thumb),.bdh-links button:has(.enc-person-thumb){display:inline-flex;align-items:center;gap:2px;text-align:left}
+.enc-tree-page .enc-tree-person .enc-person-thumb{width:42px;height:42px;margin:0 auto 3px;border-radius:50%;box-shadow:0 0 0 1px #bba67c}
+.kin-level{color:#62502e;font:700 13px system-ui;margin-bottom:8px}
+.kin-child{min-width:0;display:grid;align-content:start;text-align:center;gap:3px}
+.kin-child span{color:#685737;font-size:13px}
+.kin-child:has(>.enc-tree-person:nth-child(3)){padding:5px;border:1px solid #d8c99e;border-radius:12px;background:#f6efd9}
+.kin-lookup{padding:12px 12px 0}
+.kin-lookup input,.kin-lookup button,.kin-open{width:100%;box-sizing:border-box;font:inherit;color:#20483b;background:#fffdf6;border:1px solid #cbb98c;border-radius:10px;padding:10px;min-height:44px}
+.kin-lookup button{text-align:left;margin-top:5px}
+.kin-open{font-size:13px;font-weight:700;margin-top:7px;padding:5px}
+.kin-lookup button:hover,.kin-open:hover{background:#e8f2e4}
+.kin-lookup [data-kin-results]{max-height:230px;overflow:auto;padding:6px 0}
+.enc-tree-page .enc-tree-person.kin-hit{outline:3px solid #bb7916;background:#ffedb9}
+.enc-tree-page .enc-tree-summary-children{grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr))}
+.enc-tree-page .enc-tree-person{grid-template-columns:minmax(0,1fr)}
+.enc-tree-page .enc-tree-summary-children .enc-tree-person{width:100%;padding-inline:9px}
+@media(max-width:650px){
+.enc-tree-page .enc-tree-all-branches{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:12px 6px;padding-top:12px}
+.enc-tree-page .enc-tree-all-branches::before,.enc-tree-page .enc-tree-all-branch::before,.enc-tree-page .enc-tree-all-branch::after{display:none}
+.enc-tree-page .enc-tree-all-branch{padding:5px;background:#eae0c8;border-radius:13px}
+.enc-tree-page .enc-tree-all-branch .enc-tree-person{font-size:14px}
+.enc-tree-page .enc-tree-all-children .enc-tree-person{display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:left;padding:4px}
+.enc-tree-page .enc-tree-all-children .enc-person-thumb{width:29px;height:29px;margin:0}
+.enc-tree-page .enc-tree-all-children strong{min-width:0}
+.enc-tree-page .enc-tree-options label,.enc-tree-page .enc-tree-options select{width:100%;min-width:0}
+.enc-tree-page .enc-tree-options label{display:grid;grid-template-columns:auto minmax(0,1fr)}
+}
+.kin-lookup input{font:400 16px/1.35 Arial,sans-serif;font-synthesis:auto}
