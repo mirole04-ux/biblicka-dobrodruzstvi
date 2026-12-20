@@ -1663,6 +1663,16 @@
       "bytes": 38656
     },
     {
+      "path": "assets/encyclopedia-life/barveni.webp",
+      "group": "encyclopedia",
+      "bytes": 36432
+    },
+    {
+      "path": "assets/encyclopedia-life/cockova-kase.webp",
+      "group": "encyclopedia",
+      "bytes": 36538
+    },
+    {
       "path": "assets/encyclopedia-life/hrncirstvi.webp",
       "group": "encyclopedia",
       "bytes": 74286
@@ -1673,9 +1683,34 @@
       "bytes": 42498
     },
     {
+      "path": "assets/encyclopedia-life/kovarstvi.webp",
+      "group": "encyclopedia",
+      "bytes": 36584
+    },
+    {
+      "path": "assets/encyclopedia-life/med.webp",
+      "group": "encyclopedia",
+      "bytes": 36082
+    },
+    {
       "path": "assets/encyclopedia-life/mestska-brana.webp",
       "group": "encyclopedia",
       "bytes": 95924
+    },
+    {
+      "path": "assets/encyclopedia-life/mleko.webp",
+      "group": "encyclopedia",
+      "bytes": 31620
+    },
+    {
+      "path": "assets/encyclopedia-life/naprsnik.webp",
+      "group": "encyclopedia",
+      "bytes": 43106
+    },
+    {
+      "path": "assets/encyclopedia-life/pas.webp",
+      "group": "encyclopedia",
+      "bytes": 42876
     },
     {
       "path": "assets/encyclopedia-life/pec-chleb.webp",
@@ -1683,9 +1718,19 @@
       "bytes": 39038
     },
     {
+      "path": "assets/encyclopedia-life/plast.webp",
+      "group": "encyclopedia",
+      "bytes": 40720
+    },
+    {
       "path": "assets/encyclopedia-life/rybolov.webp",
       "group": "encyclopedia",
       "bytes": 90518
+    },
+    {
+      "path": "assets/encyclopedia-life/suknice.webp",
+      "group": "encyclopedia",
+      "bytes": 32106
     },
     {
       "path": "assets/encyclopedia-life/svatebni-hostina.webp",
@@ -1718,14 +1763,29 @@
       "bytes": 43754
     },
     {
+      "path": "assets/encyclopedia-life/vyroba-stanu.webp",
+      "group": "encyclopedia",
+      "bytes": 36356
+    },
+    {
       "path": "assets/encyclopedia-life/zen.webp",
       "group": "encyclopedia",
       "bytes": 106826
     },
     {
+      "path": "assets/encyclopedia-life/zlatnictvi.webp",
+      "group": "encyclopedia",
+      "bytes": 36082
+    },
+    {
       "path": "assets/encyclopedia-objects/aronova-hul.webp",
       "group": "encyclopedia",
       "bytes": 25400
+    },
+    {
+      "path": "assets/encyclopedia-objects/stanovy-kolik.webp",
+      "group": "encyclopedia",
+      "bytes": 42272
     },
     {
       "path": "assets/encyclopedia-people/abel.webp",
@@ -2393,6 +2453,11 @@
       "bytes": 106946
     },
     {
+      "path": "assets/encyclopedia-places/jafa.webp",
+      "group": "encyclopedia",
+      "bytes": 36684
+    },
+    {
       "path": "assets/encyclopedia-places/jericho.webp",
       "group": "encyclopedia",
       "bytes": 112066
@@ -2433,9 +2498,19 @@
       "bytes": 107672
     },
     {
+      "path": "assets/encyclopedia-places/nil.webp",
+      "group": "encyclopedia",
+      "bytes": 37558
+    },
+    {
       "path": "assets/encyclopedia-places/ninive.webp",
       "group": "encyclopedia",
       "bytes": 90062
+    },
+    {
+      "path": "assets/encyclopedia-places/rosa.webp",
+      "group": "encyclopedia",
+      "bytes": 29894
     },
     {
       "path": "assets/encyclopedia-places/samari.webp",
@@ -2446,6 +2521,11 @@
       "path": "assets/encyclopedia-places/sarepta.webp",
       "group": "encyclopedia",
       "bytes": 37202
+    },
+    {
+      "path": "assets/encyclopedia-places/sichem.webp",
+      "group": "encyclopedia",
+      "bytes": 40872
     },
     {
       "path": "assets/encyclopedia-places/sinaj.webp",
