@@ -1,10 +1,5 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict'); process.chdir(require('path').resolve(__dirname,'..'));
-const files=[...fs.readFileSync('index.html','utf8').matchAll(/<script[^>]+src="([^"?]+)/g)].map(m=>m[1]);
-const noop=()=>{};function elem(){return {innerHTML:'',textContent:'',value:'',checked:false,hidden:false,disabled:false,dataset:{},style:{setProperty:noop,removeProperty:noop},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false},addEventListener:noop,removeEventListener:noop,setAttribute:noop,removeAttribute:noop,querySelector:()=>elem(),querySelectorAll:()=>[],appendChild:noop,append:noop,prepend:noop,after:noop,replaceChildren:noop,insertAdjacentHTML(pos,s){this.innerHTML=pos==='afterbegin'?s+this.innerHTML:this.innerHTML+s},focus:noop,blur:noop,scrollIntoView:noop,scrollTo:noop,closest:()=>elem(),matches:()=>false,getBoundingClientRect:()=>({width:800,height:600}),getContext:()=>({})}}
-const elements=new Map();const get=id=>{if(!elements.has(id))elements.set(id,elem());return elements.get(id)};
-const document={getElementById:get,querySelector:s=>get(s),querySelectorAll:()=>[],createElement:elem,addEventListener:noop,removeEventListener:noop,body:elem(),documentElement:elem(),visibilityState:'visible'};
-const ctx={console:{...console,warn:noop},AbortController,document,localStorage:{getItem:()=>null,setItem:noop,removeItem:noop},sessionStorage:{getItem:()=>null,setItem:noop},location:{hash:'',protocol:'http:',hostname:'localhost',href:'http://localhost/'},history:{state:null,replaceState:noop,pushState:noop},navigator:{},URL,URLSearchParams,Math,Date,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,requestAnimationFrame:noop,addEventListener:noop,removeEventListener:noop,scrollTo:noop,innerWidth:1000,innerHeight:800,matchMedia:()=>({matches:false,addEventListener:noop}),fetch:async()=>({ok:false}),Image:function(){return elem()},MutationObserver:function(){this.observe=noop;this.disconnect=noop},ResizeObserver:function(){this.observe=noop;this.disconnect=noop},alert:noop,confirm:()=>true};ctx.assert=assert;ctx.window=ctx;ctx.self=ctx;vm.createContext(ctx);
-for(const file of files){try{vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file})}catch(e){throw new Error('INIT ERROR '+file+': '+e.stack)}}
+const ctx=require('./load-content.cjs')();
 const run=(s)=>{try{return vm.runInContext(s,ctx)}catch(e){return String(e)}};
 
 vm.runInContext(`
@@ -129,7 +124,13 @@ const manifest=JSON.parse(fs.readFileSync('offline-manifest.json','utf8'));asser
  const imageRefs=vm.runInContext(`[...encyclopediaEntries.map(e=>e.art),...bdHistoryEvents.map(e=>e.art),...bdHistoryPeriods.map(e=>e.art),...atlasEntries().map(e=>e.file),...stories.map(e=>e.image?.startsWith('assets/')?e.image.slice(7):e.image)].filter(Boolean).map(s=>s.split('?')[0])`,ctx);
  const known=new Set(manifest.files.map(f=>f.path));for(const id of vm.runInContext('bdPlannedGames.map(g=>g[0])',ctx))assert(known.has('assets/planned-game-'+id+'.webp'),'Planned game artwork missing: '+id);if(fs.existsSync('assets/tile-games.webp'))for(const item of manifest.files)assert(fs.existsSync(item.path),item.path+' missing');const missing=[...new Set(imageRefs)].filter(p=>!known.has('assets/'+p));if(missing.length)throw Error('Missing referenced illustrations: '+missing.join(', '));
 }
-console.log('PASS: core files and offline manifest');
+const encyclopediaPack=new Set(manifest.files.filter(f=>f.group==='encyclopedia'||f.also?.includes('encyclopedia')).map(f=>f.path));
+const encyclopediaRefs=vm.runInContext("encyclopediaEntries.flatMap(e=>[e.art,...Object.values(e.portraitSource?.ageVariants||{})]).filter(Boolean).map(s=>'assets/'+s.split('?')[0])",ctx);
+for(const p of encyclopediaRefs)assert(encyclopediaPack.has(p),p+' missing from standalone Encyclopedia offline package');
+for(const [p,original] of [['assets/noe-chapter-2.webp','stories'],['assets/daniel-chapter-3.webp','stories'],['assets/ladder-map.webp','atlas']]){
+ assert.equal(manifest.files.find(f=>f.path===p)?.group,original,p+' lost original package');
+}
+console.log('PASS: core files and offline manifest, including standalone Encyclopedia illustrations');
 vm.runInContext(`
 for(const id of ['rod-mojzis','rod-rut','rod-saul']){
  for(const b of encKinTree(id).branches)for(const p of encTreePeople(b.roots)){

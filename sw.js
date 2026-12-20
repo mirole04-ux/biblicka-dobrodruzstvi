@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v289-shell';
+const CACHE='biblicka-dobrodruzstvi-v290-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -74,7 +74,7 @@ const CORE=[
   "./encyclopedia-trees.js?v=6",
   "./history-timeline.js?v=6",
   "./content-links.js?v=4",
-  "./offline-panel.js?v=1",
+  "./offline-panel.js?v=2",
   "./archaeology.js?v=1",
   "./encyclopedia-world.js?v=1",
   "./encyclopedia-ot-people.js?v=3",
@@ -135,7 +135,7 @@ self.addEventListener('message',event=>{
  const controller=new AbortController();activeJob=controller;
  event.waitUntil((async()=>{try{
  const manifest=await (await (await caches.open(CACHE)).match(absolute('offline-manifest.json').href)).json();
- const group=d.group||'all';const items=manifest.files.filter(x=>group==='all'||group===x.group);
+ const group=d.group||'all';const items=manifest.files.filter(x=>group==='all'||group===x.group||x.also?.includes(group));
  const c=await caches.open(MEDIA);let done=0,bytes=0,failed=[],cached=0;
  const queue=items.slice();
  async function work(){while(queue.length&&!controller.signal.aborted){const item=queue.shift(),u=absolute(item.path);if(u.origin!==self.location.origin||!u.pathname.startsWith(absolute('./').pathname))continue;

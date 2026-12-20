@@ -11,12 +11,18 @@
     {
       "path": "assets/abram-chapter-2.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 97468,
       "revision": "8852bf818858bba44b6674adab3bb1bac6f3eb6b"
     },
     {
       "path": "assets/abram-chapter-3.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 114498,
       "revision": "774973a605204e71283384020975dd1a35d515a0"
     },
@@ -149,180 +155,270 @@
     {
       "path": "assets/archaeology-altar.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 45120,
       "revision": "52b9001153ca2d1fd5aeb115f66387dee92af116"
     },
     {
       "path": "assets/archaeology-anchor.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 38614,
       "revision": "021702ae035769a09ca68fe45b2ab53d4bd4604e"
     },
     {
       "path": "assets/archaeology-axe.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 23608,
       "revision": "6e205008b847914a9a4b770fc9e7a420294cec14"
     },
     {
       "path": "assets/archaeology-balance.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 36902,
       "revision": "d6f5520289e3425426c3d503b8f9278eea69c508"
     },
     {
       "path": "assets/archaeology-basket.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 46028,
       "revision": "60ff4aac0ecaab3c2cbb52490c47e34dcdc10c05"
     },
     {
       "path": "assets/archaeology-brick.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 25122,
       "revision": "4c590258dffda8ddc9eef3bedb67f193fa9fae55"
     },
     {
       "path": "assets/archaeology-coins.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 61066,
       "revision": "509ac79326b2f38e1fb64faf16f9ceee450e10db"
     },
     {
       "path": "assets/archaeology-cymbals.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 33188,
       "revision": "afe85a4f7aed714bf0d9ad575136da607045c897"
     },
     {
       "path": "assets/archaeology-drum.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 32194,
       "revision": "6f9ddc84ddf5f15831737901a90e50b8249cd1aa"
     },
     {
       "path": "assets/archaeology-flask.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 30628,
       "revision": "40317f4060b20d11b355c0ae155c39c692af845a"
     },
     {
       "path": "assets/archaeology-jug.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 32166,
       "revision": "8134b793daeed450e9e311670a9340f086fbead7"
     },
     {
       "path": "assets/archaeology-lamp.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 30330,
       "revision": "0e65a7f0740a409c470aca821ac16b200fa88e15"
     },
     {
       "path": "assets/archaeology-lyre.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 38196,
       "revision": "61cdb9cce818e1caf71b1cecf4cf7884d981b2b7"
     },
     {
       "path": "assets/archaeology-mill.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 43028,
       "revision": "d9532a1be06cb30a4a5559b362eaffc449cfbc5d"
     },
     {
       "path": "assets/archaeology-needle.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 32624,
       "revision": "d29304d0d1e392f5a3642f09343a3e06dd3d58c3"
     },
     {
       "path": "assets/archaeology-net.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 61576,
       "revision": "58f850d17ccc54af2caf2dbe571041275aad4641"
     },
     {
       "path": "assets/archaeology-oar.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 28452,
       "revision": "41a4c55a1e5bf14e6b188a68e55866baa67dac67"
     },
     {
       "path": "assets/archaeology-plow.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 20026,
       "revision": "4b512edcd57c6ce553327a12a18886572a931046"
     },
     {
       "path": "assets/archaeology-sandals.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 39736,
       "revision": "520377ef6e45189e9a98c792a3e860aa11926e97"
     },
     {
       "path": "assets/archaeology-scroll.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 26938,
       "revision": "3498e23ec4a78d8a7895feeee0808586c5d4ec2f"
     },
     {
       "path": "assets/archaeology-seal.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 51478,
       "revision": "515ba8f3f37d6a182b11af2c62f1d301a58de919"
     },
     {
       "path": "assets/archaeology-shofar.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 34148,
       "revision": "9175d06e96da42ca071d327eb3db03472729a159"
     },
     {
       "path": "assets/archaeology-sickle.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 19332,
       "revision": "fa0a72470fba5b3202fcc229034a675d6dfa3f69"
     },
     {
       "path": "assets/archaeology-sling.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 32392,
       "revision": "14c77ed52c332ee6be8bf2abbbeed9aaaedabe12"
     },
     {
       "path": "assets/archaeology-spindle.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 17564,
       "revision": "f46e08a713116142bd460ca578205a878bc1b02e"
     },
     {
       "path": "assets/archaeology-staff.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 26740,
       "revision": "71389edd8ad7bcfd797bcef23937133b2930c1a0"
     },
     {
       "path": "assets/archaeology-tablet.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 56004,
       "revision": "d087e350508ac8a497ed14996b52ee171a92c0c6"
     },
     {
       "path": "assets/archaeology-tablets.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 46108,
       "revision": "877d7b802c4a3095df99fc6bdc942d6067734271"
     },
     {
       "path": "assets/archaeology-waterskin.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 34876,
       "revision": "78bbc27fedadbec226c77571af6bbf928b706c82"
     },
     {
       "path": "assets/archaeology-yoke.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 25158,
       "revision": "d56effa9492adbaf4e31e032cdf1925052d2512f"
     },
@@ -335,6 +431,9 @@
     {
       "path": "assets/babel-chapter-1.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 100522,
       "revision": "5b40602b098b58dae8201a90a4e3d7ed041d8a41"
     },
@@ -407,6 +506,9 @@
     {
       "path": "assets/babel-workshop.webp",
       "group": "atlas",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 276936,
       "revision": "85c0a1d1620003c75cbea2bf32ba176a3157eeec"
     },
@@ -443,6 +545,9 @@
     {
       "path": "assets/book-exodus.webp",
       "group": "books",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 104554,
       "revision": "7db0c7c7f67b75a839938f4249d5ff9299c4c814"
     },
@@ -509,6 +614,9 @@
     {
       "path": "assets/book-ruth.webp",
       "group": "books",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 93322,
       "revision": "00010e9afe372b4ed13ea7787b570cff075bde31"
     },
@@ -797,6 +905,9 @@
     {
       "path": "assets/creation-chapter-1.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 159950,
       "revision": "1bbb8f83e748fece19a8dae93ae965017d352e90"
     },
@@ -815,6 +926,9 @@
     {
       "path": "assets/creation-chapter-4.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 266442,
       "revision": "ff4348a74afcda00411a7c8bfcfe4408c3889fa2"
     },
@@ -845,6 +959,9 @@
     {
       "path": "assets/daniel-babylon-map.webp",
       "group": "atlas",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 528632,
       "revision": "fda08b0de58e1091ce6542ec588fc7fb161b4d67"
     },
@@ -857,12 +974,18 @@
     {
       "path": "assets/daniel-chapter-2.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 93348,
       "revision": "37e364929917e51277f430ba21a7f211a6da3593"
     },
     {
       "path": "assets/daniel-chapter-3.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 78730,
       "revision": "0b6cb7c6cb388e46251f24e2a06d9c4868edbd61"
     },
@@ -947,6 +1070,9 @@
     {
       "path": "assets/ebed-chapter-1.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 80474,
       "revision": "f159cbc95be0459a3a8c3e708b5b5211ab27d9b4"
     },
@@ -1037,12 +1163,18 @@
     {
       "path": "assets/eden-chapter-1.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 574636,
       "revision": "09025e151c490cf62c8f60adb2882bf3a06f9203"
     },
     {
       "path": "assets/eden-chapter-2.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 568416,
       "revision": "faef42c8dae2736d10be2bec87ec83b82545a540"
     },
@@ -1337,6 +1469,9 @@
     {
       "path": "assets/elisha-map.webp",
       "group": "atlas",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 658522,
       "revision": "13604fd3c5da4ccb84b3f24d55bc8addfe281030"
     },
@@ -3671,6 +3806,9 @@
     {
       "path": "assets/eutych-chapter-1.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 162358,
       "revision": "8015a424cbe9f135633dcc33842f3653539c8d79"
     },
@@ -3761,6 +3899,9 @@
     {
       "path": "assets/fall-chapter-1.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 507476,
       "revision": "63ee39f3c1486bf4bc0a479e72db58fd1e9f3e50"
     },
@@ -3809,12 +3950,18 @@
     {
       "path": "assets/family-chapter-1.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 449266,
       "revision": "0483da2d61a3448114393df0eb679f9127956337"
     },
     {
       "path": "assets/family-chapter-2.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 346434,
       "revision": "7314f5578fda99b2637589bb0e059f7d2138c8d1"
     },
@@ -4151,6 +4298,9 @@
     {
       "path": "assets/jabbok-map.webp",
       "group": "atlas",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 741128,
       "revision": "ba421cd6af51d426ec9c187ec39c39a0d9b63066"
     },
@@ -4361,6 +4511,9 @@
     {
       "path": "assets/ladder-map.webp",
       "group": "atlas",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 869476,
       "revision": "602279ab57eaf556438bad6d922a7c99ebe7751d"
     },
@@ -4535,6 +4688,9 @@
     {
       "path": "assets/map-genesis.webp",
       "group": "atlas",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 319570,
       "revision": "2bd69d04e8256b27832e306a49037b12ed13f6f2"
     },
@@ -4649,6 +4805,9 @@
     {
       "path": "assets/memory-08.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 50414,
       "revision": "cc3d07ee633f4bbe481404afd4aed5d7de9745d8"
     },
@@ -4667,6 +4826,9 @@
     {
       "path": "assets/memory-11.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 56078,
       "revision": "b7d92b152e234aa449efc8c6057d2ad6316d71e0"
     },
@@ -4691,6 +4853,9 @@
     {
       "path": "assets/memory-15.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 42632,
       "revision": "38b33968418e2d137eb0ab3dc1049229c28a607b"
     },
@@ -4709,6 +4874,9 @@
     {
       "path": "assets/memory-18.webp",
       "group": "games",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 68222,
       "revision": "a4f6dc2c219883884c98de7ae2cdd18ed55d7acc"
     },
@@ -4739,6 +4907,9 @@
     {
       "path": "assets/noe-chapter-2.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 137474,
       "revision": "de53bf72dd7680e94935a2a899a6af0c0733af79"
     },
@@ -4751,6 +4922,9 @@
     {
       "path": "assets/noe-chapter-4.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 93058,
       "revision": "bef430b479879d682de09b56078d346048a38e82"
     },
@@ -4901,12 +5075,18 @@
     {
       "path": "assets/pavel-chapter-1.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 135430,
       "revision": "2aace66a1027fa080f29c8c8460a8f75b3460d3a"
     },
     {
       "path": "assets/pavel-chapter-2.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 118714,
       "revision": "edfeb0dbd9f06321a8d4b0bff8321d1f70dab7d9"
     },
@@ -5087,12 +5267,18 @@
     {
       "path": "assets/rachel-chapter-2.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 724570,
       "revision": "fdac8335668c6447987f250b1ef37ee669a16942"
     },
     {
       "path": "assets/rachel-chapter-3.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 703802,
       "revision": "5ffee5b27ce803c473c65159afac32e9d727333d"
     },
@@ -5285,6 +5471,9 @@
     {
       "path": "assets/reunion-map.webp",
       "group": "atlas",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 837810,
       "revision": "693bb59fe87cd165cece7544f0eef3234f1f4243"
     },
@@ -5297,6 +5486,9 @@
     {
       "path": "assets/royal-josias-chapter-2.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 263762,
       "revision": "ec9dc0d7c50348398d4d8bed5e50f71be8430c15"
     },
@@ -5381,6 +5573,9 @@
     {
       "path": "assets/royal-mefiboset-chapter-3.webp",
       "group": "stories",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 242624,
       "revision": "c215a98e511074f0168fb99eca60e02ffab314e4"
     },
@@ -5525,6 +5720,9 @@
     {
       "path": "assets/sekera-map.webp",
       "group": "atlas",
+      "also": [
+        "encyclopedia"
+      ],
       "bytes": 660262,
       "revision": "a0e7f011246c48d1601203efaba0c9964151d2b2"
     },
