@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v290-shell';
+const CACHE='biblicka-dobrodruzstvi-v291-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -86,7 +86,7 @@ const absolute=p=>new URL(p,self.registration.scope);
 const canonical=u=>{const x=new URL(u);x.search='';x.hash='';return x.href;};
 // Two public paths use the same illustration. Share a fresh cache entry and keep old offline copies as fallback.
 const mediaKey=url=>{const key=canonical(url);return key===absolute('assets/creation-cover.webp').href||key===absolute('assets/creation-chapter-6.webp').href?absolute('assets/creation-cover.webp?v=280').href:key;};
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(p=>new Request(absolute(p),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  // Keep the immediate previous media cache as an offline fallback; never delete unrelated caches.
  const keys=await caches.keys();
@@ -120,6 +120,8 @@ self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
  const u=new URL(event.request.url),scope=absolute('./');
  if(u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname)||/\/nahled-[a-z0-9]+(?:\/|$)/.test(u.pathname))return;
+ // Keep the displayed estimate and the download on the same installed inventory.
+ if(u.pathname===absolute('offline-manifest.json').pathname){event.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(absolute('offline-manifest.json').href)||fetch(event.request);})());return;}
  if(/\/(?:assets|questions)\//.test(u.pathname)||/\/icon[-.]/.test(u.pathname)){event.respondWith(mediaResponse(event.request));return;}
  if(event.request.mode==='navigate'||/\.(html|js|css|webmanifest|json)$/.test(u.pathname)||u.pathname.endsWith('/')){
   event.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(event.request);if(r.ok)await c.put(event.request,r.clone()).catch(()=>{});return r;}catch(e){const hit=await c.match(event.request);if(hit)return hit;if(event.request.mode==='navigate'&&(u.pathname===scope.pathname||u.pathname===absolute('index.html').pathname))return await c.match(absolute('index.html').href)||Response.error();return Response.error();}})());
