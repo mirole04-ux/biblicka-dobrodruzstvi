@@ -1663,6 +1663,86 @@
       "bytes": 38656
     },
     {
+      "path": "assets/encyclopedia-learning/chram.webp",
+      "group": "encyclopedia",
+      "bytes": 34672
+    },
+    {
+      "path": "assets/encyclopedia-learning/denar.webp",
+      "group": "encyclopedia",
+      "bytes": 40612
+    },
+    {
+      "path": "assets/encyclopedia-learning/efa.webp",
+      "group": "encyclopedia",
+      "bytes": 32220
+    },
+    {
+      "path": "assets/encyclopedia-learning/harfa.webp",
+      "group": "encyclopedia",
+      "bytes": 32066
+    },
+    {
+      "path": "assets/encyclopedia-learning/hradby.webp",
+      "group": "encyclopedia",
+      "bytes": 39760
+    },
+    {
+      "path": "assets/encyclopedia-learning/krest.webp",
+      "group": "encyclopedia",
+      "bytes": 33614
+    },
+    {
+      "path": "assets/encyclopedia-learning/loket.webp",
+      "group": "encyclopedia",
+      "bytes": 30762
+    },
+    {
+      "path": "assets/encyclopedia-learning/milost.webp",
+      "group": "encyclopedia",
+      "bytes": 23640
+    },
+    {
+      "path": "assets/encyclopedia-learning/palac.webp",
+      "group": "encyclopedia",
+      "bytes": 33348
+    },
+    {
+      "path": "assets/encyclopedia-learning/pistala.webp",
+      "group": "encyclopedia",
+      "bytes": 44588
+    },
+    {
+      "path": "assets/encyclopedia-learning/pokani.webp",
+      "group": "encyclopedia",
+      "bytes": 43936
+    },
+    {
+      "path": "assets/encyclopedia-learning/sekel.webp",
+      "group": "encyclopedia",
+      "bytes": 27704
+    },
+    {
+      "path": "assets/encyclopedia-learning/svatyne.webp",
+      "group": "encyclopedia",
+      "bytes": 33772
+    },
+    {
+      "path": "assets/encyclopedia-learning/synagoga.webp",
+      "group": "encyclopedia",
+      "bytes": 34734
+    },
+    {
+      "path": "assets/encyclopedia-learning/vez-vinice.webp",
+      "group": "encyclopedia",
+      "bytes": 39816
+    },
+    {
+      "path": "assets/encyclopedia-learning/vira.webp",
+      "group": "encyclopedia",
+      "bytes": 45142
+    },
+    {
       "path": "assets/encyclopedia-life/barveni.webp",
       "group": "encyclopedia",
       "bytes": 36432

@@ -150,3 +150,13 @@ for(const [id,name,cat,group] of encNatureRows){
  renderEncyclopediaEntry(id);assert(app.innerHTML.includes(e.art)&&app.innerHTML.includes('bible.com')&&!app.innerHTML.includes('undefined'),id);
 }
 `,ctx);
+vm.runInContext(`
+for(const [id] of encLearningRows){
+ const e=encyclopediaEntries.find(x=>x.id===id);
+ assert(bdBooksForEntry(e).length&&e.art&&e.sources.length>=2,id);
+ renderEncyclopediaEntry(id);assert.equal((app.innerHTML.match(/data-enc-answer=/g)||[]).length,3,id);
+ assert(!app.innerHTML.includes('undefined'),id);
+}
+assert(encConvert('loket',300).includes('135 m'));
+assert(encConvert('sekel',400).includes('4,4 kg'));
+`,ctx);

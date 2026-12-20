@@ -32,3 +32,9 @@
 .enc-tree-page .enc-tree-options label{display:grid;grid-template-columns:auto minmax(0,1fr)}
 }
 .kin-lookup input{font:400 16px/1.35 Arial,sans-serif;font-synthesis:auto}
+.learn-test>div,.learn-calc{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.learn-calc h2{width:100%;margin:0}.learn-calc input{max-width:100%;width:115px;padding:10px;border:1px solid #9aab96;border-radius:10px;font:16px Arial,sans-serif}
+.learn-calc output,.learn-test [role=status]{font-weight:bold;color:#245442}
+.learn-test .btn{flex:1 1 145px;white-space:normal;min-height:44px}
+.learn-test .btn.learn-good{background:#215743;color:white;opacity:1}.learn-test .btn.learn-wrong{background:#fae4dc;color:#883221;opacity:1}
+.learn-test [role=status]:empty{margin:0}
