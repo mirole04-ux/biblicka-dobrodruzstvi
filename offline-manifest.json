@@ -4851,6 +4851,46 @@
       "path": "questions/jericho-medium.json",
       "group": "games",
       "bytes": 42930
+    },
+    {
+      "path": "assets/encyclopedia-learning/trubky.webp",
+      "group": "encyclopedia",
+      "bytes": 47738
+    },
+    {
+      "path": "assets/encyclopedia-learning/zvonky.webp",
+      "group": "encyclopedia",
+      "bytes": 50658
+    },
+    {
+      "path": "assets/encyclopedia-learning/hin.webp",
+      "group": "encyclopedia",
+      "bytes": 39410
+    },
+    {
+      "path": "assets/encyclopedia-learning/bat.webp",
+      "group": "encyclopedia",
+      "bytes": 58196
+    },
+    {
+      "path": "assets/encyclopedia-learning/pid.webp",
+      "group": "encyclopedia",
+      "bytes": 52880
+    },
+    {
+      "path": "assets/encyclopedia-learning/stadion.webp",
+      "group": "encyclopedia",
+      "bytes": 60050
+    },
+    {
+      "path": "assets/encyclopedia-learning/dum-strecha.webp",
+      "group": "encyclopedia",
+      "bytes": 66892
+    },
+    {
+      "path": "assets/encyclopedia-learning/vodovod.webp",
+      "group": "encyclopedia",
+      "bytes": 64436
     }
   ]
 }

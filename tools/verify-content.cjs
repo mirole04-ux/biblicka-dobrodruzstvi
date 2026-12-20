@@ -161,7 +161,8 @@ assert(encConvert('loket',300).includes('135 m'));
 assert(encConvert('sekel',400).includes('4,4 kg'));
 `,ctx);
 vm.runInContext(`
-assert.equal(encSounds.length,6);
+assert.equal(encSounds.length,8);
+assert(encConvert("stadion",15).replace(/[^0-9]/g,"")==="2775");assert(encConvert("hin",2).includes("7 l"));assert(encConvert("bat",2).includes("44 l"));assert(encConvert("pid",2).includes("44 cm"));assert(encClips.harfa.length>50000);
 assert.equal(encAudioPanel({id:'loket'}),'');
 const fingerprints=new Set();
 for(const id of encSounds){
@@ -172,5 +173,5 @@ for(const id of encSounds){
  assert(samples.every(v=>Number.isFinite(v)&&Math.abs(v)<.43)&&samples.some(v=>v>.05));
  fingerprints.add(samples.slice(1,20).join());
 }
-assert.equal(fingerprints.size,6);
+assert.equal(fingerprints.size,8);
 `,ctx);
