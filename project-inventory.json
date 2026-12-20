@@ -1,0 +1,6944 @@
+{
+ "version": "V293",
+ "items": [
+  {
+   "id": "game:puzzle",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Obrázkové puzzle",
+   "detail": "Slož biblické ilustrace · 28 obrázků",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:memory",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Obrázkové pexeso",
+   "detail": "Najdi stejné obrázky · 19 motivů · 1–6 hráčů",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:jericho",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Cesta do Jericha",
+   "detail": "Velká biblická výprava · 1–6 hráčů",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:archaeology",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Biblický archeolog",
+   "detail": "Poznej předměty a sbírej je do muzea · 30 předmětů · 3 obtížnosti",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:kufr",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Biblický kufr",
+   "detail": "Vysvětluj a hádej pojmy · 2–6 družstev",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:detective",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Detektiv 2.0",
+   "detail": "Pátrej po indiciích · 26 případů",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:maze",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Bludiště",
+   "detail": "Najdi cestu k ovečce · 1 hráč",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:timeline",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Seřaď příběh",
+   "detail": "Textová osa, obrázková osa nebo Slož komiks · 3 způsoby hraní",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:seek",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Hledání pokladů",
+   "detail": "Najdi předměty schované na obrázku. · 3 scény · 12 předmětů k nalezení",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:build",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Biblický stavitel",
+   "detail": "Poskládej stavbu a objev, k čemu sloužila. · 3 stavby · 12 dílků",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:choose",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Co bys udělal ty?",
+   "detail": "Rozhoduj se v situacích biblických hrdinů. · 40 situací",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:match",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Komu to patří?",
+   "detail": "Spoj biblické postavy a jejich věci. · 2 sady · 12 dvojic",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:diff",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Najdi rozdíly",
+   "detail": "Pozorně porovnej dva obrázky. · 1 scéna · 3 rozdíly",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:fill",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Doplň příběh",
+   "detail": "Vyber chybějící slovo nebo obrázek. · 42 úkolů · 6 v kole",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:daily",
+   "section": "Hry",
+   "group": "Herna",
+   "title": "Dnešní tři úkoly",
+   "detail": "Tři krátké hry na dnešek. Bez povinné série. · 3 úkoly denně",
+   "phase": "live",
+   "next": "Odehrát celé kolo na mobilu a zkontrolovat výsledek."
+  },
+  {
+   "id": "game:family-tree",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Kdo je čí syn?",
+   "detail": "Poskládej biblický rodokmen a objev rodinné vztahy.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:geography",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Biblický zeměpis",
+   "detail": "Najdi města, řeky a místa příběhů na mapě.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:animals",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Biblická zvířata",
+   "detail": "Poznávej zvířata podle obrázků, zvuků a indicií.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:botanist",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Biblický botanik",
+   "detail": "Poznej rostliny, plody a jejich využití v biblické době.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:cipher",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Biblická šifra",
+   "detail": "Rozlušti tajnou zprávu, verš nebo jméno postavy.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:market",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Biblické tržiště",
+   "detail": "Nakupuj, počítej a poznávej starověké peníze a míry.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:time-travel",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Cestovatel časem",
+   "detail": "Zařaď postavy a události do biblických období.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:escape",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Biblická úniková hra",
+   "detail": "Vyřeš hádanky, odemkni dveře a splň biblickou misi.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:charades",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Biblická pantomima",
+   "detail": "Předváděj biblické postavy a události beze slov.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:millionaire",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Biblický milionář",
+   "detail": "Patnáct stále těžších otázek s nápovědami a odměnami.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:verse",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Poskládej biblický verš",
+   "detail": "Seřaď slova a nauč se biblické verše zpaměti.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:shepherd",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Dobrý pastýř",
+   "detail": "Pečuj o stádo, najdi ztracené ovečky a bezpečnou cestu.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:voyage",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Pavlova plavba",
+   "detail": "Putuj po moři, navštěvuj města a plň úkoly.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:who",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Kdo jsem?",
+   "detail": "Poznej biblickou postavu podle postupně odhalovaných indicií.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "game:sounds",
+   "section": "Hry",
+   "group": "Připravujeme",
+   "title": "Zvuky biblického světa",
+   "detail": "Poznávej zvuky zvířat, hudebních nástrojů a dobového života.",
+   "phase": "card",
+   "next": "Upřesnit pravidla a připravit první hratelné kolo."
+  },
+  {
+   "id": "mode:classify",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Starý, nebo Nový zákon?",
+   "detail": "Poznej, kam patří náhodně vybrané knihy.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "mode:next",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Kdo je další?",
+   "detail": "Najdi následující knihu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "mode:previous",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Kdo je před?",
+   "detail": "Najdi předcházející knihu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "mode:order",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Seřaď knihy",
+   "detail": "Pět knih postupně nebo náhodně.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "mode:shelf",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Ztracené knihy Bible",
+   "detail": "Vrať chybějící knihy na správná místa.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "mode:sort",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Biblická třídírna",
+   "detail": "Přetahuj knihy do správných tematických truhel.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "mode:journey",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Cesta knihami Bible",
+   "detail": "Postupuj po stezce a odemykej nová zastavení.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "mode:pairs",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Biblické pexeso knih",
+   "detail": "Spojuj názvy knih s jejich příběhy a tématy.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "mode:intruder",
+   "section": "Hry",
+   "group": "Učení knih",
+   "title": "Vetřelec mezi knihami",
+   "detail": "Najdi knihu, která do skupiny nepatří.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "story:noe",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Noe a veliká archa",
+   "detail": "Genesis 6–9 · Kvíz (5) · Hesla (19) · Časová osa · Mapa – Jak mohla vypadat Noemova archa",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:daniel",
+   "section": "Příběhy",
+   "group": "Daniel",
+   "title": "Daniel ve lví jámě",
+   "detail": "Daniel 6 · Kvíz (5) · Hesla (5) · Časová osa · Mapa – Babylon za Danielových časů",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:pavel",
+   "section": "Příběhy",
+   "group": "Skutky apoštolů",
+   "title": "Pavel a bouře na moři",
+   "detail": "Skutky 27; 28,1–2 · Kvíz (5) · Hesla (4) · Časová osa · Mapa – Pavlova plavba a ztroskotání",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:elisa",
+   "section": "Příběhy",
+   "group": "2. Královská",
+   "title": "Elíša a neviditelné vojsko",
+   "detail": "2. Královská 6,8–23 · Kvíz (5) · Hesla (4) · Časová osa · Mapa – Elíša a neviditelné vojsko",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:josias",
+   "section": "Příběhy",
+   "group": "2. Královská",
+   "title": "Jošijáš a zapomenutá kniha",
+   "detail": "2. Královská 22–23; 2. Paralipomenon 34–35 · Kvíz (5) · Hesla (2) · Časová osa · Mapa – Jošijáš a kniha Zákona",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:mefiboset",
+   "section": "Příběhy",
+   "group": "2. Samuelova",
+   "title": "Host u královského stolu",
+   "detail": "2. Samuelova 4,4; 9,1–13 · Kvíz (5) · Hesla (8) · Časová osa · Mapa – David a Mefíbóšet",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:malomocni",
+   "section": "Příběhy",
+   "group": "2. Královská",
+   "title": "Čtyři muži a prázdný tábor",
+   "detail": "2. Královská 6,24–7,20 · Kvíz (8) · Hesla (4) · Časová osa · Mapa – Čtyři malomocní",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:sekera",
+   "section": "Příběhy",
+   "group": "2. Královská",
+   "title": "Sekera, která plavala",
+   "detail": "2. Královská 6,1–7 · Kvíz (5) · Hesla (4) · Časová osa · Mapa – Plovoucí sekera",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:eutychos",
+   "section": "Příběhy",
+   "group": "Skutky apoštolů",
+   "title": "Chlapec, který usnul při kázání",
+   "detail": "Skutky 20,7–12 · Kvíz (8) · Hesla (3) · Časová osa · Mapa – Eutychos – večer plný překvapení",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:ehud",
+   "section": "Příběhy",
+   "group": "Soudců",
+   "title": "Ehúd – levoruký zachránce",
+   "detail": "Soudců 3,12–30 · Kvíz (8) · Hesla (4) · Časová osa · Mapa – Ehúd – levoruký zachránce",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:creation",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Stvoření nebe a země",
+   "detail": "Genesis 1,1–2,3 · Kvíz (8) · Hesla (5) · Časová osa · Bez přímé mapy",
+   "phase": "live",
+   "next": "Zvážit, zda příběh potřebuje vlastní mapu."
+  },
+  {
+   "id": "story:eden",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Zahrada Eden a první lidé",
+   "detail": "Genesis 2,4–25 · Kvíz (8) · Hesla (6) · Časová osa · Bez přímé mapy",
+   "phase": "live",
+   "next": "Zvážit, zda příběh potřebuje vlastní mapu."
+  },
+  {
+   "id": "story:fall",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Pád člověka a zaslíbení",
+   "detail": "Genesis 3,1–24 · Kvíz (8) · Hesla (8) · Časová osa · Bez přímé mapy",
+   "phase": "live",
+   "next": "Zvážit, zda příběh potřebuje vlastní mapu."
+  },
+  {
+   "id": "story:ladder",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Žebřík do nebe",
+   "detail": "Genesis 28,10–22 · Kvíz (8) · Hesla (17) · Časová osa · Mapa – Jákobova cesta do Cháranu",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:jabbok",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Jákobův zápas u Jaboku",
+   "detail": "Genesis 32,2–33 · Kvíz (8) · Hesla (3) · Časová osa · Mapa – Jákob u řeky Jabok",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:reunion",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Jákobovo setkání s Ezauem",
+   "detail": "Genesis 33,1–20 · Kvíz (8) · Hesla (8) · Časová osa · Mapa – Setkání Jákoba s Ezauem",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:rachel",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Jákob a Ráchel u studny",
+   "detail": "Genesis 29,1–14 · Kvíz (8) · Hesla (10) · Časová osa · Mapa – Jákob a Ráchel u studny",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:wedding",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Lábanův podvod a Jákobova svatba",
+   "detail": "Genesis 29,15–30 · Kvíz (8) · Hesla (7) · Časová osa · Mapa – Lábanova usedlost a okolí Cháranu",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:family",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Jákobova rodina a jeho stáda",
+   "detail": "Genesis 29,31–30,43 · Kvíz (8) · Hesla (16) · Časová osa · Mapa – Jákobova rodina a stáda",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:flight",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Jákobův útěk od Lábana",
+   "detail": "Genesis 31 · Kvíz (9) · Hesla (7) · Časová osa · Mapa – Z Cháranu do Gileádu",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:abram",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Abram opouští domov",
+   "detail": "Genesis 12 · Kvíz (5) · Hesla (20) · Časová osa · Mapa – Abramovo putování z Cháranu do Egypta",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:babel",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Babylonská věž",
+   "detail": "Genesis 11,1–9 · Kvíz (5) · Hesla (5) · Časová osa · Mapa – Jak se stavělo z cihel",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "story:adamovi-potomci",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Adamovi potomci",
+   "detail": "Genesis 5 · Kvíz (5) · Hesla (9) · Časová osa · Bez přímé mapy",
+   "phase": "live",
+   "next": "Zvážit, zda příběh potřebuje vlastní mapu."
+  },
+  {
+   "id": "story:kain",
+   "section": "Příběhy",
+   "group": "Genesis",
+   "title": "Kain a Ábel",
+   "detail": "Genesis 4,1–16 · Kvíz (5) · Hesla (6) · Časová osa · Bez přímé mapy",
+   "phase": "live",
+   "next": "Zvážit, zda příběh potřebuje vlastní mapu."
+  },
+  {
+   "id": "story:ebed-melech",
+   "section": "Příběhy",
+   "group": "Jeremjáš",
+   "title": "Záchrana z bahna",
+   "detail": "Jeremiáš 38,1–13; 39,15–18 · Kvíz (5) · Hesla (3) · Časová osa · Mapa – Záchrana z bahna: Jeruzalém",
+   "phase": "live",
+   "next": "Prověřit návaznosti při čtení."
+  },
+  {
+   "id": "book:GEN",
+   "section": "Knihy",
+   "group": "Pentateuch",
+   "title": "Genesis",
+   "detail": "15 příběhů · 11 položek atlasu · Stvoření, první lidé, potopa a příběhy Abrahama, Izáka, Jákoba a Josefa.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:EXO",
+   "section": "Knihy",
+   "group": "Pentateuch",
+   "title": "Exodus",
+   "detail": "0 příběhů · 1 položek atlasu · Vysvobození Izraelitů z Egypta, cesta pouští, Sinaj a smlouva s Bohem.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:LEV",
+   "section": "Knihy",
+   "group": "Pentateuch",
+   "title": "Leviticus",
+   "detail": "0 příběhů · 1 položek atlasu · Bohoslužba, oběti, kněžská služba a výzva ke svatému životu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:NUM",
+   "section": "Knihy",
+   "group": "Pentateuch",
+   "title": "Numeri",
+   "detail": "0 příběhů · 1 položek atlasu · Putování Izraele pouští, sčítání lidu, zkoušky a Boží vedení.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:DEU",
+   "section": "Knihy",
+   "group": "Pentateuch",
+   "title": "Deuteronomium",
+   "detail": "0 příběhů · 0 položek atlasu · Mojžíšovo připomenutí Božího zákona a smlouvy před vstupem do země.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JOS",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "Jozue",
+   "detail": "0 příběhů · 1 položek atlasu · Jozue vede Izrael při přechodu Jordánu a osídlování Kanaánu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JDG",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "Soudců",
+   "detail": "1 příběhů · 1 položek atlasu · Období soudců: Gedeón, Debora, Samson a další zachránci Izraele.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:RUT",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "Rút",
+   "detail": "0 příběhů · 1 položek atlasu · Příběh Rút, Noemi a Bóaza o věrnosti, rodině a novém začátku.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:1SA",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "1. Samuelova",
+   "detail": "0 příběhů · 1 položek atlasu · Samuel, král Saul a počátky Davidova příběhu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:2SA",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "2. Samuelova",
+   "detail": "1 příběhů · 2 položek atlasu · Davidovo kralování, jeho vítězství, chyby i pokání.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:1KI",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "1. Královská",
+   "detail": "0 příběhů · 1 položek atlasu · Šalomoun, stavba chrámu a rozdělení království.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:2KI",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "2. Královská",
+   "detail": "4 příběhů · 5 položek atlasu · Osudy izraelských a judských králů, Elíša a odchod do zajetí.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:1CH",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "1. Paralipomenon",
+   "detail": "0 příběhů · 1 položek atlasu · Rodokmeny a nové vyprávění dějin od Saula po Davida.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:2CH",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "2. Paralipomenon",
+   "detail": "1 příběhů · 1 položek atlasu · Judští králové, chrám a duchovní obnova až po pád Jeruzaléma.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:EZR",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "Ezdráš",
+   "detail": "0 příběhů · 1 položek atlasu · Návrat z babylonského zajetí a znovuvybudování chrámu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:NEH",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "Nehemjáš",
+   "detail": "0 příběhů · 1 položek atlasu · Obnova jeruzalémských hradeb a života společenství.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:EST",
+   "section": "Knihy",
+   "group": "Historické",
+   "title": "Ester",
+   "detail": "0 příběhů · 1 položek atlasu · Židovská dívka Ester se stává královnou a zachraňuje svůj lid.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JOB",
+   "section": "Knihy",
+   "group": "Poezie a moudrost",
+   "title": "Jób",
+   "detail": "0 příběhů · 1 položek atlasu · Jób zápasí s utrpením a otázkou Boží spravedlnosti.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:PSA",
+   "section": "Knihy",
+   "group": "Poezie a moudrost",
+   "title": "Žalmy",
+   "detail": "0 příběhů · 1 položek atlasu · Písně, modlitby, chvály i nářky izraelského lidu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:PRO",
+   "section": "Knihy",
+   "group": "Poezie a moudrost",
+   "title": "Přísloví",
+   "detail": "0 příběhů · 1 položek atlasu · Krátká moudrá poučení o řeči, práci, přátelství a rozhodování.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:ECC",
+   "section": "Knihy",
+   "group": "Poezie a moudrost",
+   "title": "Kazatel",
+   "detail": "0 příběhů · 1 položek atlasu · Úvahy o smyslu života, čase a pomíjivosti.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:SNG",
+   "section": "Knihy",
+   "group": "Poezie a moudrost",
+   "title": "Píseň písní",
+   "detail": "0 příběhů · 1 položek atlasu · Básnické vyjádření lásky mezi milovanými lidmi.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:ISA",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Izajáš",
+   "detail": "0 příběhů · 0 položek atlasu · Výzvy k nápravě, soud i naděje na budoucí obnovu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JER",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Jeremjáš",
+   "detail": "1 příběhů · 1 položek atlasu · Prorok varuje Judsko před pádem a vyzývá k návratu k Bohu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:LAM",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Pláč Jeremjášův",
+   "detail": "0 příběhů · 0 položek atlasu · Básně truchlící nad zničením Jeruzaléma.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:EZK",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Ezechiel",
+   "detail": "0 příběhů · 0 položek atlasu · Prorocká vidění v zajetí a zaslíbení duchovní obnovy.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:DAN",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Daniel",
+   "detail": "1 příběhů · 1 položek atlasu · Daniel a jeho přátelé v Babyloně; později prorocká vidění.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:HOS",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Ozeáš",
+   "detail": "0 příběhů · 0 položek atlasu · Ozeášovo poselství o Boží věrnosti navzdory lidské nevěrnosti.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JOL",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Jóel",
+   "detail": "0 příběhů · 0 položek atlasu · Výzva k pokání a zaslíbení vylití Božího Ducha.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:AMO",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Ámos",
+   "detail": "0 příběhů · 0 položek atlasu · Prorok odsuzuje útlak chudých a nespravedlnost.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:OBA",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Abdijáš",
+   "detail": "0 příběhů · 0 položek atlasu · Krátké proroctví proti pýše Edómu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JON",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Jonáš",
+   "detail": "0 příběhů · 0 položek atlasu · Jonáš je poslán do Ninive a učí se o Božím soucitu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:MIC",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Micheáš",
+   "detail": "0 příběhů · 0 položek atlasu · Výzva ke spravedlnosti a věrnosti Bohu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:NAM",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Nahum",
+   "detail": "0 příběhů · 0 položek atlasu · Proroctví o pádu mocného města Ninive.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:HAB",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Abakuk",
+   "detail": "0 příběhů · 0 položek atlasu · Prorok se ptá, proč Bůh dopouští nespravedlnost.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:ZEP",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Sofonjáš",
+   "detail": "0 příběhů · 0 položek atlasu · Varování před soudem a výzva hledat Hospodina.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:HAG",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Ageus",
+   "detail": "0 příběhů · 0 položek atlasu · Povzbuzení navrátilců k obnově chrámu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:ZEC",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Zacharjáš",
+   "detail": "0 příběhů · 0 položek atlasu · Vidění, povzbuzení k obnově a naděje na budoucího krále.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:MAL",
+   "section": "Knihy",
+   "group": "Proroci",
+   "title": "Malachiáš",
+   "detail": "0 příběhů · 0 položek atlasu · Výzvy k věrnosti Bohu, poctivé bohoslužbě a naději.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:MAT",
+   "section": "Knihy",
+   "group": "Evangelia",
+   "title": "Matouš",
+   "detail": "0 příběhů · 0 položek atlasu · Ježíšův život a učení se zvláštním důrazem na naplnění Písma.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:MRK",
+   "section": "Knihy",
+   "group": "Evangelia",
+   "title": "Marek",
+   "detail": "0 příběhů · 0 položek atlasu · Rychlé a živé vyprávění o Ježíšových činech a službě.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:LUK",
+   "section": "Knihy",
+   "group": "Evangelia",
+   "title": "Lukáš",
+   "detail": "0 příběhů · 0 položek atlasu · Pečlivé vyprávění o Ježíši, jeho podobenstvích a soucitu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JHN",
+   "section": "Knihy",
+   "group": "Evangelia",
+   "title": "Jan",
+   "detail": "0 příběhů · 0 položek atlasu · Ježíšova znamení a rozhovory zdůrazňující víru a život.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:ACT",
+   "section": "Knihy",
+   "group": "Dějiny církve",
+   "title": "Skutky apoštolů",
+   "detail": "2 příběhů · 2 položek atlasu · Zrod církve, letnice a šíření evangelia od Jeruzaléma dál.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:ROM",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Římanům",
+   "detail": "0 příběhů · 0 položek atlasu · Pavlův výklad evangelia, milosti, víry a nového života.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:1CO",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "1. Korintským",
+   "detail": "0 příběhů · 0 položek atlasu · Odpovědi na otázky a spory v korintském sboru.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:2CO",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "2. Korintským",
+   "detail": "0 příběhů · 0 položek atlasu · Pavel vysvětluje svou službu a povzbuzení uprostřed těžkostí.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:GAL",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Galatským",
+   "detail": "0 příběhů · 0 položek atlasu · Dopis o svobodě v Kristu a životě podle Ducha.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:EPH",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Efezským",
+   "detail": "0 příběhů · 0 položek atlasu · Jednota církve, milost a praktický křesťanský život.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:PHP",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Filipským",
+   "detail": "0 příběhů · 0 položek atlasu · Radost, pokora a věrnost Kristu i v nesnázích.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:COL",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Koloským",
+   "detail": "0 příběhů · 0 položek atlasu · Kristovo prvenství a proměna každodenního života.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:1TH",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "1. Tesalonickým",
+   "detail": "0 příběhů · 0 položek atlasu · Povzbuzení k víře, lásce a naději v Ježíšův návrat.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:2TH",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "2. Tesalonickým",
+   "detail": "0 příběhů · 0 položek atlasu · Povzbuzení k vytrvalosti a klidnému životu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:1TI",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "1. Timoteovi",
+   "detail": "0 příběhů · 0 položek atlasu · Rady pro vedení sboru a zbožný život.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:2TI",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "2. Timoteovi",
+   "detail": "0 příběhů · 0 položek atlasu · Osobní povzbuzení k odvaze a věrné službě.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:TIT",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Titovi",
+   "detail": "0 příběhů · 0 položek atlasu · Rady Titovi pro péči o sbory a dobré skutky.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:PHM",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Filemonovi",
+   "detail": "0 příběhů · 0 položek atlasu · Krátký osobní dopis o Onesimovi a přijetí druhého člověka.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:HEB",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Židům",
+   "detail": "0 příběhů · 0 položek atlasu · Ježíšova jedinečná role, víra a vytrvalost.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JAS",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Jakubův",
+   "detail": "0 příběhů · 0 položek atlasu · Víra, která se projevuje činy a ovládáním řeči.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:1PE",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "1. Petrův",
+   "detail": "0 příběhů · 0 položek atlasu · Povzbuzení křesťanům, kteří procházejí těžkostmi.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:2PE",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "2. Petrův",
+   "detail": "0 příběhů · 0 položek atlasu · Varování před falešnými učiteli a výzva k růstu.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:1JN",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "1. Janův",
+   "detail": "0 příběhů · 0 položek atlasu · Láska, pravda a jistota života s Bohem.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:2JN",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "2. Janův",
+   "detail": "0 příběhů · 0 položek atlasu · Krátký list o pravdě a vzájemné lásce.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:3JN",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "3. Janův",
+   "detail": "0 příběhů · 0 položek atlasu · Osobní dopis chválící pohostinnost Gája.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:JUD",
+   "section": "Knihy",
+   "group": "Dopisy",
+   "title": "Judův",
+   "detail": "0 příběhů · 0 položek atlasu · Výzva chránit víru a vytrvat ve věrnosti.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "book:REV",
+   "section": "Knihy",
+   "group": "Proroctví",
+   "title": "Zjevení Janovo",
+   "detail": "0 příběhů · 0 položek atlasu · Symbolická vidění o duchovním zápasu, naději a Boží obnově.",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:adam",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Adam",
+   "detail": "Genesis 2,7 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eva",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Eva",
+   "detail": "Genesis 2,22 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kain",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Kain",
+   "detail": "Genesis 4,1 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:abel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ábel",
+   "detail": "Genesis 4,2 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:noe",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Noe",
+   "detail": "Genesis 5,29 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:abraham",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Abraham",
+   "detail": "Genesis 11,26 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sara",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Sára",
+   "detail": "Genesis 11,29 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:izak",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Izák",
+   "detail": "Genesis 17,19 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rebeka",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Rebeka",
+   "detail": "Genesis 22,23 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jakob",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jákob",
+   "detail": "Genesis 25,26 · Ilustrace · 7 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ezau",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ezau",
+   "detail": "Genesis 25,25 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rachel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ráchel",
+   "detail": "Genesis 29,6 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lea",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Lea",
+   "detail": "Genesis 29,16 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:laban",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Lában",
+   "detail": "Genesis 24,29 · Ilustrace · 4 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:elisa",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Elíša",
+   "detail": "2. Královská 2; 5–7 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:daniel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Daniel",
+   "detail": "Daniel 1; 6 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pavel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Pavel",
+   "detail": "Skutky 9; 27–28 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eden",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Zahrada Eden",
+   "detail": "Genesis 2,8–17 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:haran",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Cháran",
+   "detail": "Genesis 11,31–12,5; 28,10 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kanaán",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Kanaán",
+   "detail": "Genesis 12,5–9 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:betel",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Bét-el",
+   "detail": "Genesis 28,10–22 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jabok",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Jabok",
+   "detail": "Genesis 32,23–33 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jordán",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Jordán",
+   "detail": "Jozue 3; 2. Královská 5–6; Matouš 3 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mezopotamie",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Mezopotámie",
+   "detail": "Genesis 11,1–9 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:babylon",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Babylon",
+   "detail": "Genesis 11; Daniel 1 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ovce",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Ovce",
+   "detail": "Genesis 4,2 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:koza",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Koza",
+   "detail": "Genesis 15,9 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:velbloud",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Velbloud",
+   "detail": "Genesis 12,16 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:holubice",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Holubice",
+   "detail": "Genesis 8,8 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lev",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Lev",
+   "detail": "Genesis 49,9 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:had",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Had",
+   "detail": "Genesis 3,1 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:oliva",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Olivovník",
+   "detail": "Genesis 8,11 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:obilí",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Obilí",
+   "detail": "Genesis 27,28 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:strom-zivota",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Strom života",
+   "detail": "Genesis 2,9 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:figovnik",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Fíkovník",
+   "detail": "Genesis 3,7 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:archa",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Noemova archa",
+   "detail": "Genesis 6,14–22 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cihla",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Pálená cihla",
+   "detail": "Genesis 11,3–4 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:asfalt",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Asfalt a bitumen",
+   "detail": "Genesis 6,14; 11,3 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:studna",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Studna",
+   "detail": "Genesis 24; 29,1–10 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pamatnik",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Pamětní kámen",
+   "detail": "Genesis 28,18–22; 31,44–52 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lampa",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Olejová lampa",
+   "detail": "Matouš 5,14–16; 25,1–13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sekera",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Sekera",
+   "detail": "2. Královská 6,1–7 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lod",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Loď",
+   "detail": "Skutky 27 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pastyr",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Pastýřství",
+   "detail": "Genesis 29–31; Žalm 23 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:stan",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Život ve stanech",
+   "detail": "Genesis 12,8; 18,1–8 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:putovani",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Putování a cestování",
+   "detail": "Genesis 12,1–9; 28,10–22 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:chleb",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Pečení chleba",
+   "detail": "Genesis 18,6; Matouš 6,11 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pohostinnost",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Pohostinnost",
+   "detail": "Genesis 18,1–8; 24,17–20 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:olej",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Olivový olej",
+   "detail": "Genesis 28,18; Exodus 27,20 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:stvoreni",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Stvoření",
+   "detail": "Genesis 1–2 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sobota",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Sobota",
+   "detail": "Genesis 2,1–3; Exodus 20,8–11 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:smlouva",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Smlouva",
+   "detail": "Genesis 9,8–17; 17,1–8 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:duha",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Duha – znamení smlouvy",
+   "detail": "Genesis 9,8–17 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:obet",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Oběť a oltář",
+   "detail": "Genesis 4,3–5; 8,20–22 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:prvorozenstvi",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Prvorozenství",
+   "detail": "Genesis 25,29–34; 27 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:odpusteni",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Odpuštění",
+   "detail": "Genesis 33,1–11; Matouš 18,21–35 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:prorok",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Prorok",
+   "detail": "2. Královská 2; Daniel 2 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:modlitba",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Modlitba",
+   "detail": "Daniel 6,11; Matouš 6,5–13 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:apostol",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Apoštol",
+   "detail": "Matouš 10,1–4; Římanům 1,1 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:set",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Set",
+   "detail": "Genesis 4,25 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hagar",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Hagar",
+   "detail": "Genesis 16,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:izmael",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Izmael",
+   "detail": "Genesis 16,11 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ketura",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ketura",
+   "detail": "Genesis 25,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:dina",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Dína",
+   "detail": "Genesis 30,21 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:bilha",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Bilha",
+   "detail": "Genesis 29,29 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zilpa",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Zilpa",
+   "detail": "Genesis 29,24 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:josef",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Josef, Jákobův syn",
+   "detail": "Genesis 30,24 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:asenat",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Asenat",
+   "detail": "Genesis 41,45 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rut",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Rút",
+   "detail": "Rút 1,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:noemi",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Noemi",
+   "detail": "Rút 1,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:boaz",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Boáz",
+   "detail": "Rút 2,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mojzis",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Mojžíš",
+   "detail": "Exodus 2,10 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:aron",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Áron",
+   "detail": "Exodus 4,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:miriam",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Miriam",
+   "detail": "Exodus 15,20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sipora",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Sipora",
+   "detail": "Exodus 2,21 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:david",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "David",
+   "detail": "1. Samuelova 16,13 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:batseba",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Batšeba",
+   "detail": "2. Samuelova 12,24 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:salomoun",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Šalomoun",
+   "detail": "1. Královská 3,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:josef-marie",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Josef, Mariin manžel",
+   "detail": "Matouš 1,16–25; 2,13–15 · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:marie",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Marie, Ježíšova matka",
+   "detail": "Lukáš 1,26–56; Matouš 1,16 · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jezis",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ježíš Kristus",
+   "detail": "Matouš 1,1–25 · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ptaci",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Ptáci",
+   "detail": "Genesis 1,20 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:morske-obludy",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Velcí mořští tvorové",
+   "detail": "Genesis 1,21 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ryby",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Ryby",
+   "detail": "Genesis 1,26 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:havran",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Havran",
+   "detail": "Genesis 8,7 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:skot",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Skot",
+   "detail": "Genesis 12,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:osel",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Osel",
+   "detail": "Genesis 12,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hrdlicka",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Hrdlička",
+   "detail": "Genesis 15,9 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kun",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Kůň",
+   "detail": "Genesis 16,12 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zmije",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Zmije",
+   "detail": "Genesis 49,17 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jelen",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Jelen",
+   "detail": "Genesis 49,21 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vlk",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Vlk",
+   "detail": "Genesis 49,27 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zaba",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Žába",
+   "detail": "Exodus 7,27 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:komar",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Komár",
+   "detail": "Exodus 8,12 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:moucha",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Moucha",
+   "detail": "Exodus 8,17 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kobylka",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Kobylka",
+   "detail": "Exodus 10,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pes",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Pes",
+   "detail": "Exodus 11,7 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:krepelka",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Křepelka",
+   "detail": "Exodus 16,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cerv",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Červ",
+   "detail": "Exodus 16,24 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:orel",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Orel",
+   "detail": "Exodus 19,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:srsen",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Sršeň",
+   "detail": "Exodus 23,28 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:daman",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Daman",
+   "detail": "Leviticus 11,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zajic",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Zajíc",
+   "detail": "Leviticus 11,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:prase",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Prase",
+   "detail": "Leviticus 11,7 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:orlosup",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Orlosup",
+   "detail": "Leviticus 11,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:morsky-orel",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Mořský orel",
+   "detail": "Leviticus 11,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lunak",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Luňák",
+   "detail": "Leviticus 11,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jestrab",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Jestřáb",
+   "detail": "Leviticus 11,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pstros",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Pštros",
+   "detail": "Leviticus 11,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sova",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Sova",
+   "detail": "Leviticus 11,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:racek",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Racek",
+   "detail": "Leviticus 11,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sokol",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Sokol",
+   "detail": "Leviticus 11,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sycek",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Sýček",
+   "detail": "Leviticus 11,17 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kormoran",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Kormorán",
+   "detail": "Leviticus 11,17 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vyr",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Výr",
+   "detail": "Leviticus 11,17 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ibis",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Ibis",
+   "detail": "Leviticus 11,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pelikan",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Pelikán",
+   "detail": "Leviticus 11,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sup",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Sup",
+   "detail": "Leviticus 11,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cap",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Čáp",
+   "detail": "Leviticus 11,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:volavka",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Volavka",
+   "detail": "Leviticus 11,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:dudek",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Dudek",
+   "detail": "Leviticus 11,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:netopyr",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Netopýr",
+   "detail": "Leviticus 11,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sarance",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Saranče",
+   "detail": "Leviticus 11,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cvrcek",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Cvrček",
+   "detail": "Leviticus 11,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:konik",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Koník",
+   "detail": "Leviticus 11,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lasice",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Lasice",
+   "detail": "Leviticus 11,29 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:krysa",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Krysa",
+   "detail": "Leviticus 11,29 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jester",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Ještěři",
+   "detail": "Leviticus 11,29 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:gekon",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Gekon",
+   "detail": "Leviticus 11,30 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:varan",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Varan",
+   "detail": "Leviticus 11,30 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jesterka",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Ještěrka",
+   "detail": "Leviticus 11,30 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mlok",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Mlok",
+   "detail": "Leviticus 11,30 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:chameleon",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Chameleon",
+   "detail": "Leviticus 11,30 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:buvol",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Buvol",
+   "detail": "Numeri 23,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vosa",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Vosa",
+   "detail": "Deuteronomium 1,44 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:stir",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Štír",
+   "detail": "Deuteronomium 8,15 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:gazela",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Gazela",
+   "detail": "Deuteronomium 12,15 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:danek",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Daněk",
+   "detail": "Deuteronomium 14,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kozorozec",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Kozorožec",
+   "detail": "Deuteronomium 14,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kamzik",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Kamzík",
+   "detail": "Deuteronomium 14,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:antilopa",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Antilopa",
+   "detail": "Deuteronomium 14,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:muflon",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Muflon",
+   "detail": "Deuteronomium 14,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mrchozrout",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Mrchožravý pták",
+   "detail": "Deuteronomium 14,17 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vcela",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Včela",
+   "detail": "Soudců 14,8 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:liska",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Liška",
+   "detail": "Soudců 15,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:medved",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Medvěd",
+   "detail": "1. Samuelova 17,34 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:blecha",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Blecha",
+   "detail": "1. Samuelova 24,15 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:koroptev",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Koroptev",
+   "detail": "1. Samuelova 26,20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mezek",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Mezek a mula",
+   "detail": "2. Samuelova 13,29 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:housenka",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Housenka",
+   "detail": "1. Královská 8,37 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:slon",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Slon",
+   "detail": "1. Královská 10,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:opice",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Opice",
+   "detail": "1. Královská 10,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pav",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Páv",
+   "detail": "1. Královská 10,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:leviatan",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Leviatan",
+   "detail": "Jób 3,8 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mol",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Mol",
+   "detail": "Jób 4,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:drak",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Drak",
+   "detail": "Jób 7,12 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pavouk",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Pavouk",
+   "detail": "Jób 8,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:divoky-osel",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Divoký osel",
+   "detail": "Jób 11,12 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:larva",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Larva",
+   "detail": "Jób 25,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sakal",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Šakal",
+   "detail": "Jób 30,29 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kur-domaci",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Kohout a slepice",
+   "detail": "Jób 38,36 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:krkavec",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Krkavec",
+   "detail": "Jób 38,41 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:behemot",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Behemot",
+   "detail": "Jób 40,15 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:slimak",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Slimák",
+   "detail": "Žalm 58,9 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kanec",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Kanec",
+   "detail": "Žalm 80,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vrabec",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Vrabec",
+   "detail": "Žalm 84,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vlastovka",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Vlaštovka",
+   "detail": "Žalm 84,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mravenec",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Mravenec",
+   "detail": "Přísloví 6,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pijavice",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Pijavice",
+   "detail": "Přísloví 30,15 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:leopard",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Leopard",
+   "detail": "Píseň písní 4,8 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:potkan",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Potkan",
+   "detail": "Izajáš 2,20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hyena",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Hyena",
+   "detail": "Izajáš 13,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:drozd",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Drozd",
+   "detail": "Izajáš 38,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rorys",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Rorýs",
+   "detail": "Izajáš 38,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ovad",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Ovád",
+   "detail": "Jeremjáš 46,20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:krokodyl",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Krokodýl",
+   "detail": "Ezechiel 29,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ponrava",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Ponrava",
+   "detail": "Joel 1,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:velka-ryba",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Jonášova velká ryba",
+   "detail": "Jonáš 2,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:selma-zjeveni",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Šelma ze Zjevení",
+   "detail": "Zjevení 13,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:strom-poznani",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Strom poznání dobra i zla",
+   "detail": "Genesis 2,9 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vonna-pryskyrice",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Vonná pryskyřice",
+   "detail": "Genesis 2,12 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:trni",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Trní",
+   "detail": "Genesis 3,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cypris",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Cypřiš",
+   "detail": "Genesis 6,14 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rakosi",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Rákosí",
+   "detail": "Genesis 6,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vinna-reva",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Vinná réva",
+   "detail": "Genesis 9,20 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:dub",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Dub",
+   "detail": "Genesis 12,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:tamarysek",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Tamaryšek",
+   "detail": "Genesis 21,33 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cocka",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Čočka",
+   "detail": "Genesis 25,34 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mandragora",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Mandragora",
+   "detail": "Genesis 30,14 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:psenice",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Pšenice",
+   "detail": "Genesis 30,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:topol",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Topol",
+   "detail": "Genesis 30,37 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mandlon",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Mandloň",
+   "detail": "Genesis 30,37 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:platan",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Platan",
+   "detail": "Genesis 30,37 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:balzam",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Balzám",
+   "detail": "Genesis 37,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:myrha",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Myrhovník a myrha",
+   "detail": "Genesis 37,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pistacie",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Pistácie",
+   "detail": "Genesis 43,11 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:horici-ker",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Hořící keř",
+   "detail": "Exodus 3,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:len",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Len",
+   "detail": "Exodus 9,31 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jecmen",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Ječmen",
+   "detail": "Exodus 9,31 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:spalda",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Špalda",
+   "detail": "Exodus 9,32 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:yzop",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Yzop",
+   "detail": "Exodus 12,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:palma",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Palma",
+   "detail": "Exodus 15,27 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:koriandr",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Koriandr",
+   "detail": "Exodus 16,31 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:akacie",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Akácie",
+   "detail": "Exodus 25,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kadidlovnik",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Kadidlovník a kadidlo",
+   "detail": "Exodus 25,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:granatovnik",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Granátovník",
+   "detail": "Exodus 28,33 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:skorice",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Skořicovník",
+   "detail": "Exodus 30,23 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:puskvorec",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Puškvorec",
+   "detail": "Exodus 30,23 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kasie",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Kasie",
+   "detail": "Exodus 30,24 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:galbanum",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Galbanum",
+   "detail": "Exodus 30,34 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cedr",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Cedr",
+   "detail": "Leviticus 14,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:myrta",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Myrta",
+   "detail": "Leviticus 23,40 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vrba",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Vrba",
+   "detail": "Leviticus 23,40 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:citrus",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Citrusový strom",
+   "detail": "Leviticus 23,40 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:okurka",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Okurka",
+   "detail": "Numeri 11,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:meloun",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Meloun",
+   "detail": "Numeri 11,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:porek",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Pórek",
+   "detail": "Numeri 11,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cibule",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Cibule",
+   "detail": "Numeri 11,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cesnek",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Česnek",
+   "detail": "Numeri 11,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:trava",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Tráva",
+   "detail": "Numeri 22,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:aloe",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Vonná aloe",
+   "detail": "Numeri 24,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:moruse",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Moruše",
+   "detail": "2. Samuelova 5,23 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:fazole",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Fazole a boby",
+   "detail": "2. Samuelova 17,28 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lilie",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Lilie",
+   "detail": "1. Královská 7,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:santal",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Santálovník",
+   "detail": "1. Královská 10,11 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jalovec",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Jalovec",
+   "detail": "1. Královská 19,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:tykev",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Divoká tykev",
+   "detail": "2. Královská 4,39 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:bodlak",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Bodlák",
+   "detail": "2. Královská 14,9 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:papyrus",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Papyrus",
+   "detail": "Jób 8,11 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kopriva",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Kopřiva",
+   "detail": "Jób 30,7 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:trnovnik",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Trnovník v knize Jób",
+   "detail": "Jób 40,21 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pelynek",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Pelyněk",
+   "detail": "Přísloví 5,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:nard",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Nardovník a nard",
+   "detail": "Píseň písní 1,12 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hena",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Hena",
+   "detail": "Píseň písní 1,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ruze",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Růže",
+   "detail": "Píseň písní 2,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jablon",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Jabloň",
+   "detail": "Píseň písní 2,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:safran",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Šafrán",
+   "detail": "Píseň písní 4,14 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:oresak",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Ořešák",
+   "detail": "Píseň písní 6,11 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kopr",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Kopr",
+   "detail": "Izajáš 28,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kmin",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Kmín",
+   "detail": "Izajáš 28,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jilm",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Jilm",
+   "detail": "Izajáš 41,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jedle",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Jedle",
+   "detail": "Izajáš 41,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:proso",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Proso",
+   "detail": "Ezechiel 4,9 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eben",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Ebenovník",
+   "detail": "Ezechiel 27,15 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lopuch",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Jonášův lopuch",
+   "detail": "Jonáš 4,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:koukol",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Koukol",
+   "detail": "Matouš 13,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:horcice",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Hořčice",
+   "detail": "Matouš 13,31 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mata",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Máta",
+   "detail": "Matouš 23,23 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:routa",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Routa",
+   "detail": "Lukáš 11,42 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rohovnik",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Rohovník",
+   "detail": "Lukáš 15,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:plany-fikovnik",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Planý fíkovník",
+   "detail": "Lukáš 19,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:tubal-kain",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Tubal-kain",
+   "detail": "Genesis 4,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:naama",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Naama",
+   "detail": "Genesis 4,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:enos",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Enoš",
+   "detail": "Genesis 4,26 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:enoch",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Enoch",
+   "detail": "Genesis 5,18 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:metuzalem",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Metuzalém",
+   "detail": "Genesis 5,21 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lamech-set",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Lámech, Noemův otec",
+   "detail": "Genesis 5,25 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sem",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Sem",
+   "detail": "Genesis 5,32 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cham",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Chám",
+   "detail": "Genesis 5,32 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jafet",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jáfet",
+   "detail": "Genesis 5,32 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:noemova-zena",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Noemova žena",
+   "detail": "Genesis 6,18 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:nimrod",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Nimrod",
+   "detail": "Genesis 10,8 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:terach",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Terach",
+   "detail": "Genesis 11,24 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:nachor",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Náchor",
+   "detail": "Genesis 11,27 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lot",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Lot",
+   "detail": "Genesis 11,27 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:milka",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Milka",
+   "detail": "Genesis 11,29 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:melchizedek",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Melchisedech",
+   "detail": "Genesis 14,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:lotova-zena",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Lotova žena",
+   "detail": "Genesis 19,15 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:betuel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Betuel",
+   "detail": "Genesis 22,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:abrahamuv-sluzebnik",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Abrahamův služebník u studny",
+   "detail": "Genesis 24,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ruben",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ruben",
+   "detail": "Genesis 29,32 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:simeon",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Šimeon",
+   "detail": "Genesis 29,33 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:levi",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Levi",
+   "detail": "Genesis 29,34 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:juda",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Juda",
+   "detail": "Genesis 29,35 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:dan",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Dan",
+   "detail": "Genesis 30,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:neftali",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Neftalí",
+   "detail": "Genesis 30,8 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:gad",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Gád",
+   "detail": "Genesis 30,11 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:aser",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ašer",
+   "detail": "Genesis 30,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:isachar",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Isachar",
+   "detail": "Genesis 30,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zabulon",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Zabulon",
+   "detail": "Genesis 30,20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:debora-chuva",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Debora, Rebečina chůva",
+   "detail": "Genesis 35,8 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:benjamin",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Benjamín",
+   "detail": "Genesis 35,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:potifar",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Potifar",
+   "detail": "Genesis 37,36 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:tamar",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Támar, žena z Judova rodu",
+   "detail": "Genesis 38,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:potifarova-zena",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Potifarova žena",
+   "detail": "Genesis 39,7 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cisnik",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Faraonův číšník",
+   "detail": "Genesis 40,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pekar",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Faraonův pekař",
+   "detail": "Genesis 40,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:faraon-josef",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Faraon v Josefově příběhu",
+   "detail": "Genesis 41,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:manases",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Manases",
+   "detail": "Genesis 41,51 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:efraim",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Efraim",
+   "detail": "Genesis 41,52 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-adam",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Od Adama k Noemovi",
+   "detail": "Genesis 4–5 · Ilustrace · 4 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-noe",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Noe a jeho synové",
+   "detail": "Genesis 6–10 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-abraham",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Abrahamova rodina",
+   "detail": "Genesis 16; 21; 25 · Ilustrace · 3 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-jakob",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Jákobovy děti",
+   "detail": "Genesis 29–30; 35; 41 · Ilustrace · 7 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-rebeka",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Rebeka a Lában",
+   "detail": "Genesis 22,20–23 a 24,15–29 a 29,10–16 · Ilustrace · 4 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-rut",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Rút, Noemi a Boáz",
+   "detail": "Rút 1; 4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-mojzis",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Mojžíš, Áron a Miriam",
+   "detail": "Exodus 6; 18; Numeri 26 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-david",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "David a jeho rodina",
+   "detail": "1. Paralipomenon 3; Matouš 1; Lukáš 3 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-saul",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Saul, Jonatan a Mefíbóšet",
+   "detail": "1. Samuelova 14,49 a 2. Samuelova 9 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rod-jezis",
+   "section": "Encyklopedie",
+   "group": "Rodokmeny",
+   "title": "Ježíšův rodokmen podle Matouše",
+   "detail": "Matouš 1,1–17 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:josias",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jošijáš",
+   "detail": "2. Královská 22–23 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ehud",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ehúd",
+   "detail": "Soudců 3,15 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ebed-melech",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ebed-melech",
+   "detail": "Jeremjáš 38,7–13 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jeremias",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jeremjáš",
+   "detail": "Jeremjáš 38 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eutychos",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Eutychos",
+   "detail": "Skutky 20,7–12 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-mill",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Ruční mlýnek",
+   "detail": "Matouš 24,41 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-jug",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Hliněný džbán",
+   "detail": "Genesis 24,15–20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-basket",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Pletený košík",
+   "detail": "Jan 6,12–13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-waterskin",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Kožený měch",
+   "detail": "Genesis 21,14–19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-scroll",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Svitek",
+   "detail": "Lukáš 4,16–21 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-sickle",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Srp",
+   "detail": "Deuteronomium 23,26 (číslování se může lišit) · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-plow",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Dřevěný pluh",
+   "detail": "Lukáš 9,62 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-yoke",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Jho",
+   "detail": "Matouš 11,28–30 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-spindle",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Vřeteno",
+   "detail": "Přísloví 31,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-balance",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Miskové váhy",
+   "detail": "Přísloví 11,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-coins",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Stříbrné mince",
+   "detail": "Lukáš 15,8–10 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-seal",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Pečetidlo",
+   "detail": "Genesis 38,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-tablet",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Hliněná tabulka",
+   "detail": "Abakuk 2,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-needle",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Jehla",
+   "detail": "Matouš 19,24 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-flask",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Nádobka na olej",
+   "detail": "1. Královská 17,12–16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-staff",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Pastýřská hůl",
+   "detail": "Žalm 23,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-sling",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Prak",
+   "detail": "1. Samuelova 17,40–50 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-net",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Rybářská síť",
+   "detail": "Matouš 4,18–20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-anchor",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Kotva",
+   "detail": "Skutky 27,29 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-oar",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Veslo",
+   "detail": "Jonáš 1,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-sandals",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Kožené sandály",
+   "detail": "Exodus 3,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-lyre",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Lyra",
+   "detail": "1. Samuelova 16,23 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-shofar",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Šofar",
+   "detail": "Jozue 6,4 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-cymbals",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Činely",
+   "detail": "Žalm 150,5 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-drum",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Rámový bubínek",
+   "detail": "Exodus 15,20 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-tablets",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Kamenné desky",
+   "detail": "Exodus 31,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:arch-altar",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Kamenný oltář",
+   "detail": "Genesis 8,20 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ur",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Ur",
+   "detail": "Genesis 11,31 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hebron",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Hebron",
+   "detail": "Genesis 13,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:berseba",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Beer-šeba",
+   "detail": "Genesis 26,23 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:egypt",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Egypt",
+   "detail": "Genesis 12,10 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:moab",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Moáb",
+   "detail": "Rút 1,1 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sinaj",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Hora Sinaj",
+   "detail": "Exodus 19,20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jericho",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Jericho",
+   "detail": "Jozue 6,1 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jeruzalem",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Jeruzalém",
+   "detail": "2. Samuelova 5,7 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:betlem",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Betlém",
+   "detail": "Rút 1,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:samari",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Samaří",
+   "detail": "1. Královská 16,24 · Ilustrace · 2 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:ninive",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Ninive",
+   "detail": "Jonáš 3,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:susa",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Súsy",
+   "detail": "Ester 1,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:nazaret",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Nazaret",
+   "detail": "Lukáš 2,39 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kafarnaum",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Kafarnaum",
+   "detail": "Matouš 4,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:galilejske-jezero",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Galilejské jezero",
+   "detail": "Marek 1,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mrtve-more",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Mrtvé moře",
+   "detail": "Genesis 14,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hrncirstvi",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Hrnčířství",
+   "detail": "Jeremjáš 18,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:tesarstvi",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Tesařství a práce se dřevem",
+   "detail": "Marek 6,3 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rybolov",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Rybolov",
+   "detail": "Matouš 4,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zen",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Žně a sklizeň obilí",
+   "detail": "Rút 2,2 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:tkani",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Předení a tkaní",
+   "detail": "Exodus 35,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:trziste",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Tržiště a obchod",
+   "detail": "Přísloví 11,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mestska-brana",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Městská brána",
+   "detail": "Rút 4,1 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:svatebni-hostina",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Svatba a svatební hostina",
+   "detail": "Genesis 29,22 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:amram",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Amram",
+   "detail": "Exodus 6,20 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jochebed",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jochebed",
+   "detail": "Exodus 2,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:faraonova-dcera",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Faraonova dcera",
+   "detail": "Exodus 2,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jetro",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jetro",
+   "detail": "Exodus 3,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:besalel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Becaleel",
+   "detail": "Exodus 31,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kehat",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Kehat",
+   "detail": "Exodus 6,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eliseba",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Elišeba",
+   "detail": "Exodus 6,23 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:gersom-mojzis",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Geršom",
+   "detail": "Exodus 2,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eliezer-mojzis",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Eliezer, Mojžíšův syn",
+   "detail": "Exodus 18,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:nadab",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Nádab, Áronův syn",
+   "detail": "Exodus 24,9 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:abihu",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Abihu",
+   "detail": "Exodus 28,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eleazar-aron",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Eleazar, Áronův syn",
+   "detail": "Exodus 6,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:itamar",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Itamar",
+   "detail": "Exodus 6,23 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:putielova-dcera",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Putielova dcera",
+   "detail": "Exodus 6,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pinchas",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Pinchas",
+   "detail": "Exodus 6,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:bileam",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Bileám",
+   "detail": "Numeri 22,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:balak",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Balák",
+   "detail": "Numeri 22,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jozue",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jozue",
+   "detail": "Numeri 13,16 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kaleb",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Káleb",
+   "detail": "Numeri 13,30 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rachab",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Rachab",
+   "detail": "Jozue 2,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eglon",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Eglón",
+   "detail": "Soudců 3,12 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:debora",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Debora",
+   "detail": "Soudců 4,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:barak",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Barák",
+   "detail": "Soudců 4,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:gideon",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Gedeon",
+   "detail": "Soudců 6,12 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:samson",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Samson",
+   "detail": "Soudců 13,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:delila",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Delila",
+   "detail": "Soudců 16,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:elimelech",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Elimelech",
+   "detail": "Rút 1,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:machlon",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Machlon",
+   "detail": "Rút 1,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kiljon",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Kiljon",
+   "detail": "Rút 1,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:orpa",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Orpa",
+   "detail": "Rút 1,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:obed",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Obéd",
+   "detail": "Rút 4,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:anna-samuel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Hana, Samuelova matka",
+   "detail": "1. Samuelova 1,10 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:eli",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Élí",
+   "detail": "1. Samuelova 1,9 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:samuel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Samuel",
+   "detail": "1. Samuelova 3,10 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:saul",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Saul, první izraelský král",
+   "detail": "1. Samuelova 9,2 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jonatan",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jonatan",
+   "detail": "1. Samuelova 18,1 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jisaj",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jišaj",
+   "detail": "Rút 4,22 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:golias",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Goliáš",
+   "detail": "1. Samuelova 17,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:abigajil",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Abigail",
+   "detail": "1. Samuelova 25,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mefiboset",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Mefíbóšet",
+   "detail": "2. Samuelova 4,4 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mika-mefiboset",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Míka, Mefíbóšetův syn",
+   "detail": "2. Samuelova 9,6 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:siba",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Cíba (Síba)",
+   "detail": "2. Samuelova 9,2 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:natan",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Nátan, prorok",
+   "detail": "2. Samuelova 7,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rechoboam",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Rechoboám",
+   "detail": "1. Královská 12,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jeroboam",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jeroboám I.",
+   "detail": "1. Královská 11,26 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:achijas",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Achijáš ze Šíla",
+   "detail": "1. Královská 11,29 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:achab",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Achab",
+   "detail": "1. Královská 16,29 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jezabel",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jezábel",
+   "detail": "1. Královská 16,31 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vdova-sarepta",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Vdova ze Sarepty",
+   "detail": "1. Královská 17,10 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:amos",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Ámos",
+   "detail": "Ámos 1,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:chizkijas",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Chizkijáš",
+   "detail": "2. Královská 18,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:izajas",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Izajáš",
+   "detail": "Izajáš 6,8 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:elijas",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Elijáš",
+   "detail": "1. Královská 17,6 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jonas",
+   "section": "Encyklopedie",
+   "group": "Postavy",
+   "title": "Jonáš",
+   "detail": "Jonáš 1,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kovarstvi",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Kovářství",
+   "detail": "1. Samuelova 13,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zlatnictvi",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Zlatnictví",
+   "detail": "Exodus 35,32 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:barveni",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Barvení látek",
+   "detail": "Exodus 35,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vyroba-stanu",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Výroba stanů",
+   "detail": "Skutky apoštolů 18,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:suknice",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Suknice neboli tunika",
+   "detail": "Genesis 37,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:plast",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Plášť",
+   "detail": "Exodus 22,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pas",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Pás k oděvu",
+   "detail": "Jeremjáš 13,1 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:naprsnik",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Áronův náprsník",
+   "detail": "Exodus 28,15 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cockova-kase",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Čočková kaše",
+   "detail": "Genesis 25,29 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:med",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Med",
+   "detail": "1. Samuelova 14,25 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:mleko",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Mléko a mléčné výrobky",
+   "detail": "Genesis 18,8 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:stanovy-kolik",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Stanový kolík a kladivo",
+   "detail": "Exodus 27,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sichem",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Šechem (Šekem)",
+   "detail": "Genesis 33,18 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jafa",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Jafa",
+   "detail": "Jonáš 1,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:nil",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Nil",
+   "detail": "Exodus 2,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rosa",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Ranní rosa",
+   "detail": "Exodus 16,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:beran",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Beran",
+   "detail": "Genesis 22,13 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:jehne",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Jehně",
+   "detail": "2. Samuelova 12,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kuzle",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Kůzle",
+   "detail": "Genesis 27,9 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:oslatko",
+   "section": "Encyklopedie",
+   "group": "Zvířata",
+   "title": "Oslátko",
+   "detail": "Matouš 21,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kapara",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Kapara trnitá",
+   "detail": "Kazatel 12,5 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:fiky",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Fíky",
+   "detail": "1. Samuelova 25,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:rozinky",
+   "section": "Encyklopedie",
+   "group": "Rostliny",
+   "title": "Rozinky",
+   "detail": "1. Samuelova 25,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:aronova-hul",
+   "section": "Encyklopedie",
+   "group": "Předměty",
+   "title": "Áronova hůl",
+   "detail": "Numeri 17,18 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:karmel",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Hora Karmel",
+   "detail": "1. Královská 18,19 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sarepta",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Sarepta",
+   "detail": "1. Královská 17,9 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:kerit",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Potok Kerít",
+   "detail": "1. Královská 17,3 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:dotan",
+   "section": "Encyklopedie",
+   "group": "Místa",
+   "title": "Dótan",
+   "detail": "Genesis 37,17 · Ilustrace · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vinice",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Vinice",
+   "detail": "Izajáš 5,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vinny-lis",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Vinný lis",
+   "detail": "Soudců 6,11 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:humno",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Humno",
+   "detail": "Rút 3,2 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pec-chleb",
+   "section": "Encyklopedie",
+   "group": "Život v biblické době",
+   "title": "Pec na chleba",
+   "detail": "Leviticus 2,4 · Ilustrace · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:milost",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Milost",
+   "detail": "Efezským 2,8 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vira",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Víra",
+   "detail": "Židům 11,1 · Ilustrace · Kvíz · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pokani",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Pokání",
+   "detail": "Lukáš 15,18 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:krest",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Křest",
+   "detail": "Matouš 3,16 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:svatyne",
+   "section": "Encyklopedie",
+   "group": "Biblické stavby",
+   "title": "Stan setkávání",
+   "detail": "Exodus 25,8 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:chram",
+   "section": "Encyklopedie",
+   "group": "Biblické stavby",
+   "title": "Šalomounův chrám",
+   "detail": "1. Královská 6,1 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:synagoga",
+   "section": "Encyklopedie",
+   "group": "Biblické stavby",
+   "title": "Synagoga",
+   "detail": "Lukáš 4,16 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:palac",
+   "section": "Encyklopedie",
+   "group": "Biblické stavby",
+   "title": "Královský palác",
+   "detail": "1. Královská 7,1 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hradby",
+   "section": "Encyklopedie",
+   "group": "Biblické stavby",
+   "title": "Městské hradby",
+   "detail": "Jozue 2,15 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vez-vinice",
+   "section": "Encyklopedie",
+   "group": "Biblické stavby",
+   "title": "Strážní věž na vinici",
+   "detail": "Izajáš 5,2 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:loket",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Loket",
+   "detail": "Genesis 6,15 · Ilustrace · Kvíz · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:efa",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Éfa",
+   "detail": "Rút 2,17 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sekel",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Šekel",
+   "detail": "Genesis 23,16 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:denar",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Denár",
+   "detail": "Matouš 20,2 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:harfa",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Harfa",
+   "detail": "Žalm 33,2 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pistala",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Píšťala",
+   "detail": "1. Královská 1,40 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hrich",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Hřích",
+   "detail": "1. Janova 3,4 · Ilustrace · Kvíz · 1 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:spaseni",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Spasení",
+   "detail": "Jan 3,16 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pozehnani",
+   "section": "Encyklopedie",
+   "group": "Biblické pojmy",
+   "title": "Požehnání",
+   "detail": "Genesis 12,2 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:talent",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Talent neboli hřivna",
+   "detail": "Exodus 38,25 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:omer",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Ómer",
+   "detail": "Exodus 16,16 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:trubky",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Stříbrné trubky",
+   "detail": "Numeri 10,2 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zvonky",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Zlaté zvonky",
+   "detail": "Exodus 28,33 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:hin",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Hín",
+   "detail": "Exodus 30,24 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:bat",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Bat",
+   "detail": "1. Královská 7,26 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:pid",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Píď",
+   "detail": "Exodus 28,16 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:stadion",
+   "section": "Encyklopedie",
+   "group": "Míry, váhy a peníze",
+   "title": "Stadion",
+   "detail": "Jan 11,18 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:dum-strecha",
+   "section": "Encyklopedie",
+   "group": "Biblické stavby",
+   "title": "Dům s plochou střechou",
+   "detail": "Marek 2,4 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:vodovod",
+   "section": "Encyklopedie",
+   "group": "Biblické stavby",
+   "title": "Vodovod",
+   "detail": "2. Královská 20,20 · Ilustrace · Kvíz · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:sistrum",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Chřestidlo (sistrum)",
+   "detail": "2. Samuelova 6,5 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:desetistrunny",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Desetistrunný nástroj",
+   "detail": "Žalm 33,2 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:citera",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Citera",
+   "detail": "Daniel 3,5 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:cimbal",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Cimbál",
+   "detail": "Daniel 3,5 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "entry:zvon",
+   "section": "Encyklopedie",
+   "group": "Hudební nástroje",
+   "title": "Zvon",
+   "detail": "1. Korintským 13,1 · Ilustrace · Kvíz · Zvuk · 0 příběhů",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:genesis",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Abrahamova cesta",
+   "detail": "map-genesis.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:noe",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Jak mohla vypadat Noemova archa",
+   "detail": "noe-ark-plan.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:babel",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Jak se stavělo z cihel",
+   "detail": "babel-workshop.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:abram",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Abramovo putování z Cháranu do Egypta",
+   "detail": "map-genesis.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:ladder",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Jákobova cesta do Cháranu",
+   "detail": "ladder-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:rachel",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Jákob a Ráchel u studny",
+   "detail": "rachel-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:wedding",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Lábanova usedlost a okolí Cháranu",
+   "detail": "wedding-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:family",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Jákobova rodina a stáda",
+   "detail": "family-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:flight",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Z Cháranu do Gileádu",
+   "detail": "flight-map-v261.svg",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:jabbok",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Jákob u řeky Jabok",
+   "detail": "jabbok-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:reunion",
+   "section": "Atlas",
+   "group": "Genesis",
+   "title": "Setkání Jákoba s Ezauem",
+   "detail": "reunion-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:exodus",
+   "section": "Atlas",
+   "group": "Exodus",
+   "title": "Cesta z Egypta",
+   "detail": "map-exodus.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:leviticus",
+   "section": "Atlas",
+   "group": "Leviticus",
+   "title": "Stan setkávání a jeho vybavení",
+   "detail": "leviticus-sanctuary.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:numeri",
+   "section": "Atlas",
+   "group": "Numeri",
+   "title": "Od Sinaje k Jordánu",
+   "detail": "map-numeri.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:jozue",
+   "section": "Atlas",
+   "group": "Jozue",
+   "title": "Mapa Jozuova příběhu",
+   "detail": "map-jozue.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:ehud",
+   "section": "Atlas",
+   "group": "Soudců",
+   "title": "Ehúd – levoruký zachránce",
+   "detail": "ehud-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:rut",
+   "section": "Atlas",
+   "group": "Rút",
+   "title": "Z Moábu do Betléma",
+   "detail": "map-rut.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:first-samuel",
+   "section": "Atlas",
+   "group": "1. Samuelova",
+   "title": "Samuel a David",
+   "detail": "map-first-samuel.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:second-samuel",
+   "section": "Atlas",
+   "group": "2. Samuelova",
+   "title": "Davidovo království",
+   "detail": "map-second-samuel.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:mefiboset",
+   "section": "Atlas",
+   "group": "2. Samuelova",
+   "title": "David a Mefíbóšet",
+   "detail": "royal-mefiboset-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:first-kings",
+   "section": "Atlas",
+   "group": "1. Královská",
+   "title": "Chrám a rozdělené království",
+   "detail": "map-first-kings.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:second-kings",
+   "section": "Atlas",
+   "group": "2. Královská",
+   "title": "Elíšovy příběhy a judští králové",
+   "detail": "map-second-kings.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:sekera",
+   "section": "Atlas",
+   "group": "2. Královská",
+   "title": "Plovoucí sekera",
+   "detail": "sekera-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:elisa",
+   "section": "Atlas",
+   "group": "2. Královská",
+   "title": "Elíša a neviditelné vojsko",
+   "detail": "elisha-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:malomocni",
+   "section": "Atlas",
+   "group": "2. Královská",
+   "title": "Čtyři malomocní",
+   "detail": "malo-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:josias",
+   "section": "Atlas",
+   "group": "2. Královská",
+   "title": "Jošijáš a kniha Zákona",
+   "detail": "royal-josias-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:first-chronicles",
+   "section": "Atlas",
+   "group": "1. Paralipomenon",
+   "title": "Mapa Davidovy vlády",
+   "detail": "map-first-chronicles.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:second-chronicles",
+   "section": "Atlas",
+   "group": "2. Paralipomenon",
+   "title": "Mapa chrámu a judských králů",
+   "detail": "map-second-chronicles.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:ezra",
+   "section": "Atlas",
+   "group": "Ezdráš",
+   "title": "Návrat z Babylonu",
+   "detail": "map-ezra.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:nehemiah",
+   "section": "Atlas",
+   "group": "Nehemjáš",
+   "title": "Hradby Jeruzaléma",
+   "detail": "map-nehemiah.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:esther",
+   "section": "Atlas",
+   "group": "Ester",
+   "title": "Palác v Súsách",
+   "detail": "map-esther.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:job",
+   "section": "Atlas",
+   "group": "Jób",
+   "title": "Země Úc a okolní krajina",
+   "detail": "map-job.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:psalms",
+   "section": "Atlas",
+   "group": "Žalmy",
+   "title": "Místa, o kterých se zpívá v Žalmech",
+   "detail": "map-psalms.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:proverbs",
+   "section": "Atlas",
+   "group": "Přísloví",
+   "title": "Kreslený plán města moudrosti",
+   "detail": "map-proverbs.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:ecclesiastes",
+   "section": "Atlas",
+   "group": "Kazatel",
+   "title": "Kreslená krajina pod sluncem",
+   "detail": "map-ecclesiastes.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:song-of-songs",
+   "section": "Atlas",
+   "group": "Píseň písní",
+   "title": "Místa, o kterých se zpívá v Písni písní",
+   "detail": "map-song-of-songs.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:ebed-melech",
+   "section": "Atlas",
+   "group": "Jeremjáš",
+   "title": "Záchrana z bahna: Jeruzalém",
+   "detail": "ebed-jerusalem-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:daniel",
+   "section": "Atlas",
+   "group": "Daniel",
+   "title": "Babylon za Danielových časů",
+   "detail": "daniel-babylon-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:eutychos",
+   "section": "Atlas",
+   "group": "Skutky apoštolů",
+   "title": "Eutychos – večer plný překvapení",
+   "detail": "eutych-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "map:pavel",
+   "section": "Atlas",
+   "group": "Skutky apoštolů",
+   "title": "Pavlova plavba a ztroskotání",
+   "detail": "pavel-map.webp",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:creation",
+   "section": "Časová osa",
+   "group": "Počátky světa",
+   "title": "Bůh tvoří svět",
+   "detail": "Genesis 1,1–2,3 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:eden",
+   "section": "Časová osa",
+   "group": "Počátky světa",
+   "title": "Adam a Eva v ráji",
+   "detail": "Genesis 2,4–25 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:fall",
+   "section": "Časová osa",
+   "group": "Počátky světa",
+   "title": "Ztracený ráj",
+   "detail": "Genesis 3 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:kain",
+   "section": "Časová osa",
+   "group": "Počátky světa",
+   "title": "Kain a Ábel",
+   "detail": "Genesis 4,1–16 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:enoch",
+   "section": "Časová osa",
+   "group": "Počátky světa",
+   "title": "Adamovi potomci a Enoch",
+   "detail": "Genesis 5 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:flood",
+   "section": "Časová osa",
+   "group": "Počátky světa",
+   "title": "Noe a potopa",
+   "detail": "Genesis 6–9 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:babel",
+   "section": "Časová osa",
+   "group": "Počátky světa",
+   "title": "Babylonská věž",
+   "detail": "Genesis 11,1–9 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:abram",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Abraham vyráží na cestu",
+   "detail": "Genesis 12,1–9 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:lot",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Abraham a Lot",
+   "detail": "Genesis 13–14 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:covenant",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Boží smlouva s Abrahamem",
+   "detail": "Genesis 15; 17 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:ishmael",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Hagar a Izmael",
+   "detail": "Genesis 16; 21,8–21 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:sodom",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Sodoma a Gomora",
+   "detail": "Genesis 18–19 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:isaac",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Narodil se Izák",
+   "detail": "Genesis 21,1–7 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:moriah",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Abrahamova zkouška",
+   "detail": "Genesis 22,1–19 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:rebeka",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Izák a Rebeka",
+   "detail": "Genesis 24 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:birthright",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Ezau a Jákob",
+   "detail": "Genesis 25,19–34; 27 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:ladder",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Jákobův sen o žebříku",
+   "detail": "Genesis 28,10–22 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:rachel",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Jákob potkává Ráchel",
+   "detail": "Genesis 29,1–14 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:wedding",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Dvě svatby a dlouhá služba",
+   "detail": "Genesis 29,15–30 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:family",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Jákobova velká rodina",
+   "detail": "Genesis 29,31–30,43 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:flight",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Odchod od Lábana",
+   "detail": "Genesis 31 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:jabbok",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Zápas u Jaboku",
+   "detail": "Genesis 32,2–33 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:reunion",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Jákob se setkává s Ezauem",
+   "detail": "Genesis 33,1–20 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:joseph",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Josef prodán do Egypta",
+   "detail": "Genesis 37 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:joseph-prison",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Josef ve vězení",
+   "detail": "Genesis 39–40 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:joseph-ruler",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Josef a faraonovy sny",
+   "detail": "Genesis 41 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:egypt-family",
+   "section": "Časová osa",
+   "group": "Praotcové",
+   "title": "Rodina přichází do Egypta",
+   "detail": "Genesis 42–47 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:moses-birth",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Mojžíš v košíku",
+   "detail": "Exodus 1–2 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:bush",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Hořící keř",
+   "detail": "Exodus 3–4 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:plagues",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Deset egyptských ran",
+   "detail": "Exodus 7–12 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:passover",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "První velikonoce",
+   "detail": "Exodus 12 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:sea",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Přechod přes moře",
+   "detail": "Exodus 14–15 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:manna",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Chléb z nebe",
+   "detail": "Exodus 16–17 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:sinai",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Desatero na Sinaji",
+   "detail": "Exodus 19–20 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:calf",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Zlaté tele",
+   "detail": "Exodus 32–34 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:sanctuary",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Stan setkávání",
+   "detail": "Exodus 25–31; 35–40 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:spies",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Dvanáct zvědů",
+   "detail": "Numeri 13–14 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:serpent",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Bronzový had",
+   "detail": "Numeri 21,4–9 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:moses-end",
+   "section": "Časová osa",
+   "group": "Z Egypta do zaslíbené země",
+   "title": "Mojžíšovo rozloučení",
+   "detail": "Deuteronomium 31–34 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:jordan",
+   "section": "Časová osa",
+   "group": "Jozue a soudci",
+   "title": "Přechod Jordánu",
+   "detail": "Jozue 3–4 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:jericho",
+   "section": "Časová osa",
+   "group": "Jozue a soudci",
+   "title": "Pád Jericha",
+   "detail": "Jozue 2; 6 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:joshua",
+   "section": "Časová osa",
+   "group": "Jozue a soudci",
+   "title": "Jozuova výzva",
+   "detail": "Jozue 23–24 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:ehud",
+   "section": "Časová osa",
+   "group": "Jozue a soudci",
+   "title": "Soudce Ehúd",
+   "detail": "Soudců 3,12–30 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:deborah",
+   "section": "Časová osa",
+   "group": "Jozue a soudci",
+   "title": "Debora a Bárak",
+   "detail": "Soudců 4–5 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:gideon",
+   "section": "Časová osa",
+   "group": "Jozue a soudci",
+   "title": "Gedeonova malá skupina",
+   "detail": "Soudců 6–8 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:samson",
+   "section": "Časová osa",
+   "group": "Jozue a soudci",
+   "title": "Samson",
+   "detail": "Soudců 13–16 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:ruth",
+   "section": "Časová osa",
+   "group": "Jozue a soudci",
+   "title": "Rút a Noemi",
+   "detail": "Rút 1–4 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:samuel",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "Samuel slyší Boží hlas",
+   "detail": "1. Samuelova 1–3 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:saul",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "Saul, první král",
+   "detail": "1. Samuelova 8–10 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:david-anoint",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "David je pomazán",
+   "detail": "1. Samuelova 16 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:goliath",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "David a Goliáš",
+   "detail": "1. Samuelova 17 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:david-saul",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "David šetří Saula",
+   "detail": "1. Samuelova 18–26 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:david-king",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "Davidovo království",
+   "detail": "2. Samuelova 5–7 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:mefiboset",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "David a Mefíbóšet",
+   "detail": "2. Samuelova 9 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:david-error",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "Davidovo selhání",
+   "detail": "2. Samuelova 11–12 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:solomon",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "Šalomoun prosí o moudrost",
+   "detail": "1. Královská 3 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:temple",
+   "section": "Časová osa",
+   "group": "Jedno království",
+   "title": "Šalomounův chrám",
+   "detail": "1. Královská 6–8 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:split",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Království se rozděluje",
+   "detail": "1. Královská 11–12 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:elijah",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Elijáš u potoka a vdovy",
+   "detail": "1. Královská 17 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:carmel",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Elijáš na Karmelu",
+   "detail": "1. Královská 18 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:elijah-horeb",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Tichý hlas",
+   "detail": "1. Královská 19 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:elisha-call",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Elíša přebírá úkol",
+   "detail": "2. Královská 2 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:widow-oil",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Olej pro vdovu",
+   "detail": "2. Královská 4,1–7 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:naaman",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Naamánovo uzdravení",
+   "detail": "2. Královská 5 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:sekera",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Plovoucí sekera",
+   "detail": "2. Královská 6,1–7 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:elisa",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Neviditelné vojsko",
+   "detail": "2. Královská 6,8–23 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:malomocni",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Čtyři malomocní",
+   "detail": "2. Královská 6,24–7,20 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:jonah",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Jonáš a Ninive",
+   "detail": "Jonáš 1–4 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:amos",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Amos volá po spravedlnosti",
+   "detail": "Amos 5 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:samaria",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Pád Samaří",
+   "detail": "2. Královská 17 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:hezekiah",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Chizkijáš a obléhání",
+   "detail": "2. Královská 18–19; Izajáš 36–37 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:josias",
+   "section": "Časová osa",
+   "group": "Rozdělené království",
+   "title": "Jošijáš a nalezená kniha",
+   "detail": "2. Královská 22–23 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:daniel-food",
+   "section": "Časová osa",
+   "group": "Babylonské zajetí",
+   "title": "Daniel v Babyloně",
+   "detail": "Daniel 1 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:statue",
+   "section": "Časová osa",
+   "group": "Babylonské zajetí",
+   "title": "Sen o velké soše",
+   "detail": "Daniel 2 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:jeremiah",
+   "section": "Časová osa",
+   "group": "Babylonské zajetí",
+   "title": "Jeremjáš a Ebed-melek",
+   "detail": "Jeremjáš 38 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:jerusalem-fall",
+   "section": "Časová osa",
+   "group": "Babylonské zajetí",
+   "title": "Zničení Jeruzaléma",
+   "detail": "2. Královská 25 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:furnace",
+   "section": "Časová osa",
+   "group": "Babylonské zajetí",
+   "title": "Tři přátelé v ohnivé peci",
+   "detail": "Daniel 3 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:ezekiel",
+   "section": "Časová osa",
+   "group": "Babylonské zajetí",
+   "title": "Ezechielova naděje",
+   "detail": "Ezechiel 37 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:belshazzar",
+   "section": "Časová osa",
+   "group": "Babylonské zajetí",
+   "title": "Nápis na stěně",
+   "detail": "Daniel 5 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:lions",
+   "section": "Časová osa",
+   "group": "Babylonské zajetí",
+   "title": "Daniel ve lví jámě",
+   "detail": "Daniel 6 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:cyrus",
+   "section": "Časová osa",
+   "group": "Návrat a obnova",
+   "title": "Kýrovo povolení k návratu",
+   "detail": "Ezdráš 1–2 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:second-temple",
+   "section": "Časová osa",
+   "group": "Návrat a obnova",
+   "title": "Obnovený chrám",
+   "detail": "Ezdráš 3–6; Ageus 1–2 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:esther",
+   "section": "Časová osa",
+   "group": "Návrat a obnova",
+   "title": "Odvážná královna Ester",
+   "detail": "Ester 1–10 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:ezra",
+   "section": "Časová osa",
+   "group": "Návrat a obnova",
+   "title": "Ezdráš učí Boží zákon",
+   "detail": "Ezdráš 7–10 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:nehemiah",
+   "section": "Časová osa",
+   "group": "Návrat a obnova",
+   "title": "Nehemjáš staví hradby",
+   "detail": "Nehemjáš 1–6 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:law",
+   "section": "Časová osa",
+   "group": "Návrat a obnova",
+   "title": "Společné čtení Zákona",
+   "detail": "Nehemjáš 8–9 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:malachi",
+   "section": "Časová osa",
+   "group": "Návrat a obnova",
+   "title": "Malachiáš a očekávání",
+   "detail": "Malachiáš 3 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:between-world",
+   "section": "Časová osa",
+   "group": "Mezi Starým a Novým zákonem",
+   "title": "Změny říší",
+   "detail": " · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:roman",
+   "section": "Časová osa",
+   "group": "Mezi Starým a Novým zákonem",
+   "title": "Svět před narozením Ježíše",
+   "detail": " · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:john-birth",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Narození Jana Křtitele",
+   "detail": "Lukáš 1,5–25; 57–80 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:mary",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Anděl u Marie",
+   "detail": "Lukáš 1,26–56 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:nativity",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Ježíš se narodil",
+   "detail": "Lukáš 2,1–20 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:magi",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Mudrci a útěk do Egypta",
+   "detail": "Matouš 2 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:temple-boy",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Dvanáctiletý Ježíš v chrámu",
+   "detail": "Lukáš 2,41–52 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:baptism",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Ježíšův křest",
+   "detail": "Matouš 3 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:temptation",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Pokušení na poušti",
+   "detail": "Matouš 4,1–11 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:disciples",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Ježíš povolává učedníky",
+   "detail": "Lukáš 5,1–11 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:cana",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Svatba v Káně",
+   "detail": "Jan 2,1–11 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:sermon",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Kázání na hoře",
+   "detail": "Matouš 5–7 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:storm",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Ježíš utišuje bouři",
+   "detail": "Marek 4,35–41 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:feeding",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Jídlo pro zástup",
+   "detail": "Jan 6,1–15 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:samaritan",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Milosrdný Samařan",
+   "detail": "Lukáš 10,25–37 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:prodigal",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Ztracený syn",
+   "detail": "Lukáš 15,11–32 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:lazarus",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Lazar znovu žije",
+   "detail": "Jan 11 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:zacchaeus",
+   "section": "Časová osa",
+   "group": "Ježíšův život",
+   "title": "Zacheus na stromě",
+   "detail": "Lukáš 19,1–10 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:entry",
+   "section": "Časová osa",
+   "group": "Smrt a vzkříšení",
+   "title": "Vjezd do Jeruzaléma",
+   "detail": "Matouš 21,1–11 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:supper",
+   "section": "Časová osa",
+   "group": "Smrt a vzkříšení",
+   "title": "Poslední večeře a umývání nohou",
+   "detail": "Jan 13; Lukáš 22 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:gethsemane",
+   "section": "Časová osa",
+   "group": "Smrt a vzkříšení",
+   "title": "Modlitba v Getsemane",
+   "detail": "Matouš 26,36–56 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:cross",
+   "section": "Časová osa",
+   "group": "Smrt a vzkříšení",
+   "title": "Ježíšova smrt na kříži",
+   "detail": "Lukáš 23 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:empty-tomb",
+   "section": "Časová osa",
+   "group": "Smrt a vzkříšení",
+   "title": "Prázdný hrob",
+   "detail": "Jan 20; Lukáš 24 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:emmaus",
+   "section": "Časová osa",
+   "group": "Smrt a vzkříšení",
+   "title": "Na cestě do Emauz",
+   "detail": "Lukáš 24,13–35 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:ascension",
+   "section": "Časová osa",
+   "group": "Smrt a vzkříšení",
+   "title": "Ježíš vystupuje do nebe",
+   "detail": "Skutky 1,1–11 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:pentecost",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Letnice",
+   "detail": "Skutky 2 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:stephen",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Štěpánova věrnost",
+   "detail": "Skutky 6–7 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:ethiopian",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Filip a etiopský dvořan",
+   "detail": "Skutky 8,26–40 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:saul-conversion",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Saul na cestě do Damašku",
+   "detail": "Skutky 9,1–31 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:cornelius",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Petr a Kornélius",
+   "detail": "Skutky 10 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:cyprus",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "První misijní cesta",
+   "detail": "Skutky 13–14 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:council",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Setkání v Jeruzalémě",
+   "detail": "Skutky 15 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:philippi",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Pavel a Silas ve vězení",
+   "detail": "Skutky 16,16–40 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:athens",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Pavel v Athénách",
+   "detail": "Skutky 17,16–34 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:eutychos",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Eutychos v okně",
+   "detail": "Skutky 20,7–12 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:shipwreck",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Pavel a bouře na moři",
+   "detail": "Skutky 27–28 · Propojený příběh · Ilustrace",
+   "phase": "live",
+   "next": ""
+  },
+  {
+   "id": "event:letters",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Dopisy prvním sborům",
+   "detail": "Římanům 1; Filipanům 1 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  },
+  {
+   "id": "event:revelation",
+   "section": "Časová osa",
+   "group": "První křesťané",
+   "title": "Janovo Zjevení",
+   "detail": "Zjevení 1; 21–22 · Bez přímého příběhu",
+   "phase": "live",
+   "next": "Zvážit samostatný příběh."
+  }
+ ]
+}

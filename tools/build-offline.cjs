@@ -13,3 +13,6 @@ const libraryImages=new Set(vm.runInContext("encyclopediaEntries.flatMap(e=>[e.a
 for(const p of libraryImages)if(!fs.existsSync(path.join(root,p)))throw Error('Missing Encyclopedia illustration: '+p);
 const data={version:2,inventory:'repository',files:files.map(f=>{let p=path.relative(root,f).split(path.sep).join('/');const group=classify(p);return {path:p,group,...(group!=='encyclopedia'&&libraryImages.has(p)?{also:['encyclopedia']}:{}),bytes:fs.statSync(f).size,revision:revision(f)};}).sort((a,b)=>a.path.localeCompare(b.path))};
 fs.writeFileSync(path.join(root,'offline-manifest.json'),JSON.stringify(data,null,2)+'\n');console.log('Offline inventory:',data.files.length,'files');
+
+// Keep the public catalogue in sync with the offline build.
+require('./project-inventory.cjs');
