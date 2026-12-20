@@ -1133,6 +1133,11 @@
       "bytes": 41636
     },
     {
+      "path": "assets/encyclopedia-animals/beran.webp",
+      "group": "encyclopedia",
+      "bytes": 47588
+    },
+    {
       "path": "assets/encyclopedia-animals/blecha.webp",
       "group": "encyclopedia",
       "bytes": 24648
@@ -1238,6 +1243,11 @@
       "bytes": 31486
     },
     {
+      "path": "assets/encyclopedia-animals/jehne.webp",
+      "group": "encyclopedia",
+      "bytes": 35902
+    },
+    {
       "path": "assets/encyclopedia-animals/jelen.webp",
       "group": "encyclopedia",
       "bytes": 41178
@@ -1331,6 +1341,11 @@
       "path": "assets/encyclopedia-animals/kur-domaci.webp",
       "group": "encyclopedia",
       "bytes": 40968
+    },
+    {
+      "path": "assets/encyclopedia-animals/kuzle.webp",
+      "group": "encyclopedia",
+      "bytes": 37420
     },
     {
       "path": "assets/encyclopedia-animals/larva.webp",
@@ -1441,6 +1456,11 @@
       "path": "assets/encyclopedia-animals/osel.webp",
       "group": "encyclopedia",
       "bytes": 38056
+    },
+    {
+      "path": "assets/encyclopedia-animals/oslatko.webp",
+      "group": "encyclopedia",
+      "bytes": 44338
     },
     {
       "path": "assets/encyclopedia-animals/ovad.webp",
@@ -1648,9 +1668,19 @@
       "bytes": 74286
     },
     {
+      "path": "assets/encyclopedia-life/humno.webp",
+      "group": "encyclopedia",
+      "bytes": 42498
+    },
+    {
       "path": "assets/encyclopedia-life/mestska-brana.webp",
       "group": "encyclopedia",
       "bytes": 95924
+    },
+    {
+      "path": "assets/encyclopedia-life/pec-chleb.webp",
+      "group": "encyclopedia",
+      "bytes": 39038
     },
     {
       "path": "assets/encyclopedia-life/rybolov.webp",
@@ -1678,9 +1708,24 @@
       "bytes": 96600
     },
     {
+      "path": "assets/encyclopedia-life/vinice.webp",
+      "group": "encyclopedia",
+      "bytes": 49248
+    },
+    {
+      "path": "assets/encyclopedia-life/vinny-lis.webp",
+      "group": "encyclopedia",
+      "bytes": 43754
+    },
+    {
       "path": "assets/encyclopedia-life/zen.webp",
       "group": "encyclopedia",
       "bytes": 106826
+    },
+    {
+      "path": "assets/encyclopedia-objects/aronova-hul.webp",
+      "group": "encyclopedia",
+      "bytes": 25400
     },
     {
       "path": "assets/encyclopedia-people/abel.webp",
@@ -2328,6 +2373,11 @@
       "bytes": 92454
     },
     {
+      "path": "assets/encyclopedia-places/dotan.webp",
+      "group": "encyclopedia",
+      "bytes": 41510
+    },
+    {
       "path": "assets/encyclopedia-places/egypt.webp",
       "group": "encyclopedia",
       "bytes": 101216
@@ -2358,6 +2408,16 @@
       "bytes": 101104
     },
     {
+      "path": "assets/encyclopedia-places/karmel.webp",
+      "group": "encyclopedia",
+      "bytes": 41980
+    },
+    {
+      "path": "assets/encyclopedia-places/kerit.webp",
+      "group": "encyclopedia",
+      "bytes": 45426
+    },
+    {
       "path": "assets/encyclopedia-places/moab.webp",
       "group": "encyclopedia",
       "bytes": 100134
@@ -2381,6 +2441,11 @@
       "path": "assets/encyclopedia-places/samari.webp",
       "group": "encyclopedia",
       "bytes": 101690
+    },
+    {
+      "path": "assets/encyclopedia-places/sarepta.webp",
+      "group": "encyclopedia",
+      "bytes": 37202
     },
     {
       "path": "assets/encyclopedia-places/sinaj.webp",
@@ -2468,6 +2533,11 @@
       "bytes": 42616
     },
     {
+      "path": "assets/encyclopedia-plants/fiky.webp",
+      "group": "encyclopedia",
+      "bytes": 36158
+    },
+    {
       "path": "assets/encyclopedia-plants/galbanum.webp",
       "group": "encyclopedia",
       "bytes": 53472
@@ -2521,6 +2591,11 @@
       "path": "assets/encyclopedia-plants/kadidlovnik.webp",
       "group": "encyclopedia",
       "bytes": 46770
+    },
+    {
+      "path": "assets/encyclopedia-plants/kapara.webp",
+      "group": "encyclopedia",
+      "bytes": 35330
     },
     {
       "path": "assets/encyclopedia-plants/kasie.webp",
@@ -2691,6 +2766,11 @@
       "path": "assets/encyclopedia-plants/routa.webp",
       "group": "encyclopedia",
       "bytes": 39058
+    },
+    {
+      "path": "assets/encyclopedia-plants/rozinky.webp",
+      "group": "encyclopedia",
+      "bytes": 44556
     },
     {
       "path": "assets/encyclopedia-plants/ruze.webp",

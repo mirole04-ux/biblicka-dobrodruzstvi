@@ -141,3 +141,12 @@ for(const id of ['rod-mojzis','rod-rut','rod-saul']){
 assert(!encTreeLinks('eleazar-aron').includes('rod-jezis'));
 assert(encTreeLinks('obed').includes('rod-jezis'));
 `,ctx);
+vm.runInContext(`
+for(const [id,name,cat,group] of encNatureRows){
+ const e=encyclopediaEntries.find(x=>x.id===id);
+ assert(encFiltered(name).includes(e)&&bdBooksForEntry(e).length,id);
+ if(cat!=='objects')assert(encIllustratedCatalogues[cat].groups.some(g=>g[0]===group));
+ for(const k of e.related)assert(encyclopediaEntries.find(x=>x.id===k).related.includes(id));
+ renderEncyclopediaEntry(id);assert(app.innerHTML.includes(e.art)&&app.innerHTML.includes('bible.com')&&!app.innerHTML.includes('undefined'),id);
+}
+`,ctx);
