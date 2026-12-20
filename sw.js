@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v279-shell';
+const CACHE='biblicka-dobrodruzstvi-v280-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -72,7 +72,7 @@ const CORE=[
   "./encyclopedia-plants.js?v=2",
   "./encyclopedia-genesis-people.js?v=1",
   "./encyclopedia-trees.js?v=4",
-  "./history-timeline.js?v=4",
+  "./history-timeline.js?v=5",
   "./content-links.js?v=3",
   "./offline-panel.js?v=1",
   "./archaeology.js?v=1",
@@ -82,6 +82,8 @@ const CORE=[
 ];
 const absolute=p=>new URL(p,self.registration.scope);
 const canonical=u=>{const x=new URL(u);x.search='';x.hash='';return x.href;};
+// Two public paths use the same illustration. Share a fresh cache entry and keep old offline copies as fallback.
+const mediaKey=url=>{const key=canonical(url);return key===absolute('assets/creation-cover.webp').href||key===absolute('assets/creation-chapter-6.webp').href?absolute('assets/creation-cover.webp?v=280').href:key;};
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  // Keep the immediate previous media cache as an offline fallback; never delete unrelated caches.
@@ -90,11 +92,11 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await self.clients.claim();
 })()));
 async function mediaResponse(request){
- const c=await caches.open(MEDIA),key=canonical(request.url);
+ const c=await caches.open(MEDIA),key=mediaKey(request.url),revised=key!==canonical(request.url);
  // Versioned images are revalidated online; downloaded media is available without its query string.
- if(!new URL(request.url).search){const hit=await c.match(key);if(hit)return hit;}
- try{const response=await fetch(request);if(response.ok)await c.put(key,response.clone()).catch(()=>{});else{const hit=await c.match(key);if(hit)return hit;}return response;}
- catch(err){const hit=await c.match(key)||await caches.match(request,{cacheName:LEGACY})||await caches.match(key,{cacheName:LEGACY,ignoreSearch:true});if(hit)return hit;return Response.error();}
+ if(revised||!new URL(request.url).search){const hit=await c.match(key);if(hit)return hit;}
+ try{const response=await fetch(revised?key:request);if(response.ok)await c.put(key,response.clone()).catch(()=>{});else{const hit=await c.match(key)||await c.match(canonical(request.url));if(hit)return hit;}return response;}
+ catch(err){const hit=await c.match(key)||await c.match(canonical(request.url))||await caches.match(request,{cacheName:LEGACY})||await caches.match(key,{cacheName:LEGACY,ignoreSearch:true});if(hit)return hit;return Response.error();}
 }
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
@@ -119,7 +121,7 @@ self.addEventListener('message',event=>{
  const c=await caches.open(MEDIA);let done=0,bytes=0,failed=[],cached=0;
  const queue=items.slice();
  async function work(){while(queue.length&&!controller.signal.aborted){const item=queue.shift(),u=absolute(item.path);if(u.origin!==self.location.origin||!u.pathname.startsWith(absolute('./').pathname))continue;
- try{const hit=await c.match(canonical(u.href));if(hit){cached++;}else{const r=await fetch(u.href,{signal:controller.signal,cache:'no-cache'});if(!r.ok)throw Error(String(r.status));const blob=await r.clone().blob();await c.put(canonical(u.href),r);bytes+=blob.size;}}catch(e){if(!controller.signal.aborted)failed.push(item.path);}finally{done++;port.postMessage({type:'progress',done,total:items.length,bytes,failed:failed.length,cached});}}}
+ try{const hit=await c.match(mediaKey(u.href));if(hit){cached++;}else{const r=await fetch(mediaKey(u.href)===canonical(u.href)?u.href:mediaKey(u.href),{signal:controller.signal,cache:'no-cache'});if(!r.ok)throw Error(String(r.status));const blob=await r.clone().blob();await c.put(mediaKey(u.href),r);bytes+=blob.size;}}catch(e){if(!controller.signal.aborted)failed.push(item.path);}finally{done++;port.postMessage({type:'progress',done,total:items.length,bytes,failed:failed.length,cached});}}}
  await Promise.all(Array.from({length:3},work));port.postMessage({type:'complete',done,total:items.length,bytes,failed,cached,cancelled:controller.signal.aborted});
  }catch(e){port.postMessage({type:'error',message:controller.signal.aborted?'Stahování zastaveno.':String(e.message||e)});}finally{activeJob=null;}})());
 });

@@ -1,7 +1,7 @@
 'use strict';
 // Samostatná dějinná osa: pořadí vyprávění, nikoli pevné datování stvoření.
 const bdHistoryPeriods=[
- ['beginnings','SZ','Počátky světa','Od stvoření k Abrahamovi','creation-cover.webp','#557b52'],
+ ['beginnings','SZ','Počátky světa','Od stvoření k Abrahamovi','creation-cover.webp?v=280','#557b52'],
  ['patriarchs','SZ','Praotcové','Abraham, Izák, Jákob a Josef','abram-chapter-1.webp','#a66c35'],
  ['exodus','SZ','Z Egypta do zaslíbené země','Mojžíš a cesta pouští','book-exodus.webp','#99713a'],
  ['judges','SZ','Jozue a soudci','Osídlování země a doba soudců','ehud-cover.webp','#776249'],
@@ -16,7 +16,7 @@ const bdHistoryPeriods=[
 ].map(([id,testament,title,subtitle,art,color])=>({id,testament,title,subtitle,art,color}));
 // id | titul | kapitola Bible21 | přesnější odkaz | dětský popis | příběh | hesla encyklopedie | ilustrace
 const bdHistoryRows={
-beginnings:`creation|Bůh tvoří svět|GEN.1|Genesis 1,1–2,3|Bůh stvořil nebe, zemi a živé tvory. Sedmý den odpočinul a požehnal mu.|creation|stvoreni|creation-cover.webp
+beginnings:`creation|Bůh tvoří svět|GEN.1|Genesis 1,1–2,3|Bůh stvořil nebe, zemi a živé tvory. Sedmý den odpočinul a požehnal mu.|creation|stvoreni|creation-cover.webp?v=280
 eden|Adam a Eva v ráji|GEN.2|Genesis 2,4–25|První lidé dostali zahradu a úkol pečovat o ni. Bůh jim dal svobodu i odpovědnost.|eden|adam,eva,eden|eden-chapter-4.webp
 fall|Ztracený ráj|GEN.3|Genesis 3|Adam a Eva nedůvěřovali Bohu a porušili jeho příkaz. Bůh je však nenechal bez naděje.|fall|adam,eva|fall-chapter-1.webp?v=5
 kain|Kain a Ábel|GEN.4|Genesis 4,1–16|Kain podlehl závisti a zabil svého bratra. Příběh varuje před hněvem a ukazuje důsledky jeho rozhodnutí.|kain|kain,abel|kain-chapter-1.webp
