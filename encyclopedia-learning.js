@@ -52,7 +52,7 @@ function encConvert(id,n){
 function encLearnPanel(e){
  const {fact,today,think,test}=e.lesson,u=encLearnUnits[e.id];
  const order=[1,2,3];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
- return encReadBlock('💡 Věděl jsi, že…?',fact)+encReadBlock('Dříve a dnes',today)+(u?'<section class="detail-box learn-calc"><h2>Orientační přepočet</h2><label>Počet jednotek <input type="number" step="any" min="0" max="1000000" data-enc-unit="'+e.id+'" value="'+u[2]+'"></label><output aria-live="polite">'+encConvert(e.id,u[2])+'</output></section>':'')+encReadBlock('Zkus se zamyslet',think)+
+ return encAudioPanel(e)+encReadBlock('💡 Věděl jsi, že…?',fact)+encReadBlock('Dříve a dnes',today)+(u?'<section class="detail-box learn-calc"><h2>Orientační přepočet</h2><label>Počet jednotek <input type="number" step="any" min="0" max="1000000" data-enc-unit="'+e.id+'" value="'+u[2]+'"></label><output aria-live="polite">'+encConvert(e.id,u[2])+'</output></section>':'')+encReadBlock('Zkus se zamyslet',think)+
  '<section class="detail-box learn-test"><h2>Vyzkoušej se</h2><p>'+escapeHtml(test[0])+'</p><div>'+order.map(i=>'<button type="button" class="btn alt" data-enc-answer="'+i+'">'+escapeHtml(test[i])+'</button>').join('')+'</div><p role="status"></p></section>';
 }
 document.addEventListener('input',ev=>{
@@ -66,3 +66,95 @@ document.addEventListener('click',ev=>{
  if(ok)box.querySelectorAll('button').forEach(x=>x.disabled=true);
  box.querySelector('[role=status]').textContent=ok?'Správně! '+b.textContent+'.':'Zkus to ještě jednou. Nápovědu najdeš v textu výše.';
 });
+
+const encSounds=['harfa','pistala','arch-lyre','arch-shofar','arch-drum','arch-cymbals'];
+function encAudioPanel(e){
+ return encSounds.includes(e.id)?'<section class="detail-box"><h2>Jak to mohlo znít?</h2><button class="btn alt" type="button" data-enc-sound="'+e.id+'">▶ Přehrát ukázku</button><p role="status">Krátká zvuková napodobenina.</p></section>':'';
+}
+function encSamples(id,rate){
+ const out=new Float32Array(rate*3),wave=x=>Math.sin(2*Math.PI*x);
+ function note(start,duration,synth){
+  const offset=Math.round(rate*start);
+  for(let i=0;i<duration*rate && i+offset<out.length;i++){
+   const t=i/rate;
+   out[i+offset]+=synth(t)*Math.min(1,t/.005,(duration-t)/.06);
+  }
+ }
+ const noise=()=>Math.random()*2-1;
+ switch(id){
+ case 'harfa':
+ case 'arch-lyre': {
+  const harp=id==='harfa';
+  (harp?[262,330,392,523,659,784]:[196,294,392,220,330,440,196,294,392]).forEach((f,i)=>{
+   note(harp?i*.29:Math.floor(i/3)*.84+i%3*.056,harp?1.55:1,t=>{
+    const p=t*f;
+    return Math.exp(-(harp?3:5)*t)*(wave(p)+.37*wave(2*p)+(harp?.12:.52)*wave(3.008*p)+.14*wave(4*p));
+   });
+  });break;
+ }
+ case 'pistala':
+  [587,659,784,659,587].forEach((f,i)=>note(i*.51,i===4?.9:.49,t=>{
+   const p=f*t+.047*wave(5*t);
+   return Math.min(1,t*16)*(wave(p)+.11*wave(2*p)+.024*noise());
+  }));break;
+ case 'arch-shofar':
+  note(0,2.85,t=>{
+   const p=222*t+4*Math.exp(-15*t)+.06*wave(4*t)+104*Math.max(0,t-.86);
+   return Math.min(1,t*8)*(wave(p)+.72*wave(2*p)+.51*wave(3*p)+.3*wave(4*p)+.17*wave(5*p));
+  });break;
+ case 'arch-drum':
+  [0,.5,.75,1,1.5,1.75,2].forEach(s=>note(s,.68,t=>
+   (s%1===0?1:.6)*(Math.exp(-8*t)*(wave(117*t-2*Math.exp(-30*t))+.45*wave(182*t))+.55*noise()*Math.exp(-36*t))));
+  break;
+ case 'arch-cymbals': {
+  let prev=0;
+  note(0,2.95,t=>{
+   const n=noise(),high=n-prev;prev=n;
+   return Math.exp(-1.6*t)*(high+.23*(wave(827*t)+wave(1381*t)+wave(2099*t)+wave(3571*t)+wave(4987*t)));
+  });break;
+ }
+ }
+ let peak=.001;
+ for(const v of out)peak=Math.max(peak,Math.abs(v));
+ for(let i=0;i<out.length;i++)out[i]*=.42/peak;
+ return out;
+}
+let encContext,encPlaying;
+function encStop(){
+ const play=encPlaying;if(!play)return;
+ encPlaying=null;
+ if(play.source)play.source.stop();
+ play.button.textContent='▶ Přehrát ukázku';
+}
+document.addEventListener('click',async ev=>{
+ const button=ev.target.closest?.('[data-enc-sound]');
+ const repeat=button===encPlaying?.button;
+ encStop();
+ if(!button||repeat)return;
+ const play=encPlaying={button};
+ button.textContent='■ Zastavit';
+ const status=button.parentElement.querySelector('[role=status]');
+ status.textContent='Krátká zvuková napodobenina.';
+ try{
+  encContext??=new (window.AudioContext||window.webkitAudioContext)();
+  const c=encContext;
+  if(c.state!=='running')await c.resume();
+  if(play!==encPlaying)return;
+  if(!button.isConnected)return encStop();
+  const data=encSamples(button.dataset.encSound,c.sampleRate);
+  const buffer=c.createBuffer(1,data.length,c.sampleRate);
+  buffer.getChannelData(0).set(data);
+  const source=c.createBufferSource();
+  source.buffer=buffer;
+  source.connect(c.destination);
+  source.onended=()=>{source.disconnect();if(play===encPlaying){play.source=null;encStop();}};
+  source.start();play.source=source;
+ }catch{
+  if(play===encPlaying){encStop();status.textContent='Zvuk se nepodařilo spustit. Zkus to znovu.';}
+ }
+},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)encStop();});
+if(typeof window!=='undefined'){
+ window.addEventListener?.('pagehide',encStop);
+ window.addEventListener?.('popstate',encStop);
+}
