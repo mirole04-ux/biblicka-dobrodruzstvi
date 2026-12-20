@@ -4556,6 +4556,61 @@
       "path": "questions/jericho-medium.json",
       "group": "games",
       "bytes": 42930
+    },
+    {
+      "path": "assets/encyclopedia-people/rechoboam.webp",
+      "group": "encyclopedia",
+      "bytes": 54716
+    },
+    {
+      "path": "assets/encyclopedia-people/jeroboam.webp",
+      "group": "encyclopedia",
+      "bytes": 52022
+    },
+    {
+      "path": "assets/encyclopedia-people/achijas.webp",
+      "group": "encyclopedia",
+      "bytes": 56012
+    },
+    {
+      "path": "assets/encyclopedia-people/achab.webp",
+      "group": "encyclopedia",
+      "bytes": 57074
+    },
+    {
+      "path": "assets/encyclopedia-people/jezabel.webp",
+      "group": "encyclopedia",
+      "bytes": 60740
+    },
+    {
+      "path": "assets/encyclopedia-people/vdova-sarepta.webp",
+      "group": "encyclopedia",
+      "bytes": 50986
+    },
+    {
+      "path": "assets/encyclopedia-people/amos.webp",
+      "group": "encyclopedia",
+      "bytes": 63220
+    },
+    {
+      "path": "assets/encyclopedia-people/chizkijas.webp",
+      "group": "encyclopedia",
+      "bytes": 58150
+    },
+    {
+      "path": "assets/encyclopedia-people/izajas.webp",
+      "group": "encyclopedia",
+      "bytes": 58240
+    },
+    {
+      "path": "assets/encyclopedia-people/elijas.webp",
+      "group": "encyclopedia",
+      "bytes": 10800
+    },
+    {
+      "path": "assets/encyclopedia-people/jonas.webp",
+      "group": "encyclopedia",
+      "bytes": 49606
     }
   ]
 }

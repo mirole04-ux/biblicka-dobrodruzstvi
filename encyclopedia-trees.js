@@ -119,7 +119,7 @@ const encTrees = [
      encFamily([encPerson('Salmon'),encPerson('Rachab','rachab')]),encFamily([encBoaz,encRut]),encSingle('Obéd','obed'),encSingle('Jišaj','jisaj'),encFamily([encDavid])),encSingle('Zerach')],
      'Matouš u Judy připomíná také jeho bratry.'))]},
    {title:'Od Davida k vyhnanství', roots:[encLine(encFamily([encDavid,{...encBatseba,note:'V Matouši Uriášova žena'}]),encSingle('Šalomoun','salomoun'),
-    ...encNames('Rechoboám','Abiáš','Asa','Jošafat','Jehoram','Uziáš','Jotam','Achaz','Ezechiáš','Menaše','Amon'),encSingle('Jošiáš','josias'),
+    encSingle('Rechoboám','rechoboam'),...encNames('Abiáš','Asa','Jošafat','Jehoram','Uziáš','Jotam','Achaz'),encSingle('Ezechiáš','chizkijas','Také Chizkijáš'),...encNames('Menaše','Amon'),encSingle('Jošiáš','josias'),
     encSingle('Jekoniáš','','Matouš zde připomíná také jeho bratry.'))]},
    {title:'Od vyhnanství k Ježíši', roots:[encLine(...encNames('Jekoniáš','Šealtiel','Zerubábel','Abihud','Eliakim','Azor','Sádok','Achim','Eliud','Eleazar','Matan'),
     encSingle('Jákob','','Josefův otec'),encFamily([encPerson('Josef','josef-marie','Mariin manžel'),encPerson('Marie','marie','Ježíšova matka')],

@@ -73,20 +73,20 @@ mefiboset|David a Mefíbóšet|2SA.9|2. Samuelova 9|David projevil laskavost syn
 david-error|Davidovo selhání|2SA.12|2. Samuelova 11–12|David vážně zhřešil. Prorok Nátan mu pomohl poznat pravdu a David činil pokání.
 solomon|Šalomoun prosí o moudrost|1KI.3|1. Královská 3|Mladý král si přál rozumné srdce, aby dokázal spravedlivě vládnout.
 temple|Šalomounův chrám|1KI.8|1. Královská 6–8|V Jeruzalémě byl postaven chrám. Při jeho zasvěcení se Šalomoun modlil za celý lid.`,
-divided:`split|Království se rozděluje|1KI.12|1. Královská 11–12|Po Šalomounovi se království rozdělilo na severní Izrael a jižní Judu.
-elijah|Elijáš u potoka a vdovy|1KI.17|1. Královská 17|V době sucha Bůh pečoval o Elijáše prostřednictvím havranů a vdovy ze Sarepty.
-carmel|Elijáš na Karmelu|1KI.18|1. Královská 18|Na hoře Karmel Elijáš vyzval lid, aby se rozhodl sloužit jedinému pravému Bohu.
-elijah-horeb|Tichý hlas|1KI.19|1. Královská 19|Unavený a vystrašený Elijáš dostal od Boha jídlo, odpočinek a nové povzbuzení.
-elisha-call|Elíša přebírá úkol|2KI.2|2. Královská 2|Elijáš byl vzat do nebe a jeho prorockou službu převzal Elíša.
+divided:`split|Království se rozděluje|1KI.12|1. Královská 11–12|Po Šalomounovi se království rozdělilo na severní Izrael a jižní Judu.||rechoboam,jeroboam,achijas,salomoun
+elijah|Elijáš u potoka a vdovy|1KI.17|1. Královská 17|V době sucha Bůh pečoval o Elijáše prostřednictvím havranů a vdovy ze Sarepty.||elijas,vdova-sarepta,achab
+carmel|Elijáš na Karmelu|1KI.18|1. Královská 18|Na hoře Karmel Elijáš vyzval lid, aby se rozhodl sloužit jedinému pravému Bohu.||elijas,achab
+elijah-horeb|Tichý hlas|1KI.19|1. Královská 19|Unavený a vystrašený Elijáš dostal od Boha jídlo, odpočinek a nové povzbuzení.||elijas,jezabel
+elisha-call|Elíša přebírá úkol|2KI.2|2. Královská 2|Elijáš byl vzat do nebe a jeho prorockou službu převzal Elíša.||elijas,elisa
 widow-oil|Olej pro vdovu|2KI.4|2. Královská 4,1–7|Vdova potřebovala pomoc s dluhy. Bůh rozmnožil její malou zásobu oleje.
 naaman|Naamánovo uzdravení|2KI.5|2. Královská 5|Malá služebná ukázala Naamánovi cestu k prorokovi. Naamán se učil pokoře a poslušnosti.
 sekera|Plovoucí sekera|2KI.6|2. Královská 6,1–7|Když se ztratila půjčená sekera, Elíša pomohl svému žákovi.|sekera||sekera-chapter-1.webp
 elisa|Neviditelné vojsko|2KI.6|2. Královská 6,8–23|Elíšův služebník se bál, ale Bůh mu otevřel oči, aby viděl Boží ochranu.|elisa||elisha-chariots.webp
 malomocni|Čtyři malomocní|2KI.7|2. Královská 6,24–7,20|Čtyři muži našli opuštěný tábor a přinesli hladovějícímu městu dobrou zprávu.|malomocni||malo-chapter-1.webp
-jonah|Jonáš a Ninive|JON.1|Jonáš 1–4|Jonáš utíkal před úkolem. Bůh jej vedl zpět a ukázal mu své milosrdenství k obyvatelům Ninive.
-amos|Amos volá po spravedlnosti|AMO.5|Amos 5|Prorok Amos připomněl, že bohoslužba nemá být oddělena od spravedlivého jednání.
+jonah|Jonáš a Ninive|JON.1|Jonáš 1–4|Jonáš utíkal před úkolem. Bůh jej vedl zpět a ukázal mu své milosrdenství k obyvatelům Ninive.||jonas
+amos|Amos volá po spravedlnosti|AMO.5|Amos 5|Prorok Amos připomněl, že bohoslužba nemá být oddělena od spravedlivého jednání.||amos
 samaria|Pád Samaří|2KI.17|2. Královská 17|Asýrie dobyla severní království. Jeho obyvatelé byli odváděni do vyhnanství.
-hezekiah|Chizkijáš a obléhání|2KI.19|2. Královská 18–19; Izajáš 36–37|Judský král se v nebezpečí modlil a spoléhal na Boží pomoc.
+hezekiah|Chizkijáš a obléhání|2KI.19|2. Královská 18–19; Izajáš 36–37|Judský král se v nebezpečí modlil a spoléhal na Boží pomoc.||chizkijas,izajas
 josias|Jošijáš a nalezená kniha|2KI.22|2. Královská 22–23|Při opravě chrámu byla nalezena kniha Zákona. Král se rozhodl obnovit věrnost Bohu.|josias||royal-josias-chapter-2.webp`,
 exile:`daniel-food|Daniel v Babyloně|DAN.1|Daniel 1|Daniel a jeho přátelé byli odvlečeni do Babylonu. I v cizím prostředí zůstali věrní svému přesvědčení.
 statue|Sen o velké soše|DAN.2|Daniel 2|Bůh Danielovi odhalil sen krále a jeho význam. Sen ukazoval, že lidská království netrvají věčně.

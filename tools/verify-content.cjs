@@ -83,9 +83,9 @@ assert(bdAtlasExtras('genesis').includes('data-id="ur"'));
 assert(bdBookExtras(0).includes('data-id="ur"'));
 assert(encFiltered('Kafarnaum').some(e=>e.id==='kafarnaum'));
 assert(encFiltered('hrncir').some(e=>e.id==='hrncirstvi'));
-assert.equal(encLaterPeopleRows.length,54);
-assert.equal(Object.keys(encLaterPeoplePortraits).length,54);
-assert.equal(Object.values(encLaterPeoplePortraits).filter(p=>p.kind==='existing-art').length,10);
+assert.equal(encLaterPeopleRows.length,65);
+assert.equal(Object.keys(encLaterPeoplePortraits).length,65);
+assert.equal(Object.values(encLaterPeoplePortraits).filter(p=>p.kind==='existing-art').length,12);
 for(const [id,,group] of encLaterPeopleRows){
  const e=encyclopediaEntries.find(x=>x.id===id);
  assert(e&&e.category==='people'&&e.illustratedGroup===group&&e.art===e.portraitSource.file&&e.sources.length>=2,id);
