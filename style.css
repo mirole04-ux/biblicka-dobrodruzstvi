@@ -3432,16 +3432,23 @@ main:has(>.home-redesign){padding-top:10px;padding-bottom:24px}
 .dan-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start}
 .dan-statue{position:relative;max-width:380px;margin:auto}
 .dan-statue img{width:100%;height:auto;display:block;border-radius:16px}
-.dan-study button[data-dan-pin],.dan-question button{font:inherit;font-weight:650;cursor:pointer;border:1px solid #cdb67a;color:#214942;background:#fff9e8;min-height:44px;border-radius:12px;padding:7px;line-height:1.28}
+.dan-study button[data-dan-pin]{font:inherit;font-weight:650;cursor:pointer;border:1px solid #cdb67a;color:#214942;background:#fff9e8;min-height:44px;border-radius:12px;padding:7px;line-height:1.28}
 .dan-statue button[data-dan-pin]{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:44px;box-shadow:0 2px 6px #0006}
 .dan-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px auto}
-.dan-study button[aria-pressed=true],.dan-question button.dan-yes{background:#195844;color:white;opacity:1}
-.dan-question button.dan-no{background:#fde7d6;color:#812b13}
+.dan-study button[aria-pressed=true]{background:#195844;color:white;opacity:1}
 .dan-study .dan-meaning{background:#fff1ce;color:#513711;padding:12px;border-radius:10px;margin-top:12px}
 .dan-meaning strong{display:block}
 .dan-study .dan-result{scroll-margin:72px 0 15px}
-.dan-question{padding:14px 0;border-top:1px solid #cdb67a}
-.dan-question div{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .dan-study .pentateuch-step{margin:8px 0}
 .dan-study .pentateuch-step summary{cursor:pointer}
 @media(max-width:670px){.dan-layout{display:block}.dan-statue{max-width:280px}.dan-keys{font-size:14px}.dan-statue button[data-dan-pin]{min-height:39px;width:39px}}
+
+.new-cover .illustrated-book .cover-open,.dan-statue .dan-enlarge{
+ display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;border-radius:inherit
+}
+.new-cover .illustrated-book .cover-open{position:absolute;inset:0;height:100%;z-index:4}
+.dan-statue .dan-enlarge{position:relative}
+.cover-open>span,.dan-enlarge>span{position:absolute;top:8px;right:8px;color:white;background:#102e2dd9;border-radius:50%;font:24px/36px system-ui;width:36px;height:36px}
+.new-cover .illustrated-book .cover-open:focus-visible,.dan-enlarge:focus-visible,img[data-art-zoom]:focus-visible{outline:3px solid #ffc854;outline-offset:-4px}
+img[data-art-zoom],.illustrated-journey-map,.leviticus-scene img{cursor:zoom-in}
+.new-cover .illustrated-book:not([data-cover-focus]) .cover-title{right:50px}

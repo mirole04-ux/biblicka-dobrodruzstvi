@@ -1057,7 +1057,7 @@ function renderBookDetail(id){
  const art=bookBookArt[b.group]||'📖';const artType={'Pentateuch':'desert','Historické':'city','Proroci':'stars','Evangelia':'hills','Poezie a moudrost':'stars','Dopisy':'scroll','Dějiny církve':'sea','Proroctví':'stars'}[b.group]||'hills';
  const pos=idx+1,allOfSame=bibleBooks.filter(x=>x.testament===b.testament),position=allOfSame.indexOf(b)+1;
  app.innerHTML=`<div class="page-head"><button class="back" data-page="book-list" data-id="${bookTestament}">← Seznam knih</button><span class="eyebrow dark">OBJEVUJ BIBLICKOU KNIHOVNU</span></div><article class="book-detail-card new-cover">
-  <div class="illustrated-book illustrated-${artType} art-${b.testament.toLowerCase()}"${bookGuide?.coverFocus ? ` data-cover-focus="${escapeHtml(bookGuide.coverFocus)}"` : ''} style="background-image:linear-gradient(0deg,rgba(16,35,30,.86),rgba(16,35,30,.05) 72%),url(assets/${bookArtFile(b)})"><div class="cover-rays"></div><div class="cover-land cover-land-back"></div><div class="cover-land cover-land-front"></div><span class="cover-emblem" aria-hidden="true">${art}</span><strong class="cover-title">${escapeHtml(b.name)}</strong><span class="cover-counter">${position}. z ${allOfSame.length} knih ${b.testament==='SZ'?'Starého':'Nového'} zákona</span><span class="cover-tag">${escapeHtml(b.group)}</span></div>
+  <div class="illustrated-book illustrated-${artType} art-${b.testament.toLowerCase()}"${bookGuide?.coverFocus ? ` data-cover-focus="${escapeHtml(bookGuide.coverFocus)}"` : ''} style="background-image:linear-gradient(0deg,rgba(16,35,30,.86),rgba(16,35,30,.05) 72%),url(assets/${bookArtFile(b)})"><div class="cover-rays"></div><div class="cover-land cover-land-back"></div><div class="cover-land cover-land-front"></div><span class="cover-emblem" aria-hidden="true">${art}</span><strong class="cover-title">${escapeHtml(b.name)}</strong><span class="cover-counter">${position}. z ${allOfSame.length} knih ${b.testament==='SZ'?'Starého':'Nového'} zákona</span><span class="cover-tag">${escapeHtml(b.group)}</span><button type="button" class="cover-open" data-art-zoom="cover" data-src="assets/${escapeHtml(bookArtFile(b))}" aria-label="Zvětšit obálku knihy ${escapeHtml(b.name)}"><span aria-hidden="true">⛶</span></button></div>
   <div class="book-detail-body"><span class="eyebrow dark">OTEVŘI STAROVĚKOU KNIHOVNU</span><h1>${escapeHtml(b.name)}</h1>${idx===0?'<nav class="genesis-book-sources" aria-label="Otevřít biblické zdroje"><a href="https://www.bible.com/cs/bible/15/GEN.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Genesis od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':idx===1?'<nav class="genesis-book-sources" aria-label="Otevřít zdroje k Exodu"><a href="https://www.bible.com/cs/bible/15/EXO.1.BIBLE21" target="_blank" rel="noopener noreferrer">📖 Číst Exodus od 1. kapitoly</a><a href="https://m.egwwritings.org/cs/book/11254/toc" target="_blank" rel="noopener noreferrer">📚 EGW: Patriarchové a proroci – obsah</a></nav>':b.name==='Leviticus'?leviticusBookSources():bookGuide?pentateuchBookSources(b.name,bookGuide):''}<div class="book-lesson-grid"><section class="lesson-card"><div class="readable-head"><h2>📖 Stručně</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.summary)}</p></div></section><section class="lesson-card"><div class="readable-head"><h2>📚 Příběh knihy</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(moreAboutBook(b,bookGuide))}</p></div></section><section class="lesson-card warm"><div class="readable-head"><h2>💡 Věděl jsi, že…?</h2>${readerButton()}</div><div class="readable-content"><p>${escapeHtml(b.fact)}</p></div></section></div>${idx===0?genesisEnrichment():idx===1?exodusEnrichment():b.name==='Leviticus'?leviticusEnrichment():bookGuide?pentateuchEnrichment(b.name,bookGuide):''}<div class="lesson-path"><div><strong>🧭 Najdi ji v Bibli</strong><p>${b.testament==='SZ'?'Starý':'Nový'} zákon · ${escapeHtml(b.group)} · ${pos}. kniha v pořadí celé Bible</p></div><button class="btn alt" data-page="book-list" data-id="${bookTestament}">Zobrazit knihovnu</button></div><p class="muted source-note">Krátký výukový úvod. Ilustrace je symbolická a nepředstavuje historickou rekonstrukci.</p></div></article><div class="game-buttons book-neighbor-buttons"><button class="btn alt" data-page="book-detail" data-id="${prev}" ${prev===null?'disabled':''}>← Předchozí kniha</button><button class="btn" data-page="book-detail" data-id="${next}" ${next===null?'disabled':''}>Další kniha →</button></div>`;
 }
 
@@ -1967,7 +1967,17 @@ function enlargedSchematicMap(wrap){
  // Keep the place names visible in the enlarged map using the original button labels.
  openImageViewer([{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy)),alt:wrap.getAttribute('aria-label')||svg.getAttribute('aria-label')||'Orientační mapa',title:'Mapa příběhu',text:'Orientační schéma. Klepni na značky a objev podrobnosti.',points,map:true}]);
 }
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('img[data-art-zoom]')){
+  e.preventDefault();if(!e.repeat)e.target.click();
+ }
+});
 function decorateSchematicMaps(){
+ for(const img of app.querySelectorAll('.enc-entry-art img,.bdh-detail-hero img')){
+  if(img.dataset.artZoom||img.closest('a,button'))continue;
+  img.dataset.artZoom='detail';img.tabIndex=0;img.setAttribute('role','button');
+  img.setAttribute('aria-label','Zvětšit obrázek – '+(app.querySelector('h1')?.textContent||'ilustrace'));
+ }
  for(const wrap of app.querySelectorAll(schematicMapSelector)){
  if(wrap.nextElementSibling?.hasAttribute('data-enlarge-schematic'))continue;
  const btn=document.createElement('button');btn.type='button';btn.className='btn ghost schematic-zoom';btn.dataset.enlargeSchematic='';btn.textContent='⛶ Zvětšit mapu';btn.onclick=()=>enlargedSchematicMap(wrap);wrap.after(btn);
@@ -1999,6 +2009,23 @@ document.addEventListener('click',e=>{
  if(target.closest('[data-mark-story-read]')){markAdventure(readingStoryId(),'read');app.querySelector('[data-adventure-progress]')?.remove();decorateAdventure();return;}
  const mark=target.closest('[data-mark-comic-read]');if(mark){markAdventure(mark.dataset.markComicRead,'comic');mark.textContent='✅ Komiks prohlédnut';return;}
  if(target.closest('[data-comic-viewer]')){openImageViewer(comicImages());return;}
+ const zoomArt=target.closest('[data-art-zoom]');
+ if(zoomArt){
+  const img=zoomArt.querySelector('img')||zoomArt;
+  const src=zoomArt.dataset.src||img.currentSrc||img.src;
+  if(!src)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const statue=zoomArt.dataset.artZoom==='statue';
+  const title=statue?'Daniel 2 · Králův sen':app.querySelector('h1')?.textContent||'Ilustrace';
+  const item={src,title,alt:img.alt||title};
+  if(statue){
+   item.points=danielSymbols.map(([name,y,x,ref,words,realm,beast,vision,ref7],i)=>({
+    x,y,title:name,label:String(i+1),text:words+' '+beast+' (Daniel 7). '+vision+' Adventistický výklad souvislosti: '+realm+'.',
+    passages:[ref,ref7].map(r=>[r,'Daniel '+r.slice(4).replace('.',',')])
+   }));
+  }
+  openImageViewer([item]);return;
+ }
  const bookMapTarget=target.closest('.illustrated-journey-map,.leviticus-scene img')&&!target.closest('button,a');
  if(current.page==='book-detail'&&(bookMapTarget||target.closest('[data-book-map-enlarge]'))){
   const map=atlasEntries().find(m=>m.kind==='book'&&m.index===Number(current.id));

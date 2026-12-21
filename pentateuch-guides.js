@@ -330,11 +330,6 @@ function pentateuchEnrichment(bookName, guide) {
     </div>`).join('')}
   </div>` : '';
 
- const quiz = (guide.quiz || []).map(([question,...answers])=>{
-  const order=[0,1,2];
-  for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
-  return `<section class="detail-box learn-test"><p><strong>${escapeHtml(question)}</strong></p><div>${order.map(i=>`<button type="button" class="btn alt" data-enc-answer="${i+1}">${escapeHtml(answers[i])}</button>`).join('')}</div><p role="status"></p></section>`;
- }).join('');
  const adventures = (guide.adventures || []).flatMap(([id, title, reference]) => {
   const page = id === 'elisa' ? 'elisha' : 'story';
   if(!stories.some(story => story.id === id) || !trialRouteAllowed(page,id))return [];
@@ -350,7 +345,6 @@ function pentateuchEnrichment(bookName, guide) {
   ${accordion(interactive.icon, interactive.title, interactive.caption, interactiveItems)}
   ${accordion('📖', 'Hlavní témata', 'Příběhy a myšlenky, které můžeš zkoumat dál.', cards(guide.themes))}
   ${accordion('🏺', 'Doba, zvyky a zajímavosti', 'Jak lidé v příbězích žili.', cards(guide.context))}
-  ${quiz ? accordion('🎯','Vyzkoušej se','Dvě otázky k přečtené knize.',quiz,false) : ''}
   ${accordion('❤️', 'K rozhovoru', 'Otázky domů nebo do sobotní školy.', '<ul>' + guide.reflection.map(question => '<li>' + escapeHtml(question) + '</li>').join('') + '</ul>')}
   ${adventures.length ? accordion('🎒', 'Biblická dobrodružství', 'Hotové příběhy s komiksem a kvízem.', '<div class="genesis-people">' + adventures.join('') + '</div>') : ''}
   ${commentary ? accordion('📚', 'Ellen G. Whiteová – další souvislosti', 'České texty k biblickému studiu.', commentary) : ''}

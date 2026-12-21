@@ -214,15 +214,19 @@ for(const [code,n] of [['ISA',66],['JER',52],['LAM',5],['EZK',48],['DAN',12],['H
   assert(html.includes('data-id="daniel"')&&html.includes('book-daniel-statue.webp'));
   assert.equal((html.match(/data-dan-pin=/g)||[]).length,12);
   for(let j=0;j<6;j++)assert(danielKey(j).includes('DAN.7.'));
-  for(const [,choices,index] of danielQuiz)assert(choices[index]);
+  assert(html.includes('data-art-zoom="statue"'));
  }
- if(['JOL','AMO','OBA','JON'].includes(code)){
-  assert.equal((html.match(/data-enc-answer=/g)||[]).length,6);
-  assert.equal((html.match(/data-enc-answer="1"/g)||[]).length,2);
-  assert(g.quiz.every(q=>q.length===4&&new Set(q).size===4));
-  if(code==='OBA')assert(html.includes('1 kapitola s odkazy')&&!html.includes('(1–1)'));
- }
+ if(code==='OBA')assert(html.includes('1 kapitola s odkazy')&&!html.includes('(1–1)'));
  if(code==='JER')assert(html.includes('data-id="ebed-melech"'));
 }
 `,ctx);
 console.log('PASS: Isaiah through Jonah – 215 chapters');
+
+vm.runInContext(`
+for(let i=0;i<bibleBooks.length;i++){
+ renderBookDetail(i);
+ const html=app.innerHTML;
+ assert(!/data-enc-answer|data-dan-a=|Vyzkoušej se/.test(html),bibleBooks[i].name);
+ assert(html.includes('data-art-zoom="cover"')&&html.includes('data-src="assets/'+bookArtFile(bibleBooks[i])+'"'));
+}
+`,ctx);

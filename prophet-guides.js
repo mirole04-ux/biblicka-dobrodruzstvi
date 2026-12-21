@@ -1343,28 +1343,20 @@ function danielKey(i){
  '<h4>Srovnej s viděním v 7. kapitole</h4><b>'+beast+'</b><p>'+vision+'</p>'+link(ref7)+
  '<div class="dan-meaning"><small>Adventistický výklad souvislosti</small><strong>'+realm+'</strong></div>';
 }
-const danielQuiz=[
- ['Která část sochy označuje přímo krále Nabukadnesara?',['Zlatá hlava','Železné nohy','Stříbrná hruď'],0,'Daniel to králi říká přímo v Da 2,38.'],
- ['Kolik zvířat vystoupilo v Danielově snu z moře?',['Dvě','Deset','Čtyři'],2,'V Da 7,3 vystoupí čtyři zvířata. Deset je počet rohů čtvrtého zvířete.'],
- ['Které zvíře podle Gabriela představuje řeckého krále?',['Beran','Kozel','Lev'],1,'V Da 8,20–21 Gabriel vysvětluje oba symboly jménem.'],
- ['Který závěr vychází z porovnání proroctví v adventistickém výkladu?',['Socha má zlatou hlavu.','Beran má dva rohy.','Železné nohy představují Řím.'],2,'V Da 2,40 se mluví o čtvrtém království. Jméno Řím zde nenajdeš.'],
- ['Co v králově snu vydrží navždy?',['Boží království','Zlato','Železo'],0,'Přečti si Da 2,44. Ani ty nejpevnější kovy nevydrží navždy.']
-];
 function danielExplore(){
  const extras=[
  ['Beran a kozel • Daniel 8','DAN.8.20','Beran má dva rohy. Kozel se řítí tak rychle, že se země skoro nedotýká. Než budeš číst dál, zkus uhodnout, koho představují.','Gabriel přímo jmenuje krále Médie a Persie a řeckého krále. Velký roh je první král a čtyři další rohy představují čtyři království.','Velký roh spojujeme s Alexandrem Velikým. V samotné kapitole není napsáno jeho jméno.'],
  ['Sedmdesát let, nebo týdnů? • Daniel 9','DAN.9.24','Pro starší děti. Na začátku čte Daniel o sedmdesáti letech. Ve verši 24 slyší o sedmdesáti týdnech. Postřehneš rozdíl?','Sedmdesát let u Jeremjáše souvisí se zpustošením Jeruzaléma. Gabriel pak mluví o sedmdesáti týdnech pro lid a město a o příchodu Pomazaného.','Sedmdesát sedmic dává 490 dní. Zde počítáme prorocký den jako rok, tedy 490 let. Období vztahujeme k obnově Jeruzaléma a k Ježíšově službě.'],
  ['2 300 večerů a jiter • Daniel 8 a 9','DAN.8.14','Pro starší děti. Jak dlouho potrvá znesvěcení svatyně? Daniel slyší počet večerů a jiter. Rok našeho letopočtu v tomto verši napsán není.','Daniel 8,13–14 mluví o 2 300 večerech a jitrech a obnově svatyně. Na konci kapitoly Daniel přiznává, že vidění nerozumí.','Adventisté spojují obě časová proroctví a počítají 2 300 let od roku 457 př. n. l. Protože mezi roky 1 př. n. l. a 1 n. l. není rok nula, vychází rok 1844. Chápou ho jako začátek poslední fáze Ježíšovy služby v nebeské svatyni. Datum Ježíšova návratu z toho neurčujeme.']
  ];
- return '<div class="dan-study"><p>Najdi kámen a pět částí sochy. Nejdřív si tipni, co znamenají. Pak klepni na číslo nebo na název.</p><div class="dan-layout"><div><div class="dan-statue"><img src="assets/book-daniel-statue.webp" alt="Socha ze snu se zlatou hlavou, stříbrnou hrudí, bronzovými stehny, železnýma nohama a chodidly ze železa a hlíny. Zleva přilétá kámen.">'+
+ return '<div class="dan-study"><p>Najdi kámen a pět částí sochy. Nejdřív si tipni, co znamenají. Pak klepni na číslo nebo na název.</p><div class="dan-layout"><div><div class="dan-statue"><button type="button" class="dan-enlarge" data-art-zoom="statue" aria-label="Zvětšit sochu z Danielova proroctví"><img src="assets/book-daniel-statue.webp" alt="Socha ze snu se zlatou hlavou, stříbrnou hrudí, bronzovými stehny, železnýma nohama a chodidly ze železa a hlíny. Zleva přilétá kámen."><span aria-hidden="true">⛶</span></button>'+
  danielSymbols.map(([name,y,x],i)=>'<button type="button" aria-pressed="false" aria-label="'+name+'" style="left:'+x+'%;top:'+y+'%" data-dan-pin="'+i+'">'+(i+1)+'</button>').join('')+
  '</div></div><div><div class="dan-keys">'+danielSymbols.map(([name],i)=>'<button type="button" aria-pressed="false" data-dan-pin="'+i+'">'+(i+1)+' · '+name+'</button>').join('')+'</div><div class="dan-result genesis-person" aria-live="polite"><p>Ve 2. kapitole sní král, v 7. kapitole Daniel. Otevři první symbol a obě vidění porovnej.</p></div></div></div>'+
  '<h3>Další tajemství</h3>'+extras.map(([name,ref,q,answer,reading])=>'<details class="pentateuch-step"><summary>'+name+'</summary><div class="genesis-person"><p>'+q+'</p><b>V biblickém textu</b><p>'+answer+'</p>'+pentateuchBibleLink(ref,'Číst v Bibli21')+'<div class="dan-meaning"><b>Adventistický výklad</b><p>'+reading+'</p></div></div></details>').join('')+
- '<h3>Vyzkoušej se</h3>'+danielQuiz.map(([q,options],i)=>'<div class="dan-question" data-dan-q="'+i+'"><b>'+q+'</b><div>'+options.map((a,j)=>'<button type="button" data-dan-a="'+j+'">'+a+'</button>').join('')+'</div><p role="status"></p></div>').join('')+
- '<strong class="dan-score" role="status">Vyřešeno 0 z 5</strong> <button type="button" class="btn alt" data-dan-reset>Zkusit znovu</button><p>Pro rodiče · <a target="_blank" rel="noopener noreferrer" href="https://adventistbiblicalresearch.org/articles/lessons-from-daniel-7">Výklad Daniela 7 (anglicky)</a> · <a target="_blank" rel="noopener noreferrer" href="https://adventist.org/identity/history">Rok 1844 (anglicky)</a></p></div>';
+ '<p>Pro rodiče · <a target="_blank" rel="noopener noreferrer" href="https://adventistbiblicalresearch.org/articles/lessons-from-daniel-7">Výklad Daniela 7 (anglicky)</a> · <a target="_blank" rel="noopener noreferrer" href="https://adventist.org/identity/history">Rok 1844 (anglicky)</a></p></div>';
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest?.('[data-dan-pin],[data-dan-a],[data-dan-reset]');
+ const b=e.target.closest?.('[data-dan-pin]');
  if(!b||b.disabled)return;
  const root=b.closest('.dan-study');
  if(!root)return;
@@ -1375,20 +1367,6 @@ document.addEventListener('click',e=>{
   if(panel.getBoundingClientRect().bottom>window.innerHeight)panel.scrollIntoView({block:'nearest'});
   return;
  }
- if(b.hasAttribute('data-dan-reset')){
-  root.querySelectorAll('.dan-question').forEach(box=>{
-   box.removeAttribute('data-done');box.querySelector('[role=status]').textContent='';
-   box.querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('dan-yes','dan-no')});
-  });
-  root.querySelector('.dan-question button').focus();
- }else{
-  const box=b.closest('.dan-question'),[,,correct,explain]=danielQuiz[box.dataset.danQ];
-  const ok=Number(b.dataset.danA)===correct;
-  b.classList.add(ok?'dan-yes':'dan-no');b.disabled=true;
-  box.querySelector('[role=status]').textContent=ok?'Správně! '+explain:'Ještě ne. Zkus jinou možnost.';
-  if(ok){box.dataset.done='1';box.querySelectorAll('button').forEach(x=>x.disabled=true)}
- }
- root.querySelector('.dan-score').textContent='Vyřešeno '+root.querySelectorAll('[data-done]').length+' z '+danielQuiz.length;
 });
 
 Object.assign(prophetGuides,{
@@ -1431,8 +1409,7 @@ Object.assign(prophetGuides,{
    ['Krajina bez úrody',170,'JOL.1.12','Jóel 1,12–16','Whiteová využívá Jóelův obraz usychajících stromů a prázdných polí. Všimni si, co se přitom děje s radostí lidí.'],
    ['Společná prosba',198,'JOL.2.15','Jóel 2,12–17','Autorka připomíná výzvu svolat celé shromáždění. Zkus v textu najít, kdo všechno má přijít.']
   ],
-  reflection:['Co bys chtěl slyšet od prarodičů o době, kdy sami byli dětmi?','Jak může vaše rodina pomoci někomu, kdo přišel o úrodu?','Co mají společného Jóel 3 a Skutky 2?'],
-  quiz:[['Kdo připomněl Jóelova slova o Letnicích?','Petr','Jonáš','Ámos'],['Koho má shromáždění zahrnout?','Také nejmenší děti','Jen kněze','Pouze vinaře']]
+  reflection:['Co bys chtěl slyšet od prarodičů o době, kdy sami byli dětmi?','Jak může vaše rodina pomoci někomu, kdo přišel o úrodu?','Co mají společného Jóel 3 a Skutky 2?']
  },
  'Ámos':{
   code:'AMO',coverFocus:'wide',
@@ -1480,8 +1457,7 @@ Object.assign(prophetGuides,{
    ['Právo u brány',91,'AMO.5.12','Ámos 5,10–12','Whiteová upozorňuje na úplatky a nespravedlnost vůči chudým v severním království.'],
    ['Reakce na varování',92,'AMO.7.10','Ámos 7,10–15','Při čtení si všimni, jak se kněz snažil obrátit krále proti prorokovi.']
   ],
-  reflection:['Co by řekl Ámos, kdyby navštívil náš obchod?','Jak můžeš napravit nespravedlnost při rozdělování týmů?','Který z pěti obrazů v posledních třech kapitolách bys dokázal předvést?'],
-  quiz:[['Čím se kontroluje svislost zdi?','Olovnicí','Odměrkou','Váhami'],['Co Ámos viděl v koši?','Zralé ovoce','Stříbrné mince','Sandály']]
+  reflection:['Co by řekl Ámos, kdyby navštívil náš obchod?','Jak můžeš napravit nespravedlnost při rozdělování týmů?','Který z pěti obrazů v posledních třech kapitolách bys dokázal předvést?']
  },
  'Abdijáš':{
   code:'OBA',coverFocus:'wide',
@@ -1515,8 +1491,7 @@ Object.assign(prophetGuides,{
   commentarySource:kingsCommentarySource,commentary:[
    ['Co se stalo s Jeruzalémem?',147,'JER.39.8','Jeremjáš 39,8–10','Jako doplnění si přečti líčení pádu Jeruzaléma u Whiteové. Přibližuje zkušenost lidí při dobytí města. Kdy přesně Abdijáš své poselství předal, kniha neuvádí.']
   ],
-  reflection:['Jakou pomoc bys na místě uprchlíků nejvíc potřeboval?','Jak můžeš napravit situaci, když ses někomu smál?','Jak se při setkání v Genesis 33 zachoval Ezau ke svému bratrovi?'],
-  quiz:[['Na co obyvatelé Edómu spoléhali?','Na vysoká skalní sídla','Na lodě','Na obilí'],['Kolik kapitol má Abdijáš?','Jednu','Čtyři','Dvacet jedna']]
+  reflection:['Jakou pomoc bys na místě uprchlíků nejvíc potřeboval?','Jak můžeš napravit situaci, když ses někomu smál?','Jak se při setkání v Genesis 33 zachoval Ezau ke svému bratrovi?']
  },
  'Jonáš':{
   code:'JON',coverFocus:'wide',
@@ -1560,7 +1535,6 @@ Object.assign(prophetGuides,{
    ['Co Jonáše rozhněvalo?',87,'JON.4.1','Jonáš 3–4','Autorka porovnává změnu ve městě s prorokovou starostí o to, co si o něm lidé pomyslí.'],
    ['Ponaučení ve stínu',88,'JON.4.11','Jonáš 4,7–11','Při čtení porovnej Jonášův vztah k rostlině s Božím soucitem s městem.']
   ],
-  reflection:['Jak by vypadala Jonášova cesta, kdyby hned poslechl?','Co bys řekl kamarádovi, který lituje své chyby?','Proč nám vypravěč asi neřekl, jak Jonáš odpověděl?'],
-  quiz:[['Kam měl Jonáš jít?','Do Ninive','Do Taršíše','Do Babylonu'],['Co způsobilo, že rostlina uschla?','Červ ji nahlodal','Jonáš ji vytrhl','Odnesla ji bouře']]
+  reflection:['Jak by vypadala Jonášova cesta, kdyby hned poslechl?','Co bys řekl kamarádovi, který lituje své chyby?','Proč nám vypravěč asi neřekl, jak Jonáš odpověděl?']
  }
 });
