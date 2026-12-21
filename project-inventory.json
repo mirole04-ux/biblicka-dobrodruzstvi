@@ -1,5 +1,5 @@
 {
- "version": "V295",
+ "version": "V296",
  "items": [
   {
    "id": "game:puzzle",
@@ -834,7 +834,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Jóel",
-   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Výzva k pokání a zaslíbení vylití Božího Ducha.",
+   "detail": "Kapitoly s průvodcem: 4 · 0 příběhů · 0 položek atlasu · Výzva k pokání a zaslíbení vylití Božího Ducha.",
    "phase": "live",
    "next": ""
   },
@@ -843,7 +843,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Ámos",
-   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Prorok odsuzuje útlak chudých a nespravedlnost.",
+   "detail": "Kapitoly s průvodcem: 9 · 0 příběhů · 0 položek atlasu · Prorok odsuzuje útlak chudých a nespravedlnost.",
    "phase": "live",
    "next": ""
   },
@@ -852,7 +852,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Abdijáš",
-   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Krátké proroctví proti pýše Edómu.",
+   "detail": "Kapitoly s průvodcem: 1 · 0 příběhů · 0 položek atlasu · Krátké proroctví proti pýše Edómu.",
    "phase": "live",
    "next": ""
   },
@@ -861,7 +861,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Jonáš",
-   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Jonáš je poslán do Ninive a učí se o Božím soucitu.",
+   "detail": "Kapitoly s průvodcem: 4 · 0 příběhů · 0 položek atlasu · Jonáš je poslán do Ninive a učí se o Božím soucitu.",
    "phase": "live",
    "next": ""
   },

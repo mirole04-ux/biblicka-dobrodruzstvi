@@ -280,7 +280,7 @@ function pentateuchEnrichment(bookName, guide) {
  let chapter = 0;
  const chapterCount = guide.chapters.reduce((count, [, entries]) => count + entries.length, 0);
  const chapters = guide.chapters.map(([group, entries]) => {
-  const heading = `<h3>${escapeHtml(group)} <small>(${chapter + 1}–${chapter + entries.length})</small></h3>`;
+  const heading = chapterCount===1 ? `<h3>${escapeHtml(group)}</h3>` : `<h3>${escapeHtml(group)} <small>(${chapter + 1}–${chapter + entries.length})</small></h3>`;
   const rows = entries.map(([title, description, question]) => {
    chapter += 1;
    const chapterLabel = isPsalms ? `Žalm ${chapter}` : `${chapter}. kapitola`;
@@ -330,6 +330,11 @@ function pentateuchEnrichment(bookName, guide) {
     </div>`).join('')}
   </div>` : '';
 
+ const quiz = (guide.quiz || []).map(([question,...answers])=>{
+  const order=[0,1,2];
+  for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  return `<section class="detail-box learn-test"><p><strong>${escapeHtml(question)}</strong></p><div>${order.map(i=>`<button type="button" class="btn alt" data-enc-answer="${i+1}">${escapeHtml(answers[i])}</button>`).join('')}</div><p role="status"></p></section>`;
+ }).join('');
  const adventures = (guide.adventures || []).flatMap(([id, title, reference]) => {
   const page = id === 'elisa' ? 'elisha' : 'story';
   if(!stories.some(story => story.id === id) || !trialRouteAllowed(page,id))return [];
@@ -339,12 +344,13 @@ function pentateuchEnrichment(bookName, guide) {
  });
  return `<section class="genesis-enrichment pentateuch-enrichment">
   <div class="genesis-section-heading"><h2>✨ Objevuj ${escapeHtml(bookName)} do hloubky</h2><p>${escapeHtml(guide.subtitle)}</p></div>
-  ${accordion('📑', 'Obsah knihy ' + bookName, chapterCount + (isPsalms ? ' žalmů' : chapterCount === 4 ? ' kapitoly' : ' kapitol') + ' s odkazy na Bibli21.', chapters, !isPsalms&&!guide.groupChapters)}
+  ${accordion('📑', 'Obsah knihy ' + bookName, chapterCount + (isPsalms ? ' žalmů' : chapterCount === 1 ? ' kapitola' : chapterCount <= 4 ? ' kapitoly' : ' kapitol') + ' s odkazy na Bibli21.', chapters, !isPsalms&&!guide.groupChapters)}
   ${accordion('👥', isPsalms ? 'Žalmisté a zpěváci' : 'Hlavní postavy', isPsalms ? 'Čí jména najdeš v nadpisech žalmů?' : 'Kdo stojí v popředí vyprávění?', cards(guide.main))}
   ${accordion('🧑‍🤝‍🧑', 'Další postavy', isPsalms ? 'Kdo další se objevuje v písních?' : 'Koho ještě v knize potkáš?', cards(guide.supporting))}
   ${accordion(interactive.icon, interactive.title, interactive.caption, interactiveItems)}
   ${accordion('📖', 'Hlavní témata', 'Příběhy a myšlenky, které můžeš zkoumat dál.', cards(guide.themes))}
   ${accordion('🏺', 'Doba, zvyky a zajímavosti', 'Jak lidé v příbězích žili.', cards(guide.context))}
+  ${quiz ? accordion('🎯','Vyzkoušej se','Dvě otázky k přečtené knize.',quiz,false) : ''}
   ${accordion('❤️', 'K rozhovoru', 'Otázky domů nebo do sobotní školy.', '<ul>' + guide.reflection.map(question => '<li>' + escapeHtml(question) + '</li>').join('') + '</ul>')}
   ${adventures.length ? accordion('🎒', 'Biblická dobrodružství', 'Hotové příběhy s komiksem a kvízem.', '<div class="genesis-people">' + adventures.join('') + '</div>') : ''}
   ${commentary ? accordion('📚', 'Ellen G. Whiteová – další souvislosti', 'České texty k biblickému studiu.', commentary) : ''}

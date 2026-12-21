@@ -196,7 +196,7 @@ for(const e of encyclopediaEntries){
 `,ctx);
 console.log('PASS: offline revisions, shell versions and encyclopedia references');
 vm.runInContext(`
-for(const [code,n] of [['ISA',66],['JER',52],['LAM',5],['EZK',48],['DAN',12],['HOS',14]]){
+for(const [code,n] of [['ISA',66],['JER',52],['LAM',5],['EZK',48],['DAN',12],['HOS',14],['JOL',4],['AMO',9],['OBA',1],['JON',4]]){
  const i=bdHistoryBookCodes.indexOf(code), b=bibleBooks[i], g=detailedBookGuide(b.name);
  assert.equal(g.code,code);
  renderBookDetail(i);
@@ -216,7 +216,13 @@ for(const [code,n] of [['ISA',66],['JER',52],['LAM',5],['EZK',48],['DAN',12],['H
   for(let j=0;j<6;j++)assert(danielKey(j).includes('DAN.7.'));
   for(const [,choices,index] of danielQuiz)assert(choices[index]);
  }
+ if(['JOL','AMO','OBA','JON'].includes(code)){
+  assert.equal((html.match(/data-enc-answer=/g)||[]).length,6);
+  assert.equal((html.match(/data-enc-answer="1"/g)||[]).length,2);
+  assert(g.quiz.every(q=>q.length===4&&new Set(q).size===4));
+  if(code==='OBA')assert(html.includes('1 kapitola s odkazy')&&!html.includes('(1–1)'));
+ }
  if(code==='JER')assert(html.includes('data-id="ebed-melech"'));
 }
 `,ctx);
-console.log('PASS: Isaiah through Hosea – 197 chapters');
+console.log('PASS: Isaiah through Jonah – 215 chapters');

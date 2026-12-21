@@ -1390,3 +1390,177 @@ document.addEventListener('click',e=>{
  }
  root.querySelector('.dan-score').textContent='Vyřešeno '+root.querySelectorAll('[data-done]').length+' z '+danielQuiz.length;
 });
+
+Object.assign(prophetGuides,{
+ 'Jóel':{
+  code:'JOL',coverFocus:'wide',
+  subtitle:'Když kobylky snědí úrodu a země čeká na déšť',
+  cardIntro:'Včera se na poli vlnilo obilí. Dnes zůstaly holé stonky. Co budou jíst rodiny a co dostanou zvířata? Jóel zve celé společenství k modlitbě. V jeho knize najdeš také slib, který si o mnoho let později vybaví apoštol Petr.',
+  chapters:[
+   ['Od prázdných sýpek k nové úrodě',[
+    ['Po náletu kobylek','Co zůstalo po jednom hejnu, snědlo další. Réva usychá, ve stájích bučí hladová zvířata a potoky vysychají. Jóel volá k Bohu a vybízí i ostatní, aby se sešli k modlitbě.','Kdo všechno ve městě pozná, že se na poli nic neurodilo?'],
+    ['Dvojí zatroubení','Na Siónu zazní poplach. Pak má roh znovu svolat lidi, tentokrát k upřímnému návratu k Bohu. Bůh slibuje déšť a novou úrodu po letech, kdy pole pustošily kobylky.','Jak se pozná, že někoho mrzí jeho jednání doopravdy?']
+   ]],
+   ['Slib pro všechny generace',[
+    ['Synové a dcery','Bůh slibuje svého Ducha mladým i starým, synům i dcerám, dokonce i služebníkům a služebnicím. Každý, kdo bude volat k Hospodinu, může u něj hledat záchranu.','Co by se dospělí mohli naučit od dětí?'],
+    ['Údolí soudu','Bůh svolává národy k soudu za to, jak zacházely s lidmi, které vyhnaly z domova a prodávaly do otroctví. Pro svůj lid je útočištěm. Na konci už z vyprahlé krajiny vidíme téct vodu.','V čem se krajina na konci knihy liší od té na začátku?']
+   ]]
+  ],
+  main:[
+   ['Jóel','JOL.1.1','Jóel 1,1–3','Petuelův syn žádá nejstarší obyvatele, aby si vzpomněli, jestli někdy zažili něco podobného. O události mají vyprávět i dětem.'],
+   ['Obyvatelé Judska','JOL.2.16','Jóel 2,15–17','K modlitbě jsou zváni úplně všichni. Prorok výslovně připomíná i nejmenší děti.']
+  ],
+  supporting:[
+   ['Rolníci a vinaři','JOL.1.11','Jóel 1,11–12','Jejich celoroční práce přišla vniveč. Prorok si všímá, že spolu se stromy jako by uschla i radost lidí.'],
+   ['Kněží','JOL.2.17','Jóel 2,17','Mají prosit za celý lid. Představ si, kolik různých rodin při tom mohli mít na mysli.']
+  ],
+  interactive:{icon:'🌧️',title:'Od pole až k Letnicím',caption:'Najdi spojení mezi dvěma knihami Bible.',intro:'Který slib zazní také v Novém zákoně? Otevři postupně tři zastavení.',items:[
+   ['Co chybí na poli?','JOL.1.17','Jóel 1,17–20','Chybí úroda i voda. Bez ní mají problém také zvířata na pastvinách.'],
+   ['Co Bůh vylije na lidi?','JOL.3.1','Jóel 3,1–2','Po slibu deště pro zemi přichází jiné zaslíbení. Bůh dá lidem svého Ducha.'],
+   ['Na koho si vzpomněl Petr?','ACT.2.16','Skutky 2,14–21','O Letnicích slyšeli návštěvníci Jeruzaléma učedníky mluvit ve vlastních jazycích. Petr jim připomněl právě Jóelovo proroctví.']
+  ]},
+  themes:[
+   ['Změna srdce','JOL.2.13','Jóel 2,12–13','Roztržený šat mohl být znamením zármutku. Bůh chce, aby se změnilo i to, co se děje uvnitř člověka.'],
+   ['Nový růst','JOL.2.25','Jóel 2,23–26','Slib nové úrody dává naději i těm, kdo si při pohledu na holá pole neumějí představit další sklizeň.']
+  ],
+  context:[
+   ['Proč troubit na roh?','JOL.2.1','Jóel 2,1 a 2,15','Hlasitý zvuk se nesl daleko. Na začátku kapitoly varuje, později svolává lidi ke společnému setkání.'],
+   ['Kde je třetí kapitola?','JOL.3.1','Jóel 3,1 v Bibli21','V některých překladech má kniha tři kapitoly. Slib o Božím Duchu pak najdeš na konci druhé kapitoly od verše 28. Tady se držíme čtyř kapitol Bible21.']
+  ],
+  commentarySource:kingsCommentarySource,commentary:[
+   ['Krajina bez úrody',170,'JOL.1.12','Jóel 1,12–16','Whiteová využívá Jóelův obraz usychajících stromů a prázdných polí. Všimni si, co se přitom děje s radostí lidí.'],
+   ['Společná prosba',198,'JOL.2.15','Jóel 2,12–17','Autorka připomíná výzvu svolat celé shromáždění. Zkus v textu najít, kdo všechno má přijít.']
+  ],
+  reflection:['Co bys chtěl slyšet od prarodičů o době, kdy sami byli dětmi?','Jak může vaše rodina pomoci někomu, kdo přišel o úrodu?','Co mají společného Jóel 3 a Skutky 2?'],
+  quiz:[['Kdo připomněl Jóelova slova o Letnicích?','Petr','Jonáš','Ámos'],['Koho má shromáždění zahrnout?','Také nejmenší děti','Jen kněze','Pouze vinaře']]
+ },
+ 'Ámos':{
+  code:'AMO',coverFocus:'wide',
+  subtitle:'Pastýř, olovnice a spravedlnost jako proud vody',
+  cardIntro:'Na trhu mají dvě stejně veliké nádoby, ale do jedné se vejde méně obilí. Kterou asi nepoctivý prodavač podá zákazníkovi? Ámos, pastýř z Tekóje, uměl takové podvody pojmenovat. Jeho posluchači si rádi zazpívali při bohoslužbě. Co se ale dělo, když šli druhý den na trh?',
+  chapters:[
+   ['Kdo uslyší varování?',[
+    ['Hlas jako řev lva','Z pastvin přichází Ámos se zprávou pro okolní národy. Damašek, Gaza, Týr a další slyší, že Bohu neuniklo násilí ani odvádění celých obcí do zajetí.','Proč podle tebe prorok přirovnává Boží hlas ke lvu?'],
+    ['A teď také my','Po Moábu a Judsku se prorok obrátí k Izraeli. Připomíná, že lidé jsou ochotni prodat chudého člověka i kvůli páru sandálů.','Proč bývá snazší vidět chybu u souseda než u sebe?'],
+    ['Půjdou dva spolu?','Ámos pokládá řadu otázek o cestě, lvu, pasti i poplašné trubce. Vysvětluje, proč musí předat varování, které uslyšel.','Která otázka ze začátku kapitoly tě nejvíc zaujala?']
+   ]],
+   ['Co se děje za dveřmi bohatých domů',[
+    ['Voda jen v jednom městě','Bohatí v Samaří utlačují chudé. Ani když lidé chodili pro vodu z jednoho města do druhého, neobrátili se zpět k Bohu.','Jak by se mohli sousedé rozdělit o vodu?'],
+    ['Ať právo proudí jako voda','U městské brány berou soudci úplatky. Přes hlasité zpívání při slavnostech Bůh slyší i ukřivděné a žádá, aby spravedlnost proudila jako stálý potok.','Jak bys rozhodl spor, kdyby jednou ze stran byl tvůj nejlepší kamarád?'],
+    ['Pohodlná lehátka','V bohatých domech lidé hodují, poslouchají hudbu a odpočívají na drahých lehátkách. Trápení vlastního národa je přitom nechává chladnými.','Jak si během veselého dne všimneš někoho, kdo je smutný?']
+   ]],
+   ['Pět vidění a příslib obnovy',[
+    ['Kobylky, oheň a olovnice','Při viděních kobylek a ohně Ámos prosí za svůj lid. Pak spatří olovnici u zdi. Kněz Amasjáš ho chce poslat pryč, ale Ámos vysvětluje, kdo ho povolal od stáda.','Co může olovnice prozradit o zdi, která vypadá rovně?'],
+    ['Koš zralého ovoce','Koš ukazuje, že čas dozrál. Obchodníci se nemohou dočkat konce soboty, aby mohli znovu šidit kupující. Prorok mluví také o hladu po Božím slově.','Jak může zákazník zkontrolovat, že dostal poctivou míru?'],
+    ['Pobořený přístřešek','Poslední vidění začíná u oltáře a ukazuje, že před Bohem nelze schovat zlo. Kniha však končí slibem obnovy Davidova stánku, měst, zahrad a vinic.','Co bys zasadil na zahradě po návratu domů?']
+   ]]
+  ],
+  main:[
+   ['Ámos','AMO.7.14','Ámos 7,14–15','Staral se o dobytek a o plody fíkovníků. Když ho Bůh povolal, odešel z Judska na sever do Izraele.'],
+   ['Amasjáš','AMO.7.12','Ámos 7,10–13','Kněz v Bét-elu se snažil proroka umlčet. Říkal mu, aby se vrátil do Judska.']
+  ],
+  supporting:[
+   ['Jarobeám II.','AMO.1.1','Ámos 1,1','Král severního Izraele v době Ámosovy služby. Jde o syna Jóaše.'],
+   ['Kupující a prodavači','AMO.8.5','Ámos 8,4–6','Když obchodník zmenšil míru obilí a žádal větší platbu, nejvíc to odnesly rodiny s nejmenšími zásobami.']
+  ],
+  interactive:{icon:'⚖️',title:'Vyzkoušej si Ámosovy obrazy',caption:'Provázek, ovoce a dvě odměrky',intro:'Co by sis vzal na pomoc, kdybys chtěl vysvětlit spravedlnost?',items:[
+   ['Provázek se závažím','AMO.7.7','Ámos 7,7–8','Uvaž na nit malou gumu a nech ji volně viset vedle svislé hrany dveří. Tak funguje olovnice. V proroctví jde o to, zda lid jedná podle Božího měřítka.'],
+   ['Koš ovoce','AMO.8.2','Ámos 8,1–2','Zralé ovoce už nemůže v koši čekat celé měsíce. Právě tak se blíží chvíle, kdy budou lidé skládat účty ze svého jednání.'],
+   ['Dvě odměrky','AMO.8.5','Ámos 8,5','Naplň malý hrnek rýží a přesyp ji do většího. Jak může prodavač podvádět, když oběma hrnkům říká stejná míra?']
+  ]},
+  themes:[
+   ['Hledat dobro','AMO.5.14','Ámos 5,14–15','Ámos zve lidi, aby napravili nespravedlnost právě tam, kde se rozhodují spory.'],
+   ['Přimluvit se za druhé','AMO.7.2','Ámos 7,1–6','Prorok vyslovuje přísné varování a zároveň prosí Boha, aby se nad lidmi slitoval.']
+  ],
+  context:[
+   ['Městská brána','AMO.5.12','Ámos 5,12','V bráně se lidé scházeli k důležitým jednáním. Když někdo podplatil soudce, mohl chudý člověk přijít o zastání.'],
+   ['Éfa a šekel','AMO.8.5','Ámos 8,5','Éfou se odměřovalo obilí, na šekely se vážilo stříbro. Obě jednotky si můžeš přepočítat v encyklopedii.']
+  ],
+  commentarySource:kingsCommentarySource,commentary:[
+   ['Právo u brány',91,'AMO.5.12','Ámos 5,10–12','Whiteová upozorňuje na úplatky a nespravedlnost vůči chudým v severním království.'],
+   ['Reakce na varování',92,'AMO.7.10','Ámos 7,10–15','Při čtení si všimni, jak se kněz snažil obrátit krále proti prorokovi.']
+  ],
+  reflection:['Co by řekl Ámos, kdyby navštívil náš obchod?','Jak můžeš napravit nespravedlnost při rozdělování týmů?','Který z pěti obrazů v posledních třech kapitolách bys dokázal předvést?'],
+  quiz:[['Čím se kontroluje svislost zdi?','Olovnicí','Odměrkou','Váhami'],['Co Ámos viděl v koši?','Zralé ovoce','Stříbrné mince','Sandály']]
+ },
+ 'Abdijáš':{
+  code:'OBA',coverFocus:'wide',
+  subtitle:'Co udělám, když se druhému nedaří?',
+  cardIntro:'Vysoko ve skalách stojí domy a jejich obyvatelé si myslí, že na ně nikdo nedosáhne. Dole v Jeruzalémě zatím lidé utíkají před nepřáteli. Co udělají sousedé z Edómu? V nejkratší knize Starého zákona najdeš pouhých 21 veršů.',
+  chapters:[['Pýcha, lhostejnost a naděje',[
+   ['Když soused potřeboval pomoc','Edóm se spoléhal na svá skalní sídla. Při neštěstí Jeruzaléma se jeho obyvatelé radovali z cizího pádu a bránili lidem v útěku. Abdijáš oznamuje, že za své jednání ponesou odpovědnost a na Siónu bude záchrana.','Jak se může přihlížející stát pomocníkem?']
+  ]]],
+  main:[
+   ['Abdijáš','OBA.1.1','Abdijáš 1','Prorok předává vidění o Edómu. Bible21 uvádí jeho jméno ve tvaru Abdiáš. O jeho vlastním životě se z této knihy téměř nic nedozvíme.'],
+   ['Obyvatelé Edómu','OBA.1.3','Abdijáš 3–4','Lidé v horských sídlech si připadali nedosažitelní. Prorok jejich pýchu přirovnává k orlímu hnízdu vysoko mezi hvězdami.']
+  ],
+  supporting:[
+   ['Potomci Jákoba','OBA.1.10','Abdijáš 10–11','Prorok připomíná Edómu, že ublížil vlastnímu bratru. Řeč je o dvou příbuzných národech.'],
+   ['Lidé na útěku','OBA.1.14','Abdijáš 14','Na rozcestí hledali cestu do bezpečí. Právě tam jim Edómci neměli stát v cestě.']
+  ],
+  interactive:{icon:'🤝',title:'Co uděláš na školním hřišti?',caption:'Tři chvíle, kdy na tvém rozhodnutí záleží.',intro:'Představ si, že spolužák upadne a ostatní se mu smějí. Než otevřeš další kartu, zkus navrhnout vlastní řešení.',items:[
+   ['Stojíš opodál. Co teď?','OBA.1.11','Abdijáš 11','Zeptej se, jestli je v pořádku. Když je zraněný nebo mu někdo ubližuje, zavolej dospělého. Prorok připomíná chvíli, kdy sousedé jen přihlíželi.'],
+   ['Ostatní se smějí. Přidáš se?','OBA.1.12','Abdijáš 12','Můžeš říct, že tohle by ti také nebylo příjemné. Prorok varuje před radostí z cizího trápení.'],
+   ['Na zemi zůstala jeho čepice. Co s ní?','OBA.1.13','Abdijáš 13','Zvedni ji a vrať mu ji. Edómci měli nechat majetek druhých na pokoji, i když ho nikdo nehlídal.']
+  ]},
+  themes:[
+   ['Pocit bezpečí','OBA.1.4','Abdijáš 4','Vysoká skála může chránit dům. Před následky vlastního jednání nás ale výška neochrání.'],
+   ['Jak jednáme s druhými','OBA.1.15','Abdijáš 15','Prorok říká, že se lidem jejich skutky vrátí. Poslední slovo přitom patří Bohu.']
+  ],
+  context:[
+   ['Dva bratři, dva národy','GEN.36.1','Genesis 36,1','Ezauovi se říkalo také Edóm. Jeho dvojče Jákob dostalo jméno Izrael. Proto prorok používá obraz bratrů.'],
+   ['Jak najdu verš?','OBA.1.21','Abdijáš 21','Kniha má jedinou kapitolu. Když uvidíš odkaz Abdijáš 21, hledej její poslední verš.']
+  ],
+  adventures:[['reunion','Jákobovo setkání s Ezauem','Genesis 33']],
+  commentarySource:kingsCommentarySource,commentary:[
+   ['Co se stalo s Jeruzalémem?',147,'JER.39.8','Jeremjáš 39,8–10','Jako doplnění si přečti líčení pádu Jeruzaléma u Whiteové. Přibližuje zkušenost lidí při dobytí města. Kdy přesně Abdijáš své poselství předal, kniha neuvádí.']
+  ],
+  reflection:['Jakou pomoc bys na místě uprchlíků nejvíc potřeboval?','Jak můžeš napravit situaci, když ses někomu smál?','Jak se při setkání v Genesis 33 zachoval Ezau ke svému bratrovi?'],
+  quiz:[['Na co obyvatelé Edómu spoléhali?','Na vysoká skalní sídla','Na lodě','Na obilí'],['Kolik kapitol má Abdijáš?','Jednu','Čtyři','Dvacet jedna']]
+ },
+ 'Jonáš':{
+  code:'JON',coverFocus:'wide',
+  subtitle:'Prorok, který zamířil opačným směrem',
+  cardIntro:'Jonáš má jít do Ninive. Místo toho si koupí plavbu opačným směrem. Velká ryba mu zachrání život, ale tím příběh teprve začíná. Co Jonáše rozzlobí víc než bouře na moři? A proč se ho Bůh nakonec ptá na jednu rostlinu?',
+  chapters:[
+   ['Na moři a v hlubině',[
+    ['Cesta opačným směrem','Jonáš nastoupí v Jafě na loď do Taršíše. V bouři se námořníci snaží doveslovat ke břehu. Teprve když se jim to nedaří, hodí Jonáše na jeho vlastní žádost do moře a bouře ustane.','Čím tě překvapilo chování námořníků k neznámému cestujícímu?'],
+    ['Modlitba v břiše ryby','Bůh pošle velkou rybu, která Jonáše spolkne. Jonáš uvnitř stráví tři dny a tři noci a děkuje Bohu za záchranu. Na Boží příkaz ho ryba vyvrhne na souš.','Za co Jonáš děkoval, i když ještě nestál na břehu?']
+   ]],
+   ['Ve městě a za hradbami',[
+    ['Ještě čtyřicet dní','Jonáš dostane stejný úkol podruhé a tentokrát jde do Ninive. Když obyvatelé uslyší varování, odvracejí se od násilí. Bůh vidí jejich činy a město ušetří.','Podle čeho se poznalo, že lidé změnili své jednání?'],
+    ['Stín pro rozzlobeného proroka','Jonášovi vadí, že Bůh město ušetřil. Má radost ze stínu rostliny, ale zlobí se, když ji poškodí červ a ona uschne. Bůh se ho ptá, zda mu tedy nemá být líto tolika lidí i zvířat v Ninive.','Jak bys na poslední Boží otázku odpověděl ty?']
+   ]]
+  ],
+  main:[
+   ['Jonáš','JON.1.3','Jonáš 1,1–3','Prorok se vydal do přístavu, aby se vyhnul svému úkolu. Proč tak moc nechtěl jít do Ninive, vysvětlí až ve čtvrté kapitole.'],
+   ['Obyvatelé Ninive','JON.3.5','Jonáš 3,5–10','Uvěřili varování. Přestali se dopouštět zla a násilí.']
+  ],
+  supporting:[
+   ['Kapitán a námořníci','JON.1.6','Jonáš 1,5–16','Kapitán musí spícího proroka probudit. Posádka vyhazuje náklad přes palubu a ze všech sil vesluje.'],
+   ['Král Ninive','JON.3.6','Jonáš 3,6–9','Král odložil svůj plášť, posadil se do popela a vyzval obyvatele města, aby změnili své jednání.']
+  ],
+  interactive:{icon:'🐟',title:'Čtyři zastávky s Jonášem',caption:'Loď, ryba, město a rostlina',intro:'Vyprávěj příběh pomocí čtyř slov. U každé zastávky nejdřív zkus odpovědět sám.',items:[
+   ['Loď • Kdo v bouři spí?','JON.1.5','Jonáš 1,5–6','Jonáš spí v podpalubí, zatímco námořníci zápasí s bouří. Kapitán ho přichází probudit.'],
+   ['Ryba • Kolik nocí?','JON.2.1','Jonáš 2,1','Tři noci a tři dny. Text mluví o veliké rybě. Její přesný druh neuvádí.'],
+   ['Město • Kdo dostal další šanci?','JON.3.1','Jonáš 3,1–10','Nejdřív dostal druhou příležitost sám Jonáš. Potom ji dostalo celé Ninive.'],
+   ['Rostlina • Čí stín zmizel?','JON.4.7','Jonáš 4,6–11','Jonáš přišel o stín nad hlavou. Díky tomu mohl přemýšlet, jak moc Bohu záleží na všech obyvatelích města.']
+  ]},
+  themes:[
+   ['Druhá příležitost','JON.3.2','Jonáš 3,1–3','Bůh může znovu svěřit úkol i tomu, kdo před ním poprvé utekl.'],
+   ['Soucit i s nepřítelem','JON.4.11','Jonáš 4,10–11','Jonáš litoval rostliny. Bůh mu připomněl, že v Ninive žije přes sto dvacet tisíc lidí a také mnoho zvířat.'],
+   ['Jonášovo znamení','MAT.12.40','Matouš 12,40–41','Ježíš připomněl Jonášovy tři dny a tři noci v rybě, když mluvil o tom, co ho čeká. Připomněl také změnu obyvatel Ninive.']
+  ],
+  context:[
+   ['Přístav a velkoměsto','JON.1.3','Jonáš 1,2–3','Jafa leží u Středozemního moře. Ninive bylo asyrské město u řeky Tigris, na území dnešního Iráku. Přesná poloha Taršíše je nejistá.'],
+   ['Pytlovina a popel','JON.3.6','Jonáš 3,6','Hrubá látka a sezení v popelu vyjadřovaly hluboký zármutek. Král nakonec žádal hlavně konec násilí.']
+  ],
+  commentarySource:kingsCommentarySource,commentary:[
+   ['Cesta k přístavu',85,'JON.1.3','Jonáš 1','Whiteová přibližuje velikost Ninive i obavy, které v prorokovi jeho úkol vyvolal.'],
+   ['Co Jonáše rozhněvalo?',87,'JON.4.1','Jonáš 3–4','Autorka porovnává změnu ve městě s prorokovou starostí o to, co si o něm lidé pomyslí.'],
+   ['Ponaučení ve stínu',88,'JON.4.11','Jonáš 4,7–11','Při čtení porovnej Jonášův vztah k rostlině s Božím soucitem s městem.']
+  ],
+  reflection:['Jak by vypadala Jonášova cesta, kdyby hned poslechl?','Co bys řekl kamarádovi, který lituje své chyby?','Proč nám vypravěč asi neřekl, jak Jonáš odpověděl?'],
+  quiz:[['Kam měl Jonáš jít?','Do Ninive','Do Taršíše','Do Babylonu'],['Co způsobilo, že rostlina uschla?','Červ ji nahlodal','Jonáš ji vytrhl','Odnesla ji bouře']]
+ }
+});

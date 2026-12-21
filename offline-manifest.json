@@ -600,6 +600,12 @@
       "revision": "5dbeb05d8a6bf1416fd3295015c69a56c0d4366a"
     },
     {
+      "path": "assets/book-joel.webp",
+      "group": "books",
+      "bytes": 177450,
+      "revision": "028347022e888bd457df1e979b79adc87ccd11fe"
+    },
+    {
       "path": "assets/book-lamentations.webp",
       "group": "books",
       "bytes": 280610,
@@ -622,6 +628,12 @@
       "group": "books",
       "bytes": 382562,
       "revision": "5f8a9a52036406997ad6fa6423aca1fec12c2aa7"
+    },
+    {
+      "path": "assets/book-obadiah.webp",
+      "group": "books",
+      "bytes": 158352,
+      "revision": "b33e395c346296e97a713823b431c61c01e096a7"
     },
     {
       "path": "assets/book-proverbs.webp",
@@ -2530,6 +2542,9 @@
     {
       "path": "assets/encyclopedia-people/amos.webp",
       "group": "encyclopedia",
+      "also": [
+        "books"
+      ],
       "bytes": 63220,
       "revision": "9d2a344cc71ff98c93059f3fb932fc4278a7b593"
     },
@@ -4858,6 +4873,9 @@
     {
       "path": "assets/memory-07.webp",
       "group": "games",
+      "also": [
+        "books"
+      ],
       "bytes": 49606,
       "revision": "29c2b9d85da9ee893953977d39dbe0db767445d9"
     },
