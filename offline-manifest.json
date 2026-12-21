@@ -582,6 +582,12 @@
       "revision": "5dbeb05d8a6bf1416fd3295015c69a56c0d4366a"
     },
     {
+      "path": "assets/book-lamentations.webp",
+      "group": "books",
+      "bytes": 280610,
+      "revision": "be801e9b5d445842e6da9062990ade5a976c44f1"
+    },
+    {
       "path": "assets/book-leviticus.webp",
       "group": "books",
       "bytes": 348222,
@@ -1071,7 +1077,8 @@
       "path": "assets/ebed-chapter-1.webp",
       "group": "stories",
       "also": [
-        "encyclopedia"
+        "encyclopedia",
+        "books"
       ],
       "bytes": 80474,
       "revision": "f159cbc95be0459a3a8c3e708b5b5211ab27d9b4"
@@ -2780,6 +2787,9 @@
     {
       "path": "assets/encyclopedia-people/izajas.webp",
       "group": "encyclopedia",
+      "also": [
+        "books"
+      ],
       "bytes": 58240,
       "revision": "bcf7bfdcbe262d1f89b4447b757e57f123dcb1ec"
     },

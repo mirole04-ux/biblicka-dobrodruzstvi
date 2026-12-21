@@ -290,8 +290,8 @@ function pentateuchEnrichment(bookName, guide) {
     ${pentateuchBibleLink(guide.code + '.' + chapter, '📖 Číst', linkLabel)}
    </div>`;
   }).join('');
-  if(!isPsalms)return `<div class="genesis-chapter-group">${heading}${rows}</div>`;
-  return `<details class="genesis-chapter-group guide-chapter-group readable-block" name="psalm-collections">
+  if(!isPsalms&&!guide.groupChapters)return `<div class="genesis-chapter-group">${heading}${rows}</div>`;
+  return `<details class="genesis-chapter-group guide-chapter-group readable-block" name="chapters-${guide.code}">
    <summary>${heading}<span class="genesis-accordion-chevron" aria-hidden="true">⌄</span></summary>
    <div class="guide-chapter-group-body">
     <div class="genesis-read-tools">${readerButton()}</div>
@@ -339,7 +339,7 @@ function pentateuchEnrichment(bookName, guide) {
  });
  return `<section class="genesis-enrichment pentateuch-enrichment">
   <div class="genesis-section-heading"><h2>✨ Objevuj ${escapeHtml(bookName)} do hloubky</h2><p>${escapeHtml(guide.subtitle)}</p></div>
-  ${accordion('📑', 'Obsah knihy ' + bookName, chapterCount + (isPsalms ? ' žalmů' : chapterCount === 4 ? ' kapitoly' : ' kapitol') + ' s odkazy na Bibli21.', chapters, !isPsalms)}
+  ${accordion('📑', 'Obsah knihy ' + bookName, chapterCount + (isPsalms ? ' žalmů' : chapterCount === 4 ? ' kapitoly' : ' kapitol') + ' s odkazy na Bibli21.', chapters, !isPsalms&&!guide.groupChapters)}
   ${accordion('👥', isPsalms ? 'Žalmisté a zpěváci' : 'Hlavní postavy', isPsalms ? 'Čí jména najdeš v nadpisech žalmů?' : 'Kdo stojí v popředí vyprávění?', cards(guide.main))}
   ${accordion('🧑‍🤝‍🧑', 'Další postavy', isPsalms ? 'Kdo další se objevuje v písních?' : 'Koho ještě v knize potkáš?', cards(guide.supporting))}
   ${accordion(interactive.icon, interactive.title, interactive.caption, interactiveItems)}

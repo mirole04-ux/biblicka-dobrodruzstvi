@@ -195,3 +195,22 @@ for(const e of encyclopediaEntries){
 }
 `,ctx);
 console.log('PASS: offline revisions, shell versions and encyclopedia references');
+vm.runInContext(`
+for(const [code,n] of [['ISA',66],['JER',52],['LAM',5]]){
+ const i=bdHistoryBookCodes.indexOf(code), b=bibleBooks[i], g=detailedBookGuide(b.name);
+ assert.equal(g.code,code);
+ renderBookDetail(i);
+ const html=app.innerHTML;
+ assert(!html.includes('undefined'));
+ const chapters=g.chapters.flatMap(x=>x[1]);
+ assert.equal(chapters.length,n);
+ assert.equal((html.match(/class="genesis-chapter-row"/g)||[]).length,n);
+ chapters.forEach(([title,summary,question],j)=>{
+  assert(title&&summary&&question.endsWith('?'));
+  assert(html.includes('https://www.bible.com/cs/bible/15/'+code+'.'+(j+1)+'.B21"'));
+ });
+ assert(html.includes('proroci-a-kralove.pdf#page='));
+ if(code==='JER')assert(html.includes('data-id="ebed-melech"'));
+}
+`,ctx);
+console.log('PASS: Isaiah, Jeremiah and Lamentations – 123 chapters');

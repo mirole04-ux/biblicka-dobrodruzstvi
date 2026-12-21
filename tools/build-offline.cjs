@@ -11,7 +11,8 @@ if(fs.existsSync(path.join(root,'questions')))files.push(...walk(path.join(root,
 const ctx=require('./load-content.cjs')();
 const libraryImages=new Set(vm.runInContext("encyclopediaEntries.flatMap(e=>[e.art,...Object.values(e.portraitSource?.ageVariants||{})]).filter(Boolean).map(s=>'assets/'+s.split('?')[0])",ctx));
 for(const p of libraryImages)if(!fs.existsSync(path.join(root,p)))throw Error('Missing Encyclopedia illustration: '+p);
-const data={version:2,inventory:'repository',files:files.map(f=>{let p=path.relative(root,f).split(path.sep).join('/');const group=classify(p);return {path:p,group,...(group!=='encyclopedia'&&libraryImages.has(p)?{also:['encyclopedia']}:{}),bytes:fs.statSync(f).size,revision:revision(f)};}).sort((a,b)=>a.path.localeCompare(b.path))};
+const bookImages=new Set(vm.runInContext("Object.keys(prophetGuides).map(name=>'assets/'+bookArtFile(bibleBooks.find(b=>b.name===name)))",ctx));
+const data={version:2,inventory:'repository',files:files.map(f=>{let p=path.relative(root,f).split(path.sep).join('/');const group=classify(p);const also=[];if(group!=='encyclopedia'&&libraryImages.has(p))also.push('encyclopedia');if(group!=='books'&&bookImages.has(p))also.push('books');return {path:p,group,...(also.length?{also}:{}),bytes:fs.statSync(f).size,revision:revision(f)};}).sort((a,b)=>a.path.localeCompare(b.path))};
 fs.writeFileSync(path.join(root,'offline-manifest.json'),JSON.stringify(data,null,2)+'\n');console.log('Offline inventory:',data.files.length,'files');
 
 // Keep the public catalogue in sync with the offline build.

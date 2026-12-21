@@ -1,5 +1,5 @@
 {
- "version": "V293",
+ "version": "V294",
  "items": [
   {
    "id": "game:puzzle",
@@ -582,7 +582,7 @@
    "section": "Knihy",
    "group": "Pentateuch",
    "title": "Genesis",
-   "detail": "15 příběhů · 11 položek atlasu · Stvoření, první lidé, potopa a příběhy Abrahama, Izáka, Jákoba a Josefa.",
+   "detail": "Kapitoly s průvodcem: 50 · 15 příběhů · 11 položek atlasu · Stvoření, první lidé, potopa a příběhy Abrahama, Izáka, Jákoba a Josefa.",
    "phase": "live",
    "next": ""
   },
@@ -591,7 +591,7 @@
    "section": "Knihy",
    "group": "Pentateuch",
    "title": "Exodus",
-   "detail": "0 příběhů · 1 položek atlasu · Vysvobození Izraelitů z Egypta, cesta pouští, Sinaj a smlouva s Bohem.",
+   "detail": "Kapitoly s průvodcem: 40 · 0 příběhů · 1 položek atlasu · Vysvobození Izraelitů z Egypta, cesta pouští, Sinaj a smlouva s Bohem.",
    "phase": "live",
    "next": ""
   },
@@ -600,7 +600,7 @@
    "section": "Knihy",
    "group": "Pentateuch",
    "title": "Leviticus",
-   "detail": "0 příběhů · 1 položek atlasu · Bohoslužba, oběti, kněžská služba a výzva ke svatému životu.",
+   "detail": "Kapitoly s průvodcem: 27 · 0 příběhů · 1 položek atlasu · Bohoslužba, oběti, kněžská služba a výzva ke svatému životu.",
    "phase": "live",
    "next": ""
   },
@@ -609,7 +609,7 @@
    "section": "Knihy",
    "group": "Pentateuch",
    "title": "Numeri",
-   "detail": "0 příběhů · 1 položek atlasu · Putování Izraele pouští, sčítání lidu, zkoušky a Boží vedení.",
+   "detail": "Kapitoly s průvodcem: 36 · 0 příběhů · 1 položek atlasu · Putování Izraele pouští, sčítání lidu, zkoušky a Boží vedení.",
    "phase": "live",
    "next": ""
   },
@@ -618,7 +618,7 @@
    "section": "Knihy",
    "group": "Pentateuch",
    "title": "Deuteronomium",
-   "detail": "0 příběhů · 0 položek atlasu · Mojžíšovo připomenutí Božího zákona a smlouvy před vstupem do země.",
+   "detail": "Kapitoly s průvodcem: 34 · 0 příběhů · 0 položek atlasu · Mojžíšovo připomenutí Božího zákona a smlouvy před vstupem do země.",
    "phase": "live",
    "next": ""
   },
@@ -627,7 +627,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "Jozue",
-   "detail": "0 příběhů · 1 položek atlasu · Jozue vede Izrael při přechodu Jordánu a osídlování Kanaánu.",
+   "detail": "Kapitoly s průvodcem: 24 · 0 příběhů · 1 položek atlasu · Jozue vede Izrael při přechodu Jordánu a osídlování Kanaánu.",
    "phase": "live",
    "next": ""
   },
@@ -636,7 +636,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "Soudců",
-   "detail": "1 příběhů · 1 položek atlasu · Období soudců: Gedeón, Debora, Samson a další zachránci Izraele.",
+   "detail": "Kapitoly s průvodcem: 21 · 1 příběhů · 1 položek atlasu · Období soudců: Gedeón, Debora, Samson a další zachránci Izraele.",
    "phase": "live",
    "next": ""
   },
@@ -645,7 +645,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "Rút",
-   "detail": "0 příběhů · 1 položek atlasu · Příběh Rút, Noemi a Bóaza o věrnosti, rodině a novém začátku.",
+   "detail": "Kapitoly s průvodcem: 4 · 0 příběhů · 1 položek atlasu · Příběh Rút, Noemi a Bóaza o věrnosti, rodině a novém začátku.",
    "phase": "live",
    "next": ""
   },
@@ -654,7 +654,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "1. Samuelova",
-   "detail": "0 příběhů · 1 položek atlasu · Samuel, král Saul a počátky Davidova příběhu.",
+   "detail": "Kapitoly s průvodcem: 31 · 0 příběhů · 1 položek atlasu · Samuel, král Saul a počátky Davidova příběhu.",
    "phase": "live",
    "next": ""
   },
@@ -663,7 +663,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "2. Samuelova",
-   "detail": "1 příběhů · 2 položek atlasu · Davidovo kralování, jeho vítězství, chyby i pokání.",
+   "detail": "Kapitoly s průvodcem: 24 · 1 příběhů · 2 položek atlasu · Davidovo kralování, jeho vítězství, chyby i pokání.",
    "phase": "live",
    "next": ""
   },
@@ -672,7 +672,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "1. Královská",
-   "detail": "0 příběhů · 1 položek atlasu · Šalomoun, stavba chrámu a rozdělení království.",
+   "detail": "Kapitoly s průvodcem: 22 · 0 příběhů · 1 položek atlasu · Šalomoun, stavba chrámu a rozdělení království.",
    "phase": "live",
    "next": ""
   },
@@ -681,7 +681,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "2. Královská",
-   "detail": "4 příběhů · 5 položek atlasu · Osudy izraelských a judských králů, Elíša a odchod do zajetí.",
+   "detail": "Kapitoly s průvodcem: 25 · 4 příběhů · 5 položek atlasu · Osudy izraelských a judských králů, Elíša a odchod do zajetí.",
    "phase": "live",
    "next": ""
   },
@@ -690,7 +690,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "1. Paralipomenon",
-   "detail": "0 příběhů · 1 položek atlasu · Rodokmeny a nové vyprávění dějin od Saula po Davida.",
+   "detail": "Kapitoly s průvodcem: 29 · 0 příběhů · 1 položek atlasu · Rodokmeny a nové vyprávění dějin od Saula po Davida.",
    "phase": "live",
    "next": ""
   },
@@ -699,7 +699,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "2. Paralipomenon",
-   "detail": "1 příběhů · 1 položek atlasu · Judští králové, chrám a duchovní obnova až po pád Jeruzaléma.",
+   "detail": "Kapitoly s průvodcem: 36 · 1 příběhů · 1 položek atlasu · Judští králové, chrám a duchovní obnova až po pád Jeruzaléma.",
    "phase": "live",
    "next": ""
   },
@@ -708,7 +708,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "Ezdráš",
-   "detail": "0 příběhů · 1 položek atlasu · Návrat z babylonského zajetí a znovuvybudování chrámu.",
+   "detail": "Kapitoly s průvodcem: 10 · 0 příběhů · 1 položek atlasu · Návrat z babylonského zajetí a znovuvybudování chrámu.",
    "phase": "live",
    "next": ""
   },
@@ -717,7 +717,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "Nehemjáš",
-   "detail": "0 příběhů · 1 položek atlasu · Obnova jeruzalémských hradeb a života společenství.",
+   "detail": "Kapitoly s průvodcem: 13 · 0 příběhů · 1 položek atlasu · Obnova jeruzalémských hradeb a života společenství.",
    "phase": "live",
    "next": ""
   },
@@ -726,7 +726,7 @@
    "section": "Knihy",
    "group": "Historické",
    "title": "Ester",
-   "detail": "0 příběhů · 1 položek atlasu · Židovská dívka Ester se stává královnou a zachraňuje svůj lid.",
+   "detail": "Kapitoly s průvodcem: 10 · 0 příběhů · 1 položek atlasu · Židovská dívka Ester se stává královnou a zachraňuje svůj lid.",
    "phase": "live",
    "next": ""
   },
@@ -735,7 +735,7 @@
    "section": "Knihy",
    "group": "Poezie a moudrost",
    "title": "Jób",
-   "detail": "0 příběhů · 1 položek atlasu · Jób zápasí s utrpením a otázkou Boží spravedlnosti.",
+   "detail": "Kapitoly s průvodcem: 42 · 0 příběhů · 1 položek atlasu · Jób zápasí s utrpením a otázkou Boží spravedlnosti.",
    "phase": "live",
    "next": ""
   },
@@ -744,7 +744,7 @@
    "section": "Knihy",
    "group": "Poezie a moudrost",
    "title": "Žalmy",
-   "detail": "0 příběhů · 1 položek atlasu · Písně, modlitby, chvály i nářky izraelského lidu.",
+   "detail": "Kapitoly s průvodcem: 150 · 0 příběhů · 1 položek atlasu · Písně, modlitby, chvály i nářky izraelského lidu.",
    "phase": "live",
    "next": ""
   },
@@ -753,7 +753,7 @@
    "section": "Knihy",
    "group": "Poezie a moudrost",
    "title": "Přísloví",
-   "detail": "0 příběhů · 1 položek atlasu · Krátká moudrá poučení o řeči, práci, přátelství a rozhodování.",
+   "detail": "Kapitoly s průvodcem: 31 · 0 příběhů · 1 položek atlasu · Krátká moudrá poučení o řeči, práci, přátelství a rozhodování.",
    "phase": "live",
    "next": ""
   },
@@ -762,7 +762,7 @@
    "section": "Knihy",
    "group": "Poezie a moudrost",
    "title": "Kazatel",
-   "detail": "0 příběhů · 1 položek atlasu · Úvahy o smyslu života, čase a pomíjivosti.",
+   "detail": "Kapitoly s průvodcem: 12 · 0 příběhů · 1 položek atlasu · Úvahy o smyslu života, čase a pomíjivosti.",
    "phase": "live",
    "next": ""
   },
@@ -771,7 +771,7 @@
    "section": "Knihy",
    "group": "Poezie a moudrost",
    "title": "Píseň písní",
-   "detail": "0 příběhů · 1 položek atlasu · Básnické vyjádření lásky mezi milovanými lidmi.",
+   "detail": "Kapitoly s průvodcem: 8 · 0 příběhů · 1 položek atlasu · Básnické vyjádření lásky mezi milovanými lidmi.",
    "phase": "live",
    "next": ""
   },
@@ -780,7 +780,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Izajáš",
-   "detail": "0 příběhů · 0 položek atlasu · Výzvy k nápravě, soud i naděje na budoucí obnovu.",
+   "detail": "Kapitoly s průvodcem: 66 · 0 příběhů · 0 položek atlasu · Výzvy k nápravě, soud i naděje na budoucí obnovu.",
    "phase": "live",
    "next": ""
   },
@@ -789,7 +789,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Jeremjáš",
-   "detail": "1 příběhů · 1 položek atlasu · Prorok varuje Judsko před pádem a vyzývá k návratu k Bohu.",
+   "detail": "Kapitoly s průvodcem: 52 · 1 příběhů · 1 položek atlasu · Prorok varuje Judsko před pádem a vyzývá k návratu k Bohu.",
    "phase": "live",
    "next": ""
   },
@@ -798,7 +798,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Pláč Jeremjášův",
-   "detail": "0 příběhů · 0 položek atlasu · Básně truchlící nad zničením Jeruzaléma.",
+   "detail": "Kapitoly s průvodcem: 5 · 0 příběhů · 0 položek atlasu · Básně truchlící nad zničením Jeruzaléma.",
    "phase": "live",
    "next": ""
   },
@@ -807,7 +807,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Ezechiel",
-   "detail": "0 příběhů · 0 položek atlasu · Prorocká vidění v zajetí a zaslíbení duchovní obnovy.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Prorocká vidění v zajetí a zaslíbení duchovní obnovy.",
    "phase": "live",
    "next": ""
   },
@@ -816,7 +816,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Daniel",
-   "detail": "1 příběhů · 1 položek atlasu · Daniel a jeho přátelé v Babyloně; později prorocká vidění.",
+   "detail": "Kapitoly s průvodcem: 0 · 1 příběhů · 1 položek atlasu · Daniel a jeho přátelé v Babyloně; později prorocká vidění.",
    "phase": "live",
    "next": ""
   },
@@ -825,7 +825,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Ozeáš",
-   "detail": "0 příběhů · 0 položek atlasu · Ozeášovo poselství o Boží věrnosti navzdory lidské nevěrnosti.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Ozeášovo poselství o Boží věrnosti navzdory lidské nevěrnosti.",
    "phase": "live",
    "next": ""
   },
@@ -834,7 +834,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Jóel",
-   "detail": "0 příběhů · 0 položek atlasu · Výzva k pokání a zaslíbení vylití Božího Ducha.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Výzva k pokání a zaslíbení vylití Božího Ducha.",
    "phase": "live",
    "next": ""
   },
@@ -843,7 +843,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Ámos",
-   "detail": "0 příběhů · 0 položek atlasu · Prorok odsuzuje útlak chudých a nespravedlnost.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Prorok odsuzuje útlak chudých a nespravedlnost.",
    "phase": "live",
    "next": ""
   },
@@ -852,7 +852,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Abdijáš",
-   "detail": "0 příběhů · 0 položek atlasu · Krátké proroctví proti pýše Edómu.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Krátké proroctví proti pýše Edómu.",
    "phase": "live",
    "next": ""
   },
@@ -861,7 +861,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Jonáš",
-   "detail": "0 příběhů · 0 položek atlasu · Jonáš je poslán do Ninive a učí se o Božím soucitu.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Jonáš je poslán do Ninive a učí se o Božím soucitu.",
    "phase": "live",
    "next": ""
   },
@@ -870,7 +870,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Micheáš",
-   "detail": "0 příběhů · 0 položek atlasu · Výzva ke spravedlnosti a věrnosti Bohu.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Výzva ke spravedlnosti a věrnosti Bohu.",
    "phase": "live",
    "next": ""
   },
@@ -879,7 +879,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Nahum",
-   "detail": "0 příběhů · 0 položek atlasu · Proroctví o pádu mocného města Ninive.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Proroctví o pádu mocného města Ninive.",
    "phase": "live",
    "next": ""
   },
@@ -888,7 +888,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Abakuk",
-   "detail": "0 příběhů · 0 položek atlasu · Prorok se ptá, proč Bůh dopouští nespravedlnost.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Prorok se ptá, proč Bůh dopouští nespravedlnost.",
    "phase": "live",
    "next": ""
   },
@@ -897,7 +897,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Sofonjáš",
-   "detail": "0 příběhů · 0 položek atlasu · Varování před soudem a výzva hledat Hospodina.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Varování před soudem a výzva hledat Hospodina.",
    "phase": "live",
    "next": ""
   },
@@ -906,7 +906,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Ageus",
-   "detail": "0 příběhů · 0 položek atlasu · Povzbuzení navrátilců k obnově chrámu.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Povzbuzení navrátilců k obnově chrámu.",
    "phase": "live",
    "next": ""
   },
@@ -915,7 +915,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Zacharjáš",
-   "detail": "0 příběhů · 0 položek atlasu · Vidění, povzbuzení k obnově a naděje na budoucího krále.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Vidění, povzbuzení k obnově a naděje na budoucího krále.",
    "phase": "live",
    "next": ""
   },
@@ -924,7 +924,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Malachiáš",
-   "detail": "0 příběhů · 0 položek atlasu · Výzvy k věrnosti Bohu, poctivé bohoslužbě a naději.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Výzvy k věrnosti Bohu, poctivé bohoslužbě a naději.",
    "phase": "live",
    "next": ""
   },
@@ -933,7 +933,7 @@
    "section": "Knihy",
    "group": "Evangelia",
    "title": "Matouš",
-   "detail": "0 příběhů · 0 položek atlasu · Ježíšův život a učení se zvláštním důrazem na naplnění Písma.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Ježíšův život a učení se zvláštním důrazem na naplnění Písma.",
    "phase": "live",
    "next": ""
   },
@@ -942,7 +942,7 @@
    "section": "Knihy",
    "group": "Evangelia",
    "title": "Marek",
-   "detail": "0 příběhů · 0 položek atlasu · Rychlé a živé vyprávění o Ježíšových činech a službě.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Rychlé a živé vyprávění o Ježíšových činech a službě.",
    "phase": "live",
    "next": ""
   },
@@ -951,7 +951,7 @@
    "section": "Knihy",
    "group": "Evangelia",
    "title": "Lukáš",
-   "detail": "0 příběhů · 0 položek atlasu · Pečlivé vyprávění o Ježíši, jeho podobenstvích a soucitu.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Pečlivé vyprávění o Ježíši, jeho podobenstvích a soucitu.",
    "phase": "live",
    "next": ""
   },
@@ -960,7 +960,7 @@
    "section": "Knihy",
    "group": "Evangelia",
    "title": "Jan",
-   "detail": "0 příběhů · 0 položek atlasu · Ježíšova znamení a rozhovory zdůrazňující víru a život.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Ježíšova znamení a rozhovory zdůrazňující víru a život.",
    "phase": "live",
    "next": ""
   },
@@ -969,7 +969,7 @@
    "section": "Knihy",
    "group": "Dějiny církve",
    "title": "Skutky apoštolů",
-   "detail": "2 příběhů · 2 položek atlasu · Zrod církve, letnice a šíření evangelia od Jeruzaléma dál.",
+   "detail": "Kapitoly s průvodcem: 0 · 2 příběhů · 2 položek atlasu · Zrod církve, letnice a šíření evangelia od Jeruzaléma dál.",
    "phase": "live",
    "next": ""
   },
@@ -978,7 +978,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Římanům",
-   "detail": "0 příběhů · 0 položek atlasu · Pavlův výklad evangelia, milosti, víry a nového života.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Pavlův výklad evangelia, milosti, víry a nového života.",
    "phase": "live",
    "next": ""
   },
@@ -987,7 +987,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "1. Korintským",
-   "detail": "0 příběhů · 0 položek atlasu · Odpovědi na otázky a spory v korintském sboru.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Odpovědi na otázky a spory v korintském sboru.",
    "phase": "live",
    "next": ""
   },
@@ -996,7 +996,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "2. Korintským",
-   "detail": "0 příběhů · 0 položek atlasu · Pavel vysvětluje svou službu a povzbuzení uprostřed těžkostí.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Pavel vysvětluje svou službu a povzbuzení uprostřed těžkostí.",
    "phase": "live",
    "next": ""
   },
@@ -1005,7 +1005,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Galatským",
-   "detail": "0 příběhů · 0 položek atlasu · Dopis o svobodě v Kristu a životě podle Ducha.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Dopis o svobodě v Kristu a životě podle Ducha.",
    "phase": "live",
    "next": ""
   },
@@ -1014,7 +1014,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Efezským",
-   "detail": "0 příběhů · 0 položek atlasu · Jednota církve, milost a praktický křesťanský život.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Jednota církve, milost a praktický křesťanský život.",
    "phase": "live",
    "next": ""
   },
@@ -1023,7 +1023,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Filipským",
-   "detail": "0 příběhů · 0 položek atlasu · Radost, pokora a věrnost Kristu i v nesnázích.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Radost, pokora a věrnost Kristu i v nesnázích.",
    "phase": "live",
    "next": ""
   },
@@ -1032,7 +1032,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Koloským",
-   "detail": "0 příběhů · 0 položek atlasu · Kristovo prvenství a proměna každodenního života.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Kristovo prvenství a proměna každodenního života.",
    "phase": "live",
    "next": ""
   },
@@ -1041,7 +1041,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "1. Tesalonickým",
-   "detail": "0 příběhů · 0 položek atlasu · Povzbuzení k víře, lásce a naději v Ježíšův návrat.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Povzbuzení k víře, lásce a naději v Ježíšův návrat.",
    "phase": "live",
    "next": ""
   },
@@ -1050,7 +1050,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "2. Tesalonickým",
-   "detail": "0 příběhů · 0 položek atlasu · Povzbuzení k vytrvalosti a klidnému životu.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Povzbuzení k vytrvalosti a klidnému životu.",
    "phase": "live",
    "next": ""
   },
@@ -1059,7 +1059,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "1. Timoteovi",
-   "detail": "0 příběhů · 0 položek atlasu · Rady pro vedení sboru a zbožný život.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Rady pro vedení sboru a zbožný život.",
    "phase": "live",
    "next": ""
   },
@@ -1068,7 +1068,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "2. Timoteovi",
-   "detail": "0 příběhů · 0 položek atlasu · Osobní povzbuzení k odvaze a věrné službě.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Osobní povzbuzení k odvaze a věrné službě.",
    "phase": "live",
    "next": ""
   },
@@ -1077,7 +1077,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Titovi",
-   "detail": "0 příběhů · 0 položek atlasu · Rady Titovi pro péči o sbory a dobré skutky.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Rady Titovi pro péči o sbory a dobré skutky.",
    "phase": "live",
    "next": ""
   },
@@ -1086,7 +1086,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Filemonovi",
-   "detail": "0 příběhů · 0 položek atlasu · Krátký osobní dopis o Onesimovi a přijetí druhého člověka.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Krátký osobní dopis o Onesimovi a přijetí druhého člověka.",
    "phase": "live",
    "next": ""
   },
@@ -1095,7 +1095,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Židům",
-   "detail": "0 příběhů · 0 položek atlasu · Ježíšova jedinečná role, víra a vytrvalost.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Ježíšova jedinečná role, víra a vytrvalost.",
    "phase": "live",
    "next": ""
   },
@@ -1104,7 +1104,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Jakubův",
-   "detail": "0 příběhů · 0 položek atlasu · Víra, která se projevuje činy a ovládáním řeči.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Víra, která se projevuje činy a ovládáním řeči.",
    "phase": "live",
    "next": ""
   },
@@ -1113,7 +1113,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "1. Petrův",
-   "detail": "0 příběhů · 0 položek atlasu · Povzbuzení křesťanům, kteří procházejí těžkostmi.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Povzbuzení křesťanům, kteří procházejí těžkostmi.",
    "phase": "live",
    "next": ""
   },
@@ -1122,7 +1122,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "2. Petrův",
-   "detail": "0 příběhů · 0 položek atlasu · Varování před falešnými učiteli a výzva k růstu.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Varování před falešnými učiteli a výzva k růstu.",
    "phase": "live",
    "next": ""
   },
@@ -1131,7 +1131,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "1. Janův",
-   "detail": "0 příběhů · 0 položek atlasu · Láska, pravda a jistota života s Bohem.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Láska, pravda a jistota života s Bohem.",
    "phase": "live",
    "next": ""
   },
@@ -1140,7 +1140,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "2. Janův",
-   "detail": "0 příběhů · 0 položek atlasu · Krátký list o pravdě a vzájemné lásce.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Krátký list o pravdě a vzájemné lásce.",
    "phase": "live",
    "next": ""
   },
@@ -1149,7 +1149,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "3. Janův",
-   "detail": "0 příběhů · 0 položek atlasu · Osobní dopis chválící pohostinnost Gája.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Osobní dopis chválící pohostinnost Gája.",
    "phase": "live",
    "next": ""
   },
@@ -1158,7 +1158,7 @@
    "section": "Knihy",
    "group": "Dopisy",
    "title": "Judův",
-   "detail": "0 příběhů · 0 položek atlasu · Výzva chránit víru a vytrvat ve věrnosti.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Výzva chránit víru a vytrvat ve věrnosti.",
    "phase": "live",
    "next": ""
   },
@@ -1167,7 +1167,7 @@
    "section": "Knihy",
    "group": "Proroctví",
    "title": "Zjevení Janovo",
-   "detail": "0 příběhů · 0 položek atlasu · Symbolická vidění o duchovním zápasu, naději a Boží obnově.",
+   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Symbolická vidění o duchovním zápasu, naději a Boží obnově.",
    "phase": "live",
    "next": ""
   },

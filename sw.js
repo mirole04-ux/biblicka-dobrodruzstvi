@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v293-shell';
+const CACHE='biblicka-dobrodruzstvi-v294-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -39,7 +39,7 @@ const CORE=[
   "./mini-fill-questions.js?v=1",
   "./mini-games.js?v=29",
   "./leviticus.js?v=3",
-  "./pentateuch-guides.js?v=16",
+  "./pentateuch-guides.js?v=17",
   "./historical-book-guides.js?v=5",
   "./kings-guides.js?v=3",
   "./chronicles-guides.js?v=2",
@@ -49,6 +49,7 @@ const CORE=[
   "./proverbs-guide.js?v=1",
   "./ecclesiastes-guide.js?v=1",
   "./song-of-songs-guide.js?v=1",
+  "./prophet-guides.js?v=1",
   "./fall-adventure.js?v=50",
   "./ladder-adventure.js?v=49",
   "./jabbok-adventure.js?v=49",
@@ -80,7 +81,7 @@ const CORE=[
   "./encyclopedia-ot-people.js?v=3",
   "./encyclopedia-nature.js?v=2",
   "./encyclopedia-learning.js?v=5",
-  "./app.js?v=198"
+  "./app.js?v=199"
 ];
 const absolute=p=>new URL(p,self.registration.scope);
 const canonical=u=>{const x=new URL(u);x.search='';x.hash='';return x.href;};
