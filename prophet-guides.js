@@ -792,3 +792,601 @@ const prophetGuides = {
   reflection:['Co bys chtěl slyšet, když je ti smutno?','Jak můžeme jako rodina prakticky pomoci lidem, kteří ztratili domov?','Za co můžeš poděkovat hned zítra ráno?']
  }
 };
+Object.assign(prophetGuides,{
+ 'Ezechiel':{
+  code:'EZK',groupChapters:true,coverFocus:'wide',
+  subtitle:'Od řeky v cizině k řece života',
+  cardIntro:'Jak bys vyprávěl příběh, kdybys měl jen cihlu, zavazadlo a dvě dřívka? Kněz Ezechiel žije s vyhnanci v Babylonii. Lidem, kteří přišli o domov, předává Boží zprávy slovy, obrazy i zvláštními výjevy. Sleduj, co přináší život do míst, kde už nikdo nečekal nic dobrého.',
+  chapters:[
+  [
+    "Posel mezi vyhnanci",
+    [
+      [
+        "Kola plná očí",
+        "U řeky Kebar v daleké Babylonii vidí Ezechiel bouřkový oblak, čtyři živé bytosti a zvláštní kola. V záři nad nimi poznává Hospodinovu slávu. I daleko od domova může slyšet Boží hlas.",
+        "Co by tě na tomto vidění nejvíc překvapilo?"
+      ],
+      [
+        "Svitek popsaný z obou stran",
+        "Ezechiel má povstat a jít k lidem, kteří často odmítají poslouchat. Dostává svitek plný nářků a Bůh ho vybízí, aby otevřel ústa.",
+        "Jaké to je předat někomu nepříjemnou zprávu?"
+      ],
+      [
+        "Sladký jako med",
+        "Ve vidění prorok svitek sní a chutná mu jako med. Mezi vyhnanci pak sedm dní mlčky sedí. Bůh mu svěřuje úkol strážného, který má lidi varovat.",
+        "Proč je dobré nejprve naslouchat a teprve potom mluvit?"
+      ],
+      [
+        "Město na cihle",
+        "Ezechiel vyryje na cihlu Jeruzalém a postaví kolem něj malé obléhací stavby. Odměřuje si také jídlo a vodu, aby ukázal, jak těžký bude život v obležení.",
+        "Jak bys bez jediného slova předvedl nedostatek vody?"
+      ],
+      [
+        "Vlasy na váze",
+        "Prorok si oholí hlavu a vousy. Vlasy rozdělí na tři díly, se kterými naloží různě. Ukazuje tím, co čeká obyvatele města.",
+        "Proč si několik vlasů schoval do záhybu oděvu?"
+      ],
+      [
+        "Vzkaz izraelským horám",
+        "Na kopcích si lidé postavili oltáře modlám. Prorok ohlašuje jejich zkázu a říká, že někteří lidé si v cizině na Boha vzpomenou.",
+        "Které místo ti připomíná něco důležitého?"
+      ],
+      [
+        "Stříbro, které nenasytí",
+        "Přichází den, kdy si lidé za své poklady nekoupí bezpečí. Stříbro ani zlato nedokážou utišit hlad.",
+        "Co bys vzal na opuštěný ostrov místo peněz?"
+      ]
+    ]
+  ],
+  [
+    "Co se děje v Jeruzalémě",
+    [
+      [
+        "Pohled za zeď",
+        "Ve vidění se Ezechiel dostává do jeruzalémského chrámu. Za zdí uvidí vůdce, kteří se klanějí obrazům a myslí si, že je Bůh nevidí.",
+        "Jak se rozhoduješ, když tě nikdo nekontroluje?"
+      ],
+      [
+        "Znamení na čele",
+        "V těžkém vidění o soudu dostane muž s písařským náčiním zvláštní úkol. Má označit lidi, které trápí zlo páchané ve městě.",
+        "Jak můžeš ukázat, že ti záleží na člověku, kterému někdo ubližuje?"
+      ],
+      [
+        "Záře se přesouvá",
+        "Ezechiel znovu vidí kola a poznává, že živé bytosti jsou cherubové. Hospodinova sláva se od prahu chrámu přesouvá k východní bráně.",
+        "Které podrobnosti si pamatuješ z prvního vidění?"
+      ],
+      [
+        "Srdce z kamene",
+        "Vůdci města si připadají neohrožení. Vyhnancům Bůh slibuje, že jim bude blízko a tvrdé srdce vymění za citlivé. Záře se zastaví nad horou východně od města.",
+        "Jak se zachová člověk s citlivým srdcem, když někdo zůstane stranou?"
+      ],
+      [
+        "Zavazadlo na cestu",
+        "Ezechiel si před sousedy sbalí věci, prorazí otvor ve zdi a za šera odchází. Předvádí, jak bude z Jeruzaléma prchat jeho vládce.",
+        "Co by sis sbalil, kdybys mohl unést jen jednu tašku?"
+      ],
+      [
+        "Zeď pod bílým nátěrem",
+        "Falešní proroci slibují pokoj, i když je lid v nebezpečí. Jsou jako stavitelé, kteří chatrnou zeď jen přetřou. Déšť ji odhalí.",
+        "Jaký je rozdíl mezi opravou a zakrytím chyby?"
+      ],
+      [
+        "Tři spravedliví",
+        "Starší přicházejí pro radu, ale v srdci se drží model. Ezechiel vysvětluje, že ani příklad mimořádně věrných lidí nemůže nahradit vlastní rozhodnutí každého člověka.",
+        "Které rozhodnutí za tebe nemůže udělat kamarád?"
+      ]
+    ]
+  ],
+  [
+    "Příběhy, hádanky a rozhodnutí",
+    [
+      [
+        "Dřevo vinné révy",
+        "Z větviček révy se těžko vyrobí i obyčejný kolík. Prorok tak varuje Jeruzalém, který se zpronevěřil svému poslání.",
+        "Co na révě hledá vinař?"
+      ],
+      [
+        "Zapomenutá péče",
+        "Jeruzalém je v příběhu jako opuštěné děvčátko, o které se Bůh postaral. Když město zbohatlo, na Boha zapomnělo. Bůh přesto pamatuje na svou smlouvu.",
+        "Komu bys rád poděkoval za péči, kterou dostáváš odmalička?"
+      ],
+      [
+        "Dva orli a réva",
+        "První orel odnese vršek cedru a zasadí semeno. Réva se později obrátí k jinému orlu. Prorok tak vypráví o judském králi, který porušil slib a hledal pomoc v Egyptě.",
+        "Proč může porušený slib ohrozit i další lidi?"
+      ],
+      [
+        "Kyselé hrozny",
+        "Lidé opakují přísloví o otcích, kteří jedli kyselé hrozny, a dětech, kterým trnou zuby. Bůh vysvětluje, že každý odpovídá za vlastní jednání a může změnit směr.",
+        "Jak se můžeš rozhodnout jinak než lidé kolem tebe?"
+      ],
+      [
+        "Nářek nad lvíčaty",
+        "V písni o judských vládcích vyrůstají ze lvíčat nebezpeční lvi, které nakonec chytí do pasti. Druhý obraz ukazuje kdysi silnou révu přesazenou na poušť.",
+        "Jakou sílu potřebuje vůdce, aby slabším pomáhal?"
+      ],
+      [
+        "Cesta pouští v paměti",
+        "Ezechiel starším připomíná vyjití z Egypta, opakovanou neposlušnost i Boží trpělivost. Sobota měla lidem připomínat, komu patří.",
+        "Co vaší rodině pomáhá prožít sobotu společně?"
+      ],
+      [
+        "Rozcestí před městem",
+        "Babylonský král stojí na rozcestí a rozhoduje se, kam vyšle vojsko. Obraz vytaseného meče varuje Jeruzalém před útokem.",
+        "Koho požádáš o radu, když před tebou leží dvě cesty?"
+      ],
+      [
+        "Kdo se postaví do průlomu?",
+        "Ve městě silní zneužívají svou moc a lidé ubližují cizincům i sirotkům. Bůh hledá někoho, kdo by se za město postavil jako obránce do mezery ve zdi.",
+        "Kdy můžeš zastavit nespravedlnost tím, že se ozveš?"
+      ],
+      [
+        "Dvě sestry, dvě města",
+        "Samaří a Jeruzalém vystupují v drsném podobenství jako dvě sestry. Obě opouštějí Boha a hledají bezpečí u mocných říší, které jim nakonec ublíží.",
+        "Jak poznáš, jestli je něčí nabídka přátelství upřímná?"
+      ],
+      [
+        "Den obléhání",
+        "V den, kdy začíná obléhání Jeruzaléma, vypráví Ezechiel o zrezivělém hrnci. Sám přichází o milovanou ženu. Jeho neobvyklé tiché truchlení je znamením pro lid.",
+        "Jak můžeš být nablízku člověku, který od žalu nemluví?"
+      ]
+    ]
+  ],
+  [
+    "Poselství sousedním národům",
+    [
+      [
+        "Neraduj se z cizího pádu",
+        "Amón, Moáb, Edóm a Pelištejci slyší slova soudu. Někteří se radovali nad zkázou sousedů, jiní využili jejich slabosti k pomstě.",
+        "Jak se zachováš, když prohraje tým, který tě minule porazil?"
+      ],
+      [
+        "Vlny proti Týru",
+        "Přístav Týr čeká z pádu Jeruzaléma zisk. Ezechiel ohlásí, že na něj samotný přijdou národy jako vlny na pobřeží.",
+        "Proč není správné vydělávat na cizím neštěstí?"
+      ],
+      [
+        "Loď plná pokladů",
+        "Týr připomíná překrásnou loď s nákladem z mnoha zemí. Když ji bouře rozbije, naříkají námořníci i obchodníci.",
+        "Které zboží ze seznamu tě nejvíc překvapilo?"
+      ],
+      [
+        "Vládce, který se považoval za boha",
+        "Vládci Týru stouplo bohatství do hlavy. Prorok mu připomíná, že je člověk. V nářku nad králem pak používá obraz krásy i pádu v Edenu.",
+        "Jak může člověk s velkým nadáním zůstat pokorný?"
+      ],
+      [
+        "Veliký tvor v Nilu",
+        "Faraon je přirovnán k obrovskému zvířeti, které si přivlastňuje řeku. Pro Izrael byl Egypt jako nalomená rákosová hůl, o kterou se nedá opřít.",
+        "Podle čeho poznáš spolehlivou oporu?"
+      ],
+      [
+        "Den temných mraků",
+        "Proroctví o Egyptě líčí pád jeho měst i spojenců. Obraz zlomené paže ukazuje, že faraonova vojenská síla slábne.",
+        "Koho dalšího zasáhne pád mocného vládce?"
+      ],
+      [
+        "Cedr vyšší než ostatní",
+        "Faraon slyší příběh o mohutném cedru, v jehož koruně hnízdili ptáci. Asýrie byla jako tento strom, ale kvůli pýše padla.",
+        "Co se stane s obyvateli stromu, když ho někdo pokácí?"
+      ],
+      [
+        "Nářek za faraona",
+        "Egyptský král se viděl jako silný lev. Prorok nad ním zpívá smuteční píseň a připomíná mu, kolik kdysi mocných národů už zaniklo.",
+        "Proč ani nejmocnější člověk nemůže vládnout navždy?"
+      ]
+    ]
+  ],
+  [
+    "Po pádu města přichází naděje",
+    [
+      [
+        "Strážný a uprchlík",
+        "Strážný musí zatroubit, když vidí nebezpečí. Ezechiel má podobně varovat svůj lid. Pak přichází uprchlík se zprávou, že Jeruzalém padl.",
+        "Kdy potřebuješ rychle zavolat dospělého?"
+      ],
+      [
+        "Pastýř hledá ztracené",
+        "Špatní pastýři se starali hlavně o sebe. Bůh slibuje, že sám vyhledá ztracené ovce, ováže zraněné a ochrání slabé.",
+        "Koho bys mohl přizvat do hry, aby nezůstal sám?"
+      ],
+      [
+        "Hora plná nepřátelství",
+        "Hora Seír zastupuje Edóm. Jeho lidé chovali vůči Izraeli starou nenávist a v době neštěstí chtěli získat jeho zemi.",
+        "Jak přerušit hádku, která se táhne už dlouho?"
+      ],
+      [
+        "Nové srdce",
+        "Na zpustlých horách mají znovu vyrůst stromy a ve městech budou žít rodiny. Bůh slibuje, že obnoví také nitro lidí a dá jim svého Ducha.",
+        "Jaká změna uvnitř člověka je vidět i navenek?"
+      ],
+      [
+        "Údolí suchých kostí",
+        "Ve vidění se kosti spojují a s dechem přichází život. Bůh tak dává naději Izraeli, který se cítil ztracený. Dvě dřeva v prorokově ruce ukazují sjednocení rozděleného lidu.",
+        "Který z obou obrazů bys použil k povzbuzení kamaráda?"
+      ],
+      [
+        "Góg přichází",
+        "Prorok vidí, jak Góg se svým vojskem táhne proti lidem, kteří znovu bydlí v bezpečí. Bůh oznamuje, že se svého lidu zastane.",
+        "Jaké to je, když se tě někdo silnější zastane?"
+      ],
+      [
+        "Po bitvě",
+        "Gógova výprava končí porážkou. Země se dlouho čistí a závěr kapitoly slibuje návrat rozptýlených lidí a vylití Božího Ducha.",
+        "Co všechno je potřeba po válce obnovit kromě domů?"
+      ]
+    ]
+  ],
+  [
+    "Vidění chrámu a řeky",
+    [
+      [
+        "Muž s měřicí tyčí",
+        "Ve vidění stojí Ezechiel na vysoké hoře. Průvodce mu ukazuje brány, nádvoří a místnosti chrámu a pečlivě je měří.",
+        "Jaký nástroj bys na měření budovy zvolil dnes?"
+      ],
+      [
+        "Uvnitř chrámu",
+        "Průvodce měří další prostory včetně nejsvětějšího místa. Na stěnách se střídají vyřezávané palmy a cherubové.",
+        "Jak by vypadal tvůj nákres chrámové výzdoby?"
+      ],
+      [
+        "Místnosti pro kněze",
+        "Ezechiel si prohlíží místnosti pro kněze. Nakonec průvodce změří vnější zeď, která odděluje posvátný prostor od běžného.",
+        "Jak se chystáš ke vstupu na místo určené k modlitbě?"
+      ],
+      [
+        "Záře od východu",
+        "Hospodinova sláva se vrací východní branou a naplní chrám. Ezechiel si vzpomene na vidění u Kebaru a dostane pokyny o oltáři.",
+        "V čem se tento obraz liší od desáté kapitoly?"
+      ],
+      [
+        "Zavřená brána",
+        "Východní brána zůstane zavřená, protože jí prošel Hospodin. Kněží mají učit lid rozlišovat svaté a všední a pomáhat řešit spory.",
+        "Jak bys pomohl dvěma lidem, kteří se nemohou dohodnout?"
+      ],
+      [
+        "Poctivé váhy",
+        "V zemi má být vyhrazeno místo pro svatyni i město. Vůdci mají přestat utlačovat lidi a používat spravedlivé váhy a míry.",
+        "Co by se stalo, kdyby měl obchodník pro každého jiné závaží?"
+      ],
+      [
+        "Soboty a slavnosti",
+        "Prorok popisuje otevírání brány o sobotách a novoluních. I kníže má své povinnosti a nesmí zabírat půdu rodinám.",
+        "Proč mají i vedoucí dodržovat pravidla?"
+      ],
+      [
+        "Řeka, která přináší život",
+        "Od chrámu vytéká voda. Nejdřív sahá po kotníky, pak po kolena a nakonec se přes ni dá jen plavat. Podél břehů rostou stromy a ve vodě se objevují ryby.",
+        "Co všechno se změnilo tam, kam voda přitekla?"
+      ],
+      [
+        "Město s novým jménem",
+        "Kmeny dostávají své díly země a město má dvanáct bran. Jeho nové jméno vyjadřuje, že tam přebývá Hospodin.",
+        "Jak souvisí poslední jméno města s prvním viděním u řeky?"
+      ]
+    ]
+  ]
+],
+  main:[
+   ['Ezechiel','EZK.1.3','Ezechiel 1,1–3','Kněz a prorok žije mezi vyhnanci u Kebaru. Bůh mu často říká synu člověka.'],
+   ['Izraelští vyhnanci','EZK.37.11','Ezechiel 37,11–14','Lidé se cítí jako vyschlé kosti. Právě jim je určena zpráva o návratu do jejich země.']
+  ],
+  supporting:[
+   ['Starší Izraele','EZK.20.1','Ezechiel 20,1–4','Přicházejí se ptát na Boží vůli. Prorok jim připomene příběhy jejich předků.'],
+   ['Uprchlík z Jeruzaléma','EZK.33.21','Ezechiel 33,21','Muž přinese krátkou zprávu, která změní život vyhnanců. Město padlo.'],
+   ['Průvodce s měřicí tyčí','EZK.40.3','Ezechiel 40,3–4','Ve vidění vybízí proroka, aby se pozorně díval, naslouchal a mohl lidem vše vyprávět.']
+  ],
+  interactive:{icon:'💧',title:'Jak hluboká je řeka?',caption:'Projdi čtyři úseky z vidění v kapitole 47.',intro:'Průvodce pokaždé odměří dalších tisíc loktů. Než otevřeš další zastávku, tipni si, kam už voda sahá.',items:[
+   ['Prvních tisíc loktů','EZK.47.3','Ezechiel 47,3','Po kotníky. Voda začala vytékat u chrámu. Zkus na noze ukázat, jak hluboká teď je.'],
+   ['Dva tisíce loktů','EZK.47.4','Ezechiel 47,4','Už po kolena. Které části nohou předtím zůstaly suché?'],
+   ['Tři tisíce loktů','EZK.47.4','Ezechiel 47,4','Až k pasu. Další úsek bude stejně dlouhý. Půjde ještě přebrodit?'],
+   ['Čtyři tisíce loktů','EZK.47.5','Ezechiel 47,5–12','Už by se muselo plavat! Ohlédni se na obrázek knihy. Na březích rostou stromy a voda přináší život.']
+  ]},
+  themes:[
+   ['Každý může změnit směr','EZK.18.21','Ezechiel 18,21–23','Člověka nemusí navždy určovat jeho minulé chyby. Bůh ho volá k novému životu.'],
+   ['Pastýř, který hledá','EZK.34.16','Ezechiel 34,16','Bůh hledá ztracené a pečuje o zraněné. Porovnej s Ježíšovým příběhem o ztracené ovci v Lukáši 15.'],
+   ['Nové srdce','EZK.36.26','Ezechiel 36,26–27','Kamenné srdce je obrazem necitlivosti. Bůh chce proměnit i způsob, jakým se k sobě chováme.']
+  ],
+  context:[
+   ['Kebar','EZK.3.15','Ezechiel 3,15','Na břehu vodního kanálu v Babylonii žili lidé odvedení z Judska. Zprávy z Jeruzaléma přinášeli poslové.'],
+   ['Jak dlouhý je loket?','EZK.40.5','Ezechiel 40,5','Pro měření chrámu se používá delší loket, k běžnému lokti se přidává šířka dlaně. Proto se různé přepočty mohou lišit.']
+  ],
+  commentarySource:kingsCommentarySource,commentary:[
+   ['Naděje na změnu',104,'EZK.33.11','Ezechiel 33,11','Whiteová připomíná, že si Bůh přeje, aby lidé své jednání změnili a žili.'],
+   ['Odkládané varování',144,'EZK.12.22','Ezechiel 12,22–25','Při vyprávění o posledních dnech Judska autorka ukazuje, proč lidé přestali brát varování vážně.']
+  ],
+  reflection:['Které prorokovo znamení bys zvládl předvést s předměty doma?','Komu v údolí kostí Bůh vrací naději?','Proč podle tebe kniha začíná i končí obrazem Boží blízkosti?']
+ },
+ 'Daniel':{
+  code:'DAN',coverFocus:'wide',
+  subtitle:'Od odvahy u královského stolu k tajemství čtyř říší',
+  cardIntro:'V Babyloně má král sen, ale nikdo mu ho nedokáže vyprávět. Daniel požádá přátele, aby se s ním modlili. V prvních šesti kapitolách sleduj jejich rozhodnutí a v dalších šesti se s Danielem ptej na význam vidění. V oddílu Tajemství proroctví si můžeš prohlédnout sochu od hlavy až k chodidlům.',
+  chapters:[
+  [
+    "Na královském dvoře",
+    [
+      [
+        "Deset dní na zkoušku",
+        "Daniel a tři přátelé se v Babyloně učí nový jazyk a dostávají nová jména. Daniel zdvořile požádá o zkoušku se zeleninou a vodou. Po deseti dnech vypadají všichni čtyři dobře.",
+        "Jak můžeš slušně odmítnout něco, co dělat nechceš?"
+      ],
+      [
+        "Sen, který nikdo nezná",
+        "Král žádá, aby mu mudrci pověděli sen i jeho význam. Po společné modlitbě Bůh ukáže Danielovi tajemství sochy z různých kovů a kamene, který se stane horou. Daniel před králem řekne, od koho odpověď dostal.",
+        "Proč Daniel nejprve vyhledal své přátele?"
+      ],
+      [
+        "Když zazněla hudba",
+        "Šadrach, Mešach a Abednego se odmítnou poklonit zlaté soše, i kdyby je Bůh před ohněm nezachránil. Král v peci zahlédne čtyři postavy. Tři přátelé vyjdou bez zranění.",
+        "Jak se rozhoduješ, když většina udělá něco jiného?"
+      ],
+      [
+        "Strom až do nebe",
+        "Králův sen o poraženém stromu je varováním před pýchou. Daniel krále vybízí k laskavosti vůči chudým. Po období ponížení se Nabukadnesarovi vrátí rozum a on chválí Boha.",
+        "Čeho si měl král všímat vedle krásy svého města?"
+      ],
+      [
+        "Písmo na stěně",
+        "Při Belšasarově hostině se objeví tajemný nápis. Daniel vysvětlí, že králova vláda je sečtena a jeho království bude rozděleno. Ještě té noci Belšasar umírá.",
+        "Co v tomto příběhu znamená být zvážen na vahách?"
+      ],
+      [
+        "Otevřená okna",
+        "Kvůli novému zákazu hrozí Danielovi lví jáma. Přesto se třikrát denně modlí jako dřív. Ráno králi oznámí, že Bůh poslal anděla a zavřel lvům tlamy.",
+        "Jaký dobrý zvyk by sis chtěl udržet i v těžkých dnech?"
+      ]
+    ]
+  ],
+  [
+    "Vidění, modlitba a naděje",
+    [
+      [
+        "Čtyři zvířata z moře",
+        "Daniel ve snu vidí lva s křídly, medvěda, čtyřhlavého levharta a hrozivé čtvrté zvíře. Potom se otevřou knihy u nebeského soudu. Ten, kdo vypadá jako syn člověka, dostává věčnou vládu.",
+        "Co se změní, když se Daniel přestane dívat na moře a spatří soud?"
+      ],
+      [
+        "Beran a kozel",
+        "U průplavu vidí Daniel berana se dvěma rohy a kozla s velkým rohem. Gabriel mu vysvětlí, které říše představují. Proroka trápí také útok malého rohu na svatyni a části vidění pořád nerozumí.",
+        "Co už Gabriel vysvětlil a na co by ses ho ještě zeptal?"
+      ],
+      [
+        "Modlitba nad knihou",
+        "Daniel čte u Jeremjáše o sedmdesáti letech a modlí se za svůj lid. Přiznává i vlastní chyby. Gabriel mu pak přináší zprávu o sedmdesáti týdnech, obnově Jeruzaléma a Pomazaném.",
+        "Jak se liší Danielova modlitba od ukazování na chyby ostatních?"
+      ],
+      [
+        "Neboj se, Danieli",
+        "Po třech týdnech smutku dostane Daniel u řeky Tigris vidění. Posel ho ujišťuje, že jeho slova byla vyslyšena už první den, a pomáhá mu znovu nabrat sílu.",
+        "Co můžeš dělat, když odpověď na modlitbu dlouho nepřichází?"
+      ],
+      [
+        "Král severu a král jihu",
+        "Posel líčí střídání vládců, spojenectví, zradu i útok na svatyni. Uprostřed sporů se objevují lidé, kteří znají Boha a pomáhají druhým porozumět.",
+        "Kdo ti pomáhá porozumět něčemu složitému?"
+      ],
+      [
+        "Jako hvězdy",
+        "Daniel slyší o těžké době, o Michaelovi a o probuzení těch, kdo spí v prachu země. Moudří budou zářit jako hvězdy. Sám Daniel nerozumí všemu, ale dostává osobní zaslíbení pro konec dnů.",
+        "Které zaslíbení bys Danielovi připomněl, kdyby měl strach?"
+      ]
+    ]
+  ]
+],
+  main:[
+   ['Daniel','DAN.2.27','Daniel 2,27–28','Mladík z Judska získá důvěru na cizím dvoře. Před králem otevřeně říká, kdo mu odhalil tajemství.'],
+   ['Chananjáš, Míšael a Azarjáš','DAN.1.7','Daniel 1,6–7','Tři přátelé dostanou jména Šadrach, Mešach a Abednego. V kapitole 2 se modlí s Danielem a v kapitole 3 stojí spolu před králem.'],
+   ['Nabukadnesar','DAN.4.1','Daniel 4','Babylonský král se učí, že i nejmocnější člověk se potřebuje pokořit.']
+  ],
+  supporting:[
+   ['Belšasar','DAN.5.1','Daniel 5','Při hostině zneuctí nádoby z jeruzalémského chrámu. Jeho vyděšeným hostům Daniel vysvětlí nápis na stěně.'],
+   ['Darjaveš','DAN.6.1','Daniel 6','Král se nechá přemluvit k vydání zákazu, který ohrozí Daniela. Noc po vhození Daniela do jámy stráví beze spánku.'],
+   ['Gabriel','DAN.8.16','Daniel 8,15–17','Posel pomáhá Danielovi porozumět vidění. V další kapitole přichází během jeho modlitby.']
+  ],
+  interactive:{icon:'🔎',title:'Tajemství proroctví',caption:'Prozkoumej sochu, čtyři zvířata a prorocký čas.',items:[]},
+  themes:[
+   ['Jiná jména, stejná věrnost','DAN.1.8','Daniel 1,8','Daniel nemohl rozhodnout, jak mu budou na dvoře říkat. Mohl se však rozhodnout, jak se zachová.'],
+   ['Odvaha bez záruky','DAN.3.18','Daniel 3,16–18','Tři přátelé nevěděli, zda vyváznou z pece. Přesto se odmítli poklonit soše.'],
+   ['Království, které neskončí','DAN.7.14','Daniel 7,13–14','Po obrazech mocných zvířat přichází někdo podobný synu člověka. Křesťané v něm poznávají Ježíše.']
+  ],
+  context:[
+   ['Dvě různé sochy','DAN.3.1','Daniel 3,1','Ve snu v kapitole 2 se střídají materiály. V kapitole 3 nechá král na pláni Dúra postavit zlatou sochu. Text neříká, že by vypadala přesně jako ta ve snu.'],
+   ['Kdy se Danielovi zdálo o zvířatech?','DAN.7.1','Daniel 7,1','Začátek sedmé kapitoly nás vrací do prvního roku Belšasarovy vlády, před hostinu z páté kapitoly.'],
+   ['Dva jazyky','DAN.2.4','Daniel 2,4','Část od řeči mudrců ve druhé kapitole až do konce sedmé je v aramejštině. Ostatní části knihy jsou hebrejsky.']
+  ],
+  adventures:[['daniel','Daniel ve lví jámě','Daniel 6']],
+  commentarySource:kingsCommentarySource,commentary:[
+   ['Rozhodnutí u stolu',153,'DAN.1.8','Daniel 1,8','Whiteová upozorňuje na spojení rozhodnosti a zdvořilosti v Danielově prosbě.'],
+   ['Králův sen',158,'DAN.2.28','Daniel 2,26–45','Při čtení sleduj, komu Daniel připsal zásluhu za odhalení snu a co řekl o trvání lidských říší.'],
+   ['Před pecí',161,'DAN.3.17','Daniel 3,16–18','Autorka zdůrazňuje, že se přátelé rozhodli zůstat věrní, i když ještě neznali výsledek.'],
+   ['Daniel studuje Jeremjáše',175,'DAN.9.2','Daniel 9,1–3','Daniel přemýšlel o zaslíbeních pro vyhnance. Čtení ho vedlo k modlitbě za celý lid.']
+  ],
+  reflection:['Proč není jednoduché přiznat jako Daniel, že něčemu nerozumíš?','Co mají společného závěry snu o soše a vidění zvířat?','Jaký je rozdíl mezi tím, co Gabriel vysvětlil přímo, a tím, co vyvozujeme porovnáním textů?']
+ },
+ 'Ozeáš':{
+  code:'HOS',coverFocus:'wide',
+  subtitle:'Příběh věrné lásky a pozvání domů',
+  cardIntro:'Jak vypadá láska? Ozeáš vypráví o někom, kdo učí dítě chodit, o ranní rose i rozkvetlé lilii. Mluví také o bolestných událostech ve své rodině. Pomocí těchto obrazů ukazuje, jak Bohu na lidech záleží, i když se od něj odvrátili.',
+  chapters:[
+  [
+    "Rodina jako živé podobenství",
+    [
+      [
+        "Jména se vzkazem",
+        "Ozeáš a Gomer mají děti, jejichž jména nesou těžké poselství pro Izrael. Jedno ze jmen znamená Nejste můj lid. Jména v příběhu mluví o vztahu národa k Bohu, děti za chyby dospělých nemohou.",
+        "Jaké jméno by podle tebe vyjadřovalo naději?"
+      ],
+      [
+        "Údolí jako dveře",
+        "Izrael připisuje úrodu a bohatství jiným bohům. Hospodin chce znovu promluvit k jeho srdci a proměnit údolí trápení v bránu naděje.",
+        "Komu někdy zapomínáš poděkovat za dobré věci?"
+      ],
+      [
+        "Láska hledá cestu zpět",
+        "Bůh vyzve Ozeáše, aby znovu projevil lásku ženě, která mu byla nevěrná. Prorokův čin ukazuje, že Bůh stále zve svůj lid k návratu.",
+        "Jak lze člověku nabídnout nový začátek?"
+      ]
+    ]
+  ],
+  [
+    "Když se vytrácí věrnost",
+    [
+      [
+        "Co se stalo se zemí?",
+        "Mizí věrnost a laskavost. Přibývá lží a násilí a trpí také zvířata. Ozeáš se obrací i na kněze, kteří měli lid učit.",
+        "Kdy lidská rozhodnutí ubližují zvířatům?"
+      ],
+      [
+        "Lékař, který nepomohl",
+        "Vůdci se stali pro svůj lid pastí. Efrajim hledá pomoc u asyrského krále, ale ten jeho rány nedokáže uzdravit.",
+        "Jak poznáš, na koho se obrátit s problémem?"
+      ],
+      [
+        "Ranní mlha",
+        "Lidé mluví o návratu k Bohu, ale jejich věrnost mizí jako ranní rosa. Bůh ukazuje, jak moc mu záleží na milosrdenství.",
+        "Jaký laskavý skutek můžeš opakovat i zítra?"
+      ],
+      [
+        "Placka opečená jen z jedné strany",
+        "Ozeáš používá obrazy rozpálené pece, neobrácené placky a zmatené holubice. Ukazuje lidem, jak bezradně přebíhají mezi Egyptem a Asýrií.",
+        "Jak by dopadla placka, kterou při pečení nikdo neotočí?"
+      ],
+      [
+        "Setí větru",
+        "Lidé si vyrábějí modly a hledají bezpečí u cizích mocností. Ozeáš přirovnává jejich volby k zasetému větru, ze kterého vyroste vichřice.",
+        "Která malá chyba může časem způsobit veliké potíže?"
+      ],
+      [
+        "Ticho o slavnostech",
+        "Izrael se veselí při sklizni. Ozeáš varuje, že v cizině budou lidem chybět domov i společné svátky. Připomíná, jak vzácný byl lid pro Boha na začátku.",
+        "Kterou společnou oslavu bys v cizině nejvíc postrádal?"
+      ],
+      [
+        "Čas zorat pole",
+        "Čím víc ovoce nesla izraelská réva, tím víc lidé stavěli oltářů modlám. Prorok je zve, aby začali znovu jako rolník, který zorá zanedbanou půdu.",
+        "Co bys dnes zasel, kdybys chtěl sklízet přátelství?"
+      ]
+    ]
+  ],
+  [
+    "Bůh zve k návratu",
+    [
+      [
+        "První krůčky",
+        "Bůh vzpomíná, jak učil Efrajima chodit, bral ho do náruče a skláněl se k němu s jídlem. I když se lid vzdaluje, Bohu na něm stále záleží.",
+        "Kdo tě trpělivě učil něco nového?"
+      ],
+      [
+        "Vzpomínka na Jákoba",
+        "Ozeáš připomíná Jákobův zápas i jeho práci za manželku. Vyzývá lid k návratu, věrnosti a poctivosti, třeba i při vážení zboží.",
+        "Jak bys poznal poctivého prodavače?"
+      ],
+      [
+        "Když měli dost, zapomněli",
+        "Bůh se o lid staral v poušti. Jakmile měli lidé dostatek, zpychli a zapomněli na něj. Ani král je před následky jejich rozhodnutí neochrání.",
+        "Jak si připomínáš Boží péči, když se ti všechno daří?"
+      ],
+      [
+        "Rosa a lilie",
+        "Ozeáš nabízí lidem slova, se kterými se mohou vrátit k Bohu a poprosit o odpuštění. Bůh slibuje, že je uzdraví, a přirovnává svou péči k rose, díky níž rozkvete lilie.",
+        "Jak bys vlastními slovy začal modlitbu za odpuštění?"
+      ]
+    ]
+  ]
+],
+  main:[
+   ['Ozeáš','HOS.1.1','Ozeáš 1,1','Prorok mluví k severnímu Izraeli. Volá lidi k návratu v době, kdy jejich zemi ohrožuje Asýrie.'],
+   ['Gomer','HOS.1.3','Ozeáš 1,3','Ozeášova manželka. Bolest jejich vztahu se v knize stává obrazem porušené důvěry mezi Bohem a Izraelem.']
+  ],
+  supporting:[
+   ['Děti v prorokově rodině','HOS.1.4','Ozeáš 1,4–9','Jména tří dětí nesou zprávy pro celý národ. V další kapitole se slova odmítnutí obracejí v naději.'],
+   ['Jákob','HOS.12.4','Ozeáš 12','Prorok připomíná dávného předka Izraele. Vzpomeneš si, kde Jákob zápasil a pro koho pásl stáda?']
+  ],
+  interactive:{icon:'🌱',title:'Hádej podle obrázků ze slov',caption:'Co má společného mlha, holubice a lilie?',intro:'Zkus nejdřív odpovědět sám. Pak klepni na otázku.',items:[
+   ['Co se ráno rychle ztrácí?','HOS.6.4','Ozeáš 6,4','Mlha a rosa. Prorok k nim přirovnává věrnost lidí, která často vydrží jen chvilku.'],
+   ['Kdo poletuje mezi dvěma říšemi?','HOS.7.11','Ozeáš 7,11','Je to Efrajim, přirovnaný k holubici. Hledá pomoc střídavě u Egypta a Asýrie.'],
+   ['Co pomůže lilii rozkvést?','HOS.14.6','Ozeáš 14,6','Rosa! Tady už představuje osvěžující Boží péči. Stejný obraz může v jiném příběhu znamenat něco jiného.']
+  ]},
+  themes:[
+   ['Laskavost místo předstírání','HOS.6.6','Ozeáš 6,6','Bůh si přeje, aby lidé jednali milosrdně. Na tento verš Ježíš upozorňuje v Matoušovi 9,13.'],
+   ['Péče o malé dítě','HOS.11.3','Ozeáš 11,3–4','Bůh připomíná, jak Izrael učil chodit. Tak blízký obraz pomáhá představit si Boží trpělivost.'],
+   ['Slova pro návrat','HOS.14.3','Ozeáš 14,2–5','Když lidé nevědí, jak začít, prorok jim nabídne slova prosby o odpuštění.']
+  ],
+  context:[
+   ['Proč se říká Efrajim?','HOS.5.3','Ozeáš 5,3','Efrajim byl významný kmen na severu. Ozeáš jeho jménem často označuje celé severní království.'],
+   ['Dvě království','HOS.1.1','Ozeáš 1,1','V úvodu jsou jmenováni judští králové i král Izraele. Severní království mělo hlavní město Samaří, jižní Jeruzalém.']
+  ],
+  adventures:[['jabbok','Jákobův zápas u Jaboku','Genesis 32'],['wedding','Lábanův podvod a Jákobova svatba','Genesis 29']],
+  commentarySource:kingsCommentarySource,commentary:[
+   ['Rozorat půdu',91,'HOS.10.12','Ozeáš 10,12','Whiteová připomíná Ozeášovy výzvy ke změně života. Přečti si, jaké setí a jakou sklizeň prorok popisuje.'],
+   ['Nové oslovení',96,'HOS.2','Ozeáš 2','Po varování přichází zaslíbení obnovy vztahu mezi Bohem a jeho lidem.']
+  ],
+  reflection:['Co tě někdo učil tak dlouho, až se ti to povedlo?','Co můžeš udělat pro obnovení důvěry, když jsi porušil slib?','Jak bys nakreslil rozdíl mezi rosou v šesté a čtrnácté kapitole?']
+ }
+});
+
+// Daniel 2 and 7 are juxtaposed as an interpretation, distinct from the passage itself.
+const danielSymbols=[
+ ['Zlatá hlava',14,68,'DAN.2.38','Daniel říká Nabukadnesarovi, že zlatou hlavou je on. Po něm má přijít jiné království.','Babylon','Lev s orlími křídly','Křídla jsou mu vytržena. Zvíře se postaví na dvě nohy a dostane lidské srdce.','DAN.7.4'],
+ ['Stříbrná hruď a paže',28,29,'DAN.2.32','Hruď a obě paže jsou ze stříbra. Druhé království zde Daniel nejmenuje.','Médo-Persie','Medvěd','Je pozvednutý na jedné straně. V tlamě má tři žebra.','DAN.7.5'],
+ ['Bronzové břicho a stehna',46,70,'DAN.2.39','Třetí království je přirovnáno k bronzu a má vládnout nad celou zemí.','Řecko','Levhart','Má čtyři ptačí křídla a čtyři hlavy. Je mu svěřena vláda.','DAN.7.6'],
+ ['Železné nohy',69,28,'DAN.2.40','Čtvrté království se podobá železu, které drtí a rozbíjí.','Řím','Čtvrté zvíře','Daniel mu nedává jméno. Všimni si železných zubů a deseti rohů. Co ti připomíná železo?','DAN.7.7'],
+ ['Železo a hlína',87,69,'DAN.2.41','Chodidla a prsty jsou zčásti železné a zčásti hliněné. Království bude rozdělené, zčásti pevné a zčásti křehké.','Rozdělené říše po Římu','Deset rohů na čtvrtém zvířeti','Výklad v sedmé kapitole mluví o deseti králích. Nejde o páté zvíře.','DAN.7.24'],
+ ['Kámen',47,14,'DAN.2.44','Kámen se uvolní bez zásahu lidských rukou, zasáhne chodidla a stane se horou. Bůh ustaví království, které nezanikne.','Boží království','Syn člověka a věčná vláda','Po nebeském soudu dostává ten, kdo se podobá synu člověka, vládu, která nepomine. Křesťané v něm poznávají Ježíše.','DAN.7.13']
+];
+function danielKey(i){
+ const [title,,,ref,words,realm,beast,vision,ref7]=danielSymbols[i];
+ const link=r=>pentateuchBibleLink(r,'Daniel '+r.slice(4).replace('.',','));
+ return '<div class="genesis-person-top"><strong>'+title+'</strong>'+readerButton()+'</div><div class="readable-content"><p>'+words+'</p></div>'+link(ref)+
+ '<h4>Srovnej s viděním v 7. kapitole</h4><b>'+beast+'</b><p>'+vision+'</p>'+link(ref7)+
+ '<div class="dan-meaning"><small>Adventistický výklad souvislosti</small><strong>'+realm+'</strong></div>';
+}
+const danielQuiz=[
+ ['Která část sochy označuje přímo krále Nabukadnesara?',['Zlatá hlava','Železné nohy','Stříbrná hruď'],0,'Daniel to králi říká přímo v Da 2,38.'],
+ ['Kolik zvířat vystoupilo v Danielově snu z moře?',['Dvě','Deset','Čtyři'],2,'V Da 7,3 vystoupí čtyři zvířata. Deset je počet rohů čtvrtého zvířete.'],
+ ['Které zvíře podle Gabriela představuje řeckého krále?',['Beran','Kozel','Lev'],1,'V Da 8,20–21 Gabriel vysvětluje oba symboly jménem.'],
+ ['Který závěr vychází z porovnání proroctví v adventistickém výkladu?',['Socha má zlatou hlavu.','Beran má dva rohy.','Železné nohy představují Řím.'],2,'V Da 2,40 se mluví o čtvrtém království. Jméno Řím zde nenajdeš.'],
+ ['Co v králově snu vydrží navždy?',['Boží království','Zlato','Železo'],0,'Přečti si Da 2,44. Ani ty nejpevnější kovy nevydrží navždy.']
+];
+function danielExplore(){
+ const extras=[
+ ['Beran a kozel • Daniel 8','DAN.8.20','Beran má dva rohy. Kozel se řítí tak rychle, že se země skoro nedotýká. Než budeš číst dál, zkus uhodnout, koho představují.','Gabriel přímo jmenuje krále Médie a Persie a řeckého krále. Velký roh je první král a čtyři další rohy představují čtyři království.','Velký roh spojujeme s Alexandrem Velikým. V samotné kapitole není napsáno jeho jméno.'],
+ ['Sedmdesát let, nebo týdnů? • Daniel 9','DAN.9.24','Pro starší děti. Na začátku čte Daniel o sedmdesáti letech. Ve verši 24 slyší o sedmdesáti týdnech. Postřehneš rozdíl?','Sedmdesát let u Jeremjáše souvisí se zpustošením Jeruzaléma. Gabriel pak mluví o sedmdesáti týdnech pro lid a město a o příchodu Pomazaného.','Sedmdesát sedmic dává 490 dní. Zde počítáme prorocký den jako rok, tedy 490 let. Období vztahujeme k obnově Jeruzaléma a k Ježíšově službě.'],
+ ['2 300 večerů a jiter • Daniel 8 a 9','DAN.8.14','Pro starší děti. Jak dlouho potrvá znesvěcení svatyně? Daniel slyší počet večerů a jiter. Rok našeho letopočtu v tomto verši napsán není.','Daniel 8,13–14 mluví o 2 300 večerech a jitrech a obnově svatyně. Na konci kapitoly Daniel přiznává, že vidění nerozumí.','Adventisté spojují obě časová proroctví a počítají 2 300 let od roku 457 př. n. l. Protože mezi roky 1 př. n. l. a 1 n. l. není rok nula, vychází rok 1844. Chápou ho jako začátek poslední fáze Ježíšovy služby v nebeské svatyni. Datum Ježíšova návratu z toho neurčujeme.']
+ ];
+ return '<div class="dan-study"><p>Najdi kámen a pět částí sochy. Nejdřív si tipni, co znamenají. Pak klepni na číslo nebo na název.</p><div class="dan-layout"><div><div class="dan-statue"><img src="assets/book-daniel-statue.webp" alt="Socha ze snu se zlatou hlavou, stříbrnou hrudí, bronzovými stehny, železnýma nohama a chodidly ze železa a hlíny. Zleva přilétá kámen.">'+
+ danielSymbols.map(([name,y,x],i)=>'<button type="button" aria-pressed="false" aria-label="'+name+'" style="left:'+x+'%;top:'+y+'%" data-dan-pin="'+i+'">'+(i+1)+'</button>').join('')+
+ '</div></div><div><div class="dan-keys">'+danielSymbols.map(([name],i)=>'<button type="button" aria-pressed="false" data-dan-pin="'+i+'">'+(i+1)+' · '+name+'</button>').join('')+'</div><div class="dan-result genesis-person" aria-live="polite"><p>Ve 2. kapitole sní král, v 7. kapitole Daniel. Otevři první symbol a obě vidění porovnej.</p></div></div></div>'+
+ '<h3>Další tajemství</h3>'+extras.map(([name,ref,q,answer,reading])=>'<details class="pentateuch-step"><summary>'+name+'</summary><div class="genesis-person"><p>'+q+'</p><b>V biblickém textu</b><p>'+answer+'</p>'+pentateuchBibleLink(ref,'Číst v Bibli21')+'<div class="dan-meaning"><b>Adventistický výklad</b><p>'+reading+'</p></div></div></details>').join('')+
+ '<h3>Vyzkoušej se</h3>'+danielQuiz.map(([q,options],i)=>'<div class="dan-question" data-dan-q="'+i+'"><b>'+q+'</b><div>'+options.map((a,j)=>'<button type="button" data-dan-a="'+j+'">'+a+'</button>').join('')+'</div><p role="status"></p></div>').join('')+
+ '<strong class="dan-score" role="status">Vyřešeno 0 z 5</strong> <button type="button" class="btn alt" data-dan-reset>Zkusit znovu</button><p>Pro rodiče · <a target="_blank" rel="noopener noreferrer" href="https://adventistbiblicalresearch.org/articles/lessons-from-daniel-7">Výklad Daniela 7 (anglicky)</a> · <a target="_blank" rel="noopener noreferrer" href="https://adventist.org/identity/history">Rok 1844 (anglicky)</a></p></div>';
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-dan-pin],[data-dan-a],[data-dan-reset]');
+ if(!b||b.disabled)return;
+ const root=b.closest('.dan-study');
+ if(!root)return;
+ if(b.hasAttribute('data-dan-pin')){
+  root.querySelectorAll('[data-dan-pin]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.danPin===b.dataset.danPin)));
+  const panel=root.querySelector('.dan-result');
+  panel.innerHTML=danielKey(Number(b.dataset.danPin));
+  if(panel.getBoundingClientRect().bottom>window.innerHeight)panel.scrollIntoView({block:'nearest'});
+  return;
+ }
+ if(b.hasAttribute('data-dan-reset')){
+  root.querySelectorAll('.dan-question').forEach(box=>{
+   box.removeAttribute('data-done');box.querySelector('[role=status]').textContent='';
+   box.querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('dan-yes','dan-no')});
+  });
+  root.querySelector('.dan-question button').focus();
+ }else{
+  const box=b.closest('.dan-question'),[,,correct,explain]=danielQuiz[box.dataset.danQ];
+  const ok=Number(b.dataset.danA)===correct;
+  b.classList.add(ok?'dan-yes':'dan-no');b.disabled=true;
+  box.querySelector('[role=status]').textContent=ok?'Správně! '+explain:'Ještě ne. Zkus jinou možnost.';
+  if(ok){box.dataset.done='1';box.querySelectorAll('button').forEach(x=>x.disabled=true)}
+ }
+ root.querySelector('.dan-score').textContent='Vyřešeno '+root.querySelectorAll('[data-done]').length+' z '+danielQuiz.length;
+});

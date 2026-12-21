@@ -525,6 +525,12 @@
       "revision": "9fcc857bfc47a0adf397fe1bafdee39fbde4b22e"
     },
     {
+      "path": "assets/book-daniel-statue.webp",
+      "group": "books",
+      "bytes": 152106,
+      "revision": "31ea49234aae31ef5e3c36c1949c81fa2841d242"
+    },
+    {
       "path": "assets/book-deuteronomium.webp",
       "group": "books",
       "bytes": 331806,
@@ -552,6 +558,12 @@
       "revision": "7db0c7c7f67b75a839938f4249d5ff9299c4c814"
     },
     {
+      "path": "assets/book-ezekiel.webp",
+      "group": "books",
+      "bytes": 278074,
+      "revision": "793f9e7c0b868e3c53b95fb1ec8f7fe9c43990a6"
+    },
+    {
       "path": "assets/book-ezra.webp",
       "group": "books",
       "bytes": 360090,
@@ -568,6 +580,12 @@
       "group": "books",
       "bytes": 350028,
       "revision": "479f09729c0402098dc17c1f5298a432abe9d9d3"
+    },
+    {
+      "path": "assets/book-hosea.webp",
+      "group": "books",
+      "bytes": 259012,
+      "revision": "0f553d01cc1026157472d554ac5a1bca89c1a37c"
     },
     {
       "path": "assets/book-jesus.webp",
@@ -990,7 +1008,8 @@
       "path": "assets/daniel-chapter-3.webp",
       "group": "stories",
       "also": [
-        "encyclopedia"
+        "encyclopedia",
+        "books"
       ],
       "bytes": 78730,
       "revision": "0b6cb7c6cb388e46251f24e2a06d9c4868edbd61"

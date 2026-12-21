@@ -1,5 +1,5 @@
 {
- "version": "V294",
+ "version": "V295",
  "items": [
   {
    "id": "game:puzzle",
@@ -807,7 +807,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Ezechiel",
-   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Prorocká vidění v zajetí a zaslíbení duchovní obnovy.",
+   "detail": "Kapitoly s průvodcem: 48 · 0 příběhů · 0 položek atlasu · Prorocká vidění v zajetí a zaslíbení duchovní obnovy.",
    "phase": "live",
    "next": ""
   },
@@ -816,7 +816,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Daniel",
-   "detail": "Kapitoly s průvodcem: 0 · 1 příběhů · 1 položek atlasu · Daniel a jeho přátelé v Babyloně; později prorocká vidění.",
+   "detail": "Kapitoly s průvodcem: 12 · 1 příběhů · 1 položek atlasu · Daniel a jeho přátelé v Babyloně; později prorocká vidění.",
    "phase": "live",
    "next": ""
   },
@@ -825,7 +825,7 @@
    "section": "Knihy",
    "group": "Proroci",
    "title": "Ozeáš",
-   "detail": "Kapitoly s průvodcem: 0 · 0 příběhů · 0 položek atlasu · Ozeášovo poselství o Boží věrnosti navzdory lidské nevěrnosti.",
+   "detail": "Kapitoly s průvodcem: 14 · 0 příběhů · 0 položek atlasu · Ozeášovo poselství o Boží věrnosti navzdory lidské nevěrnosti.",
    "phase": "live",
    "next": ""
   },

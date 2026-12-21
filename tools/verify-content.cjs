@@ -196,7 +196,7 @@ for(const e of encyclopediaEntries){
 `,ctx);
 console.log('PASS: offline revisions, shell versions and encyclopedia references');
 vm.runInContext(`
-for(const [code,n] of [['ISA',66],['JER',52],['LAM',5]]){
+for(const [code,n] of [['ISA',66],['JER',52],['LAM',5],['EZK',48],['DAN',12],['HOS',14]]){
  const i=bdHistoryBookCodes.indexOf(code), b=bibleBooks[i], g=detailedBookGuide(b.name);
  assert.equal(g.code,code);
  renderBookDetail(i);
@@ -210,7 +210,13 @@ for(const [code,n] of [['ISA',66],['JER',52],['LAM',5]]){
   assert(html.includes('https://www.bible.com/cs/bible/15/'+code+'.'+(j+1)+'.B21"'));
  });
  assert(html.includes('proroci-a-kralove.pdf#page='));
+ if(code==='DAN'){
+  assert(html.includes('data-id="daniel"')&&html.includes('book-daniel-statue.webp'));
+  assert.equal((html.match(/data-dan-pin=/g)||[]).length,12);
+  for(let j=0;j<6;j++)assert(danielKey(j).includes('DAN.7.'));
+  for(const [,choices,index] of danielQuiz)assert(choices[index]);
+ }
  if(code==='JER')assert(html.includes('data-id="ebed-melech"'));
 }
 `,ctx);
-console.log('PASS: Isaiah, Jeremiah and Lamentations – 123 chapters');
+console.log('PASS: Isaiah through Hosea – 197 chapters');

@@ -301,7 +301,7 @@ function pentateuchEnrichment(bookName, guide) {
  }).join('');
 
  const interactive = guide.interactive;
- const interactiveItems = interactive.points ? bookJourneyMap(guide) : `<p>${escapeHtml(interactive.intro)}</p>
+ const interactiveItems = guide.code === 'DAN' ? danielExplore() : interactive.points ? bookJourneyMap(guide) : `<p>${escapeHtml(interactive.intro)}</p>
   <div class="pentateuch-interactive" role="group" aria-label="${escapeHtml(interactive.title)}">
    ${interactive.items.map(([title, passage, reference, description], index) => `
     <details class="pentateuch-step" name="pentateuch-${guide.code}">

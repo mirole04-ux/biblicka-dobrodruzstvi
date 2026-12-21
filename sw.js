@@ -1,6 +1,6 @@
 'use strict';
 // V273: the application shell is mandatory, large media is optional and downloaded explicitly.
-const CACHE='biblicka-dobrodruzstvi-v294-shell';
+const CACHE='biblicka-dobrodruzstvi-v295-shell';
 const MEDIA='biblicka-dobrodruzstvi-v273-media';
 const LEGACY='biblicka-dobrodruzstvi-v272';
 const CORE=[
@@ -8,7 +8,7 @@ const CORE=[
   "./index.html",
   "./manifest.webmanifest",
   "./offline-manifest.json",
-  "./style.css?v=196",
+  "./style.css?v=197",
   "./history-timeline.css?v=2",
   "./content-links.css?v=4",
   "./kufr-game.css?v=3",
@@ -39,7 +39,7 @@ const CORE=[
   "./mini-fill-questions.js?v=1",
   "./mini-games.js?v=29",
   "./leviticus.js?v=3",
-  "./pentateuch-guides.js?v=17",
+  "./pentateuch-guides.js?v=18",
   "./historical-book-guides.js?v=5",
   "./kings-guides.js?v=3",
   "./chronicles-guides.js?v=2",
@@ -49,7 +49,7 @@ const CORE=[
   "./proverbs-guide.js?v=1",
   "./ecclesiastes-guide.js?v=1",
   "./song-of-songs-guide.js?v=1",
-  "./prophet-guides.js?v=1",
+  "./prophet-guides.js?v=2",
   "./fall-adventure.js?v=50",
   "./ladder-adventure.js?v=49",
   "./jabbok-adventure.js?v=49",
@@ -81,7 +81,7 @@ const CORE=[
   "./encyclopedia-ot-people.js?v=3",
   "./encyclopedia-nature.js?v=2",
   "./encyclopedia-learning.js?v=5",
-  "./app.js?v=199"
+  "./app.js?v=200"
 ];
 const absolute=p=>new URL(p,self.registration.scope);
 const canonical=u=>{const x=new URL(u);x.search='';x.hash='';return x.href;};
